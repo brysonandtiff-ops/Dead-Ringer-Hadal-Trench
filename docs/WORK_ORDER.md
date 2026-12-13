@@ -73,3 +73,6 @@ Connected four sector encounters and eight validated ground routes; richer wave/
 
 ### Water Optics V8 checkpoint — 14 December 2026
 [Exact proof](../artifacts/hadal-royale-proof/water-v8/README.md): optical water, 107/107 tests and genuine browser/controlled source-motion captures. GPU runtime and CPU texture cost remain blockers for the 60 FPS target. Next: authorized GPU test and optimization, followed by larger terrain/height-aware water interactions. No independent certification.
+
+### Owner-approved Royale world art target — 14 December 2026
+[HADAL-ROYALE-WORLD-ART-V1](HADAL_ROYALE_ART_BASELINE.md) is now the governing art quality target for the continuing Royale work. Exact image and hash are locked; the earlier mission identity and work are preserved. Existing V8 runtime evidence remains historical/current source evidence, not proof of concept-level art. Use the dependency order and acceptance matrix in the baseline rather than creating a second backlog. The next safe implementation checkpoint is real GPU readiness and measured V8 baseline, then a bounded, height-aware enterable wreck prototype and connected natural shoreline. Follow with modular models, materials, animation, breaking waves/splashes, cinematic lighting and actual device/independent review. No Blender/GPU/animation or release gate is closed by this reference approval.

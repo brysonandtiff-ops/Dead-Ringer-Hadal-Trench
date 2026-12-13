@@ -1,0 +1,32 @@
+{
+  "schema": "dead-ringer-royale-world-art-baseline/v1",
+  "id": "HADAL-ROYALE-WORLD-ART-V1",
+  "status": "OWNER_APPROVED_TARGET_NOT_RUNTIME_CERTIFIED",
+  "approved_date": "2026-12-14",
+  "scope": "Hadal Royale world, environment materials, lighting, environmental motion, animation and VFX; separate from existing Abyssal Hunters and Pressure War identities.",
+  "source_type": "generated concept selected by owner",
+  "reference": {
+    "path": "docs/references/dead-ringer-royale-world-baseline-v1.png",
+    "sha256": "a1f53204d51a8ceff76e08ba59df554fd0fb9ee46c64c1745399a572c468775f",
+    "bytes": 3537142,
+    "width": 1672,
+    "height": 941,
+    "immutable": true
+  },
+  "archive": {
+    "file_id": "1mIfjY3l93OHutT2aOdFgL0BcvnW7oiKo",
+    "url": "https://drive.google.com/file/d/1mIfjY3l93OHutT2aOdFgL0BcvnW7oiKo/view?usp=drivesdk"
+  },
+  "implementation_base": "b22f9fad7b0846c259590e64e850da528ca20a9f",
+  "preserve": {
+    "existing_mission_reference": "assets/dead-ringer-abyssal-hunters-concept.png",
+    "existing_mission_reference_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+    "original_mission": true,
+    "pressure_war": true,
+    "input_and_saves": true,
+    "existing_gameplay": true
+  },
+  "acceptance_document": "docs/HADAL_ROYALE_ART_BASELINE.md",
+  "target_not_achieved": true,
+  "independent_certification": "NOT_RUN"
+}

@@ -24,6 +24,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Water Optics V8:** five directional waves, micro-ripples, depth tint, Fresnel, procedural seabed distortion and moving foam; adaptive optical texture projection in CPU mode. [107/107 tests and current water proof](artifacts/hadal-royale-proof/water-v8/README.md). Actual GPU and full fluid simulation remain unverified/not implemented, respectively.
 
+**World Art Baseline V1:** [owner-approved Hadal Royale visual target](docs/HADAL_ROYALE_ART_BASELINE.md) with exact concept PNG, world/model/material/animation/VFX acceptance criteria and proof rules. The current game is not yet at that visual quality; original mission art remains locked separately.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

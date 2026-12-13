@@ -4,6 +4,9 @@ Owner brief: original PvP Three.js battle royale, 13 Dec 2026.
 Base: f4572b7f6655fb7b00392556b4f52b91de28c258 (existing Pressure War draft #2). No new repository.
 
 ## Visual direction
+
+**Owner-approved world quality target (14 December 2026):** [HADAL-ROYALE-WORLD-ART-V1](HADAL_ROYALE_ART_BASELINE.md). The exact generated reference, hash and Project Vault copy are locked. Use it for all future Royale world, materials, lighting, animation and VFX passes. This is a production target, not an assertion that the current V8 render matches it. The original Abyssal Hunters concept remains unchanged.
+
 Follow the latest Hadal Trench direction: drained seabed, living ocean storm and obsidian basalt #04070d / #111923, emerald #00efc7, cyan #00d6ff, violet #a855f7, amber #fbbf24, danger #ff3b5c. Reuse the shipped Three.js r128, input router and procedural hunter models. Preserve canonical artwork, historical source and saves.
 - One bounded playable floor: 96m initial diameter. 200m tall inward-visible animated water cylinder, shrinking radius follows match rules. Analytical currents, crest tint, ring and bounded mist, no fluid simulation.
 - Readable cover aligned to collision rectangles. Four tidepools are shared gameplay and visual coordinates. Distant wreck, oil rig, laboratory and smoker silhouettes are scenic landmarks, not fully walkable sectors.

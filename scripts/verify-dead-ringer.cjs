@@ -62,6 +62,23 @@ for (const file of ['js/dead-ringer-arena-rules.js', 'js/dead-ringer-arena.js', 
   assert.equal(spawnSync(process.execPath, ['--check', path.join(root, file)], {encoding:'utf8'}).status, 0, file);
 }
 
+// The owner-approved Royale world reference is not a runtime asset or achieved quality.
+const royaleArt = JSON.parse(fs.readFileSync(path.join(root, 'docs/HADAL_ROYALE_ART_BASELINE.json'), 'utf8'));
+assert.equal(royaleArt.id, 'HADAL-ROYALE-WORLD-ART-V1');
+assert.equal(royaleArt.status, 'OWNER_APPROVED_TARGET_NOT_RUNTIME_CERTIFIED');
+assert.equal(royaleArt.reference.path, 'docs/references/dead-ringer-royale-world-baseline-v1.png');
+assert.equal(royaleArt.reference.sha256, 'a1f53204d51a8ceff76e08ba59df554fd0fb9ee46c64c1745399a572c468775f');
+assert.equal(royaleArt.reference.immutable, true);
+const royaleArtBytes = fs.readFileSync(path.join(root, royaleArt.reference.path));
+assert.equal(royaleArtBytes.length, 3537142);
+assert.equal(royaleArtBytes.readUInt32BE(16), 1672);
+assert.equal(royaleArtBytes.readUInt32BE(20), 941);
+assert.equal(crypto.createHash('sha256').update(royaleArtBytes).digest('hex'), royaleArt.reference.sha256, 'Approved Royale art reference bytes must remain unchanged.');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'assets/dead-ringer-abyssal-hunters-concept.png'))).digest('hex'),
+  '21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856', 'Original mission art reference must remain unchanged.');
+assert.ok(fs.existsSync(path.join(root, 'docs/HADAL_ROYALE_ART_BASELINE.md')));
+console.log('PASS — immutable Royale world-art reference and original mission art (not runtime certification).');
+
 // Hadal Royale uses only the bundled renderer, rules, art and input modules.
 const royale = fs.readFileSync(path.join(root, 'royale.html'), 'utf8');
 assert.match(royale, /LAST SIGNAL STANDING/);

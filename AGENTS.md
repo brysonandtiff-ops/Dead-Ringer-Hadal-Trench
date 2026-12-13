@@ -12,6 +12,10 @@ Follow `docs/ART_DIRECTION.md`: navy, teal, ivory, copper and amber; industrial 
 
 Keep the owner-supplied `Dead-Ringer-Hadal-Trench.html` provenance, original concept JPG, extracted legacy stylesheet bytes and Git history. Their original hashes remain in `docs/REFERENCE_MANIFEST.json`. These materials are historical references, not the current gameplay specification. Do not restore old prop mechanics or fictional engine-build claims into the active interface.
 
+## Hadal Royale — separate owner-approved world art baseline
+
+For the additive Three.js Hadal Royale mode only, follow [HADAL_ROYALE_ART_BASELINE.md](docs/HADAL_ROYALE_ART_BASELINE.md) (HADAL-ROYALE-WORLD-ART-V1, owner-approved 14 December 2026). Preserve the exact [reference PNG](docs/references/dead-ringer-royale-world-baseline-v1.png) and its [hash manifest](docs/HADAL_ROYALE_ART_BASELINE.json). This generated concept is the required quality target for world design, models/materials, lighting, environmental/player animation, water and VFX; never present it as gameplay or achieved visual quality. This does not replace the approved Abyssal Hunters mission artwork, change the original mission or duel, authorize a native port or relax release gates. Future Royale visual work must record the baseline ID, actual comparable runtime captures, model/animation proof when applicable, measured performance and outstanding differences. Route work through the existing S.I.R.E. teams and real executors, not simulated roles.
+
 ## Architecture, controls and persistence
 
 Keep the current Three.js/browser architecture unless a further justified change is approved. Main rules live in `js/dead-ringer.js`, input routing in `js/dead-ringer-input.js`, and procedural visual construction in `js/dead-ringer-world.js`. The interface retains stable DOM and binding identifiers for compatibility. The historical identifiers `morph`, `anchor` and `clone` now bind Pressure Surge, Brace and Echo Beacon; their names are not permission to reintroduce the old mechanics.
