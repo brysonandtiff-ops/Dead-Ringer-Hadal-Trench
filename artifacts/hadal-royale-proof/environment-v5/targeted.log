@@ -1,0 +1,13 @@
+✔ four quality tiers cap texture, sediment and shadow budgets (5.232031ms)
+✔ material data is deterministic, opaque, bounded and distinct between surfaces (40.703645ms)
+✔ GPU quality sets bounded actual light shadow configuration and disposes superseded atlas (3.926198ms)
+✔ all environment detail is bounded and cover/pool gameplay coordinates are preserved (300.492552ms)
+✔ high quality uses actual DataTexture surface maps and disposes them with world (41.11ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 930.28599

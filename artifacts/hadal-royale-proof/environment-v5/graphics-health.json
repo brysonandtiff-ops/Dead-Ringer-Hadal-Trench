@@ -1,0 +1,14 @@
+{
+  "initial": "CPU 3D \u00b7 WebGL context unavailable\nBuffer: 883 \u00d7 453\nRecent submissions: 90 \u00b7 median 82.0 ms \u00b7 p95 120.0 ms\nSubmission cadence: 11.5 Hz (not display FPS)\nTier: FOLD_SAFE \u00b7 shadow atlas off",
+  "retry": "CPU 3D \u00b7 WebGL context unavailable on retry\nBuffer: 883 \u00d7 453\nRecent submissions: 90 \u00b7 median 77.0 ms \u00b7 p95 120.0 ms\nSubmission cadence: 11.8 Hz (not display FPS)\nTier: FOLD_SAFE \u00b7 shadow atlas off",
+  "before": {
+    "hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 6/12\nHULL\n65\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY",
+    "timer": "00:07"
+  },
+  "after": {
+    "hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 6/12\nHULL\n65\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY",
+    "quality": "FOLD_SAFE",
+    "sameCanvas": true,
+    "timer": "00:07"
+  }
+}

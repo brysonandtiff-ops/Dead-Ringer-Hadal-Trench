@@ -1,0 +1,24 @@
+{
+  "desktop": {
+    "clientWidth": 1152,
+    "coarse": false,
+    "height": 836,
+    "scrollWidth": 1152,
+    "stageWidth": 1104,
+    "width": 1152
+  },
+  "desktop_start_button": {
+    "buttonBottom": 660.9500122070312,
+    "buttonTop": 625.9500122070312,
+    "panelBottom": 743.3500061035156,
+    "panelTop": 249.3500061035156
+  },
+  "compact": {
+    "clientWidth": 500,
+    "coarse": false,
+    "height": 715,
+    "scrollWidth": 500,
+    "stageWidth": 484,
+    "width": 500
+  }
+}

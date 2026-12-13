@@ -4,6 +4,9 @@
   const tiers=Object.freeze({FOLD_SAFE:{segments:64,mist:20,detail:0,pixel:1},PC_BALANCED:{segments:96,mist:38,detail:1,pixel:1.4},PC_HIGH:{segments:128,mist:64,detail:2,pixel:1.75},HORIZON_ULTRA:{segments:160,mist:96,detail:3,pixel:2}});
   function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale}={}){
     const config=tiers[tier]||tiers.FOLD_SAFE,group=new T.Group(),geo=new Set(),mats=new Set(),textures=new Set();scene.add(group);
+    const quality=root.DeadRingerEnvironmentQuality;
+    // The dependency is loaded by royale.html; retain standalone Node/world fixtures.
+    const detailBudget=quality?quality.profile(tier).detailCount:[80,160,240,320][config.detail];
     const G=(x)=>{geo.add(x);return x;},M=(x)=>{mats.add(x);return x;};
     // Authored sRGB palette is converted once for Three r128's linear lighting.
     const linear=value=>new T.Color(value).convertSRGBToLinear();
@@ -23,7 +26,14 @@
     }
     // Two reusable procedural maps; no external assets or new mesh geometry.
     const floorMap=materialTexture();
-    const floor=M(new T.MeshStandardMaterial({color:0xd1dce0,roughness:.31,metalness:.14,map:floorMap}));
+    const floor=M(new T.MeshStandardMaterial({color:linear(0xd1dce0),roughness:.36,metalness:.14,map:floorMap}));
+    if(quality&&config.detail>0){
+      const size=quality.profile(tier).texSize;
+      const detail=new T.DataTexture(quality.textureData(size,'basalt'),size,size,T.RGBAFormat);
+      detail.wrapS=detail.wrapT=T.RepeatWrapping;detail.repeat.set(31,31);detail.generateMipmaps=true;detail.minFilter=T.LinearMipmapLinearFilter;detail.magFilter=T.LinearFilter;detail.needsUpdate=true;textures.add(detail);
+      floor.roughnessMap=detail;
+      if(config.detail>=2){floor.bumpMap=detail;floor.bumpScale=.055;}
+    }
     function plateTexture(){
       const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
       x.fillStyle='#b6bec1';x.fillRect(0,0,256,256);
@@ -34,15 +44,21 @@
       const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;textures.add(tex);return tex;
     }
     const plateMap=plateTexture();steel.map=plateMap;rust.map=plateMap;
-    if(config.detail>=2){steel.bumpMap=plateMap;steel.bumpScale=.045;rust.bumpMap=plateMap;rust.bumpScale=.065;}
-    mesh(group,G(new T.PlaneGeometry(108,108)),floor,0,-.03,0).rotation.x=-Math.PI/2;
+    if(quality&&config.detail>=1){
+      const size=quality.profile(tier).texSize;
+      const patina=new T.DataTexture(quality.textureData(size,'steel'),size,size,T.RGBAFormat);
+      patina.wrapS=patina.wrapT=T.RepeatWrapping;patina.generateMipmaps=true;patina.minFilter=T.LinearMipmapLinearFilter;patina.magFilter=T.LinearFilter;patina.needsUpdate=true;textures.add(patina);
+      steel.roughnessMap=patina;rust.roughnessMap=patina;
+      if(config.detail>=2){steel.bumpMap=patina;steel.bumpScale=.035;rust.bumpMap=patina;rust.bumpScale=.055;}
+    }
+    const floorMesh=mesh(group,G(new T.PlaneGeometry(108,108)),floor,0,-.03,0);floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;
     const rocks=new T.InstancedMesh(G(new T.DodecahedronGeometry(1,0)),basalt,config.detail?100:56),tmp=new T.Object3D();
     for(let i=0;i<rocks.count;i++){const a=rand()*Math.PI*2,r=49+rand()*6;tmp.position.set(Math.sin(a)*r,0,Math.cos(a)*r);tmp.rotation.set(rand(),rand()*6,rand());tmp.scale.set(1+rand()*3,.4+rand()*2,1+rand()*3);tmp.updateMatrix();rocks.setMatrixAt(i,tmp.matrix);}
     group.add(rocks);
     // Gameplay cover geometry exactly matches the planar collision rectangles.
     for(let k=0;k<rules.cover.length;k++){
       const [x,z,w,d]=rules.cover[k],h=2.5+(k%3)*.55;
-      const body=box(group,k<2?rust:steel,x,h/2,z,w,h,d);body.userData.surface='industrial-cover';body.userData.groundShadow={x:w/2,z:d/2,shape:'box',strength:.27};
+      const body=box(group,k<2?rust:steel,x,h/2,z,w,h,d);body.castShadow=true;body.receiveShadow=true;body.userData.surface='industrial-cover';body.userData.groundShadow={x:w/2,z:d/2,shape:'box',strength:.27};
       box(group,copper,x,h+.05,z,w,.12,d);
       for(const sign of [-1,1]){
         box(group,dark,x+sign*(w/2-.16),h/2,z,.23,h+.2,d+.06);
@@ -51,6 +67,42 @@
       }
       if(config.detail>0)for(let i=0;i<3;i++)box(group,rust,x-w*.35+i*w*.35,h*.85,z+d/2+.065,w*.14,.18,.13);
     }
+    // Instanced raised plate fittings, within the existing cover faces, with at most 8cm surface relief.
+    const fittingGeo=boxGeo;
+    function batch(name,material,items){
+      if(!items.length)return null;
+      const inst=new T.InstancedMesh(fittingGeo,material,items.length);inst.name=name;
+      inst.userData.environmentDetail=true;inst.frustumCulled=false;
+      const t=new T.Object3D();
+      items.forEach((a,i)=>{t.position.set(a[0],a[1],a[2]);t.rotation.set(0,a[6]||0,0);t.scale.set(a[3],a[4],a[5]);t.updateMatrix();inst.setMatrixAt(i,t.matrix);});
+      inst.instanceMatrix.needsUpdate=true;group.add(inst);return inst;
+    }
+    const plates=[],rivets=[],lights=[],insets=[];
+    rules.cover.forEach(([x,z,w,d],k)=>{
+      const h=2.5+(k%3)*.55;
+      for(const sign of [-1,1]){
+        for(const u of [-.30,.30]){
+          const zFace=z+sign*(d/2+.018);
+          plates.push([x+u*w,h*.43,zFace,.085,h*.75,.065,0]);
+          rivets.push([x+u*w,h*.78,zFace,.12,.11,.08,0]);
+          insets.push([x+u*w,h*.23,zFace,w*.17,.13,.045,0]);
+        }
+        plates.push([x+sign*(w/2+.018),h*.48,z,.08,h*.74,d*.84,0]);
+        if(config.detail>=1)for(const u of [-.30,0,.30])rivets.push([x+sign*(w/2+.018),h*.78,z+u*d,.09,.11,.12,0]);
+      }
+      lights.push([x,h+.018,z,w*.30,.036,.09,0]);
+    });
+    batch('Cover inset ribs',dark,plates);batch('Cover fasteners',copper,rivets);batch('Cover recessed panels',rust,insets);batch('Cover deck service lights',cyan,lights);
+    // Sediment is flush with the ground, deterministic, and excluded from combat pools and cover.
+    const sediment=[],seabedRand=(()=>{let n=0x92df;return()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);})();
+    for(let j=0;j<detailBudget*10&&sediment.length<detailBudget;j++){
+      const x=(seabedRand()-.5)*94,z=(seabedRand()-.5)*94;
+      if(Math.hypot(x,z)>47||rules.isBlocked(x,z,.20)||rules.pools.some(([a,b,r])=>Math.hypot(x-a,z-b)<r+.3))continue;
+      const w=.11+seabedRand()*.33,d=.12+seabedRand()*.45;
+      sediment.push([x,.012,z,w,.024,d,seabedRand()*Math.PI*2]);
+    }
+    batch('Flush basalt fragments',basalt,sediment);
+    const detailCounts={plates:plates.length,rivets:rivets.length,insets:insets.length,lights:lights.length,sediment:sediment.length};
     // Shallow tidepools are actual gameplay locations, not decorative off-grid clues.
     const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uvv;uniform float time;void main(){vec2 p=uvv-.5;float r=length(p)*2.;float edge=1.-smoothstep(.8,1.,r);float waves=.5+.5*sin(31.*p.x+17.*p.y+sin(p.y*22.+time*.7)*1.6-time*.9);float shimmer=pow(waves,9.)*(.55+.45*sin(p.y*25.-time*.5));vec3 c=mix(vec3(.009,.055,.074),vec3(.035,.20,.24),waves*.36);c+=vec3(.015,.18,.21)*shimmer;c+=vec3(0.,.36,.40)*exp(-abs(r-.94)*45.);gl_FragColor=vec4(c,edge*.85);}'}));
     for(const [x,z,r] of rules.pools){const p=mesh(group,G(new T.CircleGeometry(r,48)),poolMat,x,.018,z);p.rotation.x=-Math.PI/2;}
@@ -107,6 +159,18 @@
       mesh(smoker,cylGeo,rust,x,7.6,-4,2.35,.55,2.35);
       mesh(smoker,sphereGeo,amber,x,7.95,-4,1.1,.21,1.1);
     }
+    // Additional visible surface structure on the existing skyline assemblies.
+    // No walkable tiers are added. Keep geometry outside the combat rules.
+    for(const sign of [-1,1]){
+      for(let i=0;i<5;i++){
+        const x=-8+i*4;
+        box(wreck,rust,x,8.1,sign*4.3,1.8,.48,.14);
+        box(wreck,copper,x,8.4,sign*4.37,1.5,.085,.10);
+      }
+      brace(rig,dark,[-6,14,sign*5],[6,7,sign*5],.32);
+      for(let y=8;y<=18;y+=2)box(rig,rust,sign*6.3,y,0,.23,.18,9);
+    }
+    for(let i=0;i<5;i++)box(lab,steel,-4.4+i*2.2,1.0,5.76,1.5,.35,.16);
     // A 200m geometry shell is rendered with analytical currents, not fluid simulation.
     const wallUniforms={time:{value:0},radius:{value:rules.START_RADIUS}};
     const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,
@@ -132,6 +196,7 @@
       else if(type===3){mesh(g,sphereGeo,rust,0,.95,0,.78,.93,.78);mesh(g,cylGeo,dark,0,.24,0,.8,.24,.8);mesh(g,sphereGeo,cyan,0,1.02,.68,.23,.23,.10);}
       else if(type===4){const b=mesh(g,coneGeo,copper,0,.72,0,.62,1.05,.62);b.rotation.z=Math.PI;mesh(g,cylGeo,copper,0,.21,0,.68,.13,.68);mesh(g,sphereGeo,dark,0,1.3,0,.17,.17,.17);}
       else{mesh(g,cylGeo,rust,0,.35,0,.48,.7,.48);mesh(g,sphereGeo,steel,0,.78,0,.42,.35,.42);mesh(g,cylGeo,dark,0,1.23,0,.07,.83,.07);mesh(g,sphereGeo,cyan,0,1.67,0,.12,.12,.12);}
+      g.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true;}});
       return g;
     }
     function update(time,radius,beaconActive=false){beacon.visible=beaconActive;beam.material.opacity=.19+.06*Math.sin(time*4);wallUniforms.time.value=time;wallUniforms.radius.value=radius;wall.scale.set(radius,1,radius);stormRing.scale.set(radius,radius,1);poolMat.uniforms.time.value=time;
@@ -139,7 +204,7 @@
       mistGeo.attributes.position.needsUpdate=true;
     }
     function dispose(){scene.remove(group);geo.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
-    return {group,prop,update,dispose,config,tiers};
+    return {group,prop,update,dispose,config,tiers,detailCounts};
   }
   root.DeadRingerBasinWorld=Object.freeze({build,tiers});
 })(globalThis);

@@ -50,6 +50,7 @@
   function clearWorldObjects(){objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();world=W.build(T,scene,{tier,rules:R});worldTier=tier;
+    DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
     renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));renderW=renderH=0;buildObjects();
   }
   function buildObjects(){objects.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,0,q.z);objects.add(o);}}
@@ -137,6 +138,7 @@
     try{old.dispose();}catch(_){}
     timing.reset();lastCpuDraw=-Infinity;renderW=renderH=0;
     describeGraphics();
+    DeadRingerEnvironmentQuality.apply(T,renderer,sun,worldTier,fill);
     renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));
   }
   function recoverGraphics(reason){
@@ -152,7 +154,8 @@
   }
   function updateGraphicsReport(){
     const m=timing.summary(),fmt=x=>x===null?'Not measured':x.toFixed(1);
-    $('graphics-report').textContent=graphicsKind+' · '+graphicsReason+'\nBuffer: '+canvas.width+' × '+canvas.height+'\nRecent submissions: '+m.samples+' · median '+fmt(m.medianMs)+' ms · p95 '+fmt(m.p95Ms)+' ms\nSubmission cadence: '+fmt(m.submissionHz)+' Hz (not display FPS)';
+    const q=DeadRingerEnvironmentQuality.profile(worldTier);
+    $('graphics-report').textContent=graphicsKind+' · '+graphicsReason+'\nBuffer: '+canvas.width+' × '+canvas.height+'\nRecent submissions: '+m.samples+' · median '+fmt(m.medianMs)+' ms · p95 '+fmt(m.p95Ms)+' ms\nSubmission cadence: '+fmt(m.submissionHz)+' Hz (not display FPS)\nTier: '+worldTier+' · shadow atlas '+(renderer.isCpuRenderer||!q.shadowSize?'off':q.shadowSize+' × '+q.shadowSize);
   }
   $('retry-webgl').onclick=()=>{
     if(graphicsFailed||mode==='match'&&!paused)return;
@@ -240,6 +243,8 @@
     if(renderW!==w||renderH!==h){renderW=w;renderH=h;renderer.setSize(w,h,false);}
     world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active);updateActors();
     const count=mode==='match'?state.humans:1,portrait=w<=700,hw=Math.floor(w/2),hh=Math.floor(h/2);
+    // Update shared light shadow atlas only once per frame, even with two local views.
+    if(renderer.shadowMap?.enabled)renderer.shadowMap.needsUpdate=true;
     for(let i=0;i<count;i++){
       const p=state.players[i],cam=cameras[i],f=R.heading(p);
       let sw=w,sh=h,x=0,y=0;

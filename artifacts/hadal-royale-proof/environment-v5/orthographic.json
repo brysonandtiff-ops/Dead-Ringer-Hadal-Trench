@@ -1,0 +1,186 @@
+[
+  {
+    "file": "ortho-landmark-0.png",
+    "model": "Shipwreck Graveyard / non-playable skyline",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 236,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 209,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 235,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 209,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-1.png",
+    "model": "Sunken Oil Derrick / non-playable skyline",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 195,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 170,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 195,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 170,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-2.png",
+    "model": "Abyssal Kelp Laboratory / non-playable skyline",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 104,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 97,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 104,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 97,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-3.png",
+    "model": "Hydrothermal Caldera / non-playable skyline",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 562,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 554,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 562,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 554,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  }
+]

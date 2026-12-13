@@ -18,6 +18,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Graphics V4:** improved close-range armour projection, measured graphics diagnostics and safe WebGL retry. [88/88 tests and runtime proof](artifacts/hadal-royale-proof/graphics-v4/README.md). The failed WebGL retry preserved the existing match; CPU compatibility remains active on the test executor. Real GPU/physical-device acceptance remains outstanding.
 
+**Environment V5:** detailed industrial surface fittings and seabed, enhanced scenic landmarks, procedural material maps and tier-controlled GPU shadows. [93/93 tests and actual compatibility-mode proof](artifacts/hadal-royale-proof/environment-v5/README.md). Native GPU rendering, physical devices and independent review remain unverified.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

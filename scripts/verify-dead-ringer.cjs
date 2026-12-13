@@ -69,7 +69,7 @@ for (const m of royale.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
   const resolved = path.resolve(root, m[1]);
   assert.ok(resolved.startsWith(root + path.sep) && fs.statSync(resolved).isFile(), 'Invalid royale asset: ' + m[1]);
 }
-for (const file of ['js/dead-ringer-basin-world.js', 'js/dead-ringer-royale-rules.js', 'js/dead-ringer-royale.js', 'tests/hadal-royale.test.cjs', 'tests/hadal-basin-world.test.cjs', 'js/dead-ringer-royale-art.js', 'js/dead-ringer-cpu-renderer.js', 'tests/hadal-visual-v3.test.cjs', 'js/dead-ringer-graphics.js', 'tests/hadal-graphics.test.cjs']) {
+for (const file of ['js/dead-ringer-basin-world.js', 'js/dead-ringer-royale-rules.js', 'js/dead-ringer-royale.js', 'tests/hadal-royale.test.cjs', 'tests/hadal-basin-world.test.cjs', 'js/dead-ringer-royale-art.js', 'js/dead-ringer-cpu-renderer.js', 'tests/hadal-visual-v3.test.cjs', 'js/dead-ringer-graphics.js', 'tests/hadal-graphics.test.cjs', 'js/dead-ringer-environment-quality.js', 'tests/hadal-environment-v5.test.cjs']) {
   assert.equal(spawnSync(process.execPath, ['--check', path.join(root, file)], {encoding:'utf8'}).status, 0, file);
 }
 
