@@ -2,19 +2,20 @@
   "name": "dead-ringer-hadal-trench",
   "version": "0.1.0",
   "private": true,
-  "description": "DEAD RINGER: HADAL // TRENCH — an offline-capable abyssal prop combat browser slice.",
+  "description": "DEAD RINGER: HADAL // TRENCH \u2014 an offline-capable abyssal prop combat browser slice.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/server.test.cjs",
+    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs",
     "check": "node scripts/verify-dead-ringer.cjs",
     "verify": "node test_suite.js",
     "test:browser": "node scripts/browser-smoke.cjs",
     "test:browser:extended": "node -e \"process.env.TEST_PHASE ||= 'current'; require('./scripts/browser-extended.cjs')\"",
     "test:browser:mechanics": "node scripts/browser-mechanics.cjs",
-    "test:browser:all": "npm run test:browser && npm run test:browser:extended && npm run test:browser:mechanics"
+    "test:browser:all": "npm run test:browser && npm run test:browser:extended && npm run test:browser:mechanics && npm run test:browser:together",
+    "test:browser:together": "node scripts/browser-together.cjs"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,368 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T12:07:37.095Z",
+  "status": "fail",
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native Godot or device certification.",
+  "source": {
+    "commit": "782769a44cfa4eb85463ec13064147bbd94a4861",
+    "workingTree": "M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-extended.cjs\n M scripts/browser-mechanics.cjs\n M scripts/browser-smoke.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/together-proof/\n?? css/dead-ringer-together.css\n?? js/dead-ringer-input.js\n?? scripts/browser-together.cjs\n?? tests/input-router.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer.js": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+      "package.json": "6577874ca5a8d2badbd69cc0ce675ca085acb2a18ee867373dd19f34c9239ef2",
+      "scripts/browser-together.cjs": "55539aec7a121e8febab7ce46dd8552296975dc3bdcd865c1a115b87e2d79772",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer.js": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+      "package.json": "6577874ca5a8d2badbd69cc0ce675ca085acb2a18ee867373dd19f34c9239ef2",
+      "scripts/browser-together.cjs": "55539aec7a121e8febab7ce46dd8552296975dc3bdcd865c1a115b87e2d79772",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Together mode creates two separate rendered actors, cameras and state",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:37.528Z",
+      "detail": {
+        "count": 2,
+        "ids": [
+          0,
+          1
+        ],
+        "joined": [
+          true,
+          true
+        ],
+        "separateStates": true,
+        "separateGroups": true,
+        "separateCameras": true,
+        "inScene": true,
+        "renderCalls": 90,
+        "renderedCameras": [
+          0,
+          1
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:07:41.612Z"
+    },
+    {
+      "name": "Two controllers move and aim two actors independently at the same time",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:41.620Z",
+      "detail": {
+        "before": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": 0,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 50,
+            "ammo": 28,
+            "isDisguised": false,
+            "propId": "",
+            "isLocked": false,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.5,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 50,
+            "ammo": 28,
+            "isDisguised": false,
+            "propId": "",
+            "isLocked": false,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ],
+        "after": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": -0.2928834728051568,
+            "z": 11.51223773422816,
+            "yaw": 0.22536585365853654,
+            "hp": 100,
+            "shield": 50,
+            "ammo": 28,
+            "isDisguised": false,
+            "propId": "",
+            "isLocked": false,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.207116527194844,
+            "z": 16.487762265771842,
+            "yaw": -0.22536585365853654,
+            "hp": 100,
+            "shield": 50,
+            "ammo": 28,
+            "isDisguised": false,
+            "propId": "",
+            "isLocked": false,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:07:43.115Z"
+    },
+    {
+      "name": "Keyboard/mouse P1 and controller P2 route to the assigned players",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:43.118Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:07:47.584Z"
+    },
+    {
+      "name": "Keyboard/mouse P2 and controller P1 route to the assigned players",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:47.593Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:07:51.864Z"
+    },
+    {
+      "name": "Controller deadzone prevents drift and analog movement retains partial magnitude",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:51.873Z",
+      "detail": {
+        "slowDistance": 0.5344390243902364,
+        "fullDistance": 1.9919999999999938
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:07:55.654Z"
+    },
+    {
+      "name": "Firing and reloading consume and refill only the owning player ammunition",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:07:55.663Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:03.124Z"
+    },
+    {
+      "name": "Each player can morph and anchor without replacing the other disguise",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit player/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:03.136Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:07.388Z"
+    },
+    {
+      "name": "Ability cooldowns and clone ownership stay with the acting player",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:07.395Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:11.709Z"
+    },
+    {
+      "name": "Fresh Start presses join two controllers without also triggering gameplay",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:11.720Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:13.676Z"
+    },
+    {
+      "name": "Disconnect clears held input and freezes both actors and shared simulation",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:13.682Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:16.439Z"
+    },
+    {
+      "name": "Rejoin with a changed controller index preserves the slot and round",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:16.447Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:20.234Z"
+    },
+    {
+      "name": "Per-player keyboard remapping routes actions and persists across page reload",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:20.241Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:24.339Z"
+    },
+    {
+      "name": "Per-player controller remapping leaves the other mapping intact and defaults can be restored",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:08:24.350Z",
+      "error": "Expected values to be strictly equal:\n\n28 !== 27\n",
+      "screenshot": "failure-13.png",
+      "visibleText": "HT\nDEAD RINGER: HADAL // TRENCH\nDIRECTION 3 LOCKED\n200M OCEAN WALL\n\nDrained Seabed Prop Royale • Sunken Shipwrecks + Naval Mine Morphs + Tidepool Tells • Offline browser edition\n\n1. PLAY HADAL SLICE 01\n2. HADAL DESIGN BIBLE\n3. GODOT EXCERPTS\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n7.SAVE\n8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\n7. SAVE\n8. RESTART\n9. RESTORE\nTOGETHER ON\nCONTROLS\nTogether save slot\nP1: Controller 1 · P2: Controller 2\nPLAYER 1\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMove forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.\nWASD / STICK MOVE • DRAG AIM\n[Q] MORPH\nMove Near Vessel\n[L] ANCHOR\nSeabed Lock\n[SPC] HARPOON\nKestrel-H9\n[V] BLADE\nVolt-Fin\n[E] INK CLONE\nREADY\n[F] SONAR\nREADY\n[SHF] JET-DASH\nREADY\n[R] RELOAD\n28/28\nPLAYER 2\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMove forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:28.157Z"
+    },
+    {
+      "name": "Reference-tab pause and blur clear both players held inputs",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:28.161Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:30.613Z"
+    },
+    {
+      "name": "Portrait resizing stacks two usable views and keeps both camera aspects correct",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:08:30.618Z",
+      "error": "Stacked viewport aspect: expected 4.072368421052632, actual 1.2491694352159468",
+      "screenshot": "failure-15.png",
+      "visibleText": "DEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n7.SAVE\n8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER ON\nCONTROLS\nTogether save slot\nP1: Controller 1 · P2: Controller 2\nPLAYER 1\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMORPH\nANCHOR\nHARPOON\nBLADE\nINK CLONE\nREADY\nSONAR\nREADY\nJET-DASH\nREADY\nRELOAD\n28/28\nPLAYER 2\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:34.084Z"
+    },
+    {
+      "name": "Storm and team beacon advance once per frame with two players",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit player/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:34.090Z",
+      "detail": {
+        "stormElapsedSeconds": 0.8,
+        "captureElapsedSeconds": 0.8
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:37.407Z"
+    },
+    {
+      "name": "Legacy schema 3 restores and remains untouched by Together saves",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit legacy v3 storage fixture; no game state mutation.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:37.414Z",
+      "detail": {
+        "legacySchema": 3,
+        "togetherSchema": 1,
+        "legacyBytesPreserved": true
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:39.369Z"
+    },
+    {
+      "name": "Together save restart and restore preserve both players world rivals and owned clones",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit player/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:39.373Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:42.320Z"
+    },
+    {
+      "name": "Malformed schema invalid-player and digest-corrupt Together saves cannot replace the round",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit corruption of the saved storage envelope, not live state.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:42.326Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:44.296Z"
+    },
+    {
+      "name": "Returning to Solo removes the second active view and preserves exclusive keyboard control",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:08:44.304Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:08:48.246Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "together-two-actors.png",
+      "label": "Actual two-actor scene; simulated controllers and controlled clock."
+    }
+  ],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Repair functional failures before recording a successful showcase."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard-mapping gamepads; Playwright keyboard and pointer",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeGodotTested": false
+  },
+  "summary": {
+    "total": 20,
+    "passed": 18,
+    "failed": 2
+  },
+  "finishedAt": "2026-12-13T12:08:48.252Z"
+}

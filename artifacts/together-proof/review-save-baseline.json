@@ -1,0 +1,21 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "createdAt": "2026-12-13T12:09:48.145Z",
+  "method": "Local Node VM evaluates the actual validator using controlled snapshot fixtures; restore field projection follows actual actorFields/pick. No browser or visual claim.",
+  "sourceSHA256": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+  "baselineValid": true,
+  "cases": [
+    {
+      "name": "world.hp masks invalid P2 hp",
+      "expectedAccepted": false,
+      "actualAccepted": true,
+      "restoreActorProjection": "bad"
+    },
+    {
+      "name": "world.x masks out-of-bounds P2 x",
+      "expectedAccepted": false,
+      "actualAccepted": true,
+      "restoreActorProjection": 999
+    }
+  ]
+}

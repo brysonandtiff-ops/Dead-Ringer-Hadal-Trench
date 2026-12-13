@@ -13,7 +13,7 @@ const { execFileSync } = require('node:child_process');
 const { createServer } = require('../server.js');
 
 const root = path.resolve(__dirname, '..');
-const output = path.join(root, 'artifacts/dead-ringer-proof/mechanics');
+const output = path.resolve(root, process.env.DEAD_RINGER_PROOF_DIR || 'artifacts/dead-ringer-proof/mechanics');
 const appFile = path.join(root, 'js/dead-ringer.js');
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const appHashBefore = hash(appFile);

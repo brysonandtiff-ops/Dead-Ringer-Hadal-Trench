@@ -12,7 +12,7 @@ const { createServer } = require('../server.js');
 
 const root = path.resolve(__dirname, '..');
 const phase = (process.env.TEST_PHASE || 'baseline').replace(/[^a-z0-9_-]/gi, '');
-const output = path.join(root, 'artifacts', 'dead-ringer-proof', 'extended');
+const output = path.resolve(root, process.env.DEAD_RINGER_PROOF_DIR || 'artifacts/dead-ringer-proof/extended');
 fs.mkdirSync(output, { recursive: true });
 const reportFile = path.join(output, `extended-results-${phase}.json`);
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');

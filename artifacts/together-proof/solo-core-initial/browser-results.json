@@ -1,0 +1,86 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T12:06:21.233Z",
+  "finishedAt": "2026-12-13T12:06:32.317Z",
+  "status": "fail",
+  "scope": "Local browser application; no deployment, native engine, physical device, controller or multiplayer verification",
+  "source": {
+    "baselineCommit": "782769a44cfa4eb85463ec13064147bbd94a4861",
+    "workingTree": "M index.html\n M js/dead-ringer.js\n M scripts/browser-extended.cjs\n M scripts/browser-mechanics.cjs\n M scripts/browser-smoke.cjs\n?? css/dead-ringer-together.css\n?? js/dead-ringer-input.js\n?? scripts/browser-together.cjs\n?? tests/input-router.test.cjs",
+    "sha256": {
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer.js": "3ac7e10835b95e6198adb082714f854985166f4d259ec80b44beca7d1e73974a",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "css/dead-ringer-together.css": "8403087307d6c403f5516361ee24bcbe762c8da8f2d761b17097e59fdc6323f5",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "scripts/browser-smoke.cjs": "beee657416a055e4300f9175df89b8178fc11462d9fddf363508efb6345ed92f"
+    }
+  },
+  "results": [
+    {
+      "name": "Desktop starts the actual Three.js WebGL scene without external requests",
+      "status": "pass",
+      "startOffsetMs": 409,
+      "durationMs": 2299,
+      "detail": {
+        "revision": "128",
+        "calls": 90,
+        "triangles": 6514,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "props": 12,
+        "tidepools": 5,
+        "rivals": 4,
+        "stages": [
+          "START_GAME",
+          "ENTER_LEVEL"
+        ]
+      }
+    },
+    {
+      "name": "Keyboard movement, mine morph, anchor and movement release work",
+      "status": "fail",
+      "durationMs": 6015,
+      "error": "page.waitForFunction: Timeout 6000ms exceeded."
+    }
+  ],
+  "observations": {
+    "environment": {
+      "browser": "147.0.7727.0",
+      "executable": "/tmp/chromium",
+      "node": "v24.24.0",
+      "host": "linux",
+      "automatedInput": "Playwright keyboard/mouse and CDP touch events",
+      "rendering": "Headless Chromium with software WebGL (SwiftShader); not a physical GPU/device test",
+      "nativeGodotTested": false,
+      "physicalPhoneTested": false,
+      "physicalGamepadsTested": false,
+      "localCoopTested": false
+    },
+    "webgl": {
+      "revision": "128",
+      "calls": 90,
+      "triangles": 6514,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "props": 12,
+      "tidepools": 5,
+      "rivals": 4,
+      "stages": [
+        "START_GAME",
+        "ENTER_LEVEL"
+      ]
+    }
+  },
+  "browserErrors": [],
+  "networkErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "dead-ringer-desktop.png"
+  ],
+  "video": "dead-ringer-gameplay.webm",
+  "touchVideo": null,
+  "error": "page.waitForFunction: Timeout 6000ms exceeded."
+}

@@ -10,6 +10,7 @@
   <script src="vendor/three-r128.min.js"></script>
 
   <link rel="stylesheet" href="css/dead-ringer.css" />
+  <link rel="stylesheet" href="css/dead-ringer-together.css" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- TOP S.I.R.E. COMMAND HEADER -->
@@ -71,6 +72,39 @@
           </button>
         </div>
       </div>
+
+      <div class="together-toolbar" aria-label="Local players">
+        <button id="btn-together" type="button" aria-pressed="false">TOGETHER</button>
+        <button id="btn-controls" type="button">CONTROLS</button>
+        <span id="save-slot-label">Solo save slot</span>
+        <span id="input-status" role="status">P1 · Keyboard + mouse / touch</span>
+      </div>
+      <dialog id="controls-dialog" aria-labelledby="controls-title">
+        <div class="controls-heading"><h2 id="controls-title">Play together</h2><button id="close-controls" type="button">Back to game</button></div>
+        <p>Use two controllers, or give keyboard and mouse to either player. Press Menu on a controller to join or reconnect. Left stick moves; right stick turns.</p>
+        <div class="device-choices">
+          <label>Player 1 <select id="input-p1" aria-label="Player 1 input"><option value="keyboard">Keyboard + mouse</option><option value="none">Waiting for input</option></select></label>
+          <label>Player 2 <select id="input-p2" aria-label="Player 2 input"><option value="none">Waiting for input</option><option value="keyboard">Keyboard + mouse</option></select></label>
+        </div>
+        <p id="controls-status" role="status">Connect a controller, then press one of its buttons so the browser can see it.</p>
+        <h3>Make the controls yours</h3>
+        <div class="mapping-grid">
+          <label>Player <select id="controls-player"><option value="0">Player 1</option><option value="1">Player 2</option></select></label>
+          <label>Action <select id="remap-action">
+            <option value="fire">Harpoon</option><option value="morph">Morph</option><option value="anchor">Anchor</option><option value="melee">Blade</option><option value="clone">Ink clone</option><option value="sonar">Sonar</option><option value="dash">Jet-dash</option><option value="reload">Reload</option>
+            <option value="forward">Move forward</option><option value="backward">Move backward</option><option value="left">Move left</option><option value="right">Move right</option><option value="turnLeft">Turn left</option><option value="turnRight">Turn right</option>
+          </select></label>
+          <label>Keyboard key <input id="remap-key" type="text" maxlength="24" placeholder="J" autocomplete="off" spellcheck="false" /></label>
+          <button id="apply-key" type="button">Set key</button>
+          <label>Controller button <select id="remap-button">
+            <option value="0">A (0)</option><option value="1">B (1)</option><option value="2">X (2)</option><option value="3">Y (3)</option><option value="4">LB (4)</option><option value="5">RB (5)</option><option value="6">LT (6)</option><option value="7">RT (7)</option><option value="8">View (8)</option><option value="10">Left stick click (10)</option><option value="11">Right stick click (11)</option><option value="12">D-pad up (12)</option><option value="13">D-pad down (13)</option><option value="14">D-pad left (14)</option><option value="15">D-pad right (15)</option>
+          </select></label>
+          <button id="apply-button" type="button">Set button</button>
+        </div>
+        <p>Type a letter or a key name such as Space, Shift or ArrowUp. Reusing a binding swaps the two actions. Menu stays available for joining.</p>
+        <div id="current-bindings" class="current-bindings"></div>
+        <button id="reset-bindings" type="button">Restore default controls</button>
+      </dialog>
 
       <!-- 3D GAME VIEWPORT -->
       <div id="viewport-wrap">
@@ -303,6 +337,7 @@
     </section>
   </main>
 
+  <script src="js/dead-ringer-input.js"></script>
   <script src="js/dead-ringer.js"></script>
 </body>
 </html>

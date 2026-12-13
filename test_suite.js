@@ -6,7 +6,7 @@ const path = require('node:path');
 
 for (const args of [
   [path.join(__dirname, 'scripts/verify-dead-ringer.cjs')],
-  ['--test', path.join(__dirname, 'tests/server.test.cjs')],
+  ['--test', path.join(__dirname, 'tests/server.test.cjs'), path.join(__dirname, 'tests/input-router.test.cjs')],
 ]) {
   const result = spawnSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
   if (result.error || result.status !== 0) process.exit(result.status || 1);

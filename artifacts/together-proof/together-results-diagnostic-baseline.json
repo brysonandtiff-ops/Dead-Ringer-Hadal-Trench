@@ -1,0 +1,395 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T12:10:57.501Z",
+  "status": "fail",
+  "phase": "diagnostic-baseline",
+  "testFilter": "controller remapping|Portrait resizing|world fields",
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native Godot or device certification.",
+  "source": {
+    "commit": "782769a44cfa4eb85463ec13064147bbd94a4861",
+    "workingTree": "M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-extended.cjs\n M scripts/browser-mechanics.cjs\n M scripts/browser-smoke.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/together-proof/\n?? css/dead-ringer-together.css\n?? js/dead-ringer-input.js\n?? scripts/browser-together.cjs\n?? tests/input-router.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer.js": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+      "package.json": "6577874ca5a8d2badbd69cc0ce675ca085acb2a18ee867373dd19f34c9239ef2",
+      "scripts/browser-together.cjs": "a1d23ec28e9ef03931396dac040200c29b2632f5cfee04fe9bb7bfe986bd0bb0",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer.js": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+      "package.json": "6577874ca5a8d2badbd69cc0ce675ca085acb2a18ee867373dd19f34c9239ef2",
+      "scripts/browser-together.cjs": "a1d23ec28e9ef03931396dac040200c29b2632f5cfee04fe9bb7bfe986bd0bb0",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Per-player controller remapping leaves the other mapping intact and defaults can be restored",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:10:57.754Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:11:01.189Z"
+    },
+    {
+      "name": "Portrait resizing stacks two usable views and keeps both camera aspects correct",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:11:01.202Z",
+      "error": "Stacked viewport aspect: expected 4.072368421052632, actual 1.2491694352159468",
+      "stack": "AssertionError [ERR_ASSERTION]: Stacked viewport aspect: expected 4.072368421052632, actual 1.2491694352159468\n    at closeEnough (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:104:10)\n    at /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:564:44\n    at async scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:241:20)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:555:5",
+      "screenshot": "diagnostic-baseline-failure-02.png",
+      "visibleText": "DEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n7.SAVE\n8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER ON\nCONTROLS\nTogether save slot\nP1: Controller 1 · P2: Controller 2\nPLAYER 1\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMORPH\nANCHOR\nHARPOON\nBLADE\nINK CLONE\nREADY\nSONAR\nREADY\nJET-DASH\nREADY\nRELOAD\n28/28\nPLAYER 2\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%",
+      "inputSnapshot": {
+        "keyboardOwner": null,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "gamepad",
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "gamepad",
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": 0
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": 1
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 50,
+          "ammo": 28,
+          "isDisguised": false,
+          "propId": "",
+          "isLocked": false,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": true,
+          "x": 3.5,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 50,
+          "ammo": 28,
+          "isDisguised": false,
+          "propId": "",
+          "isLocked": false,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:11:04.641Z"
+    },
+    {
+      "name": "Extra world fields cannot mask an invalid player in a correctly hashed Together save",
+      "method": "Public assignment/remapping UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit hostile storage-envelope fixture with a valid independently calculated SHA-256.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:11:04.648Z",
+      "error": "World properties must not override player validation and admit a corrupt actor\n+ actual - expected\n... Skipped lines\n\n  {\n    actors: [\n      {\n        ammo: 28,\n        dashCd: 0,\n...\n        fireCd: 0,\n+       hp: 'bad',\n-       hp: 100,\n        id: 1,\n        isDisguised: false,\n        isLocked: false,\n        joined: true,\n        meleeCd: 0,\n...\n        sonarCd: 0,\n+       x: 999,\n-       x: 3.5,\n        yaw: 0,\n        z: 14\n      }\n    ],\n    world: {\n",
+      "stack": "AssertionError [ERR_ASSERTION]: World properties must not override player validation and admit a corrupt actor\n+ actual - expected\n... Skipped lines\n\n  {\n    actors: [\n      {\n        ammo: 28,\n        dashCd: 0,\n...\n        fireCd: 0,\n+       hp: 'bad',\n-       hp: 100,\n        id: 1,\n        isDisguised: false,\n        isLocked: false,\n        joined: true,\n        meleeCd: 0,\n...\n        sonarCd: 0,\n+       x: 999,\n-       x: 3.5,\n        yaw: 0,\n        z: 14\n      }\n    ],\n    world: {\n\n    at /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:678:14\n    at async scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:241:20)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:666:5",
+      "screenshot": "diagnostic-baseline-failure-03.png",
+      "visibleText": "HT\nDEAD RINGER: HADAL // TRENCH\nDIRECTION 3 LOCKED\n200M OCEAN WALL\n\nDrained Seabed Prop Royale • Sunken Shipwrecks + Naval Mine Morphs + Tidepool Tells • Offline browser edition\n\n1. PLAY HADAL SLICE 01\n2. HADAL DESIGN BIBLE\n3. GODOT EXCERPTS\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n✓ 7.SAVE\n8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\n7. SAVE\n8. RESTART\n9. RESTORE\nTOGETHER ON\nCONTROLS\nTogether save slot\nP1: Controller 1 · P2: Controller 2\nPLAYER 1\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nTogether restored. Both players and the shared round are back.\nWASD / STICK MOVE • DRAG AIM\n[Q] MORPH\nMove Near Vessel\n[L] ANCHOR\nSeabed Lock\n[SPC] HARPOON\nKestrel-H9\n[V] BLADE\nVolt-Fin\n[E] INK CLONE\nREADY\n[F] SONAR\nREADY\n[SHF] JET-DASH\nREADY\n[R] RELOAD\n28/28\nPLAYER 2\nSUIT: CHROMATOPHORE DIVER\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMove forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.",
+      "inputSnapshot": {
+        "keyboardOwner": null,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "gamepad",
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "gamepad",
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": 0
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": 1
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 50,
+          "ammo": 28,
+          "isDisguised": false,
+          "propId": "",
+          "isLocked": false,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": true,
+          "x": 999,
+          "z": 14,
+          "yaw": 0,
+          "hp": "bad",
+          "shield": 50,
+          "ammo": 28,
+          "isDisguised": false,
+          "propId": "",
+          "isLocked": false,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:11:06.377Z"
+    }
+  ],
+  "screenshots": [],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Focused diagnostic run; no full-suite showcase claim."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard-mapping gamepads; Playwright keyboard and pointer",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeGodotTested": false
+  },
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "failed": 2
+  },
+  "finishedAt": "2026-12-13T12:11:06.389Z"
+}

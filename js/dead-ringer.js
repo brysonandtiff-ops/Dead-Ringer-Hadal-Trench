@@ -265,6 +265,71 @@ Set-StrictMode -Version Latest
       keys: {}, joyX: 0, joyY: 0
     };
 
+    // One shared world with explicit local-player contexts. The legacy `game`
+    // object remains P1 plus the shared match fields so Solo v3 saves stay readable.
+    const WORLD_FIELDS = ['collapseRadius', 'beaconProgress', 'kills', 'objectiveDone'];
+    const players = [];
+    let coopEnabled = false;
+    let inputRouter = null;
+    let inputFrames = [];
+    let padReadError = false;
+
+    function initializePlayers() {
+      players.push({ id: 0, state: game, group: playerGroup, operator: operatorMesh,
+        disguise: null, lockRing: lockRingMesh, sonarRing: sonarRingMesh, camera, joined: true });
+      const state = { ...game, x: 3.5, keys: {} };
+      for (const key of WORLD_FIELDS) Object.defineProperty(state, key, {
+        enumerable: true, get: () => game[key], set: value => { game[key] = value; }
+      });
+      const group = new THREE.Group();
+      const operator = operatorMesh.clone(true);
+      const lockRing = lockRingMesh.clone();
+      lockRing.visible = false;
+      group.add(operator, lockRing);
+      group.visible = false;
+      const sonarRing = sonarRingMesh.clone();
+      sonarRing.material = sonarRingMesh.material.clone();
+      sonarRing.visible = false;
+      scene.add(group, sonarRing);
+      players.push({ id: 1, state, group, operator, disguise: null, lockRing,
+        sonarRing, camera: camera.clone(), joined: false });
+    }
+
+    function syncPrimaryVisualAliases() { disguiseMesh = players[0]?.disguise || null; }
+    function showActorToast(actor, message, color) {
+      if (!coopEnabled || actor.id === 0) showToast(message, color);
+      const element = document.getElementById('p2-hud-toast');
+      if (coopEnabled && actor.id === 1 && element) {
+        element.textContent = message;
+        element.style.borderLeftColor = color || '#00efc7';
+      }
+    }
+    function activePlayers() { return players.filter(player => player.joined); }
+    function setTogetherMode(enabled) {
+      if (!players.length || busy) return;
+      stopControls();
+      coopEnabled = !!enabled;
+      players[1].joined = coopEnabled;
+      players[1].group.visible = coopEnabled;
+      if (!coopEnabled) {
+        players[1].sonarRing.visible = false;
+        players[1].state.sonarWave = 0;
+        for (let i = decoys.length - 1; i >= 0; i--) if (decoys[i].owner === 1) {
+          disposeVisual(decoys[i].mesh); decoys.splice(i, 1);
+        }
+        if (inputRouter) inputRouter.release(1);
+      }
+      document.getElementById('viewport-wrap').classList.toggle('together', coopEnabled);
+      document.getElementById('btn-together').textContent = coopEnabled ? 'TOGETHER ON' : 'TOGETHER';
+      document.getElementById('btn-together').setAttribute('aria-pressed', String(coopEnabled));
+      document.getElementById('p2-hud').hidden = !coopEnabled;
+      document.getElementById('split-divider').hidden = !coopEnabled;
+      document.getElementById('p2-aim').hidden = !coopEnabled;
+      document.getElementById('save-slot-label').textContent = coopEnabled ? 'Together save slot' : 'Solo save slot';
+      resizeViews();
+      refreshInputUI();
+    }
+
     // Walkable 3-Tier Elevation: Basalt Trench Floor (0m) + Sunken Destroyer Ramp/Deck (+0m -> +3.6m)
     function getSeabedElevation(x, z) {
       // Sunken Destroyer Deck Zone on West Shelf: x in [-21, -13.5], z in [-24, -2]
@@ -604,6 +669,7 @@ Set-StrictMode -Version Latest
       sonarRingMesh.visible = false;
       scene.add(sonarRingMesh);
 
+      initializePlayers();
       spawnRivalBots();
       markStage('START_GAME');
       markStage('ENTER_LEVEL');
@@ -664,7 +730,8 @@ Set-StrictMode -Version Latest
       return null;
     }
 
-    function findNearestProp(maxDist) {
+    function findNearestProp(maxDist, actor = players[0]) {
+      const game = actor.state;
       let best = null;
       let bestD = maxDist;
       worldProps.forEach(p => {
@@ -683,7 +750,10 @@ Set-StrictMode -Version Latest
       }
     }
 
-    function setDisguise(propId) {
+    function setDisguise(propId, actor = players[0]) {
+      const game = actor.state;
+      let disguiseMesh = actor.disguise;
+      const playerGroup = actor.group, operatorMesh = actor.operator;
       if (disguiseMesh) {
         disposeVisual(disguiseMesh);
         disguiseMesh = null;
@@ -695,14 +765,19 @@ Set-StrictMode -Version Latest
       game.shield = Math.min(100, game.shield + spec.shield);
       disguiseMesh = buildHadalPropVisual(propId, true);
       playerGroup.add(disguiseMesh);
+      actor.disguise = disguiseMesh;
+      syncPrimaryVisualAliases();
       operatorMesh.visible = false;
       Sfx.play('morph');
       markStage('INTERACT');
       markStage('USE_PRIMARY_MECHANIC');
-      showToast(`CHROMATOPHORE SHIFT → ${spec.name} (${spec.power})!`, '#a855f7');
+      showActorToast(actor, `CHROMATOPHORE SHIFT → ${spec.name} (${spec.power})!`, '#a855f7');
     }
 
-    function breakDisguise(withAmbush) {
+    function breakDisguise(withAmbush, actor = players[0]) {
+      const game = actor.state;
+      let disguiseMesh = actor.disguise;
+      const operatorMesh = actor.operator, lockRingMesh = actor.lockRing;
       if (!game.isDisguised) return;
       const prevProp = game.propId;
       game.isDisguised = false;
@@ -712,6 +787,8 @@ Set-StrictMode -Version Latest
         disposeVisual(disguiseMesh);
         disguiseMesh = null;
       }
+      actor.disguise = null;
+      syncPrimaryVisualAliases();
       operatorMesh.visible = true;
       lockRingMesh.visible = false;
 
@@ -737,7 +814,7 @@ Set-StrictMode -Version Latest
           }
         });
         game.ambushTimer = 2.2;
-        showToast(`NAVAL MINE SHELL DETONATED (6.5m)! Blasted ${hits} rival(s) for 65 DMG + Ambush Surge!`, '#fbbf24');
+        showActorToast(actor, `NAVAL MINE SHELL DETONATED (6.5m)! Blasted ${hits} rival(s) for 65 DMG + Ambush Surge!`, '#fbbf24');
         return;
       }
       if (prevProp === 'vent_chimney') {
@@ -751,28 +828,31 @@ Set-StrictMode -Version Latest
       if (withAmbush) {
         game.ambushTimer = 2.2;
         Sfx.play('ambush');
-        showToast('AMBUSH SURGE! +45% Harpoon & Trench-Blade Damage for 2.2s!', '#fbbf24');
+        showActorToast(actor, 'AMBUSH SURGE! +45% Harpoon & Trench-Blade Damage for 2.2s!', '#fbbf24');
       } else {
-        showToast('Chromatophore camouflage disengaged.', '#00d6ff');
+        showActorToast(actor, 'Chromatophore camouflage disengaged.', '#00d6ff');
       }
     }
 
-    function actionMorph() {
+    function actionMorph(actor = players[0]) {
+      const game = actor.state;
       if (game.isDisguised) {
-        breakDisguise(game.stillTime >= 0.7 || game.propId === 'naval_mine');
+        breakDisguise(game.stillTime >= 0.7 || game.propId === 'naval_mine', actor);
         return;
       }
-      const nearest = findNearestProp(6.8);
+      const nearest = findNearestProp(6.8, actor);
       if (!nearest) {
-        showToast('Move within 6.8m of a Naval Mine, Coral Pod, Diving Bell, or Vent Spire to morph!', '#fbbf24');
+        showActorToast(actor, 'Move within 6.8m of a Naval Mine, Coral Pod, Diving Bell, or Vent Spire to morph!', '#fbbf24');
         return;
       }
-      setDisguise(nearest.propId);
+      setDisguise(nearest.propId, actor);
     }
 
-    function actionLock() {
+    function actionLock(actor = players[0]) {
+      const game = actor.state;
+      const lockRingMesh = actor.lockRing;
       if (!game.isDisguised) {
-        showToast('Morph into an abyssal vessel [Q] first, then press [L] to engage Seabed Anchor!', '#fbbf24');
+        showActorToast(actor, 'Morph into an abyssal vessel [Q] first, then press [L] to engage Seabed Anchor!', '#fbbf24');
         return;
       }
       game.isLocked = !game.isLocked;
@@ -780,9 +860,9 @@ Set-StrictMode -Version Latest
       if (game.isLocked) {
         game.yaw = Math.round(game.yaw / (Math.PI * 0.5)) * (Math.PI * 0.5);
         const bonus = game.propId === 'coral_pod' ? ' (+6 Shield/s Coral Regen active!)' : '';
-        showToast(`SEABED ANCHOR LOCKED${bonus}`, '#00efc7');
+        showActorToast(actor, `SEABED ANCHOR LOCKED${bonus}`, '#00efc7');
       } else {
-        showToast('Seabed Anchor released.', '#00d6ff');
+        showActorToast(actor, 'Seabed Anchor released.', '#00d6ff');
       }
     }
 
@@ -794,16 +874,17 @@ Set-StrictMode -Version Latest
       tracers.push({ mesh: line, ttl: 0.15 });
     }
 
-    function actionFire() {
+    function actionFire(actor = players[0]) {
+      const game = actor.state;
       if (game.reloadCd > 0 || game.fireCd > 0) return;
       if (game.ammo <= 0) {
-        actionReload();
+        actionReload(actor);
         return;
       }
       let ambush = game.ambushTimer > 0;
       if (game.isDisguised) {
         ambush = true;
-        breakDisguise(true);
+        breakDisguise(true, actor);
       }
       game.ammo -= 1;
       game.fireCd = 0.14;
@@ -845,10 +926,10 @@ Set-StrictMode -Version Latest
           bestBot.alive = false;
           bestBot.group.visible = false;
           game.kills += 1;
-          showToast(`HARPOONED ${bestBot.name}${ambush ? ' (AMBUSH SURGE!)' : ''}!`, '#00efc7');
+          showActorToast(actor, `HARPOONED ${bestBot.name}${ambush ? ' (AMBUSH SURGE!)' : ''}!`, '#00efc7');
           completeObjective(`Eliminated ${bestBot.name}`);
         } else {
-          showToast(`Harpoon hit ${bestBot.name} for ${dmg} DMG (${Math.max(0, Math.round(bestBot.hp))} HP left)`, '#00d6ff');
+          showActorToast(actor, `Harpoon hit ${bestBot.name} for ${dmg} DMG (${Math.max(0, Math.round(bestBot.hp))} HP left)`, '#00d6ff');
         }
         return;
       }
@@ -869,19 +950,20 @@ Set-StrictMode -Version Latest
         spawnTracer(game.x, game.y, game.z, hitProp.x, hitProp.y, hitProp.z, 0xff3b5c);
         game.shield = Math.max(0, game.shield - 4);
         Sfx.play('tax');
-        showToast('FALSE VESSEL! Cavitation Backlash (-4 Shield). Watch Tidepool ripples or cleave silently with [V]!', '#ff3b5c');
+        showActorToast(actor, 'FALSE VESSEL! Cavitation Backlash (-4 Shield). Watch Tidepool ripples or cleave silently with [V]!', '#ff3b5c');
         return;
       }
 
       spawnTracer(game.x, game.y, game.z, game.x + dirX * 34, game.y, game.z + dirZ * 34, 0x00d6ff);
     }
 
-    function actionMelee() {
+    function actionMelee(actor = players[0]) {
+      const game = actor.state;
       if (game.meleeCd > 0) return;
       let ambush = game.ambushTimer > 0;
       if (game.isDisguised) {
         ambush = true;
-        breakDisguise(true);
+        breakDisguise(true, actor);
       }
       game.meleeCd = 0.42;
       Sfx.play('melee');
@@ -902,19 +984,20 @@ Set-StrictMode -Version Latest
             b.alive = false;
             b.group.visible = false;
             game.kills += 1;
-            showToast(`SILENT VOLT-FIN EXECUTION on ${b.name} (${dmg} DMG)!`, '#00efc7');
+            showActorToast(actor, `SILENT VOLT-FIN EXECUTION on ${b.name} (${dmg} DMG)!`, '#00efc7');
             completeObjective(`Volt-Fin Execution on ${b.name}`);
           } else {
-            showToast(`Volt-Fin Trench Blade cleaved ${b.name} for ${dmg} DMG!`, '#fbbf24');
+            showActorToast(actor, `Volt-Fin Trench Blade cleaved ${b.name} for ${dmg} DMG!`, '#fbbf24');
           }
         }
       });
       if (!hitAny) {
-        showToast('Volt-Fin Trench Blade arc (silent check — zero Tidepool gunfire wake).', '#00efc7');
+        showActorToast(actor, 'Volt-Fin Trench Blade arc (silent check — zero Tidepool gunfire wake).', '#00efc7');
       }
     }
 
-    function actionDecoy() {
+    function actionDecoy(actor = players[0]) {
+      const game = actor.state;
       if (game.decoyCd > 0) return;
       game.decoyCd = 9.0;
       const pid = game.isDisguised ? game.propId : 'naval_mine';
@@ -923,13 +1006,15 @@ Set-StrictMode -Version Latest
       const dz = game.z - Math.cos(game.yaw) * 2.3;
       vis.position.set(dx, getSeabedElevation(dx, dz), dz);
       scene.add(vis);
-      decoys.push({ mesh: vis, pid, x: dx, z: dz, ttl: 12.0 });
+      decoys.push({ owner: actor.id, mesh: vis, pid, x: dx, z: dz, ttl: 12.0 });
       markStage('INTERACT');
       Sfx.play('morph');
-      showToast(`PHANTOM INK-CLONE deployed (${PROP_SPECS[pid].name})!`, '#a855f7');
+      showActorToast(actor, `PHANTOM INK-CLONE deployed (${PROP_SPECS[pid].name})!`, '#a855f7');
     }
 
-    function actionSonar() {
+    function actionSonar(actor = players[0]) {
+      const game = actor.state;
+      const sonarRingMesh = actor.sonarRing;
       if (game.sonarCd > 0) return;
       game.sonarCd = 11.0;
       game.sonarWave = 0.01;
@@ -944,10 +1029,12 @@ Set-StrictMode -Version Latest
           count += 1;
         }
       });
-      showToast(`BATHYMETRIC SONAR (36m): ${count} abyssal mimic(s) glitched in violet!`, '#a855f7');
+      showActorToast(actor, `BATHYMETRIC SONAR (36m): ${count} abyssal mimic(s) glitched in violet!`, '#a855f7');
     }
 
-    function actionDash() {
+    function actionDash(actor = players[0]) {
+      const game = actor.state;
+      const lockRingMesh = actor.lockRing;
       if (game.dashCd > 0) return;
       game.dashCd = 4.5;
       game.isLocked = false;
@@ -960,21 +1047,26 @@ Set-StrictMode -Version Latest
       }
       markStage('MOVE');
       Sfx.play('morph');
-      showToast('CEPHALOPOD JET-DASH! 7.8m pressurized hydro-burst.', '#00efc7');
+      showActorToast(actor, 'CEPHALOPOD JET-DASH! 7.8m pressurized hydro-burst.', '#00efc7');
     }
 
-    function actionReload() {
+    function actionReload(actor = players[0]) {
+      const game = actor.state;
       if (game.reloadCd <= 0 && game.ammo < game.magMax) {
         game.reloadCd = 1.25;
-        showToast('Repressurizing Kestrel-H9 Harpoon Magazine...', '#fbbf24');
+        showActorToast(actor, 'Repressurizing Kestrel-H9 Harpoon Magazine...', '#fbbf24');
       }
     }
 
     // ==================== ATOMIC JSON + SHA-256 SAVE / RESTART / RESTORE ====================
     const SAVE_KEY = 'dead_ringer_hadal_slice01_save_v3';
     const RESTART_KEY = SAVE_KEY + '_restarted';
+    const COOP_SAVE_KEY = 'dead_ringer_hadal_together_save_v1';
+    let coopMemoryEnvelope = null, coopMemoryOnly = false, coopAfterRestart = '';
+    try { coopAfterRestart = sessionStorage.getItem(COOP_SAVE_KEY + '_restarted') || ''; } catch (_) {}
     const initialState = {...game};
     const playerFields = Object.keys(initialState).filter(k => !['keys','joyX','joyY','y','sonarWave'].includes(k));
+    const actorFields = playerFields.filter(key => !WORLD_FIELDS.includes(key));
     const botFields = ['x','z','hp','alive','isDisguised','exposedTimer','tellTimer','phase','shootCd'];
     const pick = (ob, keys) => Object.fromEntries(keys.map(k => [k, ob[k]]));
     let afterRestart = '';
@@ -1034,22 +1126,52 @@ Set-StrictMode -Version Latest
         else child.material?.dispose();
       });
     }
+    function restoreActorVisual(actor, state) {
+      disposeVisual(actor.disguise);
+      actor.disguise = null;
+      actor.operator.visible = true;
+      actor.lockRing.visible = false;
+      actor.sonarRing.visible = false;
+      Object.assign(actor.state, pick(state, actorFields), { keys: {}, joyX: 0, joyY: 0, sonarWave: 0 });
+      actor.state.y = getSeabedElevation(actor.state.x, actor.state.z);
+      if (actor.state.isDisguised) {
+        actor.disguise = buildHadalPropVisual(actor.state.propId, true);
+        actor.group.add(actor.disguise);
+        actor.operator.visible = false;
+        actor.lockRing.visible = actor.state.isLocked;
+      }
+      actor.group.position.set(actor.state.x, actor.state.y, actor.state.z);
+      actor.group.rotation.y = actor.state.yaw;
+      syncPrimaryVisualAliases();
+    }
+    function restoreSharedVisuals(payload) {
+      rivalBots.forEach((bot, index) => {
+        Object.assign(bot, pick(payload.bots[index], botFields));
+        bot.group.visible = bot.alive;
+        bot.propMesh.visible = bot.isDisguised;
+        bot.humanMesh.visible = !bot.isDisguised;
+        bot.group.position.set(bot.x, getSeabedElevation(bot.x, bot.z), bot.z);
+      });
+      payload.clones.forEach(clone => {
+        const mesh = buildHadalPropVisual(clone.pid, true);
+        mesh.position.set(clone.x, getSeabedElevation(clone.x, clone.z), clone.z);
+        scene.add(mesh);
+        decoys.push({ ...clone, owner: clone.owner ?? 0, mesh });
+      });
+    }
     function resetWorld() {
       stopControls();
       for (const list of [ripples, blasts, tracers, decoys]) {
         list.forEach(e => disposeVisual(e.mesh));
-        list.length=0;
+        list.length = 0;
       }
-      sonarRingMesh.visible=false;
-      disposeVisual(disguiseMesh);
-      disguiseMesh=null;
-      operatorMesh.visible=true;
-      lockRingMesh.visible=false;
-      Object.assign(game, initialState, {keys:{}});
+      Object.assign(game, initialState, { keys: {} });
+      players.forEach(actor => restoreActorVisual(actor, { ...initialState, x: actor.id ? 3.5 : 0 }));
       spawnRivalBots();
-      for (const {id} of SLICE_STAGES) sliceLedger[id] = id==='START_GAME' || id==='ENTER_LEVEL';
+      for (const { id } of SLICE_STAGES) sliceLedger[id] = id === 'START_GAME' || id === 'ENTER_LEVEL';
     }
     async function saveSliceState() {
+      if (coopEnabled) return saveTogetherState();
       if (busy) return;
       busy=true;
       try {
@@ -1077,6 +1199,7 @@ Set-StrictMode -Version Latest
       finally { busy=false; }
     }
     function restartSliceState() {
+      if (coopEnabled) return restartTogetherState();
       if (busy) return;
       const env=readSave();
       setRestartStamp(typeof env?.digest==='string' ? env.digest : '');
@@ -1087,6 +1210,7 @@ Set-StrictMode -Version Latest
         'New round. Follow the cyan beam to the beacon.', '#fbbf24');
     }
     async function restoreSliceState() {
+      if (coopEnabled) return restoreTogetherState();
       if (busy) return;
       busy=true;
       try {
@@ -1111,27 +1235,9 @@ Set-StrictMode -Version Latest
           return;
         }
         resetWorld();
-        Object.assign(game,pick(p,playerFields));
-        game.y=getSeabedElevation(game.x,game.z);
-        if (game.isDisguised) {
-          disguiseMesh=buildHadalPropVisual(game.propId,true);
-          playerGroup.add(disguiseMesh);
-          operatorMesh.visible=false;
-          lockRingMesh.visible=game.isLocked;
-        }
-        rivalBots.forEach((b,i)=>{
-          Object.assign(b,pick(p.bots[i],botFields));
-          b.group.visible=b.alive;
-          b.propMesh.visible=b.isDisguised;
-          b.humanMesh.visible=!b.isDisguised;
-          b.group.position.set(b.x,getSeabedElevation(b.x,b.z),b.z);
-        });
-        p.clones.forEach(c=>{
-          const mesh=buildHadalPropVisual(c.pid,true);
-          mesh.position.set(c.x,getSeabedElevation(c.x,c.z),c.z);
-          scene.add(mesh);
-          decoys.push({...c,mesh});
-        });
+        Object.assign(game, pick(p, WORLD_FIELDS));
+        restoreActorVisual(players[0], p);
+        restoreSharedVisuals(p);
         Object.assign(sliceLedger,pick(p.ledger,SLICE_STAGES.map(s=>s.id)));
         sliceLedger.RESTART = afterRestart===env.digest;
         sliceLedger.RESTORE_PROGRESS = sliceLedger.RESTART;
@@ -1141,6 +1247,86 @@ Set-StrictMode -Version Latest
         showToast('Restored • '+count+'/9 steps'+(count===9?' complete!':!sliceLedger.RESTART?
           '. Restart, then restore to verify recovery.':'. Finish the remaining steps and save again.'), '#00efc7');
       } finally { busy=false; }
+    }
+
+    // Together snapshots have a separate key and schema; Solo v3 is never overwritten.
+    function readTogetherSave() {
+      if (coopMemoryOnly) return coopMemoryEnvelope;
+      try {
+        const raw = localStorage.getItem(COOP_SAVE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (error) { if (error instanceof SyntaxError) return null; }
+      return coopMemoryEnvelope;
+    }
+    function validTogetherSnapshot(payload) {
+      if (!payload || payload.art !== 'HADAL_TRENCH' || payload.mode !== 'TOGETHER' ||
+          !payload.world || !Array.isArray(payload.players) || payload.players.length !== 2 ||
+          !Array.isArray(payload.clones) || payload.clones.length > 4 ||
+          !payload.clones.every(clone => clone && (clone.owner === 0 || clone.owner === 1))) return false;
+      return payload.players.every((state, id) => state && validSnapshot({ ...state, ...payload.world,
+        art: payload.art, ledger: payload.ledger, bots: payload.bots,
+        clones: payload.clones.filter(clone => clone.owner === id) }));
+    }
+    function setTogetherRestartStamp(stamp) {
+      coopAfterRestart = stamp;
+      try { sessionStorage.setItem(COOP_SAVE_KEY + '_restarted', stamp); } catch (_) {}
+    }
+    async function saveTogetherState() {
+      if (busy) return;
+      busy = true;
+      try {
+        const payload = { art: 'HADAL_TRENCH', mode: 'TOGETHER', world: pick(game, WORLD_FIELDS),
+          players: players.map(actor => pick(actor.state, actorFields)),
+          ledger: { ...sliceLedger, SAVE: true, RESTART: false, RESTORE_PROGRESS: false },
+          bots: rivalBots.map(bot => pick(bot, botFields)),
+          clones: decoys.map(clone => ({ owner: clone.owner ?? 0, ...pick(clone, ['pid', 'x', 'z', 'ttl']) })) };
+        if (!validTogetherSnapshot(payload)) throw Error('Invalid Together state');
+        const envelope = { schema_version: 1, digest: await fingerprint(payload), payload };
+        coopMemoryEnvelope = envelope;
+        coopMemoryOnly = true;
+        try { localStorage.setItem(COOP_SAVE_KEY, JSON.stringify(envelope)); coopMemoryOnly = false; } catch (_) {}
+        setTogetherRestartStamp('');
+        Object.assign(sliceLedger, payload.ledger);
+        renderSliceStrip();
+        showToast(coopMemoryOnly ? 'Together session save only. Keep this page open to restore both players.' :
+          'Together progress saved for both players. Your Solo save is unchanged.', '#00efc7');
+      } catch (_) { showToast('Together save failed. Your last snapshot is unchanged.', '#ff3b5c'); }
+      finally { busy = false; }
+    }
+    function restartTogetherState() {
+      if (busy) return;
+      const envelope = readTogetherSave();
+      setTogetherRestartStamp(typeof envelope?.digest === 'string' ? envelope.digest : '');
+      resetWorld();
+      sliceLedger.RESTART = !!coopAfterRestart;
+      renderSliceStrip();
+      showToast('New Together round. Restore to recover both players.', '#fbbf24');
+    }
+    async function restoreTogetherState() {
+      if (busy) return;
+      busy = true;
+      try {
+        const envelope = readTogetherSave();
+        if (!envelope) { showToast('No readable Together save. Save both players first.', '#fbbf24'); return; }
+        const payload = envelope.payload;
+        if (envelope.schema_version !== 1 || !validTogetherSnapshot(payload)) {
+          showToast('Invalid Together save. Both players are unchanged.', '#ff3b5c'); return;
+        }
+        let digest;
+        try { digest = await fingerprint(payload); }
+        catch (_) { showToast('Could not verify this Together save. Both players are unchanged.', '#ff3b5c'); return; }
+        if (digest !== envelope.digest) { showToast('Invalid Together save. Both players are unchanged.', '#ff3b5c'); return; }
+        resetWorld();
+        Object.assign(game, payload.world);
+        payload.players.forEach((state, id) => restoreActorVisual(players[id], state));
+        restoreSharedVisuals(payload);
+        Object.assign(sliceLedger, pick(payload.ledger, SLICE_STAGES.map(stage => stage.id)));
+        sliceLedger.RESTART = coopAfterRestart === envelope.digest;
+        sliceLedger.RESTORE_PROGRESS = sliceLedger.RESTART;
+        renderSliceStrip();
+        Sfx.play('win');
+        showToast('Together restored. Both players and the shared round are back.', '#00efc7');
+      } finally { busy = false; }
     }
 
     // ==================== RADAR & SIMULATION LOOP ====================
@@ -1206,15 +1392,9 @@ Set-StrictMode -Version Latest
     let lastTs = performance.now();
     let stopControls = () => {};
     const playing = () => !document.hidden && !document.getElementById('view-play').classList.contains('hidden');
-    function tick(now) {
-      if (!playing() || busy) {
-        lastTs=now;
-        animId=requestAnimationFrame(tick);
-        return;
-      }
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-
+    function updateActor(actor, dt) {
+      const game = actor.state;
+      const playerGroup = actor.group, lockRingMesh = actor.lockRing, sonarRingMesh = actor.sonarRing;
       game.fireCd = Math.max(0, game.fireCd - dt);
       game.meleeCd = Math.max(0, game.meleeCd - dt);
       game.decoyCd = Math.max(0, game.decoyCd - dt);
@@ -1226,7 +1406,7 @@ Set-StrictMode -Version Latest
         game.reloadCd = Math.max(0, game.reloadCd - dt);
         if (game.reloadCd === 0) {
           game.ammo = game.magMax;
-          showToast('Kestrel-H9 Harpoon Magazine Pressurized (28/28).', '#00efc7');
+          showActorToast(actor, 'Kestrel-H9 Harpoon Magazine Pressurized (28/28).', '#00efc7');
         }
       }
 
@@ -1236,7 +1416,9 @@ Set-StrictMode -Version Latest
       }
 
       // Movement
-      let forward = 0, strafe = 0;
+      const frame = inputFrames[actor.id] || {};
+      let forward = frame.forward || 0, strafe = frame.strafe || 0;
+      game.yaw += (frame.turn || 0) * 2.1 * dt;
       if (game.keys['KeyW'] || game.keys['ArrowUp']) forward += 1;
       if (game.keys['KeyS'] || game.keys['ArrowDown']) forward -= 1;
       if (game.keys['KeyA']) strafe -= 1;
@@ -1256,7 +1438,7 @@ Set-StrictMode -Version Latest
           game.isLocked = false;
           lockRingMesh.visible = false;
         }
-        const len = Math.hypot(forward, strafe) || 1;
+        const len = Math.max(1, Math.hypot(forward, strafe));
         const nf = forward / len, ns = strafe / len;
         const spd = 8.3 * (game.isDisguised ? (PROP_SPECS[game.propId]?.speed || 0.94) : 1.0);
         const fX = -Math.sin(game.yaw), fZ = -Math.cos(game.yaw);
@@ -1281,10 +1463,34 @@ Set-StrictMode -Version Latest
       playerGroup.position.set(game.x, game.y, game.z);
       playerGroup.rotation.y = game.yaw;
 
+      // Sonar Wave
+      if (game.sonarWave > 0) {
+        game.sonarWave += dt * 42;
+        sonarRingMesh.scale.setScalar(game.sonarWave);
+        if (game.sonarWave >= 36) {
+          game.sonarWave = 0;
+          sonarRingMesh.visible = false;
+        }
+      }
+
+    }
+
+    function tick(now) {
+      pollPlayerInputs();
+      if (!playing() || busy || controlsOpen() || controllerDisconnected()) {
+        lastTs=now;
+        animId=requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      activePlayers().forEach(actor => updateActor(actor, dt));
+
       // Extraction Beacon Capture at (0, -18)
-      const distBeacon = Math.hypot(game.x, game.z - (-18));
+      const atBeacon = activePlayers().some(actor => Math.hypot(actor.state.x, actor.state.z + 18) <= 4.3);
       beaconRingMesh.rotation.z += dt * 1.6;
-      if (distBeacon <= 4.3) {
+      if (atBeacon) {
         markStage('INTERACT');
         game.beaconProgress = Math.min(100, game.beaconProgress + dt * 34);
         if (game.beaconProgress >= 100) {
@@ -1298,18 +1504,9 @@ Set-StrictMode -Version Latest
       }
       oceanWallGroup.scale.set(game.collapseRadius, 1, game.collapseRadius);
       oceanCrestRing.rotation.y += dt * 0.35;
-      if (Math.hypot(game.x, game.z) > game.collapseRadius) {
-        game.hp = Math.max(10, game.hp - dt * 5.0);
-      }
-
-      // Sonar Wave
-      if (game.sonarWave > 0) {
-        game.sonarWave += dt * 42;
-        sonarRingMesh.scale.setScalar(game.sonarWave);
-        if (game.sonarWave >= 36) {
-          game.sonarWave = 0;
-          sonarRingMesh.visible = false;
-        }
+      for (const actor of activePlayers()) {
+        if (Math.hypot(actor.state.x, actor.state.z) > game.collapseRadius)
+          actor.state.hp = Math.max(10, actor.state.hp - dt * 5.0);
       }
 
       // Animate Tidepool Ripples & Naval Mine Blasts
@@ -1352,7 +1549,6 @@ Set-StrictMode -Version Latest
       }
 
       // Rival Bots FSM + Tidepool Micro-Ripple Tells!
-      const playerHidden = game.isDisguised && (game.isLocked || game.stillTime > 0.6) && game.tidepoolWakeTimer <= 0;
       rivalBots.forEach(b => {
         if (!b.alive) return;
         if (b.exposedTimer > 0) {
@@ -1373,7 +1569,15 @@ Set-StrictMode -Version Latest
           }
         }
 
-        const target = decoys.length > 0 ? decoys[0] : { x: game.x, z: game.z };
+        const visiblePlayers = activePlayers().filter(actor => {
+          const state = actor.state;
+          return !(state.isDisguised && (state.isLocked || state.stillTime > 0.6) && state.tidepoolWakeTimer <= 0);
+        });
+        const candidates = visiblePlayers.length ? visiblePlayers : activePlayers();
+        const targetActor = candidates.reduce((near, actor) =>
+          Math.hypot(actor.state.x - b.x, actor.state.z - b.z) < Math.hypot(near.state.x - b.x, near.state.z - b.z) ? actor : near);
+        const playerHidden = visiblePlayers.length === 0;
+        const target = decoys.length > 0 ? decoys[0] : targetActor.state;
         const dPlayer = Math.hypot(target.x - b.x, target.z - b.z);
         if (b.isDisguised) {
           if (dPlayer < 7.2 && (!playerHidden || decoys.length > 0)) {
@@ -1394,12 +1598,13 @@ Set-StrictMode -Version Latest
             if (b.shootCd <= 0) {
               b.shootCd = 1.65;
               const by = getSeabedElevation(b.x, b.z);
-              spawnTracer(b.x, by, b.z, target.x, game.y, target.z, 0xff3b5c);
+              spawnTracer(b.x, by, b.z, target.x, getSeabedElevation(target.x, target.z), target.z, 0xff3b5c);
               if (decoys.length === 0) {
                 const dmg = 6;
-                const sAbs = Math.min(game.shield, dmg);
-                game.shield -= sAbs;
-                game.hp = Math.max(15, game.hp - (dmg - sAbs));
+                const victim = targetActor.state;
+                const sAbs = Math.min(victim.shield, dmg);
+                victim.shield -= sAbs;
+                victim.hp = Math.max(15, victim.hp - (dmg - sAbs));
               }
             }
           }
@@ -1410,17 +1615,19 @@ Set-StrictMode -Version Latest
         }
       });
 
-      // Third-person Abyssal Camera follow (tracks Shipwreck elevation smoothly)
-      const camDist = 7.4;
-      const camX = game.x + Math.sin(game.yaw) * camDist;
-      const camZ = game.z + Math.cos(game.yaw) * camDist;
-      camera.position.set(camX, game.y + 4.4, camZ);
-      camera.lookAt(game.x - Math.sin(game.yaw) * 4.5, game.y + 1.4, game.z - Math.cos(game.yaw) * 4.5);
+      activePlayers().forEach(actor => updatePlayerHUD(actor));
+      drawRadar();
+      renderPlayerViews();
+      animId = requestAnimationFrame(tick);
+    }
 
+    function updatePlayerHUD(actor) {
+      const game = actor.state;
+      const hudElement = id => document.getElementById((actor.id ? 'p2-' : '') + id);
       // Nearest Vessel Prompt & HUD Update
-      const near = findNearestProp(6.8);
-      const promptEl = document.getElementById('scan-prompt');
-      const morphSub = document.getElementById('lbl-morph-sub');
+      const near = findNearestProp(6.8, actor);
+      const promptEl = hudElement('scan-prompt');
+      const morphSub = actor.id === controlPlayer().id ? document.getElementById('lbl-morph-sub') : { textContent: '' };
       if (game.isDisguised) {
         promptEl.classList.remove('hidden');
         promptEl.textContent = game.propId === 'naval_mine'
@@ -1437,18 +1644,18 @@ Set-StrictMode -Version Latest
         morphSub.textContent = 'Move Near Vessel';
       }
 
-      document.getElementById('hud-hp-val').textContent = Math.round(game.hp);
-      document.getElementById('hud-hp-bar').style.width = `${Math.max(0, Math.min(100, game.hp))}%`;
-      document.getElementById('hud-shd-val').textContent = Math.round(game.shield);
-      document.getElementById('hud-shd-bar').style.width = `${Math.max(0, Math.min(100, game.shield))}%`;
-      document.getElementById('hud-ring-timer').textContent = `200M OCEAN WALL: ${Math.round(game.collapseRadius)}m`;
-      document.getElementById('hud-weapon-txt').textContent = game.reloadCd > 0
+      hudElement('hud-hp-val').textContent = Math.round(game.hp);
+      hudElement('hud-hp-bar').style.width = `${Math.max(0, Math.min(100, game.hp))}%`;
+      hudElement('hud-shd-val').textContent = Math.round(game.shield);
+      hudElement('hud-shd-bar').style.width = `${Math.max(0, Math.min(100, game.shield))}%`;
+      hudElement('hud-ring-timer').textContent = `200M OCEAN WALL: ${Math.round(game.collapseRadius)}m`;
+      hudElement('hud-weapon-txt').textContent = game.reloadCd > 0
         ? `PRESSURIZING (${game.reloadCd.toFixed(1)}s)`
         : `HARPOON-H9: ${game.ammo}/${game.magMax}`;
-      document.getElementById('hud-kills-txt').textContent = `RIVALS: ${game.kills}/4`;
-      document.getElementById('hud-beacon-txt').textContent = `BEACON: ${Math.round(game.beaconProgress)}%`;
+      hudElement('hud-kills-txt').textContent = `RIVALS: ${game.kills}/4`;
+      hudElement('hud-beacon-txt').textContent = `BEACON: ${Math.round(game.beaconProgress)}%`;
 
-      const badge = document.getElementById('hud-form-badge');
+      const badge = hudElement('hud-form-badge');
       if (game.tidepoolWakeTimer > 0) {
         badge.textContent = 'TIDEPOOL WAKE DETECTED (WATER RIPPLES!)';
         badge.className = 'mono text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-500/30 text-cyan-200 border border-cyan-300/70';
@@ -1464,14 +1671,178 @@ Set-StrictMode -Version Latest
         badge.className = 'mono text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/50';
       }
 
-      document.getElementById('cd-decoy').textContent = game.decoyCd > 0 ? `${game.decoyCd.toFixed(1)}s` : 'READY';
-      document.getElementById('cd-sonar').textContent = game.sonarCd > 0 ? `${game.sonarCd.toFixed(1)}s` : 'READY';
-      document.getElementById('cd-dash').textContent = game.dashCd > 0 ? `${game.dashCd.toFixed(1)}s` : 'READY';
-      document.getElementById('cd-reload').textContent = `${game.ammo}/${game.magMax}`;
+      if (actor.id === controlPlayer().id) document.getElementById('cd-decoy').textContent = game.decoyCd > 0 ? `${game.decoyCd.toFixed(1)}s` : 'READY';
+      if (actor.id === controlPlayer().id) document.getElementById('cd-sonar').textContent = game.sonarCd > 0 ? `${game.sonarCd.toFixed(1)}s` : 'READY';
+      if (actor.id === controlPlayer().id) document.getElementById('cd-dash').textContent = game.dashCd > 0 ? `${game.dashCd.toFixed(1)}s` : 'READY';
+      if (actor.id === controlPlayer().id) document.getElementById('cd-reload').textContent = `${game.ammo}/${game.magMax}`;
 
-      drawRadar();
-      renderer.render(scene, camera);
-      animId = requestAnimationFrame(tick);
+    }
+
+    function renderPlayerViews() {
+      renderer.setScissorTest(coopEnabled);
+      for (const actor of activePlayers()) {
+        const game = actor.state, camera = actor.camera;
+      // Third-person Abyssal Camera follow (tracks Shipwreck elevation smoothly)
+      const camDist = 7.4;
+      const camX = game.x + Math.sin(game.yaw) * camDist;
+      const camZ = game.z + Math.cos(game.yaw) * camDist;
+      camera.position.set(camX, game.y + 4.4, camZ);
+      camera.lookAt(game.x - Math.sin(game.yaw) * 4.5, game.y + 1.4, game.z - Math.cos(game.yaw) * 4.5);
+
+        const view = actor.view;
+        renderer.setViewport(view.x, view.y, view.width, view.height);
+        renderer.setScissor(view.x, view.y, view.width, view.height);
+        renderer.render(scene, camera);
+      }
+    }
+
+    // ==================== LOCAL INPUT OWNERSHIP & SPLIT VIEWS ====================
+    const controlsOpen = () => !!document.getElementById('controls-dialog')?.open;
+    function controlPlayer() { return players[inputRouter?.snapshot().keyboardOwner ?? 0] || players[0]; }
+    function controllerDisconnected() {
+      return !!inputRouter && inputRouter.snapshot().slots.some(slot => players[slot.player]?.joined &&
+        slot.kind === 'gamepad' && (!slot.connected || slot.needsConfirmation));
+    }
+    function readGamepads() {
+      try { padReadError = false; return navigator.getGamepads ? navigator.getGamepads() : []; }
+      catch (_) { padReadError = true; return []; }
+    }
+    function performAction(actor, name) {
+      if (!actor?.joined || !renderer || busy || !playing() || controlsOpen() || controllerDisconnected()) return;
+      const actions = { fire: actionFire, morph: actionMorph, anchor: actionLock, melee: actionMelee,
+        clone: actionDecoy, sonar: actionSonar, dash: actionDash, reload: actionReload };
+      if (actions[name]) { Sfx.ensure(); actions[name](actor); }
+    }
+    function pollPlayerInputs() {
+      if (!inputRouter) return;
+      inputFrames = inputRouter.poll(readGamepads(), { active: playing() && !busy && !controlsOpen() && !controllerDisconnected() });
+      if (!playing() || busy || controlsOpen() || controllerDisconnected()) return;
+      inputFrames.forEach((frame, id) => frame.actions.forEach(action => performAction(players[id], action)));
+    }
+    function resizeViews() {
+      if (!renderer || !players.length) return;
+      const wrap = document.getElementById('viewport-wrap');
+      const width = wrap.clientWidth, height = wrap.clientHeight;
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      const stacked = coopEnabled && width < 760;
+      wrap.classList.toggle('stacked', stacked);
+      const firstWidth = Math.floor(width / 2), firstHeight = Math.floor(height / 2);
+      players.forEach((actor, id) => {
+        actor.view = !coopEnabled ? { x: 0, y: 0, width, height } : stacked ?
+          { x: 0, y: id ? 0 : height - firstHeight, width, height: id ? height - firstHeight : firstHeight } :
+          { x: id ? firstWidth : 0, y: 0, width: id ? width - firstWidth : firstWidth, height };
+        actor.camera.aspect = actor.view.width / actor.view.height;
+        actor.camera.updateProjectionMatrix();
+      });
+    }
+    function refreshInputUI() {
+      if (!inputRouter) return;
+      const state = inputRouter.snapshot();
+      const label = slot => slot.kind === 'keyboard' ? 'Keyboard + mouse' : slot.kind === 'none' ? 'Waiting for input' :
+        !slot.connected || slot.needsConfirmation ? 'Controller lost · press Menu to rejoin' : `Controller ${slot.index + 1}`;
+      const summary = (coopEnabled ? state.slots : state.slots.slice(0, 1)).map(slot => `P${slot.player + 1}: ${label(slot)}`).join(' · ');
+      document.getElementById('input-status').textContent = controllerDisconnected() ? 'PAUSED · ' + summary : summary;
+      document.getElementById('input-status').style.color = controllerDisconnected() ? '#fbbf24' : '#00efc7';
+      for (const id of [0, 1]) {
+        const select = document.getElementById('input-p' + (id + 1));
+        const options = [['none', 'Waiting for input'], ['keyboard', 'Keyboard + mouse'],
+          ...state.gamepads.map(pad => ['pad:' + pad.index, `Controller ${pad.index + 1}${pad.standard ? '' : ' (custom mapping)'}`])];
+        const slot = state.slots[id];
+        const current = slot.kind === 'gamepad' ? 'pad:' + slot.index : slot.kind;
+        if (!options.some(([value]) => value === current)) options.push([current, 'Disconnected controller · rejoin with Menu']);
+        const signature = JSON.stringify(options);
+        if (select.dataset.options !== signature) {
+          select.replaceChildren(...options.map(([value, text]) => new Option(text, value)));
+          select.dataset.options = signature;
+        }
+        select.value = current;
+      }
+      const player = Number(document.getElementById('controls-player').value);
+      const action = document.getElementById('remap-action').value;
+      const buttons = state.bindings.buttons[player], keys = state.bindings.keys[player];
+      const buttonSelect = document.getElementById('remap-button');
+      buttonSelect.disabled = !(action in buttons);
+      document.getElementById('apply-button').disabled = !(action in buttons);
+      if (action in buttons) buttonSelect.value = String(buttons[action]);
+      document.getElementById('remap-key').value = String(keys[action] || '').replace(/^Key|^Digit/, '');
+      const list = document.getElementById('current-bindings');
+      list.replaceChildren(...Object.entries(keys).map(([command, code]) => {
+        const element = document.createElement('span');
+        element.textContent = `${command}: ${code.replace(/^Key|^Digit/, '')}${command in buttons ? ' · button ' + buttons[command] : ''}`;
+        return element;
+      }));
+      if (state.lastError) document.getElementById('controls-status').textContent = state.lastError;
+      else if (state.slots.some(slot => slot.requiresCustomBindings)) document.getElementById('controls-status').textContent = 'Custom controller detected. Check each button mapping before playing.';
+      else if (!state.storage.persistent) document.getElementById('controls-status').textContent = 'Controls work for this session. Browser storage is unavailable, so changes will not survive a refresh.';
+    }
+    function initializeTogetherUI() {
+      const wrap = document.getElementById('viewport-wrap');
+      const originalHUD = wrap.querySelector('.hud');
+      originalHUD.id = 'p1-hud';
+      const partnerHUD = originalHUD.cloneNode(true);
+      partnerHUD.querySelectorAll('[id]').forEach(element => { element.id = 'p2-' + element.id; });
+      partnerHUD.id = 'p2-hud';
+      partnerHUD.hidden = true;
+      wrap.appendChild(partnerHUD);
+      [originalHUD, partnerHUD].forEach((hud, id) => {
+        const label = document.createElement('span');
+        label.className = 'player-view-label'; label.textContent = 'PLAYER ' + (id + 1);
+        hud.firstElementChild.prepend(label);
+      });
+      const aim = document.getElementById('crosshair-ring').parentElement.parentElement;
+      aim.id = 'p1-aim';
+      const partnerAim = aim.cloneNode(true);
+      partnerAim.querySelectorAll('[id]').forEach(element => { element.id = 'p2-' + element.id; });
+      partnerAim.id = 'p2-aim'; partnerAim.hidden = true; wrap.appendChild(partnerAim);
+      const divider = document.createElement('div');
+      divider.id = 'split-divider'; divider.hidden = true; wrap.appendChild(divider);
+      inputRouter = DeadRingerInput.create({
+        onJoin(id) { if (id === 1 && !coopEnabled) setTogetherMode(true); stopControls(); refreshInputUI(); },
+        onDisconnect() { stopControls(); refreshInputUI(); },
+        onChange() { refreshInputUI(); },
+        onMenu() {
+          const dialog = document.getElementById('controls-dialog');
+          stopControls();
+          if (dialog.open) dialog.close(); else dialog.showModal();
+        }
+      });
+      document.getElementById('btn-together').addEventListener('click', () => setTogetherMode(!coopEnabled));
+      const dialog = document.getElementById('controls-dialog');
+      document.getElementById('btn-controls').addEventListener('click', () => { stopControls(); refreshInputUI(); dialog.showModal(); });
+      document.getElementById('close-controls').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => stopControls());
+      for (const id of [0, 1]) document.getElementById('input-p' + (id + 1)).addEventListener('change', event => {
+        stopControls();
+        const value = event.target.value;
+        const result = value === 'keyboard' ? inputRouter.assignKeyboard(id) : value === 'none' ? inputRouter.release(id) :
+          inputRouter.assignGamepad(id, Number(value.slice(4)), readGamepads());
+        document.getElementById('controls-status').textContent = result.ok ? 'Input assigned. Release the controls, then play.' : result.error;
+        refreshInputUI();
+      });
+      document.getElementById('controls-player').addEventListener('change', refreshInputUI);
+      document.getElementById('remap-action').addEventListener('change', refreshInputUI);
+      const mappingResult = result => {
+        stopControls();
+        refreshInputUI();
+        const persistent = inputRouter.snapshot().storage.persistent;
+        document.getElementById('controls-status').textContent = result.ok ?
+          `Controls updated${persistent ? ' and saved' : ' for this session only'}. Release held buttons before returning.` : result.error;
+      };
+      document.getElementById('apply-key').addEventListener('click', () => {
+        let code = document.getElementById('remap-key').value.trim();
+        if (/^[a-z]$/i.test(code)) code = 'Key' + code.toUpperCase();
+        else if (/^[0-9]$/.test(code)) code = 'Digit' + code;
+        else if (/^shift$/i.test(code)) code = 'ShiftLeft';
+        else if (/^space$/i.test(code)) code = 'Space';
+        mappingResult(inputRouter.remapKey(Number(document.getElementById('controls-player').value), document.getElementById('remap-action').value, code));
+      });
+      document.getElementById('apply-button').addEventListener('click', () => mappingResult(inputRouter.remapButton(
+        Number(document.getElementById('controls-player').value), document.getElementById('remap-action').value,
+        Number(document.getElementById('remap-button').value))));
+      document.getElementById('reset-bindings').addEventListener('click', () => mappingResult(inputRouter.reset(Number(document.getElementById('controls-player').value))));
+      refreshInputUI();
+      resizeViews();
     }
 
     // ==================== INPUTS, TABS & HORIZON TIERS ====================
@@ -1494,9 +1865,7 @@ Set-StrictMode -Version Latest
           });
           if (viewId === 'view-play' && renderer && document.getElementById('three-canvas')) {
             const wrap = document.getElementById('viewport-wrap');
-            camera.aspect = wrap.clientWidth / wrap.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+            resizeViews();
           }
         });
       });
@@ -1520,14 +1889,14 @@ Set-StrictMode -Version Latest
       document.getElementById('btn-restart-slice').addEventListener('click', () => { restartSliceState(); });
       document.getElementById('btn-restore-slice').addEventListener('click', () => { restoreSliceState(); });
 
-      document.getElementById('act-morph')?.addEventListener('click', actionMorph);
-      document.getElementById('act-lock')?.addEventListener('click', actionLock);
-      document.getElementById('act-fire')?.addEventListener('click', actionFire);
-      document.getElementById('act-melee')?.addEventListener('click', actionMelee);
-      document.getElementById('act-decoy')?.addEventListener('click', actionDecoy);
-      document.getElementById('act-sonar')?.addEventListener('click', actionSonar);
-      document.getElementById('act-dash')?.addEventListener('click', actionDash);
-      document.getElementById('act-reload')?.addEventListener('click', actionReload);
+      document.getElementById('act-morph')?.addEventListener('click', () => performAction(controlPlayer(), 'morph'));
+      document.getElementById('act-lock')?.addEventListener('click', () => performAction(controlPlayer(), 'anchor'));
+      document.getElementById('act-fire')?.addEventListener('click', () => performAction(controlPlayer(), 'fire'));
+      document.getElementById('act-melee')?.addEventListener('click', () => performAction(controlPlayer(), 'melee'));
+      document.getElementById('act-decoy')?.addEventListener('click', () => performAction(controlPlayer(), 'clone'));
+      document.getElementById('act-sonar')?.addEventListener('click', () => performAction(controlPlayer(), 'sonar'));
+      document.getElementById('act-dash')?.addEventListener('click', () => performAction(controlPlayer(), 'dash'));
+      document.getElementById('act-reload')?.addEventListener('click', () => performAction(controlPlayer(), 'reload'));
 
       document.getElementById('btn-copy-code').addEventListener('click', () => {
         const txt = document.getElementById('repo-code-preview').textContent;
@@ -1556,28 +1925,22 @@ Set-StrictMode -Version Latest
         else onFailure();
       }
 
-      window.addEventListener('keydown', (e) => {
-        if (!renderer || !playing() || busy || e.target?.tagName==='SELECT') return;
-        if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
-        if (e.repeat && !['Space','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) return;
-        game.keys[e.code] = true;
-        if (e.code === 'KeyQ') actionMorph();
-        else if (e.code === 'KeyL') actionLock();
-        else if (e.code === 'Space') { e.preventDefault(); actionFire(); }
-        else if (e.code === 'KeyV') actionMelee();
-        else if (e.code === 'KeyE') actionDecoy();
-        else if (e.code === 'KeyF') actionSonar();
-        else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') actionDash();
-        else if (e.code === 'KeyR') actionReload();
+      window.addEventListener('keydown', event => {
+        if (!renderer || !inputRouter || !playing() || busy || controlsOpen() || controllerDisconnected() ||
+            ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target?.tagName)) return;
+        const input = inputRouter.keyDown(event.code, { repeat: event.repeat });
+        if (input.handled) event.preventDefault();
+        if (input.action) performAction(players[input.player], input.action);
       });
-      window.addEventListener('keyup', (e) => { game.keys[e.code] = false; });
+      window.addEventListener('keyup', event => { inputRouter?.keyUp(event.code); });
 
       const canvas = document.getElementById('three-canvas');
-      let dragging = false, startX = 0, lastX = 0, moved = false, dragId=null, joyId=null;
+      let dragging = false, startX = 0, lastX = 0, moved = false, dragId=null, joyId=null, dragPlayer=null, joyPlayer=null;
       if (!canvas || !renderer) return;
       canvas.addEventListener('pointerdown', (e) => {
         Sfx.ensure();
         if (dragging) return;
+        dragPlayer=controlPlayer();
         dragId=e.pointerId;
         canvas.setPointerCapture(dragId);
         dragging = true;
@@ -1589,12 +1952,12 @@ Set-StrictMode -Version Latest
         const dx = e.clientX - lastX;
         lastX = e.clientX;
         if (Math.abs(e.clientX - startX) > 6) moved = true;
-        game.yaw -= dx * 0.0075;
+        if (dragPlayer && playing() && !busy && !controllerDisconnected()) dragPlayer.state.yaw -= dx * 0.0075;
       });
       window.addEventListener('pointercancel', e => { if(e.pointerId===dragId) dragging=false; });
       window.addEventListener('pointerup', (e) => {
         if(e.pointerId!==dragId) return;
-        if (dragging && !moved) actionFire();
+        if (dragging && !moved) performAction(dragPlayer, 'fire');
         dragging = false;
       });
 
@@ -1611,13 +1974,13 @@ Set-StrictMode -Version Latest
         const dist = Math.hypot(dx, dy);
         if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
         joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-        game.joyX = dx / maxR;
-        game.joyY = dy / maxR;
+        if (joyPlayer) { joyPlayer.state.joyX = dx / maxR; joyPlayer.state.joyY = dy / maxR; }
       }
       joyZone.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         Sfx.ensure();
         if(joyActive) return;
+        joyPlayer=controlPlayer();
         joyId=e.pointerId;
         joyActive = true;
         joyZone.setPointerCapture(e.pointerId);
@@ -1630,16 +1993,19 @@ Set-StrictMode -Version Latest
         if (e && e.pointerId!==joyId) return;
         joyId=null;
         joyActive = false;
-        game.joyX = 0;
-        game.joyY = 0;
+        for (const actor of players) { actor.state.joyX = 0; actor.state.joyY = 0; }
+        joyPlayer=null;
         joyKnob.style.transform = 'translate(0px, 0px)';
       };
       joyZone.addEventListener('pointerup', resetJoy);
       joyZone.addEventListener('pointercancel', resetJoy);
 
       stopControls = () => {
-        game.keys={};
+        players.forEach(actor => { actor.state.keys = {}; });
+        inputRouter?.clear();
+        inputFrames=[];
         dragging=false;
+        dragPlayer=null;
         dragId=null;
         resetJoy();
       };
@@ -1650,9 +2016,7 @@ Set-StrictMode -Version Latest
       const fit=()=>{
         document.documentElement.style.setProperty('--top', header.offsetHeight+'px');
         if (!renderer || !wrap.clientWidth || !wrap.clientHeight) return;
-        camera.aspect=wrap.clientWidth/wrap.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(wrap.clientWidth,wrap.clientHeight,false);
+        resizeViews();
       };
       const observer=new ResizeObserver(fit);
       observer.observe(header);
@@ -1677,9 +2041,11 @@ Set-StrictMode -Version Latest
         wrap.style.padding='30px';
         document.querySelector('.tools').style.display='none';
         console.error(error);
+        document.querySelector('.together-toolbar').hidden = true;
         bindControls();
         return;
       }
+      initializeTogetherUI();
       bindControls();
       if (animId) cancelAnimationFrame(animId);
       lastTs = performance.now();

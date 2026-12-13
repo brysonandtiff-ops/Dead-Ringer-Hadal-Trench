@@ -10,7 +10,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const output = path.join(root, 'artifacts', 'dead-ringer-proof');
+const output = path.resolve(root, process.env.DEAD_RINGER_PROOF_DIR || 'artifacts/dead-ringer-proof');
 const started = new Date();
 const results = [];
 const browserErrors = [];
@@ -22,7 +22,7 @@ const videoPaceMs = Math.max(0, Number(process.env.DEAD_RINGER_VIDEO_PACE_MS) ||
 let recordingPage = null;
 let videoStartedAt = 0;
 const sourcePaths = [
-  'index.html', 'js/dead-ringer.js', 'css/dead-ringer.css',
+  'index.html', 'js/dead-ringer.js', 'js/dead-ringer-input.js', 'css/dead-ringer-together.css', 'css/dead-ringer.css',
   'css/tailwind-3.4.17.min.css', 'vendor/three-r128.min.js',
   'assets/dead-ringer-hadal-trench-concept.jpg', 'server.js', 'scripts/browser-smoke.cjs'
 ];

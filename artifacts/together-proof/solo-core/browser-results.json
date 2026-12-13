@@ -1,0 +1,229 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T12:07:21.210Z",
+  "finishedAt": "2026-12-13T12:07:44.983Z",
+  "status": "pass",
+  "scope": "Local browser application; no deployment, native engine, physical device, controller or multiplayer verification",
+  "source": {
+    "baselineCommit": "782769a44cfa4eb85463ec13064147bbd94a4861",
+    "workingTree": "M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-extended.cjs\n M scripts/browser-mechanics.cjs\n M scripts/browser-smoke.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/together-proof/\n?? css/dead-ringer-together.css\n?? js/dead-ringer-input.js\n?? scripts/browser-together.cjs\n?? tests/input-router.test.cjs",
+    "sha256": {
+      "index.html": "97902278412d0f7680ca078578e12870e10b2a41f68d2e8d080ccece8ef1aa0b",
+      "js/dead-ringer.js": "26341f0abfc9ff7fa4ac372143621381f51b01c5007931a99bb585a8b51d4e0d",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "scripts/browser-smoke.cjs": "beee657416a055e4300f9175df89b8178fc11462d9fddf363508efb6345ed92f"
+    }
+  },
+  "results": [
+    {
+      "name": "Desktop starts the actual Three.js WebGL scene without external requests",
+      "status": "pass",
+      "startOffsetMs": 426,
+      "durationMs": 2228,
+      "detail": {
+        "revision": "128",
+        "calls": 90,
+        "triangles": 6514,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "props": 12,
+        "tidepools": 5,
+        "rivals": 4,
+        "stages": [
+          "START_GAME",
+          "ENTER_LEVEL"
+        ]
+      }
+    },
+    {
+      "name": "Keyboard movement, mine morph, anchor and movement release work",
+      "status": "pass",
+      "startOffsetMs": 2655,
+      "durationMs": 2285,
+      "detail": {
+        "from": {
+          "x": 0,
+          "z": 14
+        },
+        "to": {
+          "x": 0,
+          "z": 3.4307800000000066,
+          "prop": "naval_mine"
+        }
+      }
+    },
+    {
+      "name": "Mine breach, harpoon ammunition and reload respond to public controls",
+      "status": "pass",
+      "startOffsetMs": 4940,
+      "durationMs": 2437,
+      "detail": {
+        "magazine": 28,
+        "mineBreachVisual": true,
+        "reloaded": true,
+        "webAudioContext": "running",
+        "audioLimitation": "This assertion verifies AudioContext execution. Any recorded output is documented separately; physical-speaker quality is unverified."
+      }
+    },
+    {
+      "name": "Sonar, ink clone, blade and jet-dash controls perform their actions",
+      "status": "pass",
+      "startOffsetMs": 7377,
+      "durationMs": 395,
+      "detail": {
+        "dashMetres": 7.8,
+        "sonarRevealsMimics": true,
+        "decoyCount": 1
+      }
+    },
+    {
+      "name": "The player reaches and captures the telemetry beacon through keyboard movement",
+      "status": "pass",
+      "startOffsetMs": 7772,
+      "durationMs": 5912,
+      "detail": {
+        "position": {
+          "x": 0,
+          "z": -17.23172999999998
+        },
+        "beacon": 100,
+        "objective": true
+      }
+    },
+    {
+      "name": "Save writes a valid schema 3 snapshot with independently verified SHA-256",
+      "status": "pass",
+      "startOffsetMs": 13684,
+      "durationMs": 106,
+      "detail": {
+        "schema": 3,
+        "digest": "4129e2079674628f23929db1bf9d7c89ee10ceb0a67755c5d59981c064570ec3",
+        "player": {
+          "x": 0,
+          "z": -17.23172999999998
+        },
+        "bots": 4
+      }
+    },
+    {
+      "name": "Restart resets the round; Restore recovers saved progress and all nine slice stages",
+      "status": "pass",
+      "startOffsetMs": 13790,
+      "durationMs": 1651,
+      "detail": {
+        "restarted": {
+          "x": 0,
+          "z": 14,
+          "objective": false,
+          "beacon": 0
+        },
+        "restored": {
+          "x": 0,
+          "z": -17.23172999999998,
+          "objective": true,
+          "beacon": 100,
+          "stages": 9
+        }
+      }
+    },
+    {
+      "name": "A corrupted save is refused without resetting the current player position",
+      "status": "pass",
+      "startOffsetMs": 15441,
+      "durationMs": 160,
+      "detail": {
+        "faultInjection": "Incorrect stored digest",
+        "currentPositionPreserved": true
+      }
+    },
+    {
+      "name": "Changing tabs cancels held movement and returning does not leave the player drifting",
+      "status": "pass",
+      "startOffsetMs": 15601,
+      "durationMs": 902,
+      "detail": {
+        "pausedZ": -18.06172999999998,
+        "stoppedOnReturn": true
+      }
+    },
+    {
+      "name": "Phone-size viewport renders with the Fold tier and no horizontal overflow",
+      "status": "pass",
+      "startOffsetMs": 18277,
+      "durationMs": 350,
+      "detail": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "canvas": {
+          "width": 319,
+          "height": 511
+        }
+      }
+    },
+    {
+      "name": "Chromium touch input moves the joystick, morphs, anchors and releases cleanly",
+      "status": "pass",
+      "startOffsetMs": 18627,
+      "durationMs": 4149,
+      "detail": {
+        "input": "CDP synthetic touch delivered by Chromium",
+        "stoppedZ": 4.209504444444439,
+        "mineMorph": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Both browser sessions finish without application or asset errors",
+      "status": "pass",
+      "startOffsetMs": 22776,
+      "durationMs": 0,
+      "detail": {
+        "browserErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0
+      }
+    }
+  ],
+  "observations": {
+    "environment": {
+      "browser": "147.0.7727.0",
+      "executable": "/tmp/chromium",
+      "node": "v24.24.0",
+      "host": "linux",
+      "automatedInput": "Playwright keyboard/mouse and CDP touch events",
+      "rendering": "Headless Chromium with software WebGL (SwiftShader); not a physical GPU/device test",
+      "nativeGodotTested": false,
+      "physicalPhoneTested": false,
+      "physicalGamepadsTested": false,
+      "localCoopTested": false
+    },
+    "webgl": {
+      "revision": "128",
+      "calls": 90,
+      "triangles": 6514,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "props": 12,
+      "tidepools": 5,
+      "rivals": 4,
+      "stages": [
+        "START_GAME",
+        "ENTER_LEVEL"
+      ]
+    }
+  },
+  "browserErrors": [],
+  "networkErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "dead-ringer-desktop.png",
+    "dead-ringer-restored.png",
+    "dead-ringer-phone.png"
+  ],
+  "video": "dead-ringer-gameplay.webm",
+  "touchVideo": "dead-ringer-touch.webm"
+}

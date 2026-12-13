@@ -13,6 +13,8 @@ assert.doesNotMatch(html, /\b(?:HYPERSTRIKE|AETHERIA)\b/i, 'The active entry poi
 
 const expectedAssets = new Set([
   'css/dead-ringer.css',
+  'css/dead-ringer-together.css',
+  'js/dead-ringer-input.js',
   'css/tailwind-3.4.17.min.css',
   'js/dead-ringer.js',
   'vendor/three-r128.min.js',
@@ -30,7 +32,7 @@ for (const reference of references) {
 }
 assert.equal(expectedAssets.size, 0, `Required assets are not linked: ${[...expectedAssets].join(', ')}`);
 
-for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-ringer.cjs', 'tests/server.test.cjs', 'js/dead-ringer.js', 'vendor/three-r128.min.js']) {
+for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-ringer.cjs', 'tests/server.test.cjs', 'tests/input-router.test.cjs', 'js/dead-ringer-input.js', 'js/dead-ringer.js', 'vendor/three-r128.min.js']) {
   const result = spawnSync(process.execPath, ['--check', path.join(root, relativePath)], { encoding: 'utf8' });
   assert.equal(result.status, 0, `${relativePath}: ${result.stderr || result.error || 'syntax check failed'}`);
 }
