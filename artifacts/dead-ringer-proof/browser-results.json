@@ -1,0 +1,44 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T11:15:14.074Z",
+  "finishedAt": "2026-12-13T11:15:14.471Z",
+  "status": "blocked",
+  "scope": "Local browser application; no deployment, native engine, physical device, controller or multiplayer verification",
+  "source": {
+    "baselineCommit": "385c9de45409c82e12a438e40d4b2d7a23fba533",
+    "workingTree": "M README.md\n D RUN_HYPERSTRIKE_SUPER_GATES.ps1\n D artifacts/hyperstrike-proof/combat_boss_encounter.jpg\n D artifacts/hyperstrike-proof/main_menu_super_art.jpg\n D css/styles.css\n M docs/COMBAT_SYSTEM.md\n D docs/HYPERSTRIKE_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/PERFORMANCE_REPORT.md\n D docs/SUPER_ART_REPORT.md\n M index.html\n D js/ai/bossOmega.js\n D js/ai/botFSM.js\n D js/ai/botManager.js\n D js/audio/soundFX.js\n D js/engine/battlepass.js\n D js/engine/clan.js\n D js/engine/combat.js\n D js/engine/graphics.js\n D js/engine/inventory.js\n D js/engine/killfeed.js\n D js/engine/map.js\n D js/engine/multiplayer.js\n D js/engine/physics.js\n D js/engine/ranked.js\n D js/engine/texture_generator.js\n D js/engine/vfx_sfx_engine.js\n D js/engine/weather.js\n D js/heroes/Aegis.js\n D js/heroes/Chronos.js\n D js/heroes/Hero.js\n D js/heroes/Ignis.js\n D js/heroes/Nyx.js\n D js/heroes/Solaris.js\n D js/heroes/Titanus.js\n D js/heroes/Valkyrie.js\n D js/heroes/Volt.js\n D js/heroes/Zephyr.js\n D js/main.js\n D js/ui/buyMenu.js\n D js/ui/hud.js\n D js/ui/menu.js\n D js/ui/rankedUI.js\nD  overwatch-nexus\n M server.js\n M test_suite.js\n?? .gitignore\n?? RUN_DEAD_RINGER_GATES.ps1\n?? THIRD_PARTY_NOTICES.md\n?? artifacts/dead-ringer-proof/\n?? assets/\n?? css/dead-ringer.css\n?? css/tailwind-3.4.17.min.css\n?? docs/CONTROLS.md\n?? docs/HADAL_BASELINE.md\n?? docs/MIGRATION.md\n?? docs/REFERENCE_MANIFEST.json\n?? docs/VISUAL_IDENTITY.md\n?? js/dead-ringer.js\n?? package.json\n?? scripts/\n?? tests/\n?? vendor/",
+    "sha256": {
+      "index.html": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+      "js/dead-ringer.js": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "scripts/browser-smoke.cjs": "2ee1d10f90652c9367632a5942d00c8ba036fe82117c9b645135fc1789ee303e"
+    }
+  },
+  "results": [],
+  "observations": {
+    "environment": {
+      "node": "v24.24.0",
+      "host": "linux",
+      "searchedExecutables": [
+        "/home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+        "/usr/lib/chromium/chromium",
+        "/usr/bin/chromium-browser",
+        "/usr/bin/google-chrome",
+        "/opt/google/chrome/chrome"
+      ],
+      "browserStarted": false,
+      "nativeGodotTested": false,
+      "physicalPhoneTested": false,
+      "physicalGamepadsTested": false
+    }
+  },
+  "browserErrors": [],
+  "networkErrors": [],
+  "externalRequests": [],
+  "screenshots": [],
+  "video": null,
+  "error": "No installed Chromium binary is available. The test has not run any gameplay checks. Install Playwright Chromium in an authorized environment or set CHROMIUM_EXECUTABLE_PATH to an existing browser binary."
+}

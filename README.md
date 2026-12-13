@@ -2,6 +2,8 @@
 
 **Drained Seabed Prop Royale — browser slice 01.**
 
+**Conversion status — 13 December 2026:** repository renamed, source published and nine server tests passed. Fresh browser capture is blocked in the current execution environment; no runtime screenshots or video are claimed. See [verification](docs/VERIFICATION.md).
+
 Explore a drained abyssal basin, disguise yourself as ocean-floor props, ambush rival divers and secure the telemetry beacon. This repository contains the playable Three.js browser edition of the supplied game.
 
 The game uses its approved obsidian, cyan and emerald identity. The Design tab includes the supplied concept image; the Play tab renders the actual game. The Godot tab contains six reference excerpts and is not a complete native project.

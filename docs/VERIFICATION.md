@@ -1,7 +1,7 @@
 # DEAD RINGER: HADAL // TRENCH — conversion verification
 
 **Date:** 13 December 2026, Perth.
-**Repository conversion:** prepared and verified for source integrity and HTTP delivery.
+**Repository conversion:** published to the renamed repository and verified for source integrity and HTTP delivery.
 **Rendered gameplay:** blocked by the available capture environment; no screenshot or video is claimed.
 **Full game release:** HOLD pending runtime, native and physical two-player acceptance requirements.
 
@@ -38,7 +38,24 @@ The prepared browser verifier exercises the real production server on an ephemer
 
 ## Evidence and publication
 
-Evidence will be recorded under `artifacts/dead-ringer-proof/`, with source commit/hash identity and remote readback. Repository rename and source publication are pending at the source-conversion commit; the subsequent evidence update records their actual outcome.
+The existing repository retains GitHub ID `1326070549` and is now [brysonandtiff-ops/Dead-Ringer-Hadal-Trench](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench). GitHub readback confirmed `archived: false` and default branch `main`.
+
+Published source commit: [`2a00381b0b39a991278e73b74d3bbeeeaa257328`](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench/commit/2a00381b0b39a991278e73b74d3bbeeeaa257328).
+
+The remote source tree `e2ae1332a8796bab633546f5cc8c124941e0a48e` exactly matches the tested local source commit `293ee40f47e07eba4e8a30760745606db744ae48`. Every uploaded Git blob hash matched the local file, and the whole tree matched before `main` was advanced. Publication used an expected-parent guard and no forced update. The old baseline remains an ancestor.
+
+This subsequent evidence/documentation update does not change the game. The complete records are in [the proof directory](../artifacts/dead-ringer-proof/):
+
+| Record | What it establishes |
+| --- | --- |
+| `node-verification.log` and `node-results.json` | Actual successful source/HTTP commands; 9 tests passed |
+| `reference-integrity.json` | Five original payloads and actual HTTP bytes match |
+| `browser-results.json` | Capture blocked; zero gameplay checks, screenshots or video |
+| `source-publication.json` | Repository identity, unarchive and published source readback |
+| `source-manifest.json` | Every source file's Git blob and SHA-256 |
+| `source-correspondence.json` | Tested/attempted source hashes match the published source |
+
+The preserved imported CSS, game script and Three.js payload contain their original trailing blank whitespace. Handwritten changes passed the whitespace review; imported bytes were preserved intentionally.
 
 ## Remaining game limits
 

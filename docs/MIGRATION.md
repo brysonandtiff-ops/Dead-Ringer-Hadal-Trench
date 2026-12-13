@@ -14,9 +14,9 @@
 | Baseline document | `docs/HYPERSTRIKE_BASELINE.md` | `docs/HADAL_BASELINE.md` |
 | Visual document | `docs/SUPER_ART_REPORT.md` | `docs/VISUAL_IDENTITY.md` |
 
-The starting repository was archived. It must be reopened before GitHub accepts repository writes. The final remote archive flag, name, default-branch commit and test/capture results are recorded in [verification](VERIFICATION.md). This migration plan alone is not evidence that a remote operation succeeded.
+The existing repository was reopened and renamed successfully, retaining GitHub repository ID `1326070549` and all prior history. Its default branch remains `main`. The verified source publication and test/capture results are recorded in [verification](VERIFICATION.md).
 
-Target URL: <https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench>.
+Repository URL: <https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench>.
 
 ## Source conversion
 

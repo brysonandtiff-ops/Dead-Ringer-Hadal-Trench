@@ -1,0 +1,13 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "timestamp": "2026-12-13T11:15:13.978228+00:00",
+  "command": "node test_suite.js",
+  "exit_code": 0,
+  "source_asset_syntax_checks": "passed",
+  "server_tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scope": "Source, package and real HTTP behavior. No browser rendering or physical-device coverage."
+}

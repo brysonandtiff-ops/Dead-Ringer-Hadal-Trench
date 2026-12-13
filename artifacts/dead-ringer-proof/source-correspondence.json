@@ -1,0 +1,46 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "published_source_commit": "2a00381b0b39a991278e73b74d3bbeeeaa257328",
+  "tested_local_commit": "293ee40f47e07eba4e8a30760745606db744ae48",
+  "source_trees_identical": true,
+  "browser_attempt_source_hashes": {
+    "index.html": {
+      "attempt_sha256": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+      "published_source_sha256": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+      "match": true
+    },
+    "js/dead-ringer.js": {
+      "attempt_sha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "published_source_sha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "match": true
+    },
+    "css/dead-ringer.css": {
+      "attempt_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "published_source_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "match": true
+    },
+    "css/tailwind-3.4.17.min.css": {
+      "attempt_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "published_source_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "match": true
+    },
+    "vendor/three-r128.min.js": {
+      "attempt_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "published_source_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "match": true
+    },
+    "assets/dead-ringer-hadal-trench-concept.jpg": {
+      "attempt_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "published_source_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "match": true
+    },
+    "scripts/browser-smoke.cjs": {
+      "attempt_sha256": "2ee1d10f90652c9367632a5942d00c8ba036fe82117c9b645135fc1789ee303e",
+      "published_source_sha256": "2ee1d10f90652c9367632a5942d00c8ba036fe82117c9b645135fc1789ee303e",
+      "match": true
+    }
+  },
+  "browser_attempt_status": "blocked",
+  "browser_gameplay_checks_executed": 0,
+  "runtime_media_captured": false
+}

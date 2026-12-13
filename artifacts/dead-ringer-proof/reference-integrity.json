@@ -1,0 +1,54 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "timestamp": "2026-12-13T11:14:44.774Z",
+  "source_sha256": "65fd7196f7fde765c4a3e95c47b9320f0a99ff620a9c076a9b6ac83defa328a9",
+  "result": "pass",
+  "parts": [
+    {
+      "path": "css/tailwind-3.4.17.min.css",
+      "bytes": 18348,
+      "sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "matches_supplied_reference": true,
+      "served_bytes_match": true,
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "css/dead-ringer.css",
+      "bytes": 7847,
+      "sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "matches_supplied_reference": true,
+      "served_bytes_match": true,
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "vendor/three-r128.min.js",
+      "bytes": 604534,
+      "sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "matches_supplied_reference": true,
+      "served_bytes_match": true,
+      "http_status": 200,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "js/dead-ringer.js",
+      "bytes": 70217,
+      "sha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "matches_supplied_reference": true,
+      "served_bytes_match": true,
+      "http_status": 200,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/dead-ringer-hadal-trench-concept.jpg",
+      "bytes": 3010689,
+      "sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "matches_supplied_reference": true,
+      "served_bytes_match": true,
+      "http_status": 200,
+      "content_type": "image/jpeg"
+    }
+  ],
+  "note": "Byte integrity and actual HTTP delivery; not browser gameplay or visual verification."
+}

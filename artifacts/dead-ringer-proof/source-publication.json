@@ -1,0 +1,25 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "observed_at": "2026-12-13T11:21:02.550Z",
+  "repository": {
+    "id": "1326070549",
+    "full_name": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+    "url": "https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+    "archived": false,
+    "default_branch": "main"
+  },
+  "published_source": {
+    "commit": "2a00381b0b39a991278e73b74d3bbeeeaa257328",
+    "tree": "e2ae1332a8796bab633546f5cc8c124941e0a48e",
+    "parent": "385c9de45409c82e12a438e40d4b2d7a23fba533",
+    "default_branch": "main"
+  },
+  "tested_local_source": {
+    "commit": "293ee40f47e07eba4e8a30760745606db744ae48",
+    "tree": "e2ae1332a8796bab633546f5cc8c124941e0a48e"
+  },
+  "exact_source_tree_match": true,
+  "history_preserved": true,
+  "publication_method": "GitHub Git objects with SHA-guarded non-force main update",
+  "note": "This is the source publication receipt. A subsequent documentation/evidence commit archives this receipt without changing the game."
+}

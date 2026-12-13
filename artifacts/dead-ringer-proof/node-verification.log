@@ -1,0 +1,19 @@
+PASS — Dead Ringer title, local asset links, package identity and JavaScript syntax.
+This check does not verify WebGL rendering, gameplay, audio output or physical devices.
+✔ root and explicit entry point support query strings (24.737043ms)
+✔ browser assets have correct types and binary bytes remain intact (7.574947ms)
+✔ HEAD returns GET headers without a response body (6.000129ms)
+✔ write methods are rejected and do not change the served page (5.864767ms)
+✔ repository metadata, tooling and documentation are never served (1.87083ms)
+✔ raw and encoded traversal cannot read private files (6.502962ms)
+✔ symlinks cannot expose files outside or private files inside the checkout (1.402529ms)
+✔ malformed escapes and dangerous separators fail cleanly (1.444091ms)
+✔ missing files and directory requests return a small 404 (1.502629ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.297061
