@@ -17,6 +17,15 @@
     for(let i=0;i<n;i++){const k=find(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i*3);}
     return [...groups.values()];
   }
+  // Transform a triangle of texture-pixel coordinates into a screen triangle.
+  function textureAffine(src,dst){
+    const [a,b,c]=src,[p,q,r]=dst,ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1];
+    const den=ux*vy-uy*vx;if(Math.abs(den)<1e-8)return null;
+    const X=q[0]-p[0],Y=q[1]-p[1],Z=r[0]-p[0],W=r[1]-p[1];
+    const A=(X*vy-Z*uy)/den,B=(Y*vy-W*uy)/den,C=(Z*ux-X*vx)/den,D=(W*ux-Y*vx)/den;
+    const e=p[0]-A*a[0]-C*a[1],f=p[1]-B*a[0]-D*a[1],m=[A,B,C,D,e,f];
+    return m.every(Number.isFinite)?m:null;
+  }
   function create(T,canvas){
     const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas2D unavailable');
     const tides=root.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
@@ -24,6 +33,7 @@
     const transform=new T.Matrix4(),modelView=new T.Matrix4(),normalMatrix=new T.Matrix3(),instance=new T.Matrix4(),world=new T.Matrix4();
     const v3=new T.Vector3(),light=new T.Vector3(-.4,.8,.35).normalize(),color=new T.Color(),emissive=new T.Color();
     const cache=new WeakMap();
+    const waterCache=new WeakMap();
     let shadeCache=new WeakMap();
     const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
     const near=.16,MAX_POLYGONS=12000,MAX_LINES=2400;
@@ -70,6 +80,7 @@
         :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
       const polygons=[],lines=[],wall=[],wallLines=[],pools=[],shadows=[],mist=[],poolSites=[];
       let componentsDrawn=0;
+      let texturedWater=0,waterTriangles=0,waterPixels=0;
       const add=(poly,m,shade=1,override=null,pass=polygons)=>{if(pass.length>=MAX_POLYGONS)return;poly=clipNear(poly);if(poly.length<3)return;const q=poly.map(project);const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]);if(Math.max(...xs)<0||Math.min(...xs)>w||Math.max(...ys)<0||Math.min(...ys)>h)return;const d=poly.reduce((s,p)=>s+p[2],0)/poly.length;const item={q,d,fill:css(m,d,shade,override),alpha:m?.transparent?clamp(m.opacity??.8,.05,1):1};pass.push(item);return item;};
       function line3(a,b,m,pass=lines,width=1,override=null){
         if(pass.length>=MAX_LINES||a[2]<near&&b[2]<near)return;
@@ -88,7 +99,7 @@
           const n=Math.max(48,Math.min(80,params.radialSegments||64)),time=mat.uniforms?.time?.value||0;
           const heights=[0,3,8,17,32,58,95,145,200];
           const surface=(a,y)=>{const r=1+(tides?tides.wallOffset(a,y,time):.003*Math.sin(a*8.43+time*.55+y*.105));return cameraPoint(Math.sin(a)*r,y-100,Math.cos(a)*r,modelView);};
-          const tone=(a,y)=>{const wash=Math.exp(-Math.max(0,y)*.15),deep=Math.exp(-Math.max(0,y)*.018),roll=.5+.5*Math.sin(a*13+y*.065-time*.8+.7*Math.sin(a*29-y*.12+time*.7));return 'rgb('+[Math.round(8+11*deep+10*wash+5*roll),Math.round(20+26*deep+33*wash+10*roll),Math.round(35+24*deep+20*wash+10*roll)].join(',')+')';};
+          const tone=(a,y)=>{const wash=Math.exp(-Math.max(0,y)*.16),deep=Math.exp(-Math.max(0,y)*.018),roll=.5+.5*Math.sin(a*13+y*.065-time*.8+.7*Math.sin(a*29-y*.12+time*.7));const foam=wash*Math.pow(Math.max(0,Math.sin(a*31+y*.94-time*2.7)*Math.sin(a*47-y*1.7+time*2.2)),3);return 'rgb('+[Math.round(7+11*deep+10*wash+7*roll+30*foam),Math.round(19+27*deep+29*wash+17*roll+57*foam),Math.round(34+28*deep+22*wash+16*roll+58*foam)].join(',')+')';};
           // Graduated turbulent curtains with a dense, luminous base, not a flat teal fence.
           for(let k=0;k<n;k++){
             const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;
@@ -129,6 +140,39 @@
           if(item){
             item.rim='#245c66';item.stripes=[];item.foam=[];
             const time=mat.uniforms?.time?.value||0;
+            if(tides?.texture&&typeof ctx.drawImage==='function'&&typeof ctx.transform==='function'&&typeof document!=='undefined'){
+              const ex=matrix.elements,ce=camera.matrixWorld.elements;
+              const xs=item.q.map(v=>v[0]),ys=item.q.map(v=>v[1]);
+              const sw=Math.min(w,Math.max(...xs))-Math.max(0,Math.min(...xs)),sh=Math.min(h,Math.max(...ys))-Math.max(0,Math.min(...ys));
+              const n=sw>330&&sh>105?96:sw>145?64:32;
+              const eye=ortho?{x:ce[8]*10,y:ce[9]*10,z:ce[10]*10,orthographic:true}:{x:ce[12]-ex[12],y:ce[13]-ex[13],z:ce[14]-ex[14],orthographic:false};
+              item.optical={owner:o,time,radius:r,size:n,eye,triangles:[]};
+              // A bounded, displaced mesh for perspective-correct-enough Canvas2D texture projection.
+              // Clip in camera space with interpolated UVs; don't divide by a behind-camera depth.
+              const steps=sw>330?8:sw>145?5:3,vertices=[];
+              for(let j=0;j<=steps;j++)for(let i=0;i<=steps;i++){
+                const u=i/steps,v=j/steps,x=(u*2-1)*r,y=(1-v*2)*r;
+                vertices.push([...cameraPoint(x,y,tides.sample(x,y,time,r).height,modelView),u,v]);
+              }
+              function clippedTri(tri){
+                const result=[];
+                for(let i=0;i<3;i++){
+                  const a=tri[i],b=tri[(i+1)%3],inside=a[2]>=near,other=b[2]>=near;
+                  if(inside)result.push(a);
+                  if(inside!==other){const t=(near-a[2])/(b[2]-a[2]);result.push(a.map((v,k)=>v+(b[k]-v)*t));}
+                }
+                for(let i=1;i+1<result.length;i++){
+                  const tri=[result[0],result[i],result[i+1]],dst=tri.map(project),src=tri.map(v=>[v[3]*n,v[4]*n]);
+                  if(Math.max(...dst.map(v=>v[0]))<0||Math.min(...dst.map(v=>v[0]))>w||Math.max(...dst.map(v=>v[1]))<0||Math.min(...dst.map(v=>v[1]))>h)continue;
+                  const affine=textureAffine(src,dst);if(affine)item.optical.triangles.push({dst,affine});
+                }
+              }
+              for(let j=0;j<steps;j++)for(let i=0;i<steps;i++){
+                const a=j*(steps+1)+i,b=a+1,c=a+steps+1,d=c+1;
+                clippedTri([vertices[a],vertices[b],vertices[d]]);clippedTri([vertices[a],vertices[d],vertices[c]]);
+              }
+            }
+
             const K=Math.hypot(1.3,.8),nx=1.3/K,ny=.8/K,tx=-ny,ty=nx;
             // Advect the crest lines through the actual disk, sampling the shared height field.
             const phase=1.7*time+Math.PI/2,lo=Math.ceil((-r*K-phase)/(Math.PI*2)),hi=Math.floor((r*K-phase)/(Math.PI*2));
@@ -294,13 +338,35 @@
         }
       }
       shadows.forEach(p=>fill(p.q,'#02070a',p.alpha));
+      function opticalSurface(p){
+        const o=p.optical;if(!o||!o.triangles.length)return false;
+        let entry=waterCache.get(o.owner);
+        if(!entry||entry.size!==o.size){
+          const tile=document.createElement('canvas');tile.width=tile.height=o.size;
+          const c=tile.getContext('2d');
+          if(!c||typeof c.createImageData!=='function'||typeof c.putImageData!=='function')return false;
+          entry={tile,c,size:o.size,data:c.createImageData(o.size,o.size),key:''};waterCache.set(o.owner,entry);
+        }
+        const t=Math.floor(o.time*10)/10,quant=v=>Math.round(v*3)/3;
+        const eye={x:quant(o.eye.x),y:quant(o.eye.y),z:quant(o.eye.z),orthographic:o.eye.orthographic};
+        const key=[t,eye.x,eye.y,eye.z,eye.orthographic].join(':');
+        if(key!==entry.key){tides.texture(o.size,o.radius,t,eye,entry.data.data);entry.c.putImageData(entry.data,0,0);entry.key=key;waterPixels+=o.size*o.size;}
+        ctx.globalAlpha=1;
+        for(const tri of o.triangles){
+          const cx=tri.dst.reduce((n,p)=>n+p[0],0)/3,cy=tri.dst.reduce((n,p)=>n+p[1],0)/3;
+          const edge=tri.dst.map(([x,y])=>{const d=Math.hypot(x-cx,y-cy)||1;return [x+(x-cx)/d*.55,y+(y-cy)/d*.55];});
+          ctx.save();ctx.beginPath();ctx.moveTo(...edge[0]);ctx.lineTo(...edge[1]);ctx.lineTo(...edge[2]);ctx.closePath();ctx.clip();
+          ctx.transform(...tri.affine);ctx.drawImage(entry.tile,0,0);ctx.restore();waterTriangles++;
+        }
+        texturedWater++;return true;
+      }
       for(const p of pools){
-        // Clip subtle directional reflections to the exact pool polygon. No extra circular gameplay tells.
+        // Clip animated optical texture to the exact pool footprint. Gameplay tells remain separate.
         const ymin=Math.min(...p.q.map(v=>v[1])),ymax=Math.max(...p.q.map(v=>v[1]));
         if(ymax-ymin<.01)continue;
         const gloss=ctx.createLinearGradient(0,ymin,0,ymax);
         gloss.addColorStop(0,'#315e69');gloss.addColorStop(.26,'#194657');gloss.addColorStop(.67,'#0b2637');gloss.addColorStop(1,'#245663');
-        fill(p.q,gloss,p.alpha);ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.stripes.forEach(stroke);p.foam?.forEach(stroke);ctx.restore();
+        fill(p.q,gloss,p.alpha);ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();if(!opticalSurface(p)){p.stripes.forEach(stroke);p.foam?.forEach(stroke);}ctx.restore();
         ctx.globalAlpha=.43;ctx.strokeStyle=p.rim;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.stroke();
       }
       for(const m of mist){
@@ -315,10 +381,10 @@
           if(bottom-top>.1){paint=ctx.createLinearGradient(0,top,0,bottom);paint.addColorStop(0,p.gradient[0]);paint.addColorStop(.5,p.fill);paint.addColorStop(1,p.gradient[1]);}
         }
         fill(p.q,paint,p.alpha,p.edge);if(p.detail&&p.detail.length){ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.detail.forEach(stroke);ctx.restore();}}else stroke(p);}
-      stats={polygons:polygons.length,lines:lines.length,ground:groundCount,wall:wall.length,shadow:shadows.length,pools:pools.length,mist:mist.length,components:componentsDrawn,waveSegments:pools.reduce((n,p)=>n+p.stripes.length+(p.foam?.length||0),0)};
+      stats={polygons:polygons.length,lines:lines.length,ground:groundCount,wall:wall.length,shadow:shadows.length,pools:pools.length,mist:mist.length,components:componentsDrawn,waveSegments:pools.reduce((n,p)=>n+p.stripes.length+(p.foam?.length||0),0),texturedWater,waterTriangles,waterPixels};
       ctx.restore();ctx.globalAlpha=1;
     }
     return {isCpuRenderer:true,getStats(){return {...stats};},setPixelRatio(r){pixel=clamp(Number(r)||1,.5,1);},setSize(w,h){size={w,h};canvas.width=Math.max(1,Math.round(w*pixel));canvas.height=Math.max(1,Math.round(h*pixel));},setViewport(x,y,w,h){view=[x,y,w,h];},setScissor(){},setScissorTest(){},render,dispose(){disposed=true;}};
   }
-  root.DeadRingerCpuRenderer=Object.freeze({create,splitComponents});
+  root.DeadRingerCpuRenderer=Object.freeze({create,splitComponents,textureAffine});
 })(globalThis);

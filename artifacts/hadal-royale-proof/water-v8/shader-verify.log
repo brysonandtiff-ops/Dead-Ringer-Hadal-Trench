@@ -1,0 +1,6 @@
+Extracted 2 actual ShaderMaterial pairs
+/data/data/com.termux/files/usr/tmp/hadal-water-v8.eeYnmU/shaders/material-1.vert
+/data/data/com.termux/files/usr/tmp/hadal-water-v8.eeYnmU/shaders/material-1.frag
+/data/data/com.termux/files/usr/tmp/hadal-water-v8.eeYnmU/shaders/material-2.vert
+/data/data/com.termux/files/usr/tmp/hadal-water-v8.eeYnmU/shaders/material-2.frag
+PASS standalone GLSL ES100 compile and link; not GPU runtime

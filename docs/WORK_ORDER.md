@@ -70,3 +70,6 @@ This is the single continuation work order. The real roster and execution availa
 
 ### Tides V7 checkpoint — 14 December 2026
 Connected four sector encounters and eight validated ground routes; richer wave/foam/shoreline materials and CPU projections. [Exact source and proof](../artifacts/hadal-royale-proof/tides-v7/README.md). Next dependency: native GPU browser or authorized GPU executor, then expand the walkable map with height-aware collision and three vertical tiers. Do not equate the controlled wave render with fluid physics or certified FPS. Existing model/Blender and independent release gates remain blocked.
+
+### Water Optics V8 checkpoint — 14 December 2026
+[Exact proof](../artifacts/hadal-royale-proof/water-v8/README.md): optical water, 107/107 tests and genuine browser/controlled source-motion captures. GPU runtime and CPU texture cost remain blockers for the 60 FPS target. Next: authorized GPU test and optimization, followed by larger terrain/height-aware water interactions. No independent certification.

@@ -1,0 +1,12 @@
+✔ five-wave envelope includes correct analytical shoreline normals (10.112917ms)
+✔ water optics respond to motion, viewing angle and depth; texture is deterministic and clipped (123.545104ms)
+✔ affine projection maps source texture triangles to the target triangle (1.091979ms)
+✔ real CPU scene projects optical water with finite triangles, bounded texture work and reuse (337.79526ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1022.671979

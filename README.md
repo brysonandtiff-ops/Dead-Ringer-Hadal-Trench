@@ -22,6 +22,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Tides V7:** four playable sector encounters, eight connected routes, tessellated animated shallow water, shoreline foam and storm-wall motion, improved texture layers. [103/103 checks and actual CPU-mode proof](artifacts/hadal-royale-proof/tides-v7/README.md). The basin remains a 96 m development slice; full GPU and physical hardware acceptance are not verified.
 
+**Water Optics V8:** five directional waves, micro-ripples, depth tint, Fresnel, procedural seabed distortion and moving foam; adaptive optical texture projection in CPU mode. [107/107 tests and current water proof](artifacts/hadal-royale-proof/water-v8/README.md). Actual GPU and full fluid simulation remain unverified/not implemented, respectively.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

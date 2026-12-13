@@ -1,0 +1,38 @@
+[
+  {
+    "detailCount": 80,
+    "exposure": 1.3,
+    "lightFill": 0.62,
+    "pixel": 1,
+    "shadowSize": 0,
+    "texSize": 128,
+    "tier": "FOLD_SAFE"
+  },
+  {
+    "detailCount": 160,
+    "exposure": 1.35,
+    "lightFill": 0.7,
+    "pixel": 1.4,
+    "shadowSize": 1024,
+    "texSize": 256,
+    "tier": "PC_BALANCED"
+  },
+  {
+    "detailCount": 240,
+    "exposure": 1.4,
+    "lightFill": 0.78,
+    "pixel": 1.75,
+    "shadowSize": 1536,
+    "texSize": 256,
+    "tier": "PC_HIGH"
+  },
+  {
+    "detailCount": 320,
+    "exposure": 1.45,
+    "lightFill": 0.85,
+    "pixel": 2,
+    "shadowSize": 2048,
+    "texSize": 512,
+    "tier": "HORIZON_ULTRA"
+  }
+]
