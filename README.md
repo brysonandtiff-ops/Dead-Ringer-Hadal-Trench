@@ -10,7 +10,7 @@ Enter the abandoned R-7 station, face the creatures of the trench, recover its r
 
 Select **HADAL ROYALE** from the mission or duel. This is a new local Three.js battle royale candidate: eight contestants (Solo vs seven AI rivals or two local competitive players vs six AI rivals), a 200 m animated ocean-wall mesh, six functional morph families, tidepool tells, three weapons, separate local input bindings and a final extraction beacon. The current playable circle starts at 48 m radius; scenery landmarks beyond it are not walkable vertical tiers. Original mission and duel remain available.
 
-The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) separates tested simulation and geometry construction from unverified rendering, actual phone and multiplayer networking. Historical 81-check mission and 51-check duel evidence does not certify the new battle royale. Use FOLD_SAFE as the default quality target; no FPS claim.
+The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documents the labelled CPU 3D compatibility fallback for unavailable WebGL and the responsive touch layout. Full Node verification passed 75/75 on the repaired checkout; [fresh Firefox browser evidence](artifacts/hadal-royale-proof/cpu-compatibility-recheck/README.md) confirms compatibility-mode solo startup, firing, pause/resume and controls on the Termux executor. Native WebGL, real Android touch/Xbox and multiplayer networking remain separate gates. Historical 81-check mission and 51-check duel evidence does not certify the new battle royale. Use FOLD_SAFE as the default quality target; no FPS claim.
 
 ## Pressure War — local competitive arena (development preview)
 

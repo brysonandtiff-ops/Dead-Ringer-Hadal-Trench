@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "test": "mobile fire fits in viewport",
+      "result": "PASS",
+      "detail": "{'x': 210.359375, 'y': 779.109375, 'width': 54.875, 'height': 54}"
+    },
+    {
+      "test": "no horizontal overflow",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "touch fire changes magazine",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "scope": "emulated touch, CPU compatibility renderer"
+}

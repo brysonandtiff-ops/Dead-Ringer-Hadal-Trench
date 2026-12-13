@@ -2,9 +2,12 @@
 (function(){
   'use strict';
   const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,$=id=>document.getElementById(id);
-  const stage=$('stage'),canvas=$('game'),dialog=$('controls'),overlay=$('overlay');
+  const stage=$('stage'),dialog=$('controls'),overlay=$('overlay');let canvas=$('game');
   let renderer;
-  try{renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){$('panel-title').textContent='WEBGL UNAVAILABLE';$('panel-text').textContent='This browser could not initialise the 3D renderer.';$('start').disabled=true;return;}
+  try{renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(error){
+    try{const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;renderer=DeadRingerCpuRenderer.create(T,canvas);$('renderer-note').hidden=false;$('renderer-note').textContent='CPU 3D COMPATIBILITY MODE · WebGL unavailable · reduced material detail and effects';$('quality').value='FOLD_SAFE';$('quality').disabled=true;}
+    catch(fallbackError){$('panel-title').textContent='GRAPHICS UNAVAILABLE';$('panel-text').textContent='Neither WebGL nor the CPU compatibility renderer could initialise. Open this game in a WebGL-enabled browser.';$('start').disabled=true;for(const el of document.querySelectorAll('#lobby select,#overlay-settings,#settings,#pause,#touch button'))el.disabled=true;return;}
+  }
   renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;renderer.setScissorTest(true);
   const scene=new T.Scene();scene.background=new T.Color(0x04070d);scene.fog=new T.FogExp2(0x081721,.009);
   scene.add(new T.HemisphereLight(0xa3dfeb,0x35404b,2.0));
@@ -32,12 +35,13 @@
   function clearWorldObjects(){objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();world=W.build(T,scene,{tier,rules:R});worldTier=tier;
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,world.config.pixel));renderW=renderH=0;buildObjects();
+    renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));renderW=renderH=0;buildObjects();
   }
   function buildObjects(){objects.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,0,q.z);objects.add(o);}}
   function viewMode(){stage.classList.toggle('split',state.humans===2&&mode==='match');$('view1').hidden=state.humans!==2||mode!=='match';}
   function panel(){
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
+    document.body.dataset.playState=overlay.hidden?'active':'overlay';
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -167,7 +171,9 @@
     }
     $('feed').textContent=state.events.filter(e=>!['FIRE','BLADE'].includes(e.type)).slice(-4).map(e=>(e.player===null?'MATCH':'H'+(e.player+1))+' '+e.type+(e.detail?' · '+e.detail:'')+(e.other!==null?' H'+(e.other+1):'')).join('  /  ')||'Awaiting contact.';
   }
+  let lastCpuDraw=-Infinity;
   function render(now){
+    if(renderer.isCpuRenderer&&now-lastCpuDraw<66)return;lastCpuDraw=now;
     const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
     if(renderW!==w||renderH!==h){renderW=w;renderH=h;renderer.setSize(w,h,false);}
     world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active);updateActors();

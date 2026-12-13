@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "p1": {
+    "x": 8,
+    "y": 206.109375,
+    "width": 374,
+    "height": 253.5
+  },
+  "p2": {
+    "x": 8,
+    "y": 459.609375,
+    "width": 374,
+    "height": 253.5
+  },
+  "errors": [],
+  "scope": "mobile browser emulation; simulated controller; actual compatibility renderer"
+}
