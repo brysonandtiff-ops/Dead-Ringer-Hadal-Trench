@@ -99,3 +99,16 @@ body[data-screen="lobby"] #view0{visibility:hidden}
 #retry-webgl{margin-top:7px;min-height:44px;font-size:11px}
 .graphics-fine{font-size:11px;color:#a2bdc6;margin:8px 0 0}
 .sector-label{font-size:9px;letter-spacing:.07em;color:#a8bfc9;white-space:normal;margin-bottom:3px;font-weight:700}
+
+/* Explicitly non-combat traversal preview: use movement stick and drag-to-look only. */
+body[data-training="true"] #touch .touch-mid,body[data-training="true"] #touch .touch-right{display:none}
+body[data-training="true"] .playerhud{border-left-color:#e2ad62}
+
+.capture-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:8px;background:#0c1821;border:1px solid #365460;border-radius:5px}
+.capture-tools strong{font-size:10px;color:#9ddbd9;letter-spacing:.08em}
+.capture-tools button{min-height:44px;font-size:11px}
+#capture-status{font-size:11px;color:#bbd0d7;flex:1;min-width:130px}
+#capture-results{display:flex;gap:12px;flex-wrap:wrap;align-items:center;width:100%}
+#capture-results a{color:#9ee8e3;text-decoration:underline;font-size:12px}
+#capture-preview{width:min(100%,480px);max-height:240px;background:#04070d}
+#capture-results:has(a:not([hidden]),video:not([hidden])){padding-top:4px}

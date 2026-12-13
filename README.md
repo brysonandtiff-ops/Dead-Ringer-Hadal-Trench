@@ -28,6 +28,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Studio ownership:** [15 project areas and all existing S.I.R.E. game-role assignments](docs/WORK_ORDER.md#current-studio-ownership--world-art-baseline-v1). [Complete machine-readable register](docs/HADAL_ROYALE_TEAM_ASSIGNMENTS.json): 82 production seats and 214 overlapping catalogue definitions, not active staffing. Existing executor, art, GPU, hardware and independent release gates remain binding.
 
+**Wreck V9:** enterable lower hull, 4m deck and two ramps in a separate Solo/Together traversal preview; completed-frame PNG and continuous browser video controls. [119/119 tests and live capture evidence](artifacts/hadal-royale-proof/wreck-v9-capture/README.md) · [capture contract](docs/HADAL_BROWSER_CAPTURE.md). CPU compatibility proof only, not native GPU or finished art.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

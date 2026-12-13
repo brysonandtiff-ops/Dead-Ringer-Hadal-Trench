@@ -1,0 +1,21 @@
+{
+  "renderer": "CPU 3D",
+  "scene": "wreck-preview",
+  "mode": "match",
+  "players": 1,
+  "quality": "FOLD_SAFE",
+  "simulationTime": 1.0500000000000012,
+  "kind": "continuous_canvas_recording",
+  "sourceWidth": 883,
+  "sourceHeight": 453,
+  "width": 882,
+  "height": 452,
+  "frameCopies": 45,
+  "elapsedMs": 4374,
+  "mime": "video/webm;codecs=vp8",
+  "reason": "user",
+  "audio": false,
+  "bytes": 445562,
+  "capturedAt": "2026-12-13T22:41:52.769Z",
+  "engine": "Three.js r128"
+}

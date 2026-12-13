@@ -1,10 +1,28 @@
 /* HADAL ROYALE. Local browser runtime; no online service or native-engine claims. */
 (function(){
   'use strict';
-  const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,G=DeadRingerGraphics,$=id=>document.getElementById(id);
+  const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,K=DeadRingerWreck,G=DeadRingerGraphics,$=id=>document.getElementById(id);
   const stage=$('stage'),dialog=$('controls'),overlay=$('overlay');let canvas=$('game');
   let renderer,graphicsKind='',graphicsReason='',graphicsFailed=false;
   const timing=G.meter();
+  const captureURLs=new Map();
+  function captureLink(id,blob,filename){
+    const el=$(id),old=captureURLs.get(id);if(old)URL.revokeObjectURL(old);
+    const url=URL.createObjectURL(blob);captureURLs.set(id,url);el.href=url;el.download=filename;el.hidden=false;return url;
+  }
+  const capture=DeadRingerCapture.create({
+    onStatus(text){$('capture-status').textContent=text;$('capture-video').textContent=capture.isRecording()?'STOP RECORDING':'RECORD 30s';},
+    onResult(result){
+      const receipt={...result.meta,bytes:result.blob.size,capturedAt:new Date().toISOString(),engine:'Three.js r'+THREE.REVISION};
+      const ext=result.kind==='image'?'png':result.blob.type.includes('mp4')?'mp4':'webm';
+      if(result.kind==='image')captureLink('capture-image-link',result.blob,'hadal-screenshot.png');
+      else{const url=captureLink('capture-video-link',result.blob,'hadal-recording.'+ext);$('capture-preview').src=url;$('capture-preview').hidden=false;}
+      captureLink(result.kind==='image'?'capture-image-receipt':'capture-video-receipt',new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}),'hadal-'+result.kind+'-receipt.json');
+    }
+  });
+  $('capture-png').onclick=()=>{capture.snapshot();if(active())canvas.focus({preventScroll:true});};
+  $('capture-video').onclick=()=>{if(capture.isRecording())capture.stop();else capture.start();if(active())canvas.focus({preventScroll:true});};
+
   function configureRenderer(r){r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.35;r.setScissorTest(true);}
   function fatalGraphics(){
     graphicsFailed=true;$('panel-title').textContent='GRAPHICS UNAVAILABLE';$('panel-text').textContent='Neither rendering path could continue. Reload this game in a supported browser.';overlay.hidden=false;$('lobby').hidden=true;
@@ -27,7 +45,7 @@
   scene.add(new T.HemisphereLight(0xa3dfeb,0x35404b,2.0));
   const sun=new T.DirectionalLight(0xc5e9ff,1.6);sun.position.set(-24,35,18);scene.add(sun);
   const fill=new T.DirectionalLight(0x00efc7,.55);fill.position.set(35,14,-15);scene.add(fill);
-  let state=R.create(),world=null,worldTier='',mode='lobby',paused=false,renderW=0,renderH=0,raf=0,last=0,accumulator=0,hudAt=-1,lobbySeed=42;
+  let state=R.create(),world=null,worldTier='',worldKind='',mode='lobby',paused=false,renderW=0,renderH=0,raf=0,last=0,accumulator=0,hudAt=-1,lobbySeed=42;
   const cameras=[0,1].map(()=>new T.PerspectiveCamera(68,1,.1,330));
   const art=DeadRingerRoyaleArt.create(T);
   const actors=state.players.map((p,i)=>{
@@ -45,11 +63,12 @@
   router.assignKeyboard(0);
   function clearLocal(){pending.forEach(a=>a.clear());look.fill(0);stick.x=stick.y=0;stick.id=null;firePointers.clear();$('stick-knob').style.transform='none';drag=null;}
   function clear(){router.clear();clearLocal();}
-  const choice=()=>+$('mode').value===2?2:1;
+  const choice=()=>[2,4].includes(+$('mode').value)?2:1;
+  const wreckChoice=()=>[3,4].includes(+$('mode').value);
   function ready(count){return router.snapshot().slots.slice(0,count).every(s=>s.kind==='keyboard'||s.kind==='gamepad'&&s.connected&&!s.needsConfirmation&&s.neutralReady);}
-  function clearWorldObjects(){objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
+  function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
-    clearWorldObjects();if(world)world.dispose();world=W.build(T,scene,{tier,rules:R});worldTier=tier;
+    clearWorldObjects();if(world)world.dispose();worldKind=state.training?'wreck':'royale';world=state.training?K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE):W.build(T,scene,{tier,rules:R});worldTier=tier;
     DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
     renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));renderW=renderH=0;buildObjects();
   }
@@ -59,7 +78,7 @@
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -68,14 +87,14 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
-      $('panel-text').textContent='Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent='DROP INTO THE BASIN';
+      $('panel-text').textContent=wreckChoice()?'Traverse the first walkable wreck prototype. Two entrances, two ramps, four-metre deck. No combat or storm damage.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=wreckChoice()?'ENTER WRECK PREVIEW':'DROP INTO THE BASIN';
     }else if(mode==='result'){
       const winner=state.players.find(p=>p.id===state.winner);
       $('panel-kicker').textContent='CONTAINMENT CLOSED';$('panel-title').textContent=winner?winner.human?'HUNTER '+(winner.id+1)+' SURVIVES':'AI RIVAL SURVIVES':'SIGNAL LOST';
       $('panel-text').textContent=state.players.slice(0,state.humans).map(p=>'Hunter '+(p.id+1)+': '+p.kills+' eliminations · '+(p.alive?'survived':'eliminated')).join(' / ');
       $('start').textContent='PLAY AGAIN';$('start').disabled=!ok;
     }else{
-      $('panel-kicker').textContent='MATCH SUSPENDED';$('panel-title').textContent=ok?'PRESSURE HOLD':'INPUT LOST';$('panel-text').textContent=ok?'Resume when both active hunters are ready.':'Reconnect and release the assigned inputs before resuming.';$('start').textContent='RESUME MATCH';
+      $('panel-kicker').textContent=state.training?'TRAVERSAL SUSPENDED':'MATCH SUSPENDED';$('panel-title').textContent=ok?(state.training?'WRECK PAUSED':'PRESSURE HOLD'):'INPUT LOST';$('panel-text').textContent=ok?'Resume when all assigned hunters are ready.':'Reconnect and release the assigned inputs before resuming.';$('start').textContent=state.training?'RESUME TRAVERSAL':'RESUME MATCH';
     }
   }
   let audio=null,lastEvent=null;
@@ -94,11 +113,11 @@
     if(mode==='match'){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});panel();return;}
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
-    state=R.create({humans:count,seed:lobbySeed++,loadouts});lastEvent=null;clearWorldObjects();
-    if(worldTier!==$('quality').value)createWorld($('quality').value);else buildObjects();
+    state=R.create({humans:count,seed:lobbySeed++,loadouts});if(wreckChoice())K.init(state);lastEvent=null;clearWorldObjects();
+    if(worldTier!==$('quality').value||worldKind!==(state.training?'wreck':'royale'))createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
-  function toLobby(){mode='lobby';paused=false;clear();state=R.create({humans:choice(),seed:lobbySeed});clearWorldObjects();buildObjects();viewMode();hudAt=-1;panel();}
+  function toLobby(){mode='lobby';paused=false;clear();state=R.create({humans:choice(),seed:lobbySeed});clearWorldObjects();if(worldKind!=='royale')createWorld($('quality').value);else buildObjects();viewMode();hudAt=-1;panel();}
   function togglePause(){if(mode!=='match'||dialog.open)return;if(paused){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});}else{paused=true;clear();}panel();}
   $('start').onclick=start;$('back-lobby').onclick=toLobby;$('pause').onclick=togglePause;
   function settings(){if(mode==='match'){paused=true;clear();}dialog.showModal();panel();refreshControls(true);updateGraphicsReport();}
@@ -131,6 +150,7 @@
   }
   bindCanvas(canvas);
   function installRenderer(candidate,kind,reason){
+    capture.stop('renderer changed');
     const old=renderer,oldCanvas=canvas;
     renderer=candidate.renderer;canvas=candidate.canvas;
     graphicsKind=kind;graphicsReason=reason;
@@ -198,7 +218,7 @@
   }
   function updateActors(){
     state.players.forEach((p,i)=>{
-      const a=actors[i];a.group.visible=p.alive;a.group.position.set(p.x,0,p.z);a.group.rotation.y=p.yaw;
+      const a=actors[i];a.group.visible=p.alive;a.group.position.set(p.x,p.y||0,p.z);a.group.rotation.y=p.yaw;
       if(a.type!==p.disguise){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=p.disguise;if(p.disguise!==null){a.prop=world.prop(p.disguise);a.group.add(a.prop);}}
       a.hunter.visible=p.disguise===null;
       art.equip(a.rig,mode==='lobby'&&i===0?+$("gun0").value:p.gun);
@@ -211,6 +231,7 @@
     ripples.forEach((o,i)=>{const a=state.ripples[i];o.visible=!!a;if(a){const r=(.9-a.life)/.9*(a.blast?6.5:a.small?1.7:3.4)+.15;o.position.set(a.x,.08,a.z);o.scale.set(r,r,1);o.material.color.setHex(a.blast?0xfbbf24:0x00d6ff);o.material.opacity=a.life/.9*(a.small?.42:.82);}});
   }
   function radar(i){
+    if(state.training){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);x.fillStyle='#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
     const p=state.players[i],c=$('radar'+i),x=c.getContext('2d'),w=c.width,h=c.height,scale=65/R.START_RADIUS;
     x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.strokeStyle='#36545b';x.lineWidth=1;
     for(const r of [24,48,65]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();}
@@ -225,6 +246,21 @@
   }
   const hudCache=['',''];
   function hud(){
+    $('alive').previousElementSibling.textContent=state.training?'DIVERS':'ALIVE';$('field').previousElementSibling.textContent=state.training?'HEIGHT TARGET':'WALL RADIUS';
+    if(state.training){
+      $('alive').textContent=String(state.humans).padStart(2,'0');$('field').textContent='4m deck';
+      $('phase').textContent=paused?'PREVIEW PAUSED':'WRECK TRAVERSAL';const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+      for(let i=0;i<state.humans;i++){
+        const p=state.players[i],v=p.visits,steps=Object.values(v).filter(Boolean).length,el=$('hud'+i);
+        const html='<div class="name">HUNTER 0'+(i+1)+' · TRAVERSAL</div><div>'+K.location(p)+' · '+p.y.toFixed(2)+' m</div><div>X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1)+'</div><div class="weapon">ROUTE CHECKPOINTS '+steps+'/5</div>';
+        if(hudCache[i]!==html){el.innerHTML=html;hudCache[i]=html;}
+        el.dataset.wreckPose=JSON.stringify({x:p.x,y:p.y,z:p.z,visits:v});
+        $('hint'+i).textContent=v.returned?'ROUTE COMPLETE · EXPLORE OR RETURN TO LOBBY':!v.south?'ENTER SOUTH HULL OPENING':!v.interior?'CROSS LOWER INTERIOR':!v.north?'EXIT NORTH OPENING':!v.deck?'CIRCLE OUTSIDE TO A SIDE RAMP · CLIMB TO 4m DECK':'DESCEND EITHER RAMP TO SEABED';
+        radar(i);
+      }
+      $('feed').textContent='ENGINEERING GREYBOX · Combat disabled · Real height-aware movement and solid collision. No shrinking storm in this preview.';return;
+    }
+    for(const id of ['hud0','hud1'])delete $(id).dataset.wreckPose;
     const alive=state.players.filter(p=>p.alive).length;$('alive').textContent=String(alive).padStart(2,'0');$('field').textContent=Math.ceil(state.radius)+'m';
     const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     $('phase').textContent=mode==='lobby'?'DIVE-BELL LOBBY':mode==='result'?'MATCH ENDED':paused?'PRESSURE HOLD':state.beacon.active?'EXTRACTION LIVE':state.time<20?'BASIN OPEN':'WALL CONTRACTING';
@@ -258,12 +294,16 @@
         cam.position.set(p.x+Math.sin(t)*3.8,2.35,p.z-Math.cos(t)*3.8);
         cam.lookAt(p.x+(w>700?.90:0),1.16,p.z);
       }
-      else{
+      else if(state.training){
+        const eye={x:p.x,y:p.y+1.55,z:p.z},desired={x:p.x-f.x*4.5,y:p.y+2.7,z:p.z-f.z*4.5};
+        const t=Math.max(0,K.segment(eye,desired)-.045);cam.position.set(eye.x+(desired.x-eye.x)*t,eye.y+(desired.y-eye.y)*t,eye.z+(desired.z-eye.z)*t);cam.lookAt(p.x+f.x*7,p.y+1.2,p.z+f.z*7);
+      }else{
         let back=5.3;while(back>1.1&&(R.isBlocked(p.x-f.x*back,p.z-f.z*back,.12)||R.segment(p,{x:p.x-f.x*back,z:p.z-f.z*back})<1))back-=.3;
         cam.position.set(p.x-f.x*back,3.3,p.z-f.z*back);cam.lookAt(p.x+f.x*8,1.3,p.z+f.z*8);
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
+    capture.afterFrame(canvas,{renderer:graphicsKind,scene:state.training?'wreck-preview':'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
     timing.record(started,performance.now());
   }
   function frame(now){
@@ -276,7 +316,7 @@
       inputs.forEach((v,i)=>{for(const a of v.actions)if(a!=='fire')pending[i].add(a);v.actions=[...new Set([...v.actions,...pending[i]])];});
       accumulator+=dt;let steps=0;
       while(accumulator>=1/60&&steps<6&&state.phase==='running'){
-        R.tick(state,inputs,1/60);accumulator-=1/60;steps++;
+        (state.training?K.tick:R.tick)(state,inputs,1/60);accumulator-=1/60;steps++;
         inputs.forEach(v=>{v.actions=v.actions.filter(a=>a==='fire');v.look=0;});
       }
       if(steps>0){pending.forEach(a=>a.clear());look.fill(0);}
@@ -289,5 +329,5 @@
     if(!graphicsFailed)raf=requestAnimationFrame(frame);
   }
   createWorld('FOLD_SAFE');refreshControls(true);viewMode();panel();raf=requestAnimationFrame(frame);
-  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);router.destroy();world.dispose();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
+  window.addEventListener('pagehide',()=>{capture.dispose();for(const url of captureURLs.values())URL.revokeObjectURL(url);captureURLs.clear();cancelAnimationFrame(raf);router.destroy();world.dispose();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
 })();

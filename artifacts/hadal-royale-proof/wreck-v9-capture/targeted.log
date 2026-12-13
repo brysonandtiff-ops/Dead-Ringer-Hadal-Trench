@@ -1,0 +1,15 @@
+✔ enter both lower openings and traverse the wreck without teleport or height changes (29.420781ms)
+✔ both real ramps reach four metre deck and descend the opposite side (10.303177ms)
+✔ solid hull and deck railing prevent clipping or falling; underside remains traversable (3.545885ms)
+✔ height-aware solid rays separate levels and match camera obstruction (0.89625ms)
+✔ traversal mode uses independent local players; actions cannot damage or advance normal combat (7.839948ms)
+✔ actual traversal state records five sequential checkpoints through both entrances and ramps (19.134427ms)
+✔ actual Three.js geometry matches every collision prism and renders finite CPU coordinates (97.559948ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 642.529531

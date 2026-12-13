@@ -1,0 +1,121 @@
+[
+  {
+    "file": "000.png",
+    "time": 27073.236682534,
+    "pose": {
+      "visits": {
+        "deck": false,
+        "interior": false,
+        "north": false,
+        "returned": false,
+        "south": false
+      },
+      "x": -1.1,
+      "y": 0,
+      "z": 11
+    },
+    "label": "03-south-approach"
+  },
+  {
+    "file": "001.png",
+    "time": 27076.806910137,
+    "pose": {
+      "visits": {
+        "deck": false,
+        "interior": true,
+        "north": false,
+        "returned": false,
+        "south": true
+      },
+      "x": -1.1,
+      "y": 0,
+      "z": 0.050000000000015046
+    },
+    "label": "04-lower-interior"
+  },
+  {
+    "file": "002.png",
+    "time": 27080.731907323,
+    "pose": {
+      "visits": {
+        "deck": false,
+        "interior": true,
+        "north": true,
+        "returned": false,
+        "south": true
+      },
+      "x": -1.1,
+      "y": 0,
+      "z": -9.024999999999988
+    },
+    "label": "05-north-exit"
+  },
+  {
+    "file": "003.png",
+    "time": 27089.032629247,
+    "pose": {
+      "visits": {
+        "deck": false,
+        "interior": true,
+        "north": true,
+        "returned": false,
+        "south": true
+      },
+      "x": 9.175000000000002,
+      "y": 1.8214285714285696,
+      "z": -0.024999999999983785
+    },
+    "label": "06-ramp-ascent"
+  },
+  {
+    "file": "004.png",
+    "time": 27091.916762736,
+    "pose": {
+      "visits": {
+        "deck": true,
+        "interior": true,
+        "north": true,
+        "returned": false,
+        "south": true
+      },
+      "x": 0.09999999999999976,
+      "y": 4,
+      "z": -0.024999999999983785
+    },
+    "label": "07-upper-deck"
+  },
+  {
+    "file": "005.png",
+    "time": 27095.108185651,
+    "pose": {
+      "visits": {
+        "deck": true,
+        "interior": true,
+        "north": true,
+        "returned": false,
+        "south": true
+      },
+      "x": -8.900000000000004,
+      "y": 1.95238095238095,
+      "z": -0.024999999999983785
+    },
+    "label": "08-ramp-descent"
+  },
+  {
+    "file": "006.png",
+    "time": 27096.901291796,
+    "pose": {
+      "visits": {
+        "deck": true,
+        "interior": true,
+        "north": true,
+        "returned": true,
+        "south": true
+      },
+      "x": -13.924999999999956,
+      "y": 0,
+      "z": -0.024999999999983785
+    },
+    "label": "09-route-complete"
+  }
+]
