@@ -16,7 +16,7 @@
   let state=R.create(),world=null,worldTier='',mode='lobby',paused=false,renderW=0,renderH=0,raf=0,last=0,accumulator=0,hudAt=-1,lobbySeed=42;
   const cameras=[0,1].map(()=>new T.PerspectiveCamera(68,1,.1,330));
   const actors=state.players.map((p,i)=>{
-    const group=new T.Group(),hunter=DeadRingerWorld.createHunter(i%2);group.add(hunter);scene.add(group);
+    const group=new T.Group(),hunter=DeadRingerWorld.createHunter(i%2);group.userData.groundShadow={x:.64,z:.56,shape:'ellipse',strength:.34};group.add(hunter);scene.add(group);
     const mark=new T.Mesh(new T.TorusGeometry(.8,.025,6,24),new T.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.85,depthWrite:false}));mark.rotation.x=-Math.PI/2;mark.position.y=.08;group.add(mark);
     return {group,hunter,mark,prop:null,type:null};
   });

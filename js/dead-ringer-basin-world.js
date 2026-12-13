@@ -5,9 +5,11 @@
   function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale}={}){
     const config=tiers[tier]||tiers.FOLD_SAFE,group=new T.Group(),geo=new Set(),mats=new Set(),textures=new Set();scene.add(group);
     const G=(x)=>{geo.add(x);return x;},M=(x)=>{mats.add(x);return x;};
-    const metal=(color,roughness=.45,emissive=0,emissiveIntensity=0)=>M(new T.MeshStandardMaterial({color,roughness,metalness:.68,emissive,emissiveIntensity}));
-    const basalt=M(new T.MeshStandardMaterial({color:0x111923,roughness:.42,metalness:.09}));
-    const steel=metal(0x25343b),rust=metal(0x644334,.67),copper=metal(0x9d6a3f),dark=metal(0x0c1820,.72);
+    // Authored sRGB palette is converted once for Three r128's linear lighting.
+    const linear=value=>new T.Color(value).convertSRGBToLinear();
+    const metal=(color,roughness=.45,emissive=0,emissiveIntensity=0)=>M(new T.MeshStandardMaterial({color:linear(color),roughness,metalness:.68,emissive:linear(emissive),emissiveIntensity}));
+    const basalt=M(new T.MeshStandardMaterial({color:linear(0x18232b),roughness:.42,metalness:.09}));
+    const steel=metal(0x516871,.38),rust=metal(0x775142,.61),copper=metal(0xb18556,.36),dark=metal(0x263c45,.62);
     const cyan=metal(0x00d6ff,.28,0x00d6ff,.65),emerald=metal(0x00efc7,.35,0x00efc7,.55),amber=metal(0xfbbf24,.45,0xff9a19,.8),violet=metal(0xa855f7,.4,0x8c32ef,.6);
     const boxGeo=G(new T.BoxGeometry(1,1,1)),sphereGeo=G(new T.SphereGeometry(1,12,8)),cylGeo=G(new T.CylinderGeometry(1,1,1,12)),coneGeo=G(new T.ConeGeometry(1,1,6)),ringGeo=G(new T.TorusGeometry(1,.035,6,32));
     function mesh(parent,g,m,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
@@ -19,7 +21,20 @@
       x.lineWidth=1.4;for(let i=0;i<24;i++){let a=rand()*256,b=rand()*256;x.beginPath();x.moveTo(a,b);for(let j=0;j<4;j++){a+=(rand()-.5)*24;b+=(rand()-.5)*24;x.lineTo(a,b);}x.strokeStyle='#071016';x.stroke();}
       const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(22,22);tex.encoding=T.sRGBEncoding;textures.add(tex);return tex;
     }
-    const floor=M(new T.MeshStandardMaterial({color:0xa8b2b8,roughness:.48,metalness:.12,map:materialTexture()}));
+    // Two reusable procedural maps; no external assets or new mesh geometry.
+    const floorMap=materialTexture();
+    const floor=M(new T.MeshStandardMaterial({color:0xd1dce0,roughness:.31,metalness:.14,map:floorMap}));
+    function plateTexture(){
+      const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+      x.fillStyle='#b6bec1';x.fillRect(0,0,256,256);
+      let n=0x5c20;const sample=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+      for(let i=0;i<900;i++){const v=90+Math.floor(sample()*100);x.fillStyle='rgba('+v+','+v+','+v+',.24)';x.fillRect(sample()*256,sample()*256,1+sample()*4,3+sample()*22);}
+      for(const y of [10,128,246]){x.fillStyle='#5b646a';x.fillRect(0,y,256,2);x.fillStyle='#d0d7d9';x.fillRect(0,y+2,256,1);}
+      for(const u of [12,244])for(const v of [19,118,138,237]){x.fillStyle='#565f64';x.fillRect(u-2,v-2,5,5);x.fillStyle='#dce0e1';x.fillRect(u-1,v-2,3,1);}
+      const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;textures.add(tex);return tex;
+    }
+    const plateMap=plateTexture();steel.map=plateMap;rust.map=plateMap;
+    if(config.detail>=2){steel.bumpMap=plateMap;steel.bumpScale=.045;rust.bumpMap=plateMap;rust.bumpScale=.065;}
     mesh(group,G(new T.PlaneGeometry(108,108)),floor,0,-.03,0).rotation.x=-Math.PI/2;
     const rocks=new T.InstancedMesh(G(new T.DodecahedronGeometry(1,0)),basalt,config.detail?100:56),tmp=new T.Object3D();
     for(let i=0;i<rocks.count;i++){const a=rand()*Math.PI*2,r=49+rand()*6;tmp.position.set(Math.sin(a)*r,0,Math.cos(a)*r);tmp.rotation.set(rand(),rand()*6,rand());tmp.scale.set(1+rand()*3,.4+rand()*2,1+rand()*3);tmp.updateMatrix();rocks.setMatrixAt(i,tmp.matrix);}
@@ -27,7 +42,7 @@
     // Gameplay cover geometry exactly matches the planar collision rectangles.
     for(let k=0;k<rules.cover.length;k++){
       const [x,z,w,d]=rules.cover[k],h=2.5+(k%3)*.55;
-      box(group,k<2?rust:steel,x,h/2,z,w,h,d);
+      const body=box(group,k<2?rust:steel,x,h/2,z,w,h,d);body.userData.surface='industrial-cover';body.userData.groundShadow={x:w/2,z:d/2,shape:'box',strength:.27};
       box(group,copper,x,h+.05,z,w,.12,d);
       for(const sign of [-1,1]){
         box(group,dark,x+sign*(w/2-.16),h/2,z,.23,h+.2,d+.06);
@@ -37,7 +52,7 @@
       if(config.detail>0)for(let i=0;i<3;i++)box(group,rust,x-w*.35+i*w*.35,h*.85,z+d/2+.065,w*.14,.18,.13);
     }
     // Shallow tidepools are actual gameplay locations, not decorative off-grid clues.
-    const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uvv;uniform float time;void main(){vec2 p=uvv-.5;float r=length(p)*2.;float edge=1.-smoothstep(.8,1.,r);float waves=.5+.5*sin(27.*p.x+11.*p.y+sin(p.y*16.)+time*1.7);vec3 c=mix(vec3(.008,.07,.09),vec3(.02,.42,.56),waves*.24);c+=vec3(0.,.48,.48)*exp(-abs(r-.91)*30.);gl_FragColor=vec4(c,edge*.76);}'}));
+    const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uvv;uniform float time;void main(){vec2 p=uvv-.5;float r=length(p)*2.;float edge=1.-smoothstep(.8,1.,r);float waves=.5+.5*sin(31.*p.x+17.*p.y+sin(p.y*22.+time*.7)*1.6-time*.9);float shimmer=pow(waves,9.)*(.55+.45*sin(p.y*25.-time*.5));vec3 c=mix(vec3(.009,.055,.074),vec3(.035,.20,.24),waves*.36);c+=vec3(.015,.18,.21)*shimmer;c+=vec3(0.,.36,.40)*exp(-abs(r-.94)*45.);gl_FragColor=vec4(c,edge*.85);}'}));
     for(const [x,z,r] of rules.pools){const p=mesh(group,G(new T.CircleGeometry(r,48)),poolMat,x,.018,z);p.rotation.x=-Math.PI/2;}
     // Scenic landmark silhouettes outside the playable collision circle.
     function landmark(a){
@@ -60,7 +75,7 @@
     const wallUniforms={time:{value:0},radius:{value:rules.START_RADIUS}};
     const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,
       vertexShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;void main(){vUv=uv;vec3 p=position;float n=sin(uv.x*53.+time*.55+uv.y*21.)*.003+sin(uv.x*117.-time*.8)*.0015;p.xz*=1.+n;vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}',
-      fragmentShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float x=vUv.x*6.2831853,y=vWorld.y;float sw=sin(x*13.+y*.067-time*.9)+.5*sin(x*31.-y*.11+time*.65)+.3*sin(x*67.+y*.24-time*1.3);float veins=pow(max(0.,sin(sw*3.+x*5.-y*.045+time*.6)),12.);float flow=.5+.5*sin(x*23.+y*.19+sw*1.5-time*2.);vec3 base=mix(vec3(.006,.018,.04),vec3(.018,.07,.105),flow*.65);float pulse=.45+.35*sin(time*.75+x*3.);base+=veins*vec3(0.,.36,.45)*pulse;float fringe=exp(-max(0.,y)*.22);base+=vec3(0.,.65,.58)*fringe*(.5+.5*flow);float crest=smoothstep(184.,200.,y);base+=vec3(.02,.22,.28)*crest;float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(base,.70-nearEdge*.32);}'
+      fragmentShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float x=vUv.x*6.2831853,y=vWorld.y;float sw=sin(x*13.+y*.061-time*.83)+.55*sin(x*31.-y*.105+time*.62)+.27*sin(x*67.+y*.24-time*1.3);float fold=.5+.5*sin(x*11.+sw*1.7-y*.036);float flow=.5+.5*sin(x*23.+y*.16+sw*1.9-time*1.6);float veins=pow(max(0.,sin(sw*2.4+x*7.-y*.071+time*.44)),16.);float curtains=pow(max(0.,sin(x*19.+sin(y*.09-time*.28)+time*.19)),5.);float pulse=.62+.25*sin(time*.75+x*3.+y*.033);vec3 base=mix(vec3(.018,.045,.078),vec3(.032,.13,.18),fold*.52+flow*.28);base+=veins*vec3(.015,.38,.46)*pulse;float fringe=exp(-max(0.,y)*.19);base+=vec3(.005,.34,.30)*fringe*(.55+.45*flow);base+=curtains*vec3(.006,.045,.065)*exp(-max(0.,y)*.012);float crest=smoothstep(180.,200.,y);base+=vec3(.02,.17,.22)*crest;float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(base,.76-nearEdge*.29);}'
     }));
     const wall=mesh(group,G(new T.CylinderGeometry(1,1,200,config.segments,1,true)),wallMat,0,100,0,rules.START_RADIUS,1,rules.START_RADIUS);
     wall.renderOrder=4;

@@ -12,6 +12,8 @@ Select **HADAL ROYALE** from the mission or duel. This is a new local Three.js b
 
 The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documents the labelled CPU 3D compatibility fallback for unavailable WebGL and the responsive touch layout. Full Node verification passed 75/75 on the repaired checkout; [fresh Firefox browser evidence](artifacts/hadal-royale-proof/cpu-compatibility-recheck/README.md) confirms compatibility-mode solo startup, firing, pause/resume and controls on the Termux executor. Native WebGL, real Android touch/Xbox and multiplayer networking remain separate gates. Historical 81-check mission and 51-check duel evidence does not certify the new battle royale. Use FOLD_SAFE as the default quality target; no FPS claim.
 
+**Visual Pass V2:** fractured seabed, wet industrial panels, reflective pools, moving ocean-wall currents and compatibility-mode contact shadows. [Fresh evidence](artifacts/hadal-royale-proof/visual-pass-v2/README.md) records 78/78 Node tests, two offline GLSL shader pairs and genuine Firefox CPU-mode match captures. No GPU/60 FPS or physical-input certification is claimed.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

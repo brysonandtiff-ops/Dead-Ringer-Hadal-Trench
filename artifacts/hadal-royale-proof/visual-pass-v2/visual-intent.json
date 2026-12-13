@@ -1,0 +1,16 @@
+{
+  "raw_prompt": "Hadal Royale browser visual pass: wet fractured obsidian floor, living bioluminescent ocean wall, readable industrial cover and distinct cyan tidepool tells. Preserve geometry, gameplay, original artwork and controls. CPU fallback approximates materials; GPU performance remains unverified.",
+  "theme": "SCI_FI_INDUSTRIAL",
+  "weather": "HEAVY_STORM",
+  "lighting_mood": "EERIE_BIOLUMINESCENCE",
+  "target_quality": "AAA-quality",
+  "target_fps": 60.0,
+  "target_scene": "royale.html",
+  "enable_pbr_materials": true,
+  "enable_wetness_shaders": true,
+  "enable_volumetric_fog": false,
+  "enable_ssr": false,
+  "enable_ssao": false,
+  "enable_mesh_lods": true,
+  "budget_max_draw_calls": 150
+}

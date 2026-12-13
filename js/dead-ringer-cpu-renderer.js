@@ -10,7 +10,20 @@
     const v3=new T.Vector3(),light=new T.Vector3(-.4,.8,.35).normalize(),color=new T.Color(),emissive=new T.Color();
     const cache=new WeakMap();
     const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
-    const near=.16,MAX_POLYGONS=12000;
+    const near=.16,MAX_POLYGONS=12000,MAX_LINES=2400;
+    let stats={polygons:0,lines:0,ground:0,wall:0,shadow:0,pools:0};
+    const hash=(x,y)=>{let n=Math.imul(x+913,1597334677)^Math.imul(y+317,3812015801);n=Math.imul(n^(n>>>16),2246822519);return ((n^(n>>>13))>>>0)/4294967296;};
+    // Stable, world-space fractured basalt surface. No screen-space noise or grid motion.
+    const terrain=[],N=18,step=108/N;
+    const corner=(x,z)=>[-54+x*step+(x>0&&x<N?(hash(x,z)-.5)*step*.78:0),.001,-54+z*step+(z>0&&z<N?(hash(z+71,x)-.5)*step*.78:0)];
+    for(let z=0;z<N;z++)for(let x=0;x<N;x++){
+      const q=[corner(x,z),corner(x+1,z),corner(x+1,z+1),corner(x,z+1)],r=hash(x+19,z+37);
+      const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+      const c=mix(mix(q[0],q[1],.29+r*.35),mix(q[3],q[2],.33+r*.3),.48);
+      const crack=[mix(q[0],q[1],.19+r*.57),mix(c,q[1],.12),mix(c,q[3],.08),mix(q[2],q[3],.2+r*.6)];
+      const wet=[mix(c,q[0],.18),mix(c,q[1],.44),mix(c,q[2],.24),mix(c,q[3],.34)];
+      terrain.push({q,r,center:c,crack,wet});
+    }
     function points(geometry){let p=cache.get(geometry);if(p)return p;const a=geometry.getAttribute('position');if(!a)return null;const arr=a.array,index=geometry.index?.array;const n=index?index.length:a.count;p={arr,index,n,count:a.count};cache.set(geometry,p);return p;}
     function cameraPoint(x,y,z,m){const e=m.elements;return [e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],-(e[2]*x+e[6]*y+e[10]*z+e[14])];}
     function clipNear(poly){const output=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ia=a[2]>=near,ib=b[2]>=near;if(ia)output.push(a);if(ia!==ib){const t=(near-a[2])/(b[2]-a[2]);output.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,near]);}}return output;}
@@ -29,10 +42,10 @@
       const [vx,vy,vw,vh]=view,ox=vx*pixel,oy=(size.h-vy-vh)*pixel,w=vw*pixel,h=vh*pixel;if(w<=0||h<=0)return;
       const px=camera.projectionMatrix.elements[0]*w/2,py=camera.projectionMatrix.elements[5]*h/2;
       const project=p=>[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
-      const polygons=[],lines=[],wall=[],wallLines=[];
-      const add=(poly,m,shade=1,override=null,pass=polygons)=>{if(pass.length>=MAX_POLYGONS)return;poly=clipNear(poly);if(poly.length<3)return;const q=poly.map(project);const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]);if(Math.max(...xs)<0||Math.min(...xs)>w||Math.max(...ys)<0||Math.min(...ys)>h)return;const d=poly.reduce((s,p)=>s+p[2],0)/poly.length;pass.push({q,d,fill:css(m,d,shade,override),alpha:m?.transparent?clamp(m.opacity??.8,.05,1):1});};
+      const polygons=[],lines=[],wall=[],wallLines=[],pools=[],shadows=[],mist=[];
+      const add=(poly,m,shade=1,override=null,pass=polygons)=>{if(pass.length>=MAX_POLYGONS)return;poly=clipNear(poly);if(poly.length<3)return;const q=poly.map(project);const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]);if(Math.max(...xs)<0||Math.min(...xs)>w||Math.max(...ys)<0||Math.min(...ys)>h)return;const d=poly.reduce((s,p)=>s+p[2],0)/poly.length;const item={q,d,fill:css(m,d,shade,override),alpha:m?.transparent?clamp(m.opacity??.8,.05,1):1};pass.push(item);return item;};
       function line3(a,b,m,pass=lines,width=1,override=null){
-        if(a[2]<near&&b[2]<near)return;
+        if(pass.length>=MAX_LINES||a[2]<near&&b[2]<near)return;
         if(a[2]<near){const f=(near-a[2])/(b[2]-a[2]);a=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,near];}
         else if(b[2]<near){const f=(near-b[2])/(a[2]-b[2]);b=[b[0]+(a[0]-b[0])*f,b[1]+(a[1]-b[1])*f,near];}
         const q=project(a),v=project(b),d=(a[2]+b[2])/2;
@@ -45,16 +58,26 @@
         const c=cameraPoint(0,0,0,modelView);const params=g.parameters||{};
         if(g.type==='PlaneGeometry'&&params.width>=100)return; // Background floor, drawn without painter occlusion.
         if(params.height===200&&mat.isShaderMaterial){
-          const n=Math.max(32,Math.min(64,params.radialSegments||64)),time=mat.uniforms?.time?.value||0;
-          for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;const aa=[Math.sin(a),Math.cos(a)],bb=[Math.sin(b),Math.cos(b)];
-            for(let band=0;band<6;band++){const y0=-100+band*200/6,y1=-100+(band+1)*200/6;const s=.7+.25*Math.sin(a*17+time*.8+band*1.2);add([cameraPoint(aa[0],y0,aa[1],modelView),cameraPoint(bb[0],y0,bb[1],modelView),cameraPoint(bb[0],y1,bb[1],modelView),cameraPoint(aa[0],y1,aa[1],modelView)],{transparent:true,opacity:.65},s,band===0?0x126875:0x10333c,wall);}
+          const n=Math.max(48,Math.min(80,params.radialSegments||64)),time=mat.uniforms?.time?.value||0;
+          const heights=[0,3,8,17,32,58,95,145,200];
+          const surface=(a,y)=>{const r=1+.003*Math.sin(a*8.43+time*.55+y*.105)+.0015*Math.sin(a*18.62-time*.8);return cameraPoint(Math.sin(a)*r,y-100,Math.cos(a)*r,modelView);};
+          // Graduated turbulent curtains with a dense, luminous base, not a flat teal fence.
+          for(let k=0;k<n;k++){
+            const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;
+            for(let band=0;band<heights.length-1;band++){
+              const y0=heights[band],y1=heights[band+1],wave=.5+.5*Math.sin(a*13+time*.63+band*.82+Math.sin(a*27-band*.55));
+              const shade=.57+.34*wave,hex=band===0?0x145e62:band===1?0x0b3d49:band<4?0x092e40:0x081b31;
+              add([surface(a,y0),surface(b,y0),surface(b,y1),surface(a,y1)],{transparent:true,opacity:.78},shade,hex,wall);
+            }
           }
-          // A small number of moving currents along the actual cylindrical surface.
-          for(let k=0;k<24;k++){
-            const a=k/24*Math.PI*2,phase=time*.55+k*1.73;
-            for(let j=0;j<11;j++){
-              const u=j/11,v=(j+1)/11,aa=a+.035*Math.sin(u*13+phase),bb=a+.035*Math.sin(v*13+phase);
-              line3(cameraPoint(Math.sin(aa),-99+u*105,Math.cos(aa),modelView),cameraPoint(Math.sin(bb),-99+v*105,Math.cos(bb),modelView),{opacity:.22+.09*Math.sin(phase+j*.6)},wallLines,.85,0x13a5ad);
+          // Subtle braided current ribbons, tied to the moving water surface.
+          for(let k=0;k<30;k++){
+            const a=k/30*Math.PI*2,phase=time*.49+k*1.73;
+            for(let j=0;j<18;j++){
+              const u=j/18,v=(j+1)/18;
+              const wobble=t=>.055*Math.sin(t*14+phase)+.018*Math.sin(t*27-phase*.55);
+              const width=(k%5===0?2.25:1.0),opacity=(k%5===0?.32:.14)+.08*Math.sin(phase+j*.51);
+              line3(surface(a+wobble(u),.3+u*112),surface(a+wobble(v),.3+v*112),{opacity:clamp(opacity,.05,.45)},wallLines,width, k%5===0?0x1699a1:0x0d677e);
             }
           }return;
         }
@@ -63,33 +86,141 @@
           for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;line3(cameraPoint(Math.cos(a)*r,Math.sin(a)*r,0,modelView),cameraPoint(Math.cos(b)*r,Math.sin(b)*r,0,modelView),mat,lines,Math.max(.65,Math.min(2.2,params.tube*18)));}return;
         }
         if(mat.isShaderMaterial&&g.type==='CircleGeometry'){
-          const r=params.radius||1,q=[];for(let k=0;k<32;k++){const a=k/32*Math.PI*2;q.push(cameraPoint(Math.cos(a)*r,Math.sin(a)*r,0,modelView));}add(q,{transparent:true,opacity:.7},1,0x06717d);return;
+          const r=params.radius||1,q=[];for(let k=0;k<40;k++){const a=k/40*Math.PI*2;q.push(cameraPoint(Math.cos(a)*r,Math.sin(a)*r,0,modelView));}
+          const item=add(q,{transparent:true,opacity:.9},1,0x064651,pools);
+          if(item){item.rim='#168896';item.stripes=[];const time=mat.uniforms?.time?.value||0;
+            for(let k=0;k<7;k++){
+              const offset=(-.75+k*.25)*r,half=Math.sqrt(Math.max(0,r*r-offset*offset))*.84;
+              const a=cameraPoint(-half,offset,0,modelView),b=cameraPoint(half,offset+.06*r*Math.sin(time*.6+k),0,modelView);
+              line3(a,b,{opacity:.09+.06*(.5+.5*Math.sin(time*.7+k))},item.stripes,.85,0x47b8bb);
+            }
+          }return;
         }
         if(!g.boundingSphere)g.computeBoundingSphere();const sphere=g.boundingSphere;const ctr=cameraPoint(sphere.center.x,sphere.center.y,sphere.center.z,modelView);const e=matrix.elements;const scale=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]));const radius=sphere.radius*scale;
         if(ctr[2]+radius<near||ctr[2]-radius>camera.far)return;
         if(ctr[2]>radius+near){const center=project(ctr),r=radius*Math.max(px,py)/Math.max(near,ctr[2]-radius);if(center[0]+r<0||center[0]-r>w||center[1]+r<0||center[1]-r>h)return;}
+        if(g.type==='BoxGeometry'){
+          const x=(params.width||1)/2,y=(params.height||1)/2,z=(params.depth||1)/2;
+          const faces=[
+            [[x,-y,-z],[x,y,-z],[x,y,z],[x,-y,z]],
+            [[-x,-y,z],[-x,y,z],[-x,y,-z],[-x,-y,-z]],
+            [[-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z]],
+            [[-x,-y,-z],[x,-y,-z],[x,-y,z],[-x,-y,z]],
+            [[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]],
+            [[x,-y,-z],[-x,-y,-z],[-x,y,-z],[x,y,-z]]
+          ];
+          const shades=[.71,.52,1,.39,.82,.6];
+          const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+          for(let i=0;i<faces.length;i++){
+            const q=faces[i].map(a=>cameraPoint(...a,modelView));
+            const [a,b,c]=q,ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+            const facing=(uy*vz-uz*vy)*a[0]+(uz*vx-ux*vz)*a[1]+(ux*vy-uy*vx)*a[2];
+            if(!mat.transparent&&mat.side!==T.DoubleSide&&facing<0)continue;
+            const face=add(q,mat,shades[i]);if(!face)continue;
+            if(o.userData.surface==='industrial-cover'&&ctr[2]<45){
+              face.edge=true;face.detail=[];
+              const xs=face.q.map(v=>v[0]),ys=face.q.map(v=>v[1]);
+              if(Math.max(...xs)-Math.min(...xs)>18&&Math.max(...ys)-Math.min(...ys)>18){
+                const detail=(a,b,color,opacity,width)=>line3(a,b,{opacity},face.detail,width,color);
+                for(const t of [.12,.49,.88]){
+                  detail(mix(q[0],q[3],t),mix(q[1],q[2],t),0x03070d,.58,1.35);
+                  detail(mix(q[0],q[3],t+.013),mix(q[1],q[2],t+.013),0x52686b,.32,.8);
+                }
+                detail(mix(q[0],q[1],.16),mix(q[3],q[2],.16),0x070d12,.65,1.4);
+                detail(mix(q[0],q[1],.87),mix(q[3],q[2],.87),0x8b724e,.36,.8);
+                for(const u of [.19,.81]){
+                  detail(mix(q[0],q[3],u),mix(mix(q[0],q[1],.23),mix(q[3],q[2],.23),u),0x805b43,.25,2.0);
+                }
+              }
+            }
+          }return;
+        }
         // Complex baked parts get a projected geometric silhouette LOD. Near simple
         // meshes retain original triangles, transformed by the same model matrices.
+        if(polygons.length>=MAX_POLYGONS)return;
         const useHull=p.n>1200||(ctr[2]>24&&p.n>240)||polygons.length>MAX_POLYGONS-400;
         if(useHull){const arr=p.arr,step=Math.max(1,Math.ceil(p.count/180));const projected=[];for(let i=0;i<p.count;i+=step){const k=i*3,a=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);if(a[2]>=near)projected.push(project(a));}if(projected.length>=3){const q=hull(projected);if(q.length>=3&&q.some(a=>a[0]>=-w&&a[0]<=w*2&&a[1]>=-h&&a[1]<=h*2))polygons.push({q,d:Math.max(near,ctr[2]),fill:css(mat,ctr[2],.82),alpha:mat.transparent?clamp(mat.opacity??.8,.05,1):1,edge:true});}return;}
         const arr=p.arr,idx=p.index;const points3=new Array(p.count);for(let i=0;i<p.count;i++){const k=i*3;points3[i]=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);}
         for(let i=0;i+2<p.n;i+=3){const a=points3[idx?idx[i]:i],b=points3[idx?idx[i+1]:i+1],c=points3[idx?idx[i+2]:i+2];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1;const facing=nx*a[0]+ny*a[1]+nz*a[2];if(!mat.transparent&&mat.side!==T.DoubleSide&&facing<0)continue;const shade=clamp(.55+.45*Math.abs((nx*light.x+ny*light.y+nz*light.z)/len),.45,1);add([a,b,c],mat,shade);}
       }
-      scene.traverseVisible(o=>{if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,lines,1.5);}}});
+      scene.traverseVisible(o=>{
+        const shadow=o.userData.groundShadow;
+        if(shadow&&shadows.length<40){
+          const e=o.matrixWorld.elements,cx=e[12],cz=e[14],q=[];
+          const n=shadow.shape==='box'?4:12;
+          for(let i=0;i<n;i++){
+            const a=shadow.shape==='box'?(i+.5)*Math.PI/2:i/n*Math.PI*2,k=shadow.shape==='box'?Math.SQRT2:1;
+            q.push(cameraPoint(cx+Math.cos(a)*shadow.x*k,.009,cz+Math.sin(a)*shadow.z*k,camera.matrixWorldInverse));
+          }
+          const item=add(q,{transparent:true,opacity:shadow.strength},1,0x02080b,shadows);
+          if(item)item.alpha=shadow.strength;
+        }
+        if(o.isPoints&&o.geometry?.attributes?.position){
+          const pos=o.geometry.attributes.position;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);
+          for(let i=0;i<Math.min(pos.count,32);i++){
+            const p=cameraPoint(pos.getX(i),pos.getY(i),pos.getZ(i),modelView);if(p[2]<2)continue;
+            const q=project(p),r=clamp(1.3*py/p[2],2,30);if(q[0]+r<0||q[0]-r>w||q[1]+r<0||q[1]-r>h)continue;
+            mist.push({q,r});
+          }
+        }
+        if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,lines,1.5);}}});
       ctx.save();ctx.translate(ox,oy);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
       const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#07131e');sky.addColorStop(.56,'#102d3b');sky.addColorStop(1,'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
       function fill(q,fill,alpha=1,edge=false){if(q.length<3)return;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(edge){ctx.lineWidth=.6;ctx.strokeStyle='#8fb8bd50';ctx.stroke();}}
       wall.sort((a,b)=>b.d-a.d).forEach(p=>fill(p.q,p.fill,p.alpha));
       function stroke(l){ctx.globalAlpha=l.alpha;ctx.lineWidth=l.width;ctx.strokeStyle=l.color;ctx.beginPath();ctx.moveTo(...l.a);ctx.lineTo(...l.b);ctx.stroke();}
-      wallLines.sort((a,b)=>b.d-a.d).forEach(stroke);
-      // Floor polygon clipped from the actual camera. Broad grid gives depth without expensive texturing.
-      const floor=[[-54,0,-54],[54,0,-54],[54,0,54],[-54,0,54]].map(p=>cameraPoint(...p,camera.matrixWorldInverse));const clipped=clipNear(floor);if(clipped.length>2)fill(clipped.map(project),'#15262d',1);
-      function groundLine(a,b){const aa=cameraPoint(...a,camera.matrixWorldInverse),bb=cameraPoint(...b,camera.matrixWorldInverse);if(aa[2]<near&&bb[2]<near)return;let p=aa,q=bb;if(p[2]<near){const f=(near-p[2])/(q[2]-p[2]);p=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,near];}else if(q[2]<near){const f=(near-q[2])/(p[2]-q[2]);q=[q[0]+(p[0]-q[0])*f,q[1]+(p[1]-q[1])*f,near];}const u=project(p),v=project(q);ctx.beginPath();ctx.moveTo(...u);ctx.lineTo(...v);ctx.stroke();}
-      ctx.globalAlpha=.17;ctx.strokeStyle='#527a83';ctx.lineWidth=.65;for(let k=-50;k<=50;k+=5){groundLine([k,.012,-54],[k,.012,54]);groundLine([-54,.012,k],[54,.012,k]);}
-      const draws=[...polygons,...lines].sort((a,b)=>b.d-a.d);for(const p of draws){if(p.q)fill(p.q,p.fill,p.alpha,p.edge);else stroke(p);}
+      wallLines.sort((a,b)=>b.d-a.d).forEach(l=>{
+        if(l.width>2){stroke({...l,width:l.width*3,alpha:l.alpha*.25});stroke({...l,width:l.width*.7,alpha:Math.min(.65,l.alpha*1.3)});}
+        else stroke(l);
+      });
+      // World-space floor, material breakup, and contact shadows are composited before actors.
+      const floor=[[-54,0,-54],[54,0,-54],[54,0,54],[-54,0,54]].map(p=>cameraPoint(...p,camera.matrixWorldInverse));const clipped=clipNear(floor);
+      const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,'#20343d');ground.addColorStop(.42,'#182930');ground.addColorStop(1,'#101c25');
+      if(clipped.length>2)fill(clipped.map(project),ground,1);
+      let groundCount=0;
+      for(const tile of terrain){
+        const center=cameraPoint(...tile.center,camera.matrixWorldInverse);
+        if(center[2]<-9||center[2]>85)continue;
+        const poly=clipNear(tile.q.map(p=>cameraPoint(...p,camera.matrixWorldInverse)));
+        if(poly.length<3)continue;
+        const q=poly.map(project);
+        if(Math.max(...q.map(p=>p[0]))<0||Math.min(...q.map(p=>p[0]))>w||Math.max(...q.map(p=>p[1]))<0||Math.min(...q.map(p=>p[1]))>h)continue;
+        const fog=clamp(center[2]/95,0,.85),r=tile.r,base=[18+r*14,28+r*15,36+r*17],target=[35,54,62];
+        const tint=base.map((v,i)=>Math.round(v*(1-fog)+target[i]*fog));
+        fill(q,'rgb('+tint.join(',')+')',.86);groundCount++;
+        if(center[2]<38&&r>.18){
+          const c=tile.crack.map(p=>cameraPoint(...p,camera.matrixWorldInverse)),crack=[];
+          for(let i=0;i<c.length-1;i++)line3(c[i],c[i+1],{opacity:.8},crack,1.15,0x02070b);
+          crack.forEach(stroke);
+          if(r>.48){
+            const wet=clipNear(tile.wet.map(p=>cameraPoint(...p,camera.matrixWorldInverse)));
+            if(wet.length>=3){
+              const wp=wet.map(project);fill(wp,'#3b5960',.14+r*.09);
+              const g=[];line3(wet[0],wet[1],{opacity:.18},g,.8,0x527d82);g.forEach(stroke);
+            }
+          }
+        }
+      }
+      shadows.forEach(p=>fill(p.q,'#02070a',p.alpha));
+      for(const p of pools){
+        // Clip subtle directional reflections to the exact pool polygon. No extra circular gameplay tells.
+        const ymin=Math.min(...p.q.map(v=>v[1])),ymax=Math.max(...p.q.map(v=>v[1]));
+        if(ymax-ymin<.01)continue;
+        const gloss=ctx.createLinearGradient(0,ymin,0,ymax);
+        gloss.addColorStop(0,'#285d65');gloss.addColorStop(.24,'#123b49');gloss.addColorStop(.73,'#092b36');gloss.addColorStop(1,'#194b56');
+        fill(p.q,gloss,p.alpha);ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.stripes.forEach(stroke);ctx.restore();
+        ctx.globalAlpha=.62;ctx.strokeStyle=p.rim;ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.stroke();
+      }
+      for(const m of mist){
+        const g=ctx.createRadialGradient(m.q[0],m.q[1],0,m.q[0],m.q[1],m.r);
+        g.addColorStop(0,'rgba(90,183,186,.13)');g.addColorStop(1,'rgba(90,183,186,0)');
+        ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(m.q[0]-m.r,m.q[1]-m.r,m.r*2,m.r*2);
+      }
+      const draws=[...polygons,...lines].sort((a,b)=>b.d-a.d);for(const p of draws){if(p.q){fill(p.q,p.fill,p.alpha,p.edge);if(p.detail&&p.detail.length){ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.detail.forEach(stroke);ctx.restore();}}else stroke(p);}
+      stats={polygons:polygons.length,lines:lines.length,ground:groundCount,wall:wall.length,shadow:shadows.length,pools:pools.length,mist:mist.length};
       ctx.restore();ctx.globalAlpha=1;
     }
-    return {isCpuRenderer:true,setPixelRatio(r){pixel=clamp(Number(r)||1,.5,1);},setSize(w,h){size={w,h};canvas.width=Math.max(1,Math.round(w*pixel));canvas.height=Math.max(1,Math.round(h*pixel));},setViewport(x,y,w,h){view=[x,y,w,h];},setScissor(){},setScissorTest(){},render,dispose(){disposed=true;}};
+    return {isCpuRenderer:true,getStats(){return {...stats};},setPixelRatio(r){pixel=clamp(Number(r)||1,.5,1);},setSize(w,h){size={w,h};canvas.width=Math.max(1,Math.round(w*pixel));canvas.height=Math.max(1,Math.round(h*pixel));},setViewport(x,y,w,h){view=[x,y,w,h];},setScissor(){},setScissorTest(){},render,dispose(){disposed=true;}};
   }
   root.DeadRingerCpuRenderer=Object.freeze({create});
 })(globalThis);
