@@ -1,0 +1,900 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH \u2014 ABYSSAL HUNTERS",
+  "suite": "together",
+  "startedAt": "2026-12-13T12:48:42.039Z",
+  "status": "incomplete",
+  "phase": "baseline",
+  "testFilter": null,
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.",
+  "source": {
+    "commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+    "workingTree": "M AGENTS.md\n M README.md\n M THIRD_PARTY_NOTICES.md\n M docs/COMBAT_SYSTEM.md\n M docs/CONTROLS.md\n M docs/HADAL_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/MIGRATION.md\n M docs/PERFORMANCE_REPORT.md\n M docs/TOGETHER_WORK_IN_PROGRESS.md\n M docs/VERIFICATION.md\n M docs/VISUAL_IDENTITY.md\n M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-together.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/hunters-proof/\n?? artifacts/together-proof/baseline-20/failure-13.png\n?? artifacts/together-proof/baseline-20/failure-15.png\n?? artifacts/together-proof/baseline-20/together-two-actors.png\n?? artifacts/together-proof/diagnostic-baseline-failure-02.png\n?? artifacts/together-proof/diagnostic-baseline-failure-03.png\n?? artifacts/together-proof/failure-13.png\n?? artifacts/together-proof/failure-15.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core-initial/failure-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core/dead-ringer-phone.png\n?? artifacts/together-proof/solo-core/dead-ringer-restored.png\n?? artifacts/together-proof/solo-core/dead-ringer-touch.webm\n?? artifacts/together-proof/together-two-actors.png\n?? assets/dead-ringer-abyssal-hunters-concept.png\n?? css/dead-ringer-hunters.css\n?? docs/ART_DIRECTION.md\n?? docs/HISTORICAL_CONVERSION_VERIFICATION.md\n?? docs/WORK_ORDER.md\n?? js/dead-ringer-world.js\n?? scripts/browser-hunters.cjs\n?? tests/hunters-state.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "8e19689fcb2705d1995153e61d540a357518c1b7cd8dde6147e784dc78b2d109",
+      "scripts/browser-together.cjs": "16fe05c8710515c27adbcac23c881a0ee9f6c22ea8730bad68e37dc736a45728",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "8e19689fcb2705d1995153e61d540a357518c1b7cd8dde6147e784dc78b2d109",
+      "scripts/browser-together.cjs": "16fe05c8710515c27adbcac23c881a0ee9f6c22ea8730bad68e37dc736a45728",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Together creates two separate rendered hunter operators cameras and state",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:48:42.834Z",
+      "detail": {
+        "count": 2,
+        "ids": [
+          0,
+          1
+        ],
+        "joined": [
+          true,
+          true
+        ],
+        "separateStates": true,
+        "separateGroups": true,
+        "separateCameras": true,
+        "inScene": true,
+        "noPropForm": true,
+        "renderCalls": 236,
+        "cameras": [
+          0,
+          1
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:48:57.953Z"
+    },
+    {
+      "name": "Two controllers move and aim two actors independently at the same time",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:48:57.964Z",
+      "detail": {
+        "before": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": 0,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 61.071000000000026,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.5,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 60.432000000000016,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ],
+        "after": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": -0.26465374048658746,
+            "z": 11.752022049001347,
+            "yaw": 0.22536585365853654,
+            "hp": 100,
+            "shield": 62.46300000000008,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.235346259513412,
+            "z": 16.247977950998653,
+            "yaw": -0.22536585365853654,
+            "hp": 100,
+            "shield": 61.82400000000007,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:49:12.302Z"
+    },
+    {
+      "name": "Keyboard/mouse P1 and controller P2 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:49:12.319Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:49:39.379Z"
+    },
+    {
+      "name": "Keyboard/mouse P2 and controller P1 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:49:39.385Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:50:07.333Z"
+    },
+    {
+      "name": "Controller deadzone prevents drift and retains proportional analog movement",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:50:07.343Z",
+      "detail": {
+        "slow": 0.4829268292682798,
+        "fast": 1.7999999999999883
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:51:01.308Z"
+    },
+    {
+      "name": "Firing and reloading modify only the owning player magazine",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:51:01.314Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:52:09.551Z"
+    },
+    {
+      "name": "Pressure Surge and Brace belong to each operator without any prop transformation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:52:09.581Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:52:36.103Z"
+    },
+    {
+      "name": "Ability cooldowns and Echo Beacon ownership remain with the acting operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:52:36.113Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:52:50.982Z"
+    },
+    {
+      "name": "Fresh Menu presses join two simulated controllers without triggering gameplay",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:52:50.991Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:52:53.765Z"
+    },
+    {
+      "name": "Disconnect clears held input and freezes both actors and shared simulation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:52:53.772Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:53:02.845Z"
+    },
+    {
+      "name": "Rejoin with a changed controller index retains player ownership and the round",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:53:02.855Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:53:20.255Z"
+    },
+    {
+      "name": "Per-player keyboard remapping persists and routes to the selected operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:53:20.261Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:53:36.493Z"
+    },
+    {
+      "name": "Per-player controller remapping retains the other map and reset restores selected defaults",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:53:36.499Z",
+      "detail": {
+        "trace": [
+          {
+            "label": "Before Apply",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "After Apply",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "Closed and neutral-ready",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "New button pressed",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "P2 defaults reset",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller \u2014 SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "7"
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:53:47.162Z"
+    },
+    {
+      "name": "Reference-tab pause and blur clear both operators held inputs",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:53:47.172Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:54:02.160Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "baseline-together-two-operators.png",
+      "label": "Actual redesigned two-player scene; simulated controller hardware and controlled time.",
+      "sha256": "a2dcebe66708517a84cccbd51d21c0f71264cfd7775acb99df86413c1b7fa4ec"
+    }
+  ],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Incomplete functional baseline; capture was disabled."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard gamepads; Playwright keyboard/pointer and CDP touch",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false
+  },
+  "completionLabel": "INCOMPLETE \u2014 stopped before full acceptance",
+  "finishedAt": "2026-12-13T12:54:34.156928+00:00",
+  "summary": {
+    "planned": 24,
+    "completed": 14,
+    "passed": 14,
+    "failed": 0,
+    "notRun": 10
+  },
+  "interruption": {
+    "exitCode": 130,
+    "reason": "Parent requested stopping the baseline after completed cases so the known audio fault can be repaired before the complete final acceptance run. Unexecuted cases are not passes.",
+    "partialCase": "The next case may have started when the session was interrupted; only persisted completed results are counted."
+  }
+}

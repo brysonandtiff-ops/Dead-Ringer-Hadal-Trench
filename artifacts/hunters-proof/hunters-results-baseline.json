@@ -1,0 +1,1281 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS",
+  "suite": "hunters",
+  "startedAt": "2026-12-13T12:42:54.213Z",
+  "status": "fail",
+  "phase": "baseline",
+  "testFilter": null,
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.",
+  "source": {
+    "commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+    "workingTree": "M AGENTS.md\n M README.md\n M docs/COMBAT_SYSTEM.md\n M docs/CONTROLS.md\n M docs/HADAL_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/PERFORMANCE_REPORT.md\n M docs/TOGETHER_WORK_IN_PROGRESS.md\n M docs/VISUAL_IDENTITY.md\n M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-together.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/hunters-proof/\n?? artifacts/together-proof/baseline-20/failure-13.png\n?? artifacts/together-proof/baseline-20/failure-15.png\n?? artifacts/together-proof/baseline-20/together-two-actors.png\n?? artifacts/together-proof/diagnostic-baseline-failure-02.png\n?? artifacts/together-proof/diagnostic-baseline-failure-03.png\n?? artifacts/together-proof/failure-13.png\n?? artifacts/together-proof/failure-15.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core-initial/failure-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core/dead-ringer-phone.png\n?? artifacts/together-proof/solo-core/dead-ringer-restored.png\n?? artifacts/together-proof/solo-core/dead-ringer-touch.webm\n?? artifacts/together-proof/together-two-actors.png\n?? assets/dead-ringer-abyssal-hunters-concept.png\n?? css/dead-ringer-hunters.css\n?? docs/ART_DIRECTION.md\n?? docs/WORK_ORDER.md\n?? js/dead-ringer-world.js\n?? scripts/browser-hunters.cjs\n?? tests/hunters-state.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "29041e1cd4cb90833e7b4dca92287349f986f264ed5daeabece7f73a7e45e41c",
+      "scripts/browser-together.cjs": "4fa47160929f37d96ac2b629280de44bed75f820ab143e1c9397137db5c65b8d",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256AfterTests": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "29041e1cd4cb90833e7b4dca92287349f986f264ed5daeabece7f73a7e45e41c",
+      "scripts/browser-together.cjs": "4fa47160929f37d96ac2b629280de44bed75f820ab143e1c9397137db5c65b8d",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "29041e1cd4cb90833e7b4dca92287349f986f264ed5daeabece7f73a7e45e41c",
+      "scripts/browser-together.cjs": "4fa47160929f37d96ac2b629280de44bed75f820ab143e1c9397137db5c65b8d",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Hunter station loads actual visible operator predator rigs and the relay objective",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:42:54.473Z",
+      "detail": {
+        "title": "DEAD RINGER: HADAL // TRENCH — Abyssal Hunters",
+        "revision": "128",
+        "renderCalls": 193,
+        "triangles": 46203,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "predators": [
+          {
+            "alive": true,
+            "visible": true,
+            "inScene": true,
+            "children": 6,
+            "mode": "patrol",
+            "hasDisguise": false
+          },
+          {
+            "alive": true,
+            "visible": true,
+            "inScene": true,
+            "children": 6,
+            "mode": "patrol",
+            "hasDisguise": false
+          },
+          {
+            "alive": true,
+            "visible": true,
+            "inScene": true,
+            "children": 6,
+            "mode": "patrol",
+            "hasDisguise": false
+          },
+          {
+            "alive": true,
+            "visible": true,
+            "inScene": true,
+            "children": 6,
+            "mode": "patrol",
+            "hasDisguise": false
+          }
+        ],
+        "operator": {
+          "inScene": true,
+          "visible": true,
+          "meshes": 9
+        },
+        "noPropPlayer": true,
+        "relayVisible": true,
+        "extractionVisible": true,
+        "colliders": 21,
+        "cellCarrier": -1,
+        "cellRecovered": false,
+        "initialStages": [
+          "START_GAME",
+          "ENTER_LEVEL"
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:42:59.957Z"
+    },
+    {
+      "name": "Keyboard movement pointer aim and the follow camera respond in the real scene",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:42:59.966Z",
+      "detail": {
+        "before": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.504000000000005,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "after": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 11.00000000000002,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 61.800000000000054,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "aimed": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 11.00000000000002,
+          "yaw": -0.3,
+          "hp": 100,
+          "shield": 61.89600000000006,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "camera": {
+          "x": -2.2164015499600467,
+          "z": 18.165023668442064
+        },
+        "elapsed": 0.4
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:43:11.618Z"
+    },
+    {
+      "name": "Harpoon hits normal and exposed weak points consumes ammo and reloads",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:43:11.628Z",
+      "error": "clock.pauseAt: Error: Cannot fast-forward to the past\n    at ClockController._innerFastForwardTo (<anonymous>:202:13)\n    at ClockController.pauseAt (<anonymous>:133:16)\n    at async <anonymous>:337:30",
+      "stack": "clock.pauseAt: Error: Cannot fast-forward to the past\n    at ClockController._innerFastForwardTo (<anonymous>:202:13)\n    at ClockController.pauseAt (<anonymous>:133:16)\n    at async <anonymous>:337:30\n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:263:24)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:75:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:458:7)\n    at async runHunters (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:36:3)",
+      "screenshot": "baseline-failure-03.png",
+      "visibleText": "Skip to the mission\nDEAD RINGER\nHADAL // TRENCH\n\nABYSSAL HUNTERS\n\nMISSION\nART DIRECTION\nFIELD GUIDE\nSTATION R-7\nRecover the relay cell\nMission log\nLow\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER\nCONTROLS\nSolo save slot\nP1: Keyboard + mouse\nHEAVY · SUIT ONLINE\nSAFE ZONE 52m\nHULL\n100\nPRESSURE\n61\nHARPOON 28/28\nSTALKERS 0/4\nRECOVER CELL\nRecover the relay power cell. Return to extraction. Sound attracts the creatures.\nLOCAL SONAR\nRELAY CELL · 32m\nMOVE · DRAG TO AIM\n[Q] PRESSURE SURGE\n20 pressure\n[L] BRACE\nFront defence\n[Space] HARPOON\nRanged fire\n[V] BLADE\nClose combat\n[E] ECHO BEACON\nREADY\n[F] SONAR\nREADY\n[Shift] JET DASH\nREADY\n[R] RELOAD\n28/28\n\nMove with WASD or the left stick. Aim by dragging the view, using the arrow keys, or moving the right stick. Open Controls to see your bindings.",
+      "inputSnapshot": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "inputTrace": [],
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.58200000000001,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": false,
+          "x": 3.5,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "worldSnapshot": {
+        "collapseRadius": 51.98448000000001,
+        "beaconProgress": 0,
+        "kills": 0,
+        "objectiveDone": false,
+        "cellCarrier": -1,
+        "cellX": 0,
+        "cellZ": -18,
+        "cellRecovered": false,
+        "failed": false,
+        "elapsed": 0.194
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:43:24.936Z"
+    },
+    {
+      "name": "Blade strikes a close frontal predator quietly and leaves a rear predator unharmed",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:43:24.945Z",
+      "detail": {
+        "front": 55,
+        "rear": 100,
+        "noise": 0,
+        "cooldown": 0.586
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:43:33.145Z"
+    },
+    {
+      "name": "Pressure Surge consumes pressure staggers frontal threats and respects its cooldown",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:43:33.155Z",
+      "detail": {
+        "before": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 10,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 9.872,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "after": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 10,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 40,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 5.936,
+          "noiseTimer": 9.808,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "threats": [
+          {
+            "hp": 88,
+            "staggerCd": 1.436,
+            "exposedTimer": 3.436,
+            "mode": "stagger"
+          },
+          {
+            "hp": 100,
+            "staggerCd": 29.80800000000002,
+            "exposedTimer": 0,
+            "mode": "stagger"
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:43:58.905Z"
+    },
+    {
+      "name": "Brace reduces frontal damage drains pressure and releases on movement",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused. Deterministic damage enters the production hurtActor function with labelled front/rear source coordinates.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:43:58.911Z",
+      "detail": {
+        "damage": {
+          "front": 6,
+          "rear": 24
+        },
+        "drainSeconds": 0.4
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:44:54.334Z"
+    },
+    {
+      "name": "Echo Beacons are owned runtime objects that lure predators and expire",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused. A short remaining TTL fixture verifies expiry without waiting twelve seconds.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:44:54.346Z",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" type=\"button\" id=\"tab-btn-design\" aria-controls=\"view-design\">ART DIRECTION</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n",
+      "stack": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" type=\"button\" id=\"tab-btn-design\" aria-controls=\"view-design\">ART DIRECTION</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\n    at click (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:89:14)\n    at async fixture (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:185:3)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:127:33\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:265:22)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:126:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:458:7)\n    at async runHunters (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:36:3)",
+      "screenshot": "baseline-failure-07.png",
+      "visibleText": "Skip to the mission\nDEAD RINGER\nHADAL // TRENCH\n\nABYSSAL HUNTERS\n\nMISSION\nART DIRECTION\nFIELD GUIDE\nSTATION R-7\nRecover the relay cell\nMission log\nLow\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER\nCONTROLS\nSolo save slot\nP1: Keyboard + mouse\nHEAVY · SUIT ONLINE\nSAFE ZONE 52m\nHULL\n100\nPRESSURE\n61\nHARPOON 28/28\nSTALKERS 0/4\nRECOVER CELL\nRecover the relay power cell. Return to extraction. Sound attracts the creatures.\nLOCAL SONAR\nRELAY CELL · 32m\nMOVE · DRAG TO AIM\n[Q] PRESSURE SURGE\n20 pressure\n[L] BRACE\nFront defence\n[Space] HARPOON\nRanged fire\n[V] BLADE\nClose combat\n[E] ECHO BEACON\nREADY\n[F] SONAR\nREADY\n[Shift] JET DASH\nREADY\n[R] RELOAD\n28/28\n\nMove with WASD or the left stick. Aim by dragging the view, using the arrow keys, or moving the right stick. Open Controls to see your bindings.",
+      "inputSnapshot": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "inputTrace": [],
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 10,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.19200000000001,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": false,
+          "x": 3.5,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "worldSnapshot": {
+        "collapseRadius": 51.979519999999994,
+        "beaconProgress": 0,
+        "kills": 0,
+        "objectiveDone": false,
+        "cellCarrier": -1,
+        "cellX": 0,
+        "cellZ": -18,
+        "cellRecovered": false,
+        "failed": false,
+        "elapsed": 0.2560000000000001
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:45:03.980Z"
+    },
+    {
+      "name": "Sonar reveals nearby predators creates noise and respects range and cooldown",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:45:03.986Z",
+      "detail": {
+        "near": 3.936,
+        "far": 0,
+        "noise": 3.436,
+        "cooldown": 10.936,
+        "ring": true,
+        "wave": 2.058
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:45:08.620Z"
+    },
+    {
+      "name": "Jet-dash moves the operator but cannot cross an actual station wall",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:45:08.631Z",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n",
+      "stack": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n\n    at click (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:89:14)\n    at async fixture (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:185:3)\n    at async quietFixture (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:12:3)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:149:7\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:265:22)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:148:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:458:7)\n    at async runHunters (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:36:3)",
+      "screenshot": "baseline-failure-09.png",
+      "visibleText": "Skip to the mission\nDEAD RINGER\nHADAL // TRENCH\n\nABYSSAL HUNTERS\n\nMISSION\nART DIRECTION\nFIELD GUIDE\nSTATION R-7\nRecover the relay cell\nMission log\nLow\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER\nCONTROLS\nSolo save slot\nP1: Keyboard + mouse\nHEAVY · SUIT ONLINE\nSAFE ZONE 52m\nHULL\n100\nPRESSURE\n61\nHARPOON 28/28\nSTALKERS 0/4\nRECOVER CELL\nRecover the relay power cell. Return to extraction. Sound attracts the creatures.\nLOCAL SONAR\nRELAY CELL · 32m\nMOVE · DRAG TO AIM\n[Q] PRESSURE SURGE\n20 pressure\n[L] BRACE\nFront defence\n[Space] HARPOON\nRanged fire\n[V] BLADE\nClose combat\n[E] ECHO BEACON\nREADY\n[F] SONAR\nREADY\n[Shift] JET DASH\nREADY\n[R] RELOAD\n28/28\n\nMove with WASD or the left stick. Aim by dragging the view, using the arrow keys, or moving the right stick. Open Controls to see your bindings.",
+      "inputSnapshot": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "inputTrace": [],
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.60600000000001,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": false,
+          "x": 3.5,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "worldSnapshot": {
+        "collapseRadius": 51.983839999999994,
+        "beaconProgress": 0,
+        "kills": 0,
+        "objectiveDone": false,
+        "cellCarrier": -1,
+        "cellX": 0,
+        "cellZ": -18,
+        "cellRecovered": false,
+        "failed": false,
+        "elapsed": 0.202
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:45:28.190Z"
+    },
+    {
+      "name": "Solid station walls block harpoon damage as well as movement",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:45:28.198Z",
+      "detail": {
+        "wall": {
+          "x": -14.878979559479133,
+          "z": -22.875708531200146,
+          "w": 6.117435458545895,
+          "d": 6.534064431193759
+        }
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:45:32.559Z"
+    },
+    {
+      "name": "Echo Stalker visibly telegraphs charges damages and recovers through the live update loop",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T12:45:32.577Z",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n",
+      "stack": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tab-btn-design')\u001b[22m\n\n    at click (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:89:14)\n    at async fixture (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:185:3)\n    at async quietFixture (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:12:3)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:169:7\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:265:22)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:168:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:458:7)\n    at async runHunters (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-hunters.cjs:36:3)",
+      "screenshot": "baseline-failure-11.png",
+      "visibleText": "Skip to the mission\nDEAD RINGER\nHADAL // TRENCH\n\nABYSSAL HUNTERS\n\nMISSION\nART DIRECTION\nFIELD GUIDE\nSTATION R-7\nRecover the relay cell\nMission log\nLow\nBalanced\nHigh\nUltra\nSFX ON\nSAVE\nRESTART\nRESTORE\nTOGETHER\nCONTROLS\nSolo save slot\nP1: Keyboard + mouse\nHEAVY · SUIT ONLINE\nSAFE ZONE 52m\nHULL\n100\nPRESSURE\n61\nHARPOON 28/28\nSTALKERS 0/4\nRECOVER CELL\nRecover the relay power cell. Return to extraction. Sound attracts the creatures.\nLOCAL SONAR\nRELAY CELL · 32m\nMOVE · DRAG TO AIM\n[Q] PRESSURE SURGE\n20 pressure\n[L] BRACE\nFront defence\n[Space] HARPOON\nRanged fire\n[V] BLADE\nClose combat\n[E] ECHO BEACON\nREADY\n[F] SONAR\nREADY\n[Shift] JET DASH\nREADY\n[R] RELOAD\n28/28\n\nMove with WASD or the left stick. Aim by dragging the view, using the arrow keys, or moving the right stick. Open Controls to see your bindings.",
+      "inputSnapshot": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [
+          {
+            "index": 0,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          },
+          {
+            "index": 1,
+            "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+            "mapping": "standard",
+            "standard": true,
+            "connected": true,
+            "assignedPlayer": null
+          }
+        ],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "inputTrace": [],
+      "actorSnapshot": [
+        {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.525000000000006,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        {
+          "id": 1,
+          "joined": false,
+          "x": 3.5,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      ],
+      "worldSnapshot": {
+        "collapseRadius": 51.98599999999999,
+        "beaconProgress": 0,
+        "kills": 0,
+        "objectiveDone": false,
+        "cellCarrier": -1,
+        "cellX": 0,
+        "cellZ": -18,
+        "cellRecovered": false,
+        "failed": false,
+        "elapsed": 0.17500000000000004
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:45:45.204Z"
+    },
+    {
+      "name": "Kills alone do not win and the recovered relay cell completes a three-second extraction",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:45:45.210Z",
+      "detail": {
+        "carrier": 0,
+        "killsDidNotWin": true,
+        "extractionSeconds": 3,
+        "finished": {
+          "collapseRadius": 51.71799999999974,
+          "beaconProgress": 100,
+          "kills": 4,
+          "objectiveDone": true,
+          "cellCarrier": 0,
+          "cellX": 0,
+          "cellZ": 14,
+          "cellRecovered": true,
+          "failed": false,
+          "elapsed": 3.5250000000000026
+        }
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:46:57.206Z"
+    },
+    {
+      "name": "A downed Solo hunter loses the mission and Restart creates a usable fresh round",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused. A deterministic lethal production damage call covers the loss boundary.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:46:57.213Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:08.851Z"
+    },
+    {
+      "name": "Hunter Solo snapshot restores actor mission predators and owned beacons exactly",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Explicit actor/bot/world boundary fixtures while the reference tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:08.855Z",
+      "detail": {
+        "schema": 1,
+        "key": "dead_ringer_abyssal_hunters_solo_v1",
+        "digest": "84338994c407064dbd8c863de4eec8dd55918fa6dd3c608153f58982770a944f"
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:19.395Z"
+    },
+    {
+      "name": "Solo corrupt envelopes and unavailable digest verification leave current state unchanged",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Corrupt storage data and a rejected crypto.subtle.digest promise are explicit fault fixtures.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:19.403Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:27.709Z"
+    },
+    {
+      "name": "Blocked persistent storage reports a session-only save and restores it within the page",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Storage.setItem intentionally throws; this verifies labelled in-memory recovery only.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:27.714Z",
+      "detail": {
+        "persistent": false,
+        "sessionRecovery": true
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:28.786Z"
+    },
+    {
+      "name": "Phone viewport supports actual touch movement and action buttons without page overflow",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. CDP touch input on an emulated 390×844 viewport; not a physical phone.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:28.790Z",
+      "detail": {
+        "before": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 60.62700000000001,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "after": {
+          "id": 0,
+          "joined": true,
+          "x": 0,
+          "z": 12.4800008138021,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 61.68300000000005,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        },
+        "layout": {
+          "viewport": 390,
+          "scroll": 390,
+          "canvasWidth": 372,
+          "aspect": 0.6813186813186813,
+          "canvasHeight": 546
+        }
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:39.712Z"
+    },
+    {
+      "name": "Graphics presets and audio mute controls change the actual renderer and Web Audio state",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:39.719Z",
+      "detail": {
+        "presets": [
+          "FOLD_SAFE",
+          "PC_BALANCED"
+        ],
+        "context": "running",
+        "physicalSpeakerTested": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:40.707Z"
+    },
+    {
+      "name": "Field guide navigation pauses gameplay and clipboard denial reports honest recovery",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions. Clipboard API and fallback intentionally deny copying.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:40.711Z",
+      "detail": {
+        "guideSections": [
+          "THE MISSION",
+          "SUIT & WEAPONS",
+          "SOUND & PREDATORS",
+          "PLAY TOGETHER",
+          "SAVE & RECOVERY"
+        ],
+        "deniedCopyReported": true
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:50.049Z"
+    },
+    {
+      "name": "Keyboard buttons activate natively and Escape pauses the mission without firing",
+      "method": "Real Chromium/WebGL, public keyboard/pointer UI, controlled browser clock, read-only assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:50.055Z",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:47:54.612Z"
+    },
+    {
+      "name": "Unavailable WebGL shows a useful fallback and keeps reference navigation usable",
+      "method": "Intentional WebGL creation failure in a real browser; no rendering success claim for this case.",
+      "status": "pass",
+      "startedAt": "2026-12-13T12:47:54.617Z",
+      "expectedErrors": [
+        {
+          "type": "console",
+          "message": "THREE.WebGLRenderer: Intentional unavailable WebGL fixture"
+        },
+        {
+          "type": "console",
+          "message": "Error: Intentional unavailable WebGL fixture\n    at HTMLCanvasElement.getContext (<anonymous>:5:51)\n    at ft (http://127.0.0.1:37175/vendor/three-r128.min.js:30:337168)\n    at new ws (http://127.0.0.1:37175/vendor/three-r128.min.js:30:337560)\n    at initThreeSlice (http://127.0.0.1:37175/js/dead-ringer.js:131:16)\n    at window.onload (http://127.0.0.1:37175/js/dead-ringer.js:812:13)"
+        }
+      ],
+      "errors": [
+        {
+          "type": "console",
+          "message": "THREE.WebGLRenderer: Intentional unavailable WebGL fixture"
+        },
+        {
+          "type": "console",
+          "message": "Error: Intentional unavailable WebGL fixture\n    at HTMLCanvasElement.getContext (<anonymous>:5:51)\n    at ft (http://127.0.0.1:37175/vendor/three-r128.min.js:30:337168)\n    at new ws (http://127.0.0.1:37175/vendor/three-r128.min.js:30:337560)\n    at initThreeSlice (http://127.0.0.1:37175/js/dead-ringer.js:131:16)\n    at window.onload (http://127.0.0.1:37175/js/dead-ringer.js:812:13)"
+        }
+      ],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T12:48:00.497Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "baseline-hunters-initial-scene.png",
+      "label": "Actual owner-approved redesign in Chromium/SwiftShader; no generated runtime imagery.",
+      "sha256": "6effc7c1914b6977320fac33243404a080b05d510488e788b93a71deab7a2f06"
+    },
+    {
+      "file": "baseline-hunters-phone-touch.png",
+      "label": "Actual touch-controlled browser runtime at phone dimensions; no physical-device claim.",
+      "sha256": "9f5642e175d28fc6c7b129d2fcd8f1cd5909a76080849fcafa459bf5298f5fd1"
+    }
+  ],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Repair functional failures before recording a successful showcase."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard gamepads; Playwright keyboard/pointer and CDP touch",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false
+  },
+  "summary": {
+    "total": 21,
+    "passed": 17,
+    "failed": 4
+  },
+  "finishedAt": "2026-12-13T12:48:00.530Z"
+}

@@ -1,32 +1,31 @@
-# DEAD RINGER: HADAL // TRENCH — known limitations
+# Abyssal Hunters — known limitations
 
-The migration establishes the supplied browser game as the current project. It does not certify a finished multiplayer or native release.
+This repository is a browser playtest. Current implementation, observed test results and physical/native acceptance are separate statements. Fresh integrated browser verification is in progress; [VERIFICATION.md](VERIFICATION.md) records the current evidence.
 
-| Area | Current limitation | Required evidence or work |
-| --- | --- | --- |
-| Together Mode | One local player only; no second-player input, join/rejoin or remapping | Implement and test the required two-player flow with two Xbox controllers and mixed controller/keyboard input |
-| Controllers | No Gamepad API handling | Implement mappings and run genuine device tests |
-| Networking | Four local bots; no multiplayer relay or synchronization | Implement the approved network architecture and test real peers before claiming online play |
-| Native engine | Six Godot excerpts; missing project scenes/startup files/archive | Obtain/build the complete approved Godot 4.7.2 project and test it in the actual engine |
-| Packaging | No verified APK, desktop/native export or store package | Produce and validate packages for each supported target |
-| Physical devices | Browser emulation does not prove Fold, controller or TV acceptance | Capture actual device identity, play and recovery results |
-| Match rules | Health floors keep the player alive; an objective does not end the round | Complete and test death, round end, victory and retry rules |
-| Collision | Movement clamps arena bounds and follows a ramp height function; world props do not provide complete collision | Implement and test geometry collision and shot occlusion |
-| Balance | Repeated morphing can refill shield | Define and test the intended recharge/cooldown policy |
-| Persistence | Saves belong to one browser/origin; fallback survives only in the open page | Reload, denied-storage and corrupt/digest-failure behavior have browser coverage; cross-origin export/migration is not implemented |
-| Accessibility | Touch controls and readable labels are present; full assistive-technology and remapping acceptance is unverified | Perform keyboard, focus, contrast, zoom and assistive-technology checks |
-| Performance | No hardware-wide frame-rate or memory certification | Measure on named target devices using the actual scene |
+| Area | Current boundary |
+| --- | --- |
+| Together | Two local actors, split views, independent input routing, join/rejoin and remapping are implemented. Current suite results and review are required before closing every co-op defect. |
+| Physical controllers | Gamepad API routing and simulated controller tests do not prove Xbox/PlayStation hardware, Bluetooth reconnect or custom-device mappings. |
+| Physical phone | Phone-size browser rendering and synthetic touch do not establish acceptance on the owner's actual phone. |
+| Networking | No online multiplayer server, relay, remote peer synchronization or latency handling. Together runs in one browser. |
+| Native engine | The live game uses Three.js r128/WebGL. Preserved historical Godot excerpts are not a complete native project or engine build. |
+| Packaging | No verified APK, native desktop export or store package is established by the browser playtest. |
+| World and movement | Station colliders and planar movement/attack occlusion are implemented; no general 3D physics, jumping, navigation mesh or guarantee that all decorative geometry is walkable. |
+| Visual fidelity | The approved concept is a target. Procedural browser characters, materials and animation must be assessed from genuine captures, not the concept image. |
+| Persistence | Saves are local to a browser origin. Session-only fallback ends when the page closes. Cross-origin export/sync and automatic migration of incompatible older mechanics are not provided. |
+| Security | Save checksums detect corruption; they are not encryption, authentication or anti-cheat protection. |
+| Accessibility | Zoom, labeled controls, visible focus and reduced UI transitions are included. Comprehensive assistive-technology and real-device accessibility acceptance remain unverified. |
+| Performance | No hardware-wide FPS, memory, thermal or battery certification. Software WebGL test results do not establish phone/GPU performance. |
+| Audio | Procedural Web Audio depends on browser activation. Recorded signal evidence does not establish physical speaker behavior or subjective sound quality. |
 
-## Repaired browser boundaries
+## Defect lineage
 
-The current integration applies the selected graphics preset at startup, leaves the reference tabs usable when 3D initialization fails, reports Restore digest failures while retaining the current round, and reports clipboard denial without claiming a copy succeeded. The extended suite reproduced all four defects on the original game script and passed all 17 checks after repair. See [verification](VERIFICATION.md) for source identity and fault-injection scope.
+The earlier Together checkpoint `c99185092443ebceab770c73efb317c3a29ada8a` retains its 18/20 baseline, intermittent remapping observation, portrait geometry failure and actor/world save-validation defect. Those historical reports are intentionally preserved in [TOGETHER_WORK_IN_PROGRESS.md](TOGETHER_WORK_IN_PROGRESS.md).
 
-These repairs do not change the gameplay rules, save namespace, palette, artwork or geometry limits below.
+The hunter implementation adds independent strict actor/world validation and regression tests. New interface geometry and input ownership must be verified on the integrated browser build. Historical passes or a single isolated retry cannot close those current acceptance gates.
 
-## Reference geometry gaps
+## Evidence interpretation
 
-The supplied design copy describes a 200 m ocean wall and three-tier verticality. Its current browser wall geometry is 78 units tall. The walkable destroyer deck reaches 3.4 units, while parts of the design copy say 3.8 m. The elevated oil rig is visual geometry, with no corresponding walkable tier in the height function. These differences are design/runtime gaps, not verified native features.
+Concept art, an in-game mission checklist, source checks and S.I.R.E. evidence-byte integrity are not runtime certification. Identify automated keyboard/pointer input, simulated gamepads, injected errors, controlled world fixtures, software rendering and device emulation in every report that uses them. Preserve genuine failures and source hashes.
 
-## Evidence boundaries
-
-The concept JPEG is approved visual reference, not a gameplay screenshot. Static production notes and the in-game nine-step tracker are not test reports. Genuine migration test results and captures are listed in [verification](VERIFICATION.md). A passing source check, mocked browser input or software WebGL run should retain its exact label.
+Final integrated test results and media may resolve specific browser findings; they do not silently resolve the physical-device, native-engine or networking boundaries above.

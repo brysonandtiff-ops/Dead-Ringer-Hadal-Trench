@@ -1,0 +1,50 @@
+# Abyssal Hunters browser work order
+
+## Project, goal and authority
+
+**Project:** Dead Ringer web repository, `brysonandtiff-ops/Dead-Ringer-Hadal-Trench`.
+
+**Goal:** deliver the owner-approved Abyssal Hunters browser encounter, replacing the active prop direction with a station and creature hunt while repairing the local Together foundation and preserving genuine evidence.
+
+**Owner approval:** the owner selected the proposed Abyssal Hunters concept in the active task on 13 December 2026. The exact approved reference and its preservation hash are recorded in [ART_DIRECTION.md](ART_DIRECTION.md).
+
+**Current status: WIP / HOLD.** A durable feature-branch checkpoint preserves the source and completed reports while renderer/video diagnosis and full Together acceptance continue. Source checks and 35 Node tests pass; 22 Solo assertions pass, with that browser run still partial because its video capture failed. This is not a completed feature or native release.
+
+## Authorized execution
+
+The executor is the current shared workspace using its actual Node runtime and available Chromium/Playwright environment, with the real collaboration agents participating in this task. Work is divided across gameplay, procedural world visuals, interface/documentation, and verification. These are the actual task collaborators, not invented S.I.R.E. workers.
+
+No live S.I.R.E. cloud-runner identity, remote job or engine session is inferred from a skill or role registry. No separate S.I.R.E. source modification, new cloud compute, paid service, physical-phone acceptance or native Godot build is part of this browser work order.
+
+## Functional requirements
+
+- A playable hunter encounter in the abandoned station with readable threats, controls, combat actions and a relay objective.
+- Two local players with separate rendered actors and state, exclusive device routing, join/rejoin, remapping, pause/recovery and accurate input hints.
+- A phone-readable interface, working three-tab navigation, browser zoom, a usable controls dialog and a clearly labeled approved concept reference.
+- Strict save validation with actor/world fields validated independently and corrupt restores unable to replace the active round.
+- Actual runtime screenshots and short video from the integrated game, with sound and editing provenance described honestly where applicable.
+
+## Source and save boundaries
+
+The previous Together WIP checkpoint is `c99185092443ebceab770c73efb317c3a29ada8a`; its baseline and defects remain in [TOGETHER_WORK_IN_PROGRESS.md](TOGETHER_WORK_IN_PROGRESS.md). Do not erase historical failures or relabel their media as the new game.
+
+Current integration is isolated on `sire/abyssal-hunters-20261213`, created from that checkpoint. Preserve the earlier `sire/dead-ringer-together-mode-20261213` branch. Publish the tested source only after final checks, capture and source correspondence, with a fresh read of the expected remote base; preserve history and never force-reset unrelated work.
+
+The new Solo and Together saves use schema 1 and keys `dead_ringer_abyssal_hunters_solo_v1` and `dead_ringer_abyssal_hunters_together_v1`. Preserve the prior version 3 Solo and version 1 Together keys as separate legacy slots. Keep the original concept and extracted stylesheet bytes unchanged.
+
+## Acceptance and completion criteria
+
+1. Identify the exact tested source commit and any dirty source hashes; retain reproducible harnesses and clear reports.
+2. Pass applicable source, asset, HTTP, input-router and hunter-save tests. Fix real failures and retest without weakening assertions.
+3. Run the current hunter and Together browser suites. Label simulated gamepads, browser emulation, controlled clocks and world fixtures explicitly.
+4. Review genuine runtime screenshots and video against the approved concept, including desktop, portrait layout, combat readability and Together view geometry.
+5. Document observed fixes, all test results and remaining native/physical-device limitations. Keep user-facing claims consistent with evidence.
+6. Archive final evidence, verify publication source correspondence, and publish only when the integrated work is ready under the root task's authorization. No completion claim precedes the required checks and media.
+
+## S.I.R.E. evidence pathway
+
+The original S.I.R.E. offline proof CLI is available as an exact selected-source cache at `/workspace/scratch/814a8dd9abd6/sire-proof-runtime`. Its three source files were fetched unmodified from S.I.R.E. commit `d192f1af5235952cda640d6338e00b984c59cbc8`, with Git blob hashes and SHA-256 values checked.
+
+Use that existing `proof_vault` CLI to capture and verify the final evidence files after they are produced. Its outcomes are `RECORDED_NOT_CERTIFIED` and evidence-byte integrity states such as `ANCHORED_INTEGRITY_ONLY`. It does not generate gameplay media, independently attest the caller-supplied source SHA, certify runtime or release, or prove a connected cloud executor.
+
+Physical controllers/Bluetooth, the owner's phone, native Godot startup/export, online networking, device performance and independent release authority remain separate scopes unless actual evidence and further authorized execution establish them.

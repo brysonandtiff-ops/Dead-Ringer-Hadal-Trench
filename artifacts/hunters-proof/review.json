@@ -1,0 +1,82 @@
+{
+  "reviewedAt": "2026-12-13T12:55:50.937Z",
+  "source": "js/dead-ringer.js",
+  "scope": "Read-only Node VM retest of the two known audio failure paths. Actual shipped performAction/Sfx functions with injected browser API faults, a minimal DOM fixture, and vendored Three.js geometry. No rendering, live browser, audio-output or physical-device claim.",
+  "sources": {
+    "before": {
+      "sha256": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+      "reviewedAt": "2026-12-13T12:43:14.119Z"
+    },
+    "after": {
+      "sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981"
+    }
+  },
+  "priorReview": {
+    "reviewedAt": "2026-12-13T12:43:14.119Z",
+    "source": "js/dead-ringer.js",
+    "sourceSha256": "f7cae1abc4bbd6920da2dec5cefe77bb3788ba2f5e7f8096c3b25bfd0c1699f3",
+    "method": "Actual shipped JavaScript functions executed in Node VM with DOM/audio fixtures and vendored Three.js geometry. No browser or physical-device claim.",
+    "checks": {
+      "ordinaryHarpoonExposure": {
+        "first": {
+          "damage": 24,
+          "exposure": 0
+        },
+        "second": {
+          "damage": 24,
+          "exposureBeforeShot": 0
+        },
+        "sonar": {
+          "damage": 36,
+          "exposure": 4
+        },
+        "elapsedBetweenNormalShots": 0.2,
+        "passed": true,
+        "priorFinding": "Source inspection observed damageBot granting .3seconds exposure on any hit. Root removed that line before this VM run, so no numerical baseline from the previous whole-source version is claimed."
+      },
+      "audioConstructorFailure": {
+        "injectedFailure": "AudioContext constructor throws NotSupportedError",
+        "error": {
+          "name": "NotSupportedError",
+          "message": "Audio device unavailable"
+        },
+        "actionCompleted": false
+      }
+    },
+    "sourceInspection": {
+      "cellLifecycle": "Carrier death or leaving Together drops cell; living nearby hunter reacquires; whole-team extraction shares the carrier objective as documented.",
+      "ownership": "Separate actor state, cooldowns, pressure, positions and device slots; world getters share only WORLD_FIELDS.",
+      "failure": "All active hunters down sets failed; no automatic respawn; partner revive requires2.5seconds stationary within2.7m."
+    }
+  },
+  "audioRetest": {
+    "audioContextConstructor": {
+      "before": 28,
+      "afterFirst": 27,
+      "afterSecond": 26,
+      "escapedError": null,
+      "unavailable": true,
+      "failureReason": "NotSupportedError",
+      "button": {
+        "text": "AUDIO UNAVAILABLE",
+        "state": "unavailable",
+        "title": "The game is continuing without sound. Select to retry audio."
+      },
+      "passed": true
+    },
+    "createOscillator": {
+      "before": 28,
+      "afterFirst": 27,
+      "afterSecond": 26,
+      "escapedError": null,
+      "unavailable": true,
+      "failureReason": "InvalidStateError",
+      "button": {
+        "text": "AUDIO UNAVAILABLE",
+        "state": "unavailable",
+        "title": "The game is continuing without sound. Select to retry audio."
+      },
+      "passed": true
+    }
+  }
+}

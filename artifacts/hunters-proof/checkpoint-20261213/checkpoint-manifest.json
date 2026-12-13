@@ -1,0 +1,333 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH — Abyssal Hunters",
+  "status": "WIP_NOT_RELEASED",
+  "createdAt": "2026-12-13T13:24:01.322411+00:00",
+  "branch": "sire/abyssal-hunters-20261213",
+  "baseCommit": "c99185092443ebceab770c73efb317c3a29ada8a",
+  "mainUnchangedAtCheckpoint": "782769a44cfa4eb85463ec13064147bbd94a4861",
+  "productionCoreSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+  "results": {
+    "node": {
+      "passed": 35,
+      "failed": 0
+    },
+    "solo": {
+      "assertionsPassed": 22,
+      "assertionsFailed": 0,
+      "overallStatus": "partial",
+      "media": "failed"
+    },
+    "togetherBaseline": {
+      "completed": 14,
+      "planned": 24,
+      "passed": 14,
+      "notRun": 10,
+      "overallStatus": "incomplete"
+    },
+    "togetherCascade": {
+      "passed": 5,
+      "failed": 19,
+      "overallStatus": "fail"
+    },
+    "fullTogetherAccepted": false,
+    "successfulFinalVideo": false
+  },
+  "productionAssetsMatchSoloReport": true,
+  "activeSourceSha256": {
+    "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+    "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+    "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+    "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+    "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+    "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+    "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+    "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+    "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+    "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+    "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+    "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+    "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036"
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4076,
+      "sha256": "3fc73e8ec1cdc6a66e46d3b00993a57b3bcf4c45273b1c590fc4c439257d833f",
+      "git_blob": "82e6dc5250306e7de6c35561728cc074787dab7e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6293,
+      "sha256": "ff1ce1f47b296e4dd29b4a06fbb4c995dcb2bc65b4db1c753b6f998e74721988",
+      "git_blob": "03f00ab9d4fdccb9a14e3ad08dee7afabfa9d749"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1137,
+      "sha256": "18fe7e08a82bd6eb6b6e5c2bb0ca6925b40f0ce7eef36ba7ce8840e44d54deba",
+      "git_blob": "585545186034298fabc7af72587aa47c4ed67f71"
+    },
+    {
+      "path": "artifacts/hunters-proof/baseline-harness/browser-hunters.cjs",
+      "bytes": 28522,
+      "sha256": "29041e1cd4cb90833e7b4dca92287349f986f264ed5daeabece7f73a7e45e41c",
+      "git_blob": "ac14452336e13d6af4b4a18738b270fa9a75188a"
+    },
+    {
+      "path": "artifacts/hunters-proof/baseline-harness/browser-together.cjs",
+      "bytes": 61449,
+      "sha256": "4fa47160929f37d96ac2b629280de44bed75f820ab143e1c9397137db5c65b8d",
+      "git_blob": "8d53270c698f137c075100cc60e762ec68399497"
+    },
+    {
+      "path": "artifacts/hunters-proof/baseline-harness/verify-dead-ringer.cjs",
+      "bytes": 3697,
+      "sha256": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "git_blob": "81edcdd3d8066f91d34a3746345a11f86e850214"
+    },
+    {
+      "path": "artifacts/hunters-proof/checkpoint-20261213/harness/browser-hunters.cjs",
+      "bytes": 32116,
+      "sha256": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "git_blob": "992290d42c21835cea5cf1181d19fd10aa61d52c"
+    },
+    {
+      "path": "artifacts/hunters-proof/checkpoint-20261213/harness/browser-together.cjs",
+      "bytes": 64949,
+      "sha256": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+      "git_blob": "e44e466a2629303002c2ff4c8ede8d4d65fd0778"
+    },
+    {
+      "path": "artifacts/hunters-proof/checkpoint-20261213/harness/verify-dead-ringer.cjs",
+      "bytes": 3697,
+      "sha256": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "git_blob": "81edcdd3d8066f91d34a3746345a11f86e850214"
+    },
+    {
+      "path": "artifacts/hunters-proof/checkpoint-20261213/together-results-cascade.json",
+      "bytes": 35264,
+      "sha256": "582b761c4e9af4c8f87cb1c43cb75a9f316d5504f6d3660ccade58dba2e07c69",
+      "git_blob": "e831ec214ac5d6396ca1b97da12cdbf82ba50fda"
+    },
+    {
+      "path": "artifacts/hunters-proof/functional-harness-20261213/browser-hunters.cjs",
+      "bytes": 32116,
+      "sha256": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "git_blob": "992290d42c21835cea5cf1181d19fd10aa61d52c"
+    },
+    {
+      "path": "artifacts/hunters-proof/functional-harness-20261213/browser-together.cjs",
+      "bytes": 63596,
+      "sha256": "7b31262a729fd01d457fbaedadb4733c254829e05871e8233b76f74cf3e17614",
+      "git_blob": "eaabf0755446bf224ea2df768007f0277478273a"
+    },
+    {
+      "path": "artifacts/hunters-proof/functional-harness-20261213/verify-dead-ringer.cjs",
+      "bytes": 3697,
+      "sha256": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "git_blob": "81edcdd3d8066f91d34a3746345a11f86e850214"
+    },
+    {
+      "path": "artifacts/hunters-proof/hunters-model-inspection.json",
+      "bytes": 994,
+      "sha256": "d799e1fb4c1521f2933d9ee7f67828ab5a846d855cc31e162093ca80a9f97a7d",
+      "git_blob": "656514e6ff84a0365ddaa706130b2fdef27915fa"
+    },
+    {
+      "path": "artifacts/hunters-proof/hunters-results-baseline.json",
+      "bytes": 51945,
+      "sha256": "30b67d580e85d40afb950295efb1e90306a993cf393e8776e067ec561734b6aa",
+      "git_blob": "54e5885d54b6c912393e09a105395a59d08056f4"
+    },
+    {
+      "path": "artifacts/hunters-proof/hunters-results.json",
+      "bytes": 49004,
+      "sha256": "aa6607d76ad000933d9dc8f38e018ec4d11639d5c0cbf072420477bc61539ddd",
+      "git_blob": "f8ac519290e58aa376ef73c17e88398a13db2e22"
+    },
+    {
+      "path": "artifacts/hunters-proof/node-final.log",
+      "bytes": 3565,
+      "sha256": "11b9a6adaa0b5933689553ff4bb8108c28f0336e3fb6c36e08e3e8833a47c4a9",
+      "git_blob": "22f2c582eea06eddf59822e9cd4bf5f550840647"
+    },
+    {
+      "path": "artifacts/hunters-proof/review.json",
+      "bytes": 3162,
+      "sha256": "9391b495771e177a5715f599f0e8b4994f4fc7e8139635b11c555ad0d6bee0b3",
+      "git_blob": "828ce4fc462ee7399ee91b8ee1842398e0af9db8"
+    },
+    {
+      "path": "artifacts/together-proof/hunters/baseline-harness/browser-hunters.cjs",
+      "bytes": 28538,
+      "sha256": "8e19689fcb2705d1995153e61d540a357518c1b7cd8dde6147e784dc78b2d109",
+      "git_blob": "ce1fc72da68ef955239d1a44806e15f41a96d239"
+    },
+    {
+      "path": "artifacts/together-proof/hunters/baseline-harness/browser-together.cjs",
+      "bytes": 62796,
+      "sha256": "16fe05c8710515c27adbcac23c881a0ee9f6c22ea8730bad68e37dc736a45728",
+      "git_blob": "70e1794dc6b8156f4dc4238b0b30c3fe10eb3bcc"
+    },
+    {
+      "path": "artifacts/together-proof/hunters/baseline-harness/verify-dead-ringer.cjs",
+      "bytes": 3697,
+      "sha256": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "git_blob": "81edcdd3d8066f91d34a3746345a11f86e850214"
+    },
+    {
+      "path": "artifacts/together-proof/hunters/together-results-baseline.json",
+      "bytes": 34535,
+      "sha256": "4978e304c38ee6b77725fc1009ad9359416b16552bec5b96a65fed60ff5d9973",
+      "git_blob": "846b8741a8535154ea2a5400bcfeacf25226823b"
+    },
+    {
+      "path": "artifacts/together-proof/hunters/together-results-baseline.raw.json",
+      "bytes": 32061,
+      "sha256": "8157f40134b801bdf84ec2f7ac89ec5691440d15058b75adc5381239d760f9c6",
+      "git_blob": "67561521e9546cb86c87dea808848e87262f7505"
+    },
+    {
+      "path": "assets/dead-ringer-abyssal-hunters-concept.png",
+      "bytes": 2746555,
+      "sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "git_blob": "68ce6670bb92a98fd82cba84330d663572ac0f14"
+    },
+    {
+      "path": "css/dead-ringer-hunters.css",
+      "bytes": 23029,
+      "sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "git_blob": "ce249a71a188c45e708230d44d462f8a92a1488f"
+    },
+    {
+      "path": "docs/ART_DIRECTION.md",
+      "bytes": 4735,
+      "sha256": "60941b00cc080a03fe77cbdd5e40eff937eb285142d409160025a774eb2c4677",
+      "git_blob": "99ef2c1111f9aea6482dbbc6074bf911f1873db1"
+    },
+    {
+      "path": "docs/COMBAT_SYSTEM.md",
+      "bytes": 4405,
+      "sha256": "e84d0e612d7c28e3ec54b50c140e50bd70d11b530b1138f3e24e3dfcfdadd852",
+      "git_blob": "014af1a83f6c651dc44b4afa3dedb9d7a5bef40f"
+    },
+    {
+      "path": "docs/CONTROLS.md",
+      "bytes": 4816,
+      "sha256": "2c2e2f5cfdacd59e2a0cd3a0e9be72b260e55f422ca4449ec5d025b1927d966c",
+      "git_blob": "7f173ae5c4269acde009f2df32dd429bfbd21f85"
+    },
+    {
+      "path": "docs/HADAL_BASELINE.md",
+      "bytes": 3297,
+      "sha256": "42e2f3acf6bcd38968be3cc40ac8b3c00363d23e5dcb6b9b4f97f4509e239c68",
+      "git_blob": "823d45c08360741b5e608990779138ab8b6bcd31"
+    },
+    {
+      "path": "docs/HISTORICAL_CONVERSION_VERIFICATION.md",
+      "bytes": 13245,
+      "sha256": "2f3b795ed2bf35f680d655716cf41f41797210ea0558cb279377e7c37a62f1e3",
+      "git_blob": "4cac8eb2675a051692908a1dcfea810a86c88f68"
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "bytes": 3600,
+      "sha256": "e82a0f31e975257129137f0c8e4c19ad04226ea9e03407df07c20a4b6029e27a",
+      "git_blob": "7d330624c668dc9ffd662ce559372a7d81253a0a"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 5250,
+      "sha256": "1bb263655ba1f85ff482374d6d3ea9d1b341adfa84e03a3b681b857becaaa035",
+      "git_blob": "b9f5862dfa2b83c7ae298087ecfe0ed91a161844"
+    },
+    {
+      "path": "docs/PERFORMANCE_REPORT.md",
+      "bytes": 2193,
+      "sha256": "81315b8dabb0290c3b52ebffbf23f55d959d8413c7feee0586120db8d649dc76",
+      "git_blob": "372d906c84c5c7f33cd9f80f20bd80f29c564daf"
+    },
+    {
+      "path": "docs/TOGETHER_WORK_IN_PROGRESS.md",
+      "bytes": 6822,
+      "sha256": "b4ce9c9c3368d99a2dbfaa64b077bee68848decd3ac7f5643ecebc591702a7fd",
+      "git_blob": "604ab3549d982d91e7de03181c7009f6494a89c7"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "bytes": 8088,
+      "sha256": "2c835a700e6dfe7bea36212457a01feb6873ccc9f72d00915a2ae15c44ad9169",
+      "git_blob": "9f086ab3dc42eccaa9f85ef456da6b6d3bef3bee"
+    },
+    {
+      "path": "docs/VISUAL_IDENTITY.md",
+      "bytes": 2393,
+      "sha256": "fc88152b4a5a64770f054862cec5e654aaec447e51db4ba365cf352112d47059",
+      "git_blob": "0c9e45ea82b9ed88098d6b096c23293e7165446e"
+    },
+    {
+      "path": "docs/WORK_ORDER.md",
+      "bytes": 5223,
+      "sha256": "ecbb17f22e9c3d38c36b683d8e450e59d44b76f8c7f9b1462ad4c65e919b1e68",
+      "git_blob": "7c6f7c232054a32307e8ab2c455694897756424a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 13640,
+      "sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "git_blob": "85ca5eda9310492c7dbc97e9576c141c8d85b726"
+    },
+    {
+      "path": "js/dead-ringer-world.js",
+      "bytes": 43448,
+      "sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "git_blob": "7ba1aa718215532ab6051701552adf51bdd53b33"
+    },
+    {
+      "path": "js/dead-ringer.js",
+      "bytes": 63339,
+      "sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "git_blob": "9bc65e80e783c1b6a8e848ac10535075e60d75c6"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1068,
+      "sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "git_blob": "ee3edb9f947fd6068ac9fefb353788d87d8b86a3"
+    },
+    {
+      "path": "scripts/browser-hunters.cjs",
+      "bytes": 32116,
+      "sha256": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "git_blob": "992290d42c21835cea5cf1181d19fd10aa61d52c"
+    },
+    {
+      "path": "scripts/browser-together.cjs",
+      "bytes": 64949,
+      "sha256": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+      "git_blob": "e44e466a2629303002c2ff4c8ede8d4d65fd0778"
+    },
+    {
+      "path": "scripts/verify-dead-ringer.cjs",
+      "bytes": 3697,
+      "sha256": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "git_blob": "81edcdd3d8066f91d34a3746345a11f86e850214"
+    },
+    {
+      "path": "test_suite.js",
+      "bytes": 603,
+      "sha256": "379c8ab0f027098f5cf8db7e44967ed24dfa757270bd578f0d7d063e896ee7bf",
+      "git_blob": "ffe02ac1a6030e02f83a4fe20e99c65e5d6142c8"
+    },
+    {
+      "path": "tests/hunters-state.test.cjs",
+      "bytes": 3884,
+      "sha256": "306477e5f12653fb3925685fb1c9a59a4038bdaed6fd8435e416feeec3c140c6",
+      "git_blob": "de8e2187b124304316bb05ef2c2c0cf21ff4812d"
+    }
+  ],
+  "manifestSelfExcludedFromFiles": true,
+  "scope": "Explicitly staged application source/assets, docs, tests, completed reports and immutable harness snapshots. Not a completed feature or release.",
+  "excluded": "New runtime PNG/WebM/MP4 files, active Together diagnostic outputs and private S.I.R.E. cache. Capture filenames in reports remain original local/archive references.",
+  "proofBoundary": "No native engine, physical controller, Bluetooth, phone, live cloud-runner or independent runtime certification."
+}

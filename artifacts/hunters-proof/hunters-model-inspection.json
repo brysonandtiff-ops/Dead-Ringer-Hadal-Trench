@@ -1,0 +1,15 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH \u2014 Abyssal Hunters",
+  "kind": "genuine browser runtime model inspection",
+  "date": "2026-12-13",
+  "browser": "Chromium 147.0.7727.0, software WebGL",
+  "source_head": "c99185092443ebceab770c73efb317c3a29ada8a",
+  "source_sha256": {
+    "js/dead-ringer.js": "a09b4d82fb6800fc2299932e4b70624eb5b458e90b673f6c4071a554015b5395",
+    "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+    "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+  },
+  "capture": "hunters-model-inspection.png",
+  "method": "Paused requestAnimationFrame after initial runtime startup; placed the two existing hunter groups side by side and rendered them through a fixed auxiliary Three.js camera. No models or pixels were generated or retouched for this capture.",
+  "scope": "Genuine runtime geometry/material inspection; not a gameplay, physical-device or native-engine test."
+}

@@ -2,342 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="Dead Ringer: Hadal // Trench — an offline abyssal prop royale browser training slice. Morph, ambush, capture the beacon and save your progress." />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Dead Ringer: Hadal // Trench — Abyssal Hunters. Enter a lost deep-sea station, face the creatures of the trench, and recover the relay cell and extract. Play solo or together." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07141c" />
   <link rel="icon" href="data:," />
-  <title>DEAD RINGER: HADAL // TRENCH — Abyssal Prop Royale | S.I.R.E. Slice 01</title>
+  <title>DEAD RINGER: HADAL // TRENCH — Abyssal Hunters</title>
   <link rel="stylesheet" href="css/tailwind-3.4.17.min.css" />
-  <script src="vendor/three-r128.min.js"></script>
-
   <link rel="stylesheet" href="css/dead-ringer.css" />
   <link rel="stylesheet" href="css/dead-ringer-together.css" />
+  <link rel="stylesheet" href="css/dead-ringer-hunters.css" />
+  <script src="vendor/three-r128.min.js"></script>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- TOP S.I.R.E. COMMAND HEADER -->
-  <header class="glass sticky top-0 z-40 px-3 sm:px-5 py-2.5 border-b border-cyan-500/20">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-purple-500 p-[1.5px]">
-          <div class="w-full h-full bg-[#04070d] rounded-[10px] flex items-center justify-center font-black text-xs tracking-tighter text-emerald-300">HT</div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-black tracking-tight text-white">DEAD RINGER: HADAL // TRENCH</h1>
-            <span class="mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/15 text-emerald-300 border border-emerald-400/40 font-semibold">DIRECTION 3 LOCKED</span>
-            <span class="hidden md:inline-block mono text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">200M OCEAN WALL</span>
-          </div>
-          <p class="text-[11px] text-slate-400 leading-tight">Drained Seabed Prop Royale • Sunken Shipwrecks + Naval Mine Morphs + Tidepool Tells • <span class="mono text-cyan-300">Offline browser edition</span></p>
-        </div>
-      </div>
-
-      <nav class="flex items-center gap-1.5" aria-label="Inspector Tabs">
-        <button id="tab-btn-play" type="button" class="tab-active px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 transition">
-          <span class="wide">1. PLAY HADAL SLICE 01</span><span class="compact">PLAY</span>
-        </button>
-        <button id="tab-btn-design" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-slate-300 hover:text-white transition">
-          <span class="wide">2. HADAL DESIGN BIBLE</span><span class="compact">DESIGN</span>
-        </button>
-        <button id="tab-btn-repo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-slate-300 hover:text-white transition">
-          <span class="wide">3. GODOT EXCERPTS</span><span class="compact">GODOT NOTES</span>
-        </button>
+<body class="hunters-ui">
+  <a class="skip-link" href="#view-play">Skip to the mission</a>
+  <header class="hunters-header">
+    <div class="header-inner">
+      <div class="game-brand"><h1>DEAD RINGER <span>HADAL // TRENCH</span></h1><p>ABYSSAL HUNTERS</p></div>
+      <nav class="hunter-tabs" aria-label="Game sections">
+        <button id="tab-btn-play" type="button" class="tab-active" aria-controls="view-play">MISSION</button>
+        <button id="tab-btn-design" type="button" aria-controls="view-design">ART DIRECTION</button>
+        <button id="tab-btn-repo" type="button" aria-controls="view-repo">FIELD GUIDE</button>
       </nav>
     </div>
   </header>
-
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-5 py-3">
-    <!-- ==================== TAB 1: PLAYABLE 3D HADAL TRENCH SLICE 01 ==================== -->
-    <section id="view-play" class="space-y-2.5">
-      <!-- 9-STEP ONE PLAYABLE SLICE TRACKER BAR -->
-      <div class="glass rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap" id="slice-stages-strip"></div>
-        <div class="tools flex items-center gap-1.5 ml-auto">
-          <select id="tier-select" aria-label="HORIZON Graphics Tier" class="mono text-[11px] bg-slate-900/90 border border-cyan-400/30 text-cyan-200 rounded-lg px-2 py-1">
-            <option value="FOLD_SAFE">Fold</option>
-            <option value="PC_BALANCED" selected>Balanced</option>
-            <option value="PC_HIGH">High</option>
-            <option value="HORIZON_ULTRA">Ultra</option>
-          </select>
-          <button id="btn-audio-toggle" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 border border-white/15 text-slate-200 hover:border-cyan-400/50">
-            SFX ON
-          </button>
-          <button id="btn-save-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">
-            <span class="key">7. </span>SAVE
-          </button>
-          <button id="btn-restart-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">
-            <span class="key">8. </span>RESTART
-          </button>
-          <button id="btn-restore-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">
-            <span class="key">9. </span>RESTORE
-          </button>
+  <main class="hunters-shell">
+    <section id="view-play" aria-label="Live Abyssal Hunters mission">
+      <div class="mission-toolbar">
+        <div class="mission-heading"><span class="eyebrow">STATION R-7</span><strong>Recover the relay cell</strong></div>
+        <details class="mission-progress"><summary>Mission log</summary><div id="slice-stages-strip" aria-label="Mission progress"></div></details>
+        <div class="tools" aria-label="Mission settings and saves">
+          <select id="tier-select" aria-label="Graphics quality"><option value="FOLD_SAFE">Low</option><option value="PC_BALANCED" selected>Balanced</option><option value="PC_HIGH">High</option><option value="HORIZON_ULTRA">Ultra</option></select>
+          <button id="btn-audio-toggle" type="button" class="action-btn">SFX ON</button>
+          <button id="btn-save-slice" type="button" class="action-btn">SAVE</button>
+          <button id="btn-restart-slice" type="button" class="action-btn">RESTART</button>
+          <button id="btn-restore-slice" type="button" class="action-btn">RESTORE</button>
         </div>
       </div>
-
       <div class="together-toolbar" aria-label="Local players">
-        <button id="btn-together" type="button" aria-pressed="false">TOGETHER</button>
-        <button id="btn-controls" type="button">CONTROLS</button>
-        <span id="save-slot-label">Solo save slot</span>
-        <span id="input-status" role="status">P1 · Keyboard + mouse / touch</span>
+        <button id="btn-together" type="button" aria-pressed="false">TOGETHER</button><button id="btn-controls" type="button">CONTROLS</button>
+        <span id="save-slot-label">Solo save slot</span><span id="input-status" role="status">P1 · Keyboard + mouse / touch</span>
       </div>
       <dialog id="controls-dialog" aria-labelledby="controls-title">
-        <div class="controls-heading"><h2 id="controls-title">Play together</h2><button id="close-controls" type="button">Back to game</button></div>
-        <p>Use two controllers, or give keyboard and mouse to either player. Press Menu on a controller to join or reconnect. Left stick moves; right stick turns.</p>
+        <div class="controls-heading"><h2 id="controls-title">Your crew. Your controls.</h2><button id="close-controls" type="button">Back to mission</button></div>
+        <p>Use two controllers, or assign keyboard and mouse to either hunter. Press Menu on a controller to join or reconnect. The left stick moves; the right stick aims.</p>
         <div class="device-choices">
-          <label>Player 1 <select id="input-p1" aria-label="Player 1 input"><option value="keyboard">Keyboard + mouse</option><option value="none">Waiting for input</option></select></label>
-          <label>Player 2 <select id="input-p2" aria-label="Player 2 input"><option value="none">Waiting for input</option><option value="keyboard">Keyboard + mouse</option></select></label>
+          <label>Hunter 1 <select id="input-p1" aria-label="Player 1 input"><option value="keyboard">Keyboard + mouse</option><option value="none">Waiting for input</option></select></label>
+          <label>Hunter 2 <select id="input-p2" aria-label="Player 2 input"><option value="none">Waiting for input</option><option value="keyboard">Keyboard + mouse</option></select></label>
         </div>
-        <p id="controls-status" role="status">Connect a controller, then press one of its buttons so the browser can see it.</p>
-        <h3>Make the controls yours</h3>
+        <p id="controls-status" role="status">Connect a controller and press a button so the browser can detect it.</p>
+        <h3>Control bindings</h3>
         <div class="mapping-grid">
-          <label>Player <select id="controls-player"><option value="0">Player 1</option><option value="1">Player 2</option></select></label>
+          <label>Hunter <select id="controls-player"><option value="0">Hunter 1</option><option value="1">Hunter 2</option></select></label>
           <label>Action <select id="remap-action">
-            <option value="fire">Harpoon</option><option value="morph">Morph</option><option value="anchor">Anchor</option><option value="melee">Blade</option><option value="clone">Ink clone</option><option value="sonar">Sonar</option><option value="dash">Jet-dash</option><option value="reload">Reload</option>
+            <option value="fire">Harpoon</option><option value="morph">Pressure surge</option><option value="anchor">Brace</option><option value="melee">Trench blade</option><option value="clone">Echo beacon</option><option value="sonar">Sonar</option><option value="dash">Jet dash</option><option value="reload">Reload</option>
             <option value="forward">Move forward</option><option value="backward">Move backward</option><option value="left">Move left</option><option value="right">Move right</option><option value="turnLeft">Turn left</option><option value="turnRight">Turn right</option>
           </select></label>
-          <label>Keyboard key <input id="remap-key" type="text" maxlength="24" placeholder="J" autocomplete="off" spellcheck="false" /></label>
-          <button id="apply-key" type="button">Set key</button>
+          <label>Keyboard key <input id="remap-key" type="text" maxlength="24" placeholder="J" autocomplete="off" spellcheck="false" /></label><button id="apply-key" type="button">Set key</button>
           <label>Controller button <select id="remap-button">
-            <option value="0">A (0)</option><option value="1">B (1)</option><option value="2">X (2)</option><option value="3">Y (3)</option><option value="4">LB (4)</option><option value="5">RB (5)</option><option value="6">LT (6)</option><option value="7">RT (7)</option><option value="8">View (8)</option><option value="10">Left stick click (10)</option><option value="11">Right stick click (11)</option><option value="12">D-pad up (12)</option><option value="13">D-pad down (13)</option><option value="14">D-pad left (14)</option><option value="15">D-pad right (15)</option>
-          </select></label>
-          <button id="apply-button" type="button">Set button</button>
+            <option value="0">A / Cross (0)</option><option value="1">B / Circle (1)</option><option value="2">X / Square (2)</option><option value="3">Y / Triangle (3)</option><option value="4">LB / L1 (4)</option><option value="5">RB / R1 (5)</option><option value="6">LT / L2 (6)</option><option value="7">RT / R2 (7)</option><option value="8">View / Share (8)</option><option value="10">Left stick click (10)</option><option value="11">Right stick click (11)</option><option value="12">D-pad up (12)</option><option value="13">D-pad down (13)</option><option value="14">D-pad left (14)</option><option value="15">D-pad right (15)</option>
+          </select></label><button id="apply-button" type="button">Set button</button>
         </div>
-        <p>Type a letter or a key name such as Space, Shift or ArrowUp. Reusing a binding swaps the two actions. Menu stays available for joining.</p>
-        <div id="current-bindings" class="current-bindings"></div>
-        <button id="reset-bindings" type="button">Restore default controls</button>
+        <p>Enter a letter or a key name such as Space, Shift or ArrowUp. Reusing a binding swaps the two actions. Menu remains available for joining. Button names follow the browser's standard controller layout; check custom controllers before playing.</p>
+        <div id="current-bindings" class="current-bindings" aria-label="Current control bindings"></div><button id="reset-bindings" type="button">Restore default controls</button>
       </dialog>
-
-      <!-- 3D GAME VIEWPORT -->
-      <div id="viewport-wrap">
-        <canvas id="three-canvas"></canvas>
-
-        <!-- TOP-LEFT ABYSSAL TACTICAL HUD -->
-        <div class="hud absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md pointer-events-none space-y-2">
-          <div class="glass rounded-xl p-2.5 border border-cyan-400/20">
-            <div class="flex items-center justify-between gap-3 mb-1.5">
-              <span id="hud-form-badge" class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/50">
-                SUIT: CHROMATOPHORE DIVER
-              </span>
-              <span id="hud-ring-timer" class="mono text-[11px] font-bold text-emerald-300">
-                200M OCEAN WALL: 94m
-              </span>
+      <div id="viewport-wrap" aria-label="Interactive station encounter">
+        <canvas id="three-canvas" aria-label="Abyssal Hunters live game view">This game needs a browser with WebGL graphics support.</canvas>
+        <div class="hud hunter-hud pointer-events-none">
+          <div class="hunter-status-panel">
+            <div class="hunter-status-heading"><span id="hud-form-badge">HUNTER READY</span><span id="hud-ring-timer">PRESSURE FRONT</span></div>
+            <div class="grid hunter-vitals">
+              <div><div class="vital-label"><span>HULL</span><span id="hud-hp-val">100</span></div><div class="vital-track"><div id="hud-hp-bar" style="width:100%"></div></div></div>
+              <div><div class="vital-label"><span>PRESSURE</span><span id="hud-shd-val">60</span></div><div class="vital-track"><div id="hud-shd-bar" style="width:60%"></div></div></div>
             </div>
-            <!-- HP & SHIELD BARS -->
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <div class="flex justify-between text-[10px] mono text-slate-300 mb-0.5">
-                  <span>HULL HP</span><span id="hud-hp-val">100</span>
-                </div>
-                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
-                  <div id="hud-hp-bar" class="h-full bg-emerald-400 transition-all" style="width:100%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] mono text-slate-300 mb-0.5">
-                  <span>PRESSURE SHIELD</span><span id="hud-shd-val">50</span>
-                </div>
-                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
-                  <div id="hud-shd-bar" class="h-full bg-cyan-400 transition-all" style="width:50%"></div>
-                </div>
-              </div>
-            </div>
-            <!-- OBJECTIVE & WEAPON READOUT -->
-            <div class="mt-2 pt-1.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
-              <span id="hud-weapon-txt" class="text-white font-semibold">HARPOON-H9: 28/28</span>
-              <span id="hud-kills-txt" class="text-amber-300">RIVALS: 0/4</span>
-              <span id="hud-beacon-txt" class="text-emerald-300">BEACON: 0%</span>
-            </div>
+            <div class="hunter-readouts"><span id="hud-weapon-txt">HARPOON: 28/28</span><span id="hud-kills-txt">THREATS: 0</span><span id="hud-beacon-txt">RELAY: 0%</span></div>
           </div>
-
-          <!-- LIVE TACTICAL FEED BANNER -->
-          <div id="hud-toast" role="status" class="glass rounded-lg px-3 py-1.5 text-xs font-semibold text-emerald-200 border-l-4 border-emerald-400">
-            Move forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.
-          </div>
+          <div id="hud-toast" role="status">Recover the amber relay cell, then return to extraction. Watch the shadows.</div>
         </div>
-
-        <!-- TOP-RIGHT BATHYMETRIC & TIDEPOOL RADAR -->
-        <div class="radar hidden sm:block absolute top-3 right-3 glass rounded-xl p-2 border border-cyan-400/20 pointer-events-none">
-          <div class="mono text-[9px] text-cyan-300 text-center mb-1">TIDEPOOL &amp; OCEAN WALL RADAR</div>
-          <canvas id="radar-canvas" width="128" height="128" class="rounded-lg bg-[#030912] border border-emerald-500/30"></canvas>
+        <div class="radar pointer-events-none"><div class="eyebrow">LOCAL SONAR</div><canvas id="radar-canvas" width="128" height="128" aria-label="Nearby station threats and relay radar"></canvas></div>
+        <div class="hunter-aim absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="aim-center flex flex-col items-center"><div id="crosshair-ring" aria-hidden="true"><div></div></div><div id="scan-prompt" class="hidden">PRESSURE SURGE READY</div></div>
         </div>
-
-        <!-- CENTER AIM & NEAREST ABYSSAL VESSEL PROMPT -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div class="flex flex-col items-center">
-            <div id="crosshair-ring" class="w-6 h-6 rounded-full border-2 border-emerald-300/85 flex items-center justify-center">
-              <div class="w-1.5 h-1.5 rounded-full bg-cyan-300"></div>
-            </div>
-            <div id="scan-prompt" class="mt-2 px-2.5 py-0.5 rounded-full bg-black/80 border border-emerald-400/60 mono text-[10px] text-emerald-200 hidden">
-              MORPH VESSEL: [Q]
-            </div>
-          </div>
-        </div>
-
-        <!-- BOTTOM CONTROLS: FOLD TOUCH JOYSTICK + RIGHT THUMB ABYSSAL COMBAT CLUSTER -->
-        <div class="controls absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 pointer-events-none">
-          <!-- VIRTUAL THUMBSTICK -->
-          <div class="stick pointer-events-auto flex flex-col items-center gap-1">
-            <div id="joy-zone" class="joy-zone">
-              <div id="joy-knob" class="joy-knob"></div>
-            </div>
-            <span class="mono text-[9px] text-slate-300 bg-black/75 px-2 py-0.5 rounded">WASD / STICK MOVE • DRAG AIM</span>
-          </div>
-
-          <!-- ACTION CLUSTER -->
-          <div class="pointer-events-auto grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-w-md">
-            <button id="act-morph" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-purple-400/75 shadow-lg text-left">
-              <div class="mono text-[10px] text-purple-300 font-bold"><span class="key">[Q] </span>MORPH</div>
-              <div id="lbl-morph-sub" class="text-[10px] text-slate-200 truncate">Scan Vessel</div>
-            </button>
-            <button id="act-lock" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-emerald-400/50 text-left">
-              <div class="mono text-[10px] text-emerald-300 font-bold"><span class="key">[L] </span>ANCHOR</div>
-              <div id="lbl-lock-sub" class="text-[10px] text-slate-300">Seabed Lock</div>
-            </button>
-            <button id="act-fire" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-cyan-400/80 shadow-lg text-left">
-              <div class="mono text-[10px] text-cyan-300 font-bold"><span class="key">[SPC] </span>HARPOON</div>
-              <div class="text-[10px] text-slate-200">Kestrel-H9</div>
-            </button>
-            <button id="act-melee" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-amber-400/80 shadow-lg text-left">
-              <div class="mono text-[10px] text-amber-300 font-bold"><span class="key">[V] </span>BLADE</div>
-              <div class="text-[10px] text-slate-200">Volt-Fin</div>
-            </button>
-            <button id="act-decoy" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
-              <div class="mono text-[10px] text-cyan-200 font-bold"><span class="key">[E] </span>INK CLONE</div>
-              <div id="cd-decoy" class="mono text-[10px] text-emerald-300">READY</div>
-            </button>
-            <button id="act-sonar" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
-              <div class="mono text-[10px] text-cyan-200 font-bold"><span class="key">[F] </span>SONAR</div>
-              <div id="cd-sonar" class="mono text-[10px] text-emerald-300">READY</div>
-            </button>
-            <button id="act-dash" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
-              <div class="mono text-[10px] text-emerald-200 font-bold"><span class="key">[SHF] </span>JET-DASH</div>
-              <div id="cd-dash" class="mono text-[10px] text-emerald-300">READY</div>
-            </button>
-            <button id="act-reload" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
-              <div class="mono text-[10px] text-slate-200 font-bold"><span class="key">[R] </span>RELOAD</div>
-              <div id="cd-reload" class="mono text-[10px] text-slate-400">28/28</div>
-            </button>
+        <div class="controls hunter-controls pointer-events-none">
+          <div class="stick pointer-events-auto"><div id="joy-zone" class="joy-zone" aria-label="Touch movement stick"><div id="joy-knob" class="joy-knob"></div></div><span>MOVE · DRAG TO AIM</span></div>
+          <div class="grid hunter-actions pointer-events-auto" aria-label="Hunter actions">
+            <button id="act-morph" type="button" class="action-btn" title="Pressure surge"><div><span class="key">Q </span>PRESSURE SURGE</div><div id="lbl-morph-sub">Repel nearby threats</div></button>
+            <button id="act-lock" type="button" class="action-btn" title="Brace"><div><span class="key">L </span>BRACE</div><div id="lbl-lock-sub">Hold your ground</div></button>
+            <button id="act-fire" type="button" class="action-btn primary-action"><div><span class="key">SPACE </span>HARPOON</div><div>Ranged fire</div></button>
+            <button id="act-melee" type="button" class="action-btn"><div><span class="key">V </span>BLADE</div><div>Close combat</div></button>
+            <button id="act-decoy" type="button" class="action-btn"><div><span class="key">E </span>ECHO BEACON</div><div id="cd-decoy">READY</div></button>
+            <button id="act-sonar" type="button" class="action-btn"><div><span class="key">F </span>SONAR</div><div id="cd-sonar">READY</div></button>
+            <button id="act-dash" type="button" class="action-btn"><div><span class="key">SHIFT </span>JET DASH</div><div id="cd-dash">READY</div></button>
+            <button id="act-reload" type="button" class="action-btn"><div><span class="key">R </span>RELOAD</div><div id="cd-reload">28/28</div></button>
           </div>
         </div>
       </div>
+      <p class="mission-footnote">Move with WASD or the left stick. Aim by dragging the view, using the arrow keys, or moving the right stick. Open Controls to see your bindings.</p>
     </section>
-
-    <!-- ==================== TAB 2: HADAL // TRENCH DESIGN & DEPTH BIBLE ==================== -->
-    <section id="view-design" class="hidden space-y-5 pb-8">
-      <div class="glass rounded-2xl overflow-hidden border border-emerald-400/25 grid lg:grid-cols-12">
-        <div class="lg:col-span-7 bg-black flex items-center">
-          <img src="assets/dead-ringer-hadal-trench-concept.jpg" alt="DEAD RINGER HADAL TRENCH Drained Seabed and 200m Ocean Wall Key Art" class="max-w-full h-auto w-full object-cover" />
-        </div>
-        <div class="lg:col-span-5 p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <div class="inline-flex items-center gap-2 mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-              LOCKED DIRECTION 3 • HADAL // TRENCH
-            </div>
-            <h2 class="text-2xl font-black tracking-tight text-white">Drained Seabed, 200m Living Ocean Wall &amp; Cephalopod Depth</h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              An abyssal containment array holds back a <strong>200-meter vertical roaring wall of bioluminescent seawater</strong>. Inside the drained basin, operatives in cuttlefish-spliced chromatophore suits fight across glowing tidepools, smoking hydrothermal vents, rusted oil rigs, and tilted sunken destroyers.
-            </p>
-            <ul class="space-y-2 text-xs text-slate-200">
-              <li class="flex gap-2"><span class="text-amber-400 font-bold">01.</span><span><strong>Naval Mine Breach Blast:</strong> Morphing into a Barnacle Naval Mine isn't passive—shattering disguise detonates the outer shell for <strong>65 explosive damage</strong> within 6.5m.</span></li>
-              <li class="flex gap-2"><span class="text-cyan-400 font-bold">02.</span><span><strong>Bioluminescent Tidepool Tells:</strong> Walking or shooting across shallow tidepools sends glowing cyan shockwaves across the water, and hidden mimics in water pulse every 2.2s.</span></li>
-              <li class="flex gap-2"><span class="text-emerald-400 font-bold">03.</span><span><strong>3-Tier Shipwreck Verticality:</strong> Climb the tilted Sunken Destroyer hull ramp (+3.8m) to snipe with the <strong>Kestrel-H9 Harpoon-Carbine</strong> or drop-assassinate with the <strong>Volt-Fin Trench Blade</strong>.</span></li>
-            </ul>
-          </div>
-          <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
-            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">Godot 4.7.2 Forward+ / Mobile</span>
-            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">6 Godot excerpts</span>
-            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">Local snapshot</span>
-          </div>
+    <section id="view-design" class="hidden reference-view" aria-labelledby="art-title">
+      <div class="reference-heading"><p class="eyebrow">ABYSSAL HUNTERS / VISUAL DIRECTION</p><h2 id="art-title">The last light in the trench.</h2><p>Armored hunters. A lost research station. Something moving beyond the floodlights.</p></div>
+      <div class="art-layout">
+        <figure class="concept-reference"><img src="assets/dead-ringer-abyssal-hunters-concept.png" width="1024" height="1536" alt="Approved Abyssal Hunters concept art: ivory and teal armored hunters with amber helmet lights approach a weathered trench station while an Echo Stalker waits in the shadows." loading="lazy" /><figcaption>Owner-approved concept art · not a gameplay capture. The original proposal stamp is preserved in the artwork.</figcaption></figure>
+        <div class="direction-notes">
+          <article class="reference-card"><p class="eyebrow">01 / THE HUNTERS</p><h3>Industrial armor. Human silhouettes.</h3><p>Ivory pressure plates, dark flexible suits and warm helmet lights make each hunter readable against the deep blue environment. Teal equipment and copper fittings connect the crew to the station.</p></article>
+          <article class="reference-card"><p class="eyebrow">02 / THE STATION</p><h3>Follow the warm light.</h3><p>Research modules, observation structures and worn walkways sit inside a vast trench. Rusted metal and amber work lights interrupt the cold stone and bioluminescent water.</p></article>
+          <article class="reference-card"><p class="eyebrow">03 / THE THREAT</p><h3>Read the shape before it strikes.</h3><p>Echo Stalkers carry sharp, asymmetric silhouettes and cold luminous tells. Threats should stand out through shape, movement and attack cues rather than a wall of interface markers.</p></article>
+          <div class="direction-palette" aria-label="Approved palette"><span class="palette-navy">NAVY</span><span class="palette-teal">TEAL</span><span class="palette-ivory">IVORY</span><span class="palette-copper">COPPER</span><span class="palette-amber">AMBER</span></div>
+          <p class="reference-note">This reference guides the characters, environment and interface. The Mission tab shows the actual running browser game.</p>
         </div>
       </div>
-
-      <!-- FUNCTIONAL ABYSSAL VESSELS & WEAPONS TABLE -->
-      <div class="glass rounded-2xl p-5 border border-white/10">
-        <h3 class="text-base font-bold text-white mb-3">Hadal Functional Prop Vessels, Tidepool Tells &amp; Abyssal Loadout</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-white/15 text-slate-400 mono">
-                <th class="py-2 pr-3">VESSEL / WEAPON</th>
-                <th class="py-2 pr-3">SHIELD / STATS</th>
-                <th class="py-2 pr-3">FUNCTIONAL DEPTH MECHANIC</th>
-                <th class="py-2">HUNTER COUNTER-TELL</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/10 text-slate-200">
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold text-amber-300">Barnacle Naval Mine</td>
-                <td class="py-2.5 pr-3 mono">+35 SHD • 0.90x Spd</td>
-                <td class="py-2.5 pr-3">Detonates outer mine shell on breach for <strong>65 AoE DMG</strong> (6.5m).</td>
-                <td class="py-2.5">Spawns tidepool pressure rings if sitting in water.</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold text-emerald-300">Bioluminescent Coral Pod</td>
-                <td class="py-2.5 pr-3 mono">+20 SHD • 0.96x Spd</td>
-                <td class="py-2.5 pr-3">Regenerates <strong>+6 Pressure Shield/sec</strong> while Anchored [L].</td>
-                <td class="py-2.5">Faint bioluminescent pulse + Bathymetric Sonar glitch.</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold text-orange-300">Hydrothermal Smoker Spire</td>
-                <td class="py-2.5 pr-3 mono">+30 SHD • 0.92x Spd</td>
-                <td class="py-2.5 pr-3">Vents thermal steam on breach &amp; halves <strong>Jet-Dash</strong> cooldown.</td>
-                <td class="py-2.5">Out-of-place spires away from basalt vents stand out.</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold text-cyan-300">Kestrel-H9 Harpoon-Carbine</td>
-                <td class="py-2.5 pr-3 mono">24 DMG • 28 Flechettes</td>
-                <td class="py-2.5 pr-3">Pressurized cavitation darts; +45% Ambush Surge damage.</td>
-                <td class="py-2.5">Triggers Tidepool Wake &amp; -4 Shield Backlash on false props.</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold text-purple-300">Volt-Fin Trench Blade [V]</td>
-                <td class="py-2.5 pr-3 mono">48 DMG (77 vs Mimics)</td>
-                <td class="py-2.5 pr-3">Silent bio-electric arc cleave; 1.6x bonus vs disguised vessels.</td>
-                <td class="py-2.5">Zero gunfire radar ping and zero false-prop Backlash Tax.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- S.I.R.E. 10-STEP PREP & HORIZON 12-STAGE PIPELINE -->
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="glass rounded-2xl p-5 border border-white/10">
-          <h3 class="text-sm font-bold text-cyan-300 mono mb-3">ORIGINAL PRODUCTION NOTES • UNVERIFIED</h3>
-          <div class="space-y-1.5 text-xs" id="sire-10step-list"></div>
-        </div>
-        <div class="glass rounded-2xl p-5 border border-white/10">
-          <h3 class="text-sm font-bold text-emerald-300 mono mb-3">S.I.R.E. × HORIZON • DESIGN TARGETS</h3>
-          <div class="space-y-1.5 text-xs" id="horizon-12stage-list"></div>
-        </div>
-      </div>
+      <div class="brief-grid"><article class="reference-card"><p class="eyebrow">MISSION BRIEF</p><h3>Bring the cell home.</h3><div id="sire-10step-list" class="brief-list"></div></article><article class="reference-card"><p class="eyebrow">CREW FIELD NOTES</p><h3>Stay ready. Stay together.</h3><div id="horizon-12stage-list" class="brief-list"></div></article></div>
     </section>
-
-    <!-- ==================== TAB 3: GODOT 4.7.2 REPO EXPLORER ==================== -->
-    <section id="view-repo" class="hidden space-y-4 pb-8">
-      <div class="glass rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-bold text-white">Godot 4.7.2 excerpts • Referenced archive (<span class="mono text-emerald-300">dead-ringer-godot47-slice01.zip</span>)</h2>
-          <p class="text-xs text-slate-400">This HTML contains six excerpts. The separate ZIP, main scene and startup scripts are missing.</p>
-        </div>
-        <button id="btn-copy-code" type="button" class="action-btn mono text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-semibold">
-          COPY SELECTED FILE
-        </button>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-4 glass rounded-2xl p-3 border border-white/10 space-y-1" id="repo-file-list"></div>
-        <div class="lg:col-span-8 glass rounded-2xl p-4 border border-white/10">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
-            <span id="repo-active-filename" class="mono text-xs font-bold text-emerald-300">project.godot</span>
-            <span id="repo-copy-status" class="mono text-[11px] text-slate-400">Godot 4.7.2 • HADAL // TRENCH</span>
-          </div>
-          <pre id="repo-code-preview" class="mono text-[11px] leading-relaxed text-slate-200 overflow-x-auto max-h-[520px] overflow-y-auto p-2 rounded-lg bg-black/60"></pre>
-        </div>
-      </div>
+    <section id="view-repo" class="hidden reference-view" aria-labelledby="field-guide-title">
+      <div class="reference-heading guide-heading"><div><p class="eyebrow">STATION R-7 / FIELD GUIDE</p><h2 id="field-guide-title">Know your route. Know your kit.</h2><p>Mission notes, threat cues and practical controls for the trench.</p></div><button id="btn-copy-code" type="button" class="action-btn">COPY FIELD NOTES</button></div>
+      <div class="field-guide-layout"><nav id="repo-file-list" aria-label="Field guide topics"></nav><article class="field-guide-page"><div class="guide-page-heading"><h3 id="repo-active-filename">Mission briefing</h3><span id="repo-copy-status" role="status">ABYSSAL HUNTERS</span></div><div id="repo-code-preview" class="guide-text" role="region" aria-label="Selected field guide notes"></div></article></div>
     </section>
   </main>
-
   <script src="js/dead-ringer-input.js"></script>
+  <script src="js/dead-ringer-world.js"></script>
   <script src="js/dead-ringer.js"></script>
 </body>
 </html>

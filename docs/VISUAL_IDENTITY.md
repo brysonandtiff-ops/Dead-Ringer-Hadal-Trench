@@ -1,33 +1,30 @@
-# DEAD RINGER: HADAL // TRENCH — visual identity
+# DEAD RINGER: HADAL // TRENCH — Abyssal Hunters visual identity
 
 ## Approved direction
 
-Preserve **Direction 3: HADAL // TRENCH** from the supplied HTML: a drained abyssal basin, bioluminescent ocean wall, basalt ground, tidepools, hydrothermal vents, sunken destroyer, oil rig and cuttlefish-inspired chromatophore disguises.
+The owner approved **Abyssal Hunters** on 13 December 2026, replacing the active prop direction with armored hunters, a weathered deep-sea research station and readable creature threats. The full active title is **DEAD RINGER: HADAL // TRENCH — Abyssal Hunters**. The browser edition is version 0.2.0 playtest.
 
-The exact title is **DEAD RINGER: HADAL // TRENCH**. The subtitle is **Drained Seabed Prop Royale**. The browser edition is **Slice 01**.
+[ART_DIRECTION.md](ART_DIRECTION.md) is the detailed canonical specification: approved image identity, palette, character/station requirements, interface behavior and evidence rules.
 
-## Palette
-
-| Use | Value |
+| Use | Color |
 | --- | --- |
-| Obsidian background | `#04070d` |
-| Glass panel | `rgba(6, 12, 20, 0.92)` |
-| Cyan | `#00d6ff` |
-| Emerald | `#00efc7` |
-| Violet | `#a855f7` |
-| Crimson | `#ff3b5c` |
-| Gold | `#fbbf24` |
+| Deep navy | `#07141c` |
+| Panel navy | `#0d2029` |
+| Teal | `#76c8c7` |
+| Ivory | `#eee8d9` |
+| Copper | `#cb8c60` |
+| Amber | `#ffb65d` |
 
-The interface uses dark translucent panels, cyan/emerald borders, compact tactical status, a tidepool radar and accessible action labels. Retain the supplied type stacks and their system fallbacks; no external font download is required by the source.
+Use human hunter silhouettes, ivory armor, teal equipment, copper fittings and warm helmet lights. Keep the station route readable through cold trench atmosphere and amber practical lighting. Echo Stalkers need distinct outlines, motion and attack warnings.
 
-## Artwork versus runtime
+The interface uses compact station labels and sturdy controls with a dominant live viewport. Navigation is Mission, Art Direction and Field Guide. Keep browser zoom, visible focus, named controls and legible dialog content.
 
-[`assets/dead-ringer-hadal-trench-concept.jpg`](../assets/dead-ringer-hadal-trench-concept.jpg) is the supplied concept plate. Preserve its bytes and provenance. It must not be relabeled as engine or browser proof.
+## Artwork and runtime
 
-The live browser world uses procedural geometry and materials. Runtime screenshots should come from the Play tab with its actual scene and controls. Capture the concept reference separately when presenting reference-to-runtime comparisons, and label both sides.
+The exact approved [Hunters concept PNG](../assets/dead-ringer-abyssal-hunters-concept.png) is concept art, not a screenshot. Its SHA-256 is `21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856`. Preserve its original proposal stamp and label its role clearly.
 
-## Change policy
+Live visuals are procedural Three.js meshes, textures, materials, lighting and animation from `js/dead-ringer-world.js`. Evaluate them through actual Mission captures. The concept does not prove that every illustration detail, native engine feature or physical-device behavior exists in the game.
 
-Keep the approved game title, palette, concept art and visual direction intact during repairs. Obtain owner approval before replacing locked artwork or changing the identity. Functional integration changes should be recorded in the [reference manifest](REFERENCE_MANIFEST.json), with new runtime proof where they affect visible behavior.
+The original [concept JPG](../assets/dead-ringer-hadal-trench-concept.jpg), legacy styles and extraction hashes are historical provenance and remain unchanged. Their earlier Direction 3 palette/mechanics no longer govern the active hunter interface. Preserve old media without presenting it as new runtime evidence.
 
-The 200 m wall and multi-tier native world are design targets. The current browser geometry differences are documented in [known limitations](KNOWN_LIMITATIONS.md); the concept plate does not prove that those targets exist in the runtime.
+Further replacement of the approved identity requires owner authorization. Ordinary repairs should preserve the approved direction and be accompanied by source identity and genuine runtime evidence where they affect visible behavior.

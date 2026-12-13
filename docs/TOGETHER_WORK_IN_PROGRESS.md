@@ -1,5 +1,7 @@
 # Together Mode work-in-progress checkpoint
 
+**Historical checkpoint:** this document records the unfinished pre-Hunters source at `c99185092443ebceab770c73efb317c3a29ada8a`. Its failures and test totals remain unchanged. Current Abyssal Hunters scope and results are tracked in [WORK_ORDER.md](WORK_ORDER.md) and [VERIFICATION.md](VERIFICATION.md). Run the archived harness against its matching historical source; current npm browser commands target the hunter edition.
+
 **Status: HOLD — unfinished work preserved after the owner redirected the design.**
 
 On 13 December 2026, the owner requested removal of the prop direction and a better art style and theme. This checkpoint preserves the existing Together foundation so its input, rendering, persistence and test work can be recovered during the redesign. It does not implement or approve the new visual direction, remove the existing prop mechanics, or establish a finished Together release.

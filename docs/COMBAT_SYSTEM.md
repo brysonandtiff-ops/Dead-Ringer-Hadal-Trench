@@ -1,47 +1,42 @@
-# DEAD RINGER: HADAL // TRENCH — combat and prop rules
+# Abyssal Hunters — encounter and combat rules
 
-These values describe the browser implementation in [`js/dead-ringer.js`](../js/dead-ringer.js). They are not a native Godot verification result.
+These are implementation rules from [`js/dead-ringer.js`](../js/dead-ringer.js) and the station definitions in [`js/dead-ringer-world.js`](../js/dead-ringer-world.js). They describe the browser playtest; current runtime results belong in [verification](VERIFICATION.md).
 
-## Round and objective
+## Mission and state
 
-The diver starts with 100 hull health, 50 pressure shield and 28 harpoon rounds. Four rival bots inhabit the basin. Capturing the telemetry beacon or eliminating one rival completes the slice objective; completing the objective does not end the simulation.
+A hunter starts with 100 hull health, 60 pressure and a 28-round harpoon magazine. Four Echo Stalkers patrol the station, each starting with 100 health. The Heavy and Scout use the same equipment rules and maintain independent combat state.
 
-The beacon at `(0, -18)` gains 34 percentage points per second while the diver is within 4.3 units. The ocean boundary contracts from radius 94 to 30. Being outside it drains health, with a training floor of 10. Rival attacks also preserve a training health floor. A full death, elimination and victory system is not implemented.
+Recover the relay power cell by approaching it within 2.7 world units, then return it to the extraction area and remain inside for three seconds. Carrying the cell reduces movement speed to 88% of normal. Extraction progress decays when the carrier leaves the area. Kills are tracked but never substitute for recovering the cell. Either hunter can carry it in Together Mode; extraction is a team result.
 
-## Weapons and actions
+The safe boundary contracts from radius 52 toward 18 at 0.08 units per simulated second. Outside it, health drains at five per second and can reach zero. A downed carrier drops the cell. When no active hunter remains alive, the mission is lost. Success or failure stops the active encounter until recovery/restart.
 
-| Action | Browser rule |
+A stationary living partner within 2.7 units revives a downed hunter after 2.5 uninterrupted seconds, restoring 50 health, 15 pressure and two seconds of invulnerability. This local revive flow does not establish network co-op.
+
+## Equipment
+
+| Action | Current browser rule |
 | --- | --- |
-| Kestrel-H9 harpoon | 24 base damage; 28-round magazine; 0.14-second firing interval |
-| Ambush shot | 45% damage bonus, rounded by the game |
-| False-prop shot | Costs 4 shield when the shot strikes a non-rival prop |
-| Volt-Fin blade | 48 base damage; 1.6× against disguised rivals; ambush bonus when active |
-| Reload | 1.25 seconds |
-| Ink clone | 9-second cooldown; clone lasts 12 seconds |
-| Sonar | Reveals rivals within 36 units; 11-second cooldown |
-| Jet-dash | Moves 7.8 units; 4.5-second cooldown |
+| Pressure Surge | Costs 20 pressure; six-second cooldown. Forward pulse reaches seven units with line-of-sight checks, deals 12 damage, staggers for 1.5 seconds and exposes weak points for 3.5 seconds. |
+| Brace | Toggle a directional frontal guard that reduces incoming attack damage to 25%. Entering it requires at least three pressure; while braced, it drains six per second. Movement releases the guard. |
+| Harpoon | 24 damage, or 36 while the target is exposed; 28-round magazine; 0.18-second firing interval. Loud attacks attract attention. |
+| Trench Blade | 45 damage, or 65 against an exposed target; 3.3-unit range; 0.65-second cooldown. A quiet close-range attack. |
+| Reload | 1.25 seconds to refill the magazine. |
+| Echo Beacon | Nine-second cooldown; 12-second lifetime; at most two active beacons per hunter. Its pulses attract nearby stalkers. |
+| Sonar | Eleven-second cooldown; reveals and exposes living stalkers within 36 units for four seconds. Nearby creatures hear the sweep. |
+| Jet Dash | 4.5-second cooldown; attempts a 7.8-unit forward move in collision-checked steps. |
 
-Shooting while disguised breaks the disguise and gives an ambush attack. The current hit selection uses horizontal direction and distance checks, not a world-geometry raycast; props and structures do not provide complete collision or bullet occlusion.
+Pressure absorbs ordinary damage before health. Outside Brace, pressure regenerates at three per second when the hunter's noise timer is clear. Pressure Surge and loud equipment temporarily interrupt that quiet recharge.
 
-## Prop forms
+## Stalkers and collision
 
-Walk close to a world prop, use **Morph**, then use **Anchor** to hold the disguise still. Movement releases the anchor.
+Echo Stalkers patrol, investigate sound and lures, telegraph an attack, charge, recover or stagger. A charge has a visible 0.8-second warning and lasts up to 0.65 seconds. An attack can deal 24 damage before pressure/Brace protection. Close targets, noise and echo beacons influence their choice of target.
 
-| Prop | Shield gained | Movement multiplier | Special behavior |
-| --- | ---: | ---: | --- |
-| Barnacle Naval Mine | 35 | 0.90× | Breaking disguise deals 65 damage within 6.5 units |
-| Bioluminescent Coral Pod | 20 | 0.96× | Regenerates 6 shield per second while anchored |
-| Abyssal Diving Bell | 45 | 0.85× | Heavier pressure shield |
-| Hydrothermal Smoker | 30 | 0.92× | Breaking disguise halves remaining dash cooldown |
-| Sunken Destroyer Bell | 25 | 0.95× | Breaking disguise reveals rivals within 14 units |
-| Trench Telemetry Buoy | 15 | 1.14× | Faster disguised movement |
+The browser uses a planar movement model with station obstacle colliders and line-of-sight checks for relevant attacks. The visual scene includes elevated structures and background machinery, but this is not a general-purpose 3D physics, jumping or navigation-mesh implementation. Do not interpret every rendered detail as walkable collision geometry.
 
-There are 12 placed prop instances across these six forms. Current balance permits repeated morphing to replenish shield; this is an open balancing issue.
+## Persistence and compatibility
 
-## Tidepool tells
+Hunter and world schemas are validated independently. Unknown fields, invalid actor values, impossible ownership/mission relationships, corrupt integrity data and incompatible legacy envelopes must be rejected before restore application. Tests cover the previously reproduced case where world fields masked corrupt actor data.
 
-Movement and gunfire in shallow water produce visible ripples. Rival mimics in tidepools pulse every 2.2 seconds. A still or anchored player disguise can conceal the player from the simple rival behavior unless a tidepool wake exposes it.
+The active names are Pressure Surge, Brace and Echo Beacon. Legacy internal binding IDs `morph`, `anchor` and `clone` stay stable only to preserve input mappings. Active prop/disguise mechanics, false-prop tax and old ambush rules do not belong to this edition.
 
-## Persistence boundary
-
-The snapshot includes player combat state, all four rivals, active clones and the slice tracker. The save key is `dead_ringer_hadal_slice01_save_v3` and the schema version is 3. Restore rejects invalid schema, invalid values and digest mismatches before resetting the current round. See [controls](CONTROLS.md) for the recovery sequence and [known limitations](KNOWN_LIMITATIONS.md) for what is not persistent or certified.
+See [controls and recovery](CONTROLS.md), [known limitations](KNOWN_LIMITATIONS.md) and [current verification](VERIFICATION.md) for the exact test and device boundaries.

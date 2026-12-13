@@ -1,133 +1,73 @@
-# DEAD RINGER: HADAL // TRENCH — conversion and browser verification
+# Abyssal Hunters — work-in-progress verification
 
 **Date:** 13 December 2026, Perth.
-**Repository:** renamed and reopened as [brysonandtiff-ops/Dead-Ringer-Hadal-Trench](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench), retaining repository ID `1326070549` and Git history.
-**Browser validation:** 47 browser checks passed, alongside nine production HTTP checks: **56 passes in total**. Actual desktop/touch runtime media and generated game audio were captured.
-**Full game release:** HOLD for the documented native, Together Mode, controller and physical-device requirements.
 
-## Work order
+**Edition:** DEAD RINGER: HADAL // TRENCH — Abyssal Hunters, version 0.2.0 browser playtest.
 
-| Field | Recorded scope |
-| --- | --- |
-| Project | DEAD RINGER: HADAL // TRENCH browser repository |
-| Goal | Convert the existing web repository to the supplied game; rename repository and project-specific files; reset active documentation |
-| Authorized executors | ChatGPT/Codex workspace and delegated source/docs/testing tasks; authenticated owner Termux session for GitHub administration |
-| Reference | Owner-supplied `Dead-Ringer-Hadal-Trench.html`; source SHA-256 in `REFERENCE_MANIFEST.json` |
-| Pre-conversion baseline | `385c9de45409c82e12a438e40d4b2d7a23fba533` |
-| Completion criteria | New identity, preserved artwork/provenance, working browser source, applicable tests, genuine runtime media, truthful proof record and verified remote publication |
+**Status: WIP / HOLD.** Source checks and all 35 Node tests pass. All 22 Solo browser assertions pass, but that run remains **partial** because its video capture failed. Final Together acceptance and a successful current runtime video are not complete. This checkpoint preserves progress and failures; it is not a finished feature, release or certification.
 
-## Source identity and intentional repairs
+## Checkpoint and source
 
-The original game script was extracted byte for byte, with SHA-256 `27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb`. The imported CSS, Three.js and concept image remain unchanged.
+The owner approved the Abyssal Hunters direction in the current task. Active gameplay recovers a relay cell and extracts from a procedural station with armored hunters and creature threats. Local Together, interface and persistence repairs remain under integrated review. The [work order](WORK_ORDER.md) identifies the actual executor and requirements.
 
-Current repaired game script SHA-256:
+The durable checkpoint uses `sire/abyssal-hunters-20261213`, based on `c99185092443ebceab770c73efb317c3a29ada8a`. The previous Together checkpoint branch is preserved. At this WIP publication, default `main` remains `782769a44cfa4eb85463ec13064147bbd94a4861`.
+
+Current production application SHA-256:
 
 ```text
-4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa
+e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981
 ```
 
-Four failures were reproduced on the original script and repaired:
+The passing Solo assertions identify that exact application hash and stable production assets before and after execution. Their recorded HEAD is the preceding checkpoint; the dirty source hashes identify what actually ran. Later harness changes for renderer diagnosis are not retroactively covered by earlier reports. Matching tested harnesses are preserved in `artifacts/hunters-proof/functional-harness-20261213/`; a snapshot of the harness staged for this checkpoint is preserved in `artifacts/hunters-proof/checkpoint-20261213/harness/`.
 
-| Observed problem | Repair | Verification boundary |
+## Actual results retained
+
+| Check | Recorded result | Scope and limit |
 | --- | --- | --- |
-| Balanced selected at startup, but DPR 2 rendered at ratio 2 | Apply the selected preset before animation begins | Desktop startup now uses the 1.25 cap; all four presets checked |
-| Failed WebGL initialization caused a second error when binding removed controls | Dispose the partial renderer, clear its reference and bind only existing action controls | Injected graphics failure retains usable reference tabs without an uncaught secondary error |
-| A rejected digest operation during Restore had no accurate failure message | Catch verification failure before resetting the world | Current round remains intact, the failure is displayed and the busy flag clears |
-| A rejected clipboard operation plus failed fallback still claimed success | Check the fallback return value and display failure | Denied clipboard never reports a successful copy |
+| [Source and Node verification](../artifacts/hunters-proof/node-final.log) | Source/asset checks passed; 35 Node tests passed, 0 failed | Nine production HTTP, 18 input-router and eight shipped save-validator tests. The validator uses controlled VM fixtures; this is not browser rendering proof. |
+| [Hunter baseline](../artifacts/hunters-proof/hunters-results-baseline.json) | 17/21 passed, four failed | Earlier source; failures and the matching baseline harness remain evidence. |
+| [Current Solo browser run](../artifacts/hunters-proof/hunters-results.json) | 22/22 assertions passed; overall status partial | Actual Chromium/WebGL, automated inputs and explicitly labeled controlled fixtures. Showcase capture timed out; the report is not promoted to a complete pass. |
+| [Together incomplete baseline](../artifacts/together-proof/hunters/together-results-baseline.json) | 14 of 24 planned checks completed and passed; ten not run | Interrupted baseline, not a passing full suite. The original partial payload is preserved beside it. |
+| [Together failure cascade snapshot](../artifacts/hunters-proof/checkpoint-20261213/together-results-cascade.json) | 5/24 passed, 19 failed | The saved run records page/context crashes, WebGL initialization failures and cascading unavailable-browser errors. Root-cause diagnosis and full acceptance remain open. |
+| [Audio fault review](../artifacts/hunters-proof/review.json) | Constructor and oscillator failure retests passed | Actual shipped functions in a Node VM with injected audio/DOM faults. Actions continue and the interface reports unavailable audio. No real audio-output or device claim. |
+| Final current video and Together acceptance | Not complete | Required before closing the visual browser work order. |
 
-No gameplay rule, save key, approved palette, concept-art byte or CSS payload was changed by these repairs. `parts_at_extraction` in [the reference manifest](REFERENCE_MANIFEST.json) records historical provenance; current source hashes in each test result identify what was actually exercised.
+Counts are not combined into a release score. The incomplete Together baseline, failure cascade and failed video capture remain visible. A single focused diagnostic retry cannot replace the complete applicable suite.
 
-## Test results
+## Repairs and remaining investigation
 
-| Check | Recorded result | Scope |
-| --- | --- | --- |
-| Final source and production HTTP verification | 9/9 HTTP tests passed on repaired source; source/local links/JavaScript syntax passed | Actual server responses and complete local asset delivery; refreshed report identifies current source hashes |
-| Extended defect baseline | 13/17 passed; four failures retained in evidence | Original script; explicit storage/graphics/digest/clipboard failure conditions |
-| Extended repair retest | 17/17 passed on current script `4eb4c2…71afa` | Current browser recovery, graphics and input behavior |
-| Controlled mechanics suite | 18/18 passed on current script `4eb4c2…71afa` | Six props, combat, cooldowns, tidepool tells, ramp, storm and richer save/restore state |
-| Final paced core run | 12/12 passed on current script `4eb4c2…71afa` | Actual desktop/touch interaction, gameplay, recovery and media capture; zero application, asset or external-request errors |
+The earlier [Together WIP record](TOGETHER_WORK_IN_PROGRESS.md) retains its original 18/20 baseline, intermittent remapping failure, portrait camera geometry failure and corrupt-save case where extra world fields masked invalid actor data. The hunter implementation validates actor and world data independently and adds meaningful regression tests. Current Solo checks exercise recovery and failure handling; full Together acceptance is still required.
 
-The 56-pass total counts the nine HTTP checks and the current 12+17+18 browser checks. The historical baseline failures are retained separately and are not added to that total. The original core run also passed 12 checks before repair; the final current-source run supersedes it.
+The portrait interface was compacted after genuine preview review: one row of hull/pressure values, a smaller player heading, shared readouts removed from Player 2, and eight 44px actions arranged in two rows of four. Final media and integrated Together review must confirm the finished presentation.
 
-The mechanics suite deliberately sets player and bot fixtures on the paused Design tab and uses a controlled browser clock, then exercises visible controls. It proves those integration boundaries; it is not an uninterrupted human playthrough. The extended suite labels its injected faults. Neither class is physical-device evidence.
+Audio construction and oscillator failures previously interrupted a player action. The current application catches those failures, continues gameplay, displays AUDIO UNAVAILABLE and allows retry. The saved VM review identifies both before and after application hashes.
 
-The current mechanics report records identical game-script hashes before and after execution. The browser tests ran from the preceding checkout HEAD while the repairs were uncommitted; their accompanying source hashes identify the exercised bytes. The repaired source was subsequently published and read back with an exact tree match, as recorded below.
+Renderer/capture diagnosis is ongoing. The cascade report records observed failures; it does not establish that every failed assertion represents a separate game-rule defect. A successful short diagnostic alone does not establish stable full-run rendering or video capture.
 
-## Runtime environment and capture
+## Evidence retained by this small checkpoint
 
-Completed browser runs use **Chromium 147.0.7727.0**, **Node.js 24.24.0**, Linux and **SwiftShader software WebGL**. Inputs come from Playwright keyboard/pointer events and Chromium touch events. The actual Three.js r128 scene renders in the real browser through the production local server.
+This checkpoint includes application assets, current documentation, meaningful tests, completed reports and immutable harness snapshots. It excludes new runtime PNG/WebM/MP4 files and actively changing diagnostic outputs. Capture filenames inside reports are original local evidence references, not promises that those media files are committed here. Final selected media, video provenance and the completed evidence archive are separate remaining work.
 
-The first capture attempt was blocked by an absent browser binary. That historical attempt is superseded by successful later browser execution. The concept JPEG is never used as replacement runtime proof.
+Original conversion reports, media and manifests already tracked in `artifacts/dead-ringer-proof/` remain unchanged. Their [historical verification record](HISTORICAL_CONVERSION_VERIFICATION.md) describes 56 passes on the preceding game. Those rules, source bytes and media do not certify this edition.
 
-The final core run captured three genuine screenshots, a desktop WebM and a phone-sized touch WebM. Its `browser-results.json` records the current game-script hash and zero application, asset or external-request errors.
-
-A parallel `MediaStreamDestination` tap recorded the game's actual Web Audio output: 29,269 bytes, 14 tapped output connections and a running AudioContext. The source contains a nonzero audio signal, with measured maximum volume of -15 dB. This is generated game audio, not microphone or physical-speaker acceptance.
-
-The [final runtime MP4](../artifacts/dead-ringer-proof/dead-ringer-end-to-end.mp4) combines the genuine desktop and touch recordings. A full FFmpeg decode passed and four sampled frames were visually inspected. [Media provenance](../artifacts/dead-ringer-proof/media-export.json) records the exact input recordings, encoding command and edits.
-
-| Export property | Verified value |
-| --- | --- |
-| Duration | 41.96 seconds |
-| Video | H.264, 1280 × 800, 25 fps |
-| Audio | AAC, 48 kHz, stereo |
-| File size | 4,432,707 bytes |
-| SHA-256 | `8afb2b0324799023a474806223dedeaec29ea9a6a7422c2dca369cfdce68872a` |
-| Desktop segment | 34.16 seconds; recorded game audio with approximate end alignment |
-| Touch segment | 7.8 seconds; phone-sized capture with letterboxing/scope captions; silent |
-
-Audio synchronization is approximate, not frame-accurate. The export adds no generated gameplay. Encoding and signal checks do not certify physical speakers or subjective audio quality.
-
-- [Desktop runtime screenshot](../artifacts/dead-ringer-proof/dead-ringer-desktop.png)
-- [Restored-game screenshot](../artifacts/dead-ringer-proof/dead-ringer-restored.png)
-- [Phone-sized browser screenshot](../artifacts/dead-ringer-proof/dead-ringer-phone.png)
-- [Desktop recording](../artifacts/dead-ringer-proof/dead-ringer-gameplay.webm)
-- [Touch recording](../artifacts/dead-ringer-proof/dead-ringer-touch.webm)
-- [Actual game-audio recording](../artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm)
-
-Physical phone, Xbox controller, native Godot and Together Mode tests have not run.
-
-## Repeatable commands
-
-Use Node.js 20+, Playwright and an available Chromium binary. No runtime library installation is needed by the game. Set `CHROMIUM_EXECUTABLE_PATH` if the browser is outside the default location. The recorded Linux environment used `/tmp/chromium`.
+## Repeatable current commands
 
 ```sh
 npm run verify
-CHROMIUM_EXECUTABLE_PATH=/tmp/chromium DEAD_RINGER_CAPTURE_AUDIO=1 node scripts/browser-smoke.cjs
-CHROMIUM_EXECUTABLE_PATH=/tmp/chromium TEST_PHASE=retest node scripts/browser-extended.cjs
-CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node scripts/browser-mechanics.cjs
+CHROMIUM_EXECUTABLE_PATH=/tmp/chromium PLAYWRIGHT_FFMPEG_PATH=/usr/bin/ffmpeg npm run test:browser
+CHROMIUM_EXECUTABLE_PATH=/tmp/chromium PLAYWRIGHT_FFMPEG_PATH=/usr/bin/ffmpeg npm run test:browser:together
 ```
 
-Replace `/tmp/chromium` with the actual permitted executable on another machine. `TEST_PHASE=retest` preserves the original extended baseline record. The package also exposes `test:browser`, `test:browser:extended`, `test:browser:mechanics` and `test:browser:all`; default extended runs use a separate current phase.
+Use an installed authorized browser path on another system. Playwright is supplied by the execution environment; the shipped game needs no third-party runtime package installation. `npm run test:browser:all` runs both current suites. The `test:legacy:*` aliases require matching historical game source. Current harness behavior may change during diagnosis; use the recorded snapshot for exact reproduction of a saved report.
 
-An unavailable browser is a blocked run, not a pass. The PowerShell gate wraps source/server checks and was not executed on Windows; it does not establish native or device playability.
+The PowerShell wrapper has not been established on a real Windows device by these Linux tests.
 
-## Evidence and publication
+## Runtime and proof boundaries
 
-The first converted source was published at [`2a00381b0b39a991278e73b74d3bbeeeaa257328`](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench/commit/2a00381b0b39a991278e73b74d3bbeeeaa257328), followed by the original evidence record at `f70baaaf6dca913a250a860103e3a9b7dfde2fb0`. Those historical commits predate the four current repairs. The pre-conversion baseline remains an ancestor; no history reset is required.
+The workspace uses Linux, Chromium 147.0.7727.0 and SwiftShader software WebGL, running bundled Three.js r128 through the production Node server. Browser keyboard/pointer events, synthetic touch, simulated Gamepad API devices, controlled clocks, world fixtures and injected faults are labeled in reports. They do not establish physical phone, controller or Bluetooth acceptance.
 
-The repaired source and test harnesses are published on `main` at [`15672711c10c35baedb8186761a24daeb51fa829`](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench/commit/15672711c10c35baedb8186761a24daeb51fa829). The [repair publication receipt](../artifacts/dead-ringer-proof/source-publication-e2e.json) confirms remote readback and the same game-script SHA-256 used by the passing tests.
+Concept art is a reference only. Final screenshots/video must come from the running game and identify tested source. Any recording edits, scaling, separate audio or synchronization limits must be documented. A final video has not yet been successfully completed for this checkpoint.
 
-Its Git tree `0d0d6a71956f5bfb20841a2bcb7d4ec805ca4903` exactly matches local tested source commit `480981654fb48a56381e12ed9413024525591f82`. Publication used an expected-parent guard without a forced update. A later documentation/media archive commit can advance `main` without changing those tested source files.
+The existing S.I.R.E. `proof_vault` CLI can archive evidence and verify byte integrity against an anchored manifest and claimed source SHA. `RECORDED_NOT_CERTIFIED` and `ANCHORED_INTEGRITY_ONLY` are not runtime/release certification, independent signing authority or a live cloud-runner claim. Final evidence archival remains pending.
 
-The initial conversion receipt remains historical. Current repair, test and media records are preserved in [the proof directory](../artifacts/dead-ringer-proof/).
-
-| Record | Meaning |
-| --- | --- |
-| `node-verification.log` and `node-results.json` | Source and HTTP verification commands/results |
-| [`reference-integrity.json`](../artifacts/dead-ringer-proof/reference-integrity.json) | Historical original five-payload extraction and HTTP-byte comparison |
-| [`current-reference-integrity.json`](../artifacts/dead-ringer-proof/current-reference-integrity.json) | Current CSS, Three.js and artwork preservation; intentional four-repair JavaScript change |
-| `browser-results.json` | Core rendered gameplay results, source hashes and media inventory |
-| `extended/extended-results-baseline.json` | Original 13/17 run retaining four reproduced failures |
-| `extended/extended-results-retest.json` | Current 17/17 repair retest with explicit fault-injection scope |
-| `mechanics/mechanics-results.json` | Current 18/18 controlled mechanics results and unchanged source hash |
-| `source-publication.json` | Historical initial conversion identity and source readback |
-| [`source-publication-e2e.json`](../artifacts/dead-ringer-proof/source-publication-e2e.json) | Current repaired source publication, exact tree correspondence and guarded remote readback |
-| [`media-export.json`](../artifacts/dead-ringer-proof/media-export.json) | Final MP4 hash, codecs, duration, capture sources, edits and approximate audio alignment |
-| [`E2E-results.json`](../artifacts/dead-ringer-proof/E2E-results.json) | Consolidated 56-pass final test/runtime evidence scope and results |
-| [`evidence-manifest.json`](../artifacts/dead-ringer-proof/evidence-manifest.json) | Archived evidence inventory and integrity hashes |
-| [`source-manifest.json`](../artifacts/dead-ringer-proof/source-manifest.json) | Source-file hashes for published repair `1567271`; docs/artifacts excluded from this source scope |
-| [`source-correspondence.json`](../artifacts/dead-ringer-proof/source-correspondence.json) | Three browser reports and current HTTP/source checks match the bytes published at `1567271` |
-
-## Remaining game limits
-
-[Known limitations](KNOWN_LIMITATIONS.md) remain explicit: one player and local bots, no controller/Together Mode or network play, incomplete native Godot excerpts, training-mode combat/objective limits and geometry differences from the concept. Browser tests establish the behaviors they exercise; they do not certify unfinished features or physical-device performance.
+Native startup/export, online networking, physical devices, hardware performance and comprehensive accessibility remain separate acceptance scopes; see [known limitations](KNOWN_LIMITATIONS.md).

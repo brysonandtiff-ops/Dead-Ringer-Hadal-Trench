@@ -1,28 +1,30 @@
-# DEAD RINGER: HADAL // TRENCH — performance evidence
+# Abyssal Hunters — performance evidence
 
-No previous game's frame-rate, memory or draw-call figures apply to this game. This document defines the current controls and the evidence needed for a performance claim. Actual migration observations belong in [verification](VERIFICATION.md).
+This document identifies current rendering controls and the evidence required for a performance claim. Earlier-game measurements do not certify the hunter station or Together views. Current functional results belong in [VERIFICATION.md](VERIFICATION.md).
 
 ## Graphics presets
 
-The browser exposes Fold-safe, Balanced, High and Ultra presets. Their pixel-ratio caps are 0.85, 1.25, 1.75 and 2.0 respectively, further limited by the device pixel ratio. Fold-safe disables shadows. Ultra changes the fog density.
+| Displayed preset | Internal ID | Pixel-ratio cap |
+| --- | --- | ---: |
+| Low | `FOLD_SAFE` | 0.85 |
+| Balanced | `PC_BALANCED` | 1.25 |
+| High | `PC_HIGH` | 1.75 |
+| Ultra | `HORIZON_ULTRA` | 2.0 |
 
-The integrated startup path applies the selected preset before the animation loop starts. Desktop Balanced is capped at 1.25 even at device pixel ratio 2; small/coarse-pointer displays start in Fold-safe. The extended browser suite reproduced the original startup mismatch and passed this boundary after repair. This correction does not establish a physical-device frame rate.
+The cap is also limited by the device pixel ratio. Low disables shadows. Ultra uses a fog density of 0.014; the other presets use 0.017. Small/coarse-pointer displays select Low at startup. These settings are implementation facts, not promised frame rates.
 
-## Runtime costs to measure
+## Workload
 
-The scene uses procedural meshes, transparent effects and shadows. HUD text and the radar are updated during the animation loop. Repeated ripples, tracers and blasts create short-lived geometry that is disposed when the effect expires.
+The station and characters use procedural meshes, generated textures, materials, lights and animation. Together renders the scene from two cameras using separate viewports and scissor regions. Short-lived pulses and tracers are disposed when they expire; beacons and creature/hunter animation add active scene work. Functional disposal paths do not prove absence of long-session leaks.
 
-These implementation facts identify likely measurement points. They do not establish an FPS value, memory budget or absence of long-session leaks.
+Measure the actual integrated scene with one and two hunters, combat, equipment use, save/restore, resize and restart. Identify shader compilation/startup costs separately from steady play.
 
-## Measurement record
+## Required measurement record
 
-Every reported performance run should identify:
+- Exact commit and any dirty source hashes, browser/engine version, operating system, CPU/GPU and device model.
+- Display/render resolution, pixel ratio, graphics preset and Solo/Together mode.
+- Hardware GPU or software renderer, test duration and actions exercised.
+- Frame-time distribution, dropped frames, application errors, draw calls and memory where measurable.
+- Genuine capture locations, instrument details and recording overhead.
 
-- Exact commit, browser/engine version, operating system and hardware.
-- Display and render resolution, device pixel ratio and selected preset.
-- Hardware GPU versus software renderer.
-- Duration and actions exercised, including combat, morphing and save/restore.
-- Frame-time distribution, dropped frames, errors, draw calls and memory where measurable.
-- Screenshot/video location and any capture overhead.
-
-The recorded functional browser runs use Chromium 147.0.7727.0 with SwiftShader software WebGL on Linux. They prove the exercised rendering and interaction paths. They do not establish the frame rate of a physical Galaxy Fold, native Godot build or Xbox-controlled play session. No average FPS, minimum FPS or hardware memory budget is certified here.
+The available workspace browser is Chromium 147 with SwiftShader software WebGL on Linux. That environment can exercise rendering and interactions; it cannot certify the owner's phone, Bluetooth controller, native Godot build, thermals or battery use. No new hardware FPS or memory budget is claimed until an appropriate measured report exists.

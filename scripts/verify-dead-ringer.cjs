@@ -2,6 +2,7 @@
 
 // Source and packaging checks only: these do not certify gameplay or real devices.
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
@@ -14,11 +15,13 @@ assert.doesNotMatch(html, /\b(?:HYPERSTRIKE|AETHERIA)\b/i, 'The active entry poi
 const expectedAssets = new Set([
   'css/dead-ringer.css',
   'css/dead-ringer-together.css',
+  'css/dead-ringer-hunters.css',
   'js/dead-ringer-input.js',
+  'js/dead-ringer-world.js',
   'css/tailwind-3.4.17.min.css',
   'js/dead-ringer.js',
   'vendor/three-r128.min.js',
-  'assets/dead-ringer-hadal-trench-concept.jpg',
+  'assets/dead-ringer-abyssal-hunters-concept.png',
 ]);
 const references = [...html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)].map(match => match[1]);
 for (const reference of references) {
@@ -32,7 +35,18 @@ for (const reference of references) {
 }
 assert.equal(expectedAssets.size, 0, `Required assets are not linked: ${[...expectedAssets].join(', ')}`);
 
-for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-ringer.cjs', 'tests/server.test.cjs', 'tests/input-router.test.cjs', 'js/dead-ringer-input.js', 'js/dead-ringer.js', 'vendor/three-r128.min.js']) {
+// The owner approved a new active direction; keep the original migration art
+// intact as historical provenance without requiring it in the current UI.
+const reference = JSON.parse(fs.readFileSync(path.join(root, 'docs/REFERENCE_MANIFEST.json'), 'utf8'));
+const originalArt = reference.parts_at_extraction.find(part => part.path === 'assets/dead-ringer-hadal-trench-concept.jpg');
+assert.ok(originalArt, 'The original concept must remain documented in the extraction manifest.');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, originalArt.path))).digest('hex'), originalArt.sha256,
+  'The historical owner-supplied concept bytes must remain unchanged.');
+assert.match(html, /ABYSSAL HUNTERS/);
+const runtime = fs.readFileSync(path.join(root, 'js/dead-ringer.js'), 'utf8');
+assert.doesNotMatch(runtime, /\b(?:isDisguised|propId|worldProps)\b/, 'The active Hunter runtime must not retain the removed prop-form mechanic.');
+
+for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-ringer.cjs', 'scripts/browser-hunters.cjs', 'scripts/browser-together.cjs', 'tests/server.test.cjs', 'tests/input-router.test.cjs', 'js/dead-ringer-input.js', 'js/dead-ringer-world.js', 'js/dead-ringer.js', 'vendor/three-r128.min.js']) {
   const result = spawnSync(process.execPath, ['--check', path.join(root, relativePath)], { encoding: 'utf8' });
   assert.equal(result.status, 0, `${relativePath}: ${result.stderr || result.error || 'syntax check failed'}`);
 }
@@ -40,5 +54,5 @@ for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-r
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 assert.equal(manifest.name, 'dead-ringer-hadal-trench');
 assert.equal(Object.keys(manifest.dependencies || {}).length, 0, 'Runtime dependencies must stay bundled.');
-console.log('PASS — Dead Ringer title, local asset links, package identity and JavaScript syntax.');
+console.log('PASS — Abyssal Hunters identity, local assets, preserved historical artwork, package identity and JavaScript syntax.');
 console.log('This check does not verify WebGL rendering, gameplay, audio output or physical devices.');

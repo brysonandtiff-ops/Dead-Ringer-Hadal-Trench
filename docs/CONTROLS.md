@@ -1,53 +1,61 @@
-# DEAD RINGER: HADAL // TRENCH — play and recovery
+# Abyssal Hunters — controls, mission and recovery
 
-## Controls
+These controls describe the current browser playtest. Open the in-game **Controls** panel for the active per-player bindings, especially after remapping.
 
-| Action | Keyboard/pointer | Touch interface |
-| --- | --- | --- |
-| Move | W/A/S/D; Up/Down arrows for forward/back | Left joystick |
-| Turn | Left/Right arrows; horizontal drag over the scene | Horizontal drag over the scene |
-| Fire | Space; scene click | Harpoon button or scene tap |
-| Morph or leave disguise | Q | Morph |
-| Anchor or release | L | Anchor |
-| Blade | V | Blade |
-| Ink clone | E | Ink Clone |
-| Sonar | F | Sonar |
-| Jet-dash | Either Shift key | Jet-Dash |
-| Reload | R | Reload |
-| Save / restart / restore | Toolbar buttons | Toolbar buttons |
-| Change graphics tier | Toolbar selector | Toolbar selector |
-| Mute effects | SFX ON / MUTED button | SFX ON / MUTED button |
+## Default controls
 
-Controller input, controller remapping, a second local player and join/rejoin are not implemented. Keyboard/pointer and touch support do not establish Xbox-controller support.
+| Action | Keyboard / pointer | Standard controller | Touch |
+| --- | --- | --- | --- |
+| Move | WASD; Up/Down arrows also move forward/back | Left stick | Left movement stick |
+| Aim | Left/Right arrows or horizontal drag | Right stick | Drag across the scene |
+| Harpoon | Space or a short scene click | RT | Harpoon button or a short scene tap |
+| Pressure surge | Q | Y | Pressure Surge |
+| Brace | L | D-pad Up | Brace |
+| Trench blade | V | B | Blade |
+| Echo beacon | E | RB | Echo Beacon |
+| Sonar | F | LB | Sonar |
+| Jet dash | Shift | A | Jet Dash |
+| Reload | R | X | Reload |
+| Join / reconnect / controls | Controls toolbar | Menu | Controls toolbar |
+| Save / Restart / Restore | Toolbar buttons | Use the browser toolbar | Toolbar buttons |
 
-## First round
+Controller names follow the browser's standard gamepad mapping. Custom controllers may need explicit assignment and remapping. Browser simulations do not establish physical Xbox/PlayStation, Bluetooth or phone acceptance.
 
-1. Open the Play tab. Move around the basin.
-2. Approach a prop until the morph prompt appears, then use **Morph**.
-3. Use **Anchor** to hold your disguise still. Fire or morph again to break it.
-4. Follow the cyan beacon beam and stay near it until capture reaches 100%. Eliminating one rival also completes the slice objective.
-5. Save the round, restart, then restore. The progress strip shows which steps were actually recorded.
+## Recover, return, extract
 
-The slice is a training environment. It continues after the objective; it does not yet run a complete match-end flow.
+1. Enter the Mission tab and travel through Station R-7 toward the amber relay cell.
+2. Walk close to the cell to recover it. Carrying it slows the hunter slightly.
+3. Return to the marked extraction platform. Keep the carrier inside it for three seconds to extract.
+4. Use Pressure Surge or Sonar to expose a stalker's weak point, Brace toward an incoming attack, or place an Echo Beacon to lure threats away.
+5. A defeated creature does not complete the mission. If all active hunters are down, use Restart or Restore. A living partner can revive a downed hunter by standing still nearby.
 
-## Save → restart → restore
+The Mission log records the actual start, entry, movement, cell recovery, surge, extraction, save, restart and restore steps. It is a progress guide, not an automated test result.
 
-**Save** creates a snapshot of the player, rivals, clones and progress. **Restart** begins a fresh round without deleting that snapshot. **Restore** validates the saved data and returns to it.
+## Together and input ownership
 
-To finish all nine tracker steps, complete movement, interaction, morphing and an objective before saving. Then restart and restore the same snapshot. Restoring before a matching restart does not complete the recovery tracker step.
+Select **Together** for two local actors and split views. Use two standard controllers, or assign keyboard/mouse/touch to either hunter and a controller to the other. The keyboard/pointer route has one owner at a time; unassigned input must not control a hunter. When no hunter owns keyboard/touch, the on-screen touch controls are hidden.
 
-The save key remains `dead_ringer_hadal_slice01_save_v3`. Browser storage is tied to the origin: changing host, scheme or port can make an existing save unavailable under the new address. Clearing site data also removes it.
+Press Menu to join or reconnect a controller. A disconnected assigned device pauses the shared encounter. Rejoin and release held controls before continuing. Assignment and remapping live in the Controls dialog; bindings are separate for each hunter. Reusing a binding swaps the conflicting actions. Menu remains reserved for joining and recovery.
 
-If storage is unavailable, the on-screen message says **Session save only**. Keep that page open to restore the temporary snapshot. Invalid data is rejected with an on-screen message; the current round is retained. If digest verification itself fails, Restore reports that the save could not be verified, retains the round and allows another attempt.
+Together is local play in a single browser. It has no online peer connection or network synchronization.
 
-## Focus and sound
+## Save → Restart → Restore
 
-Input state clears when the page loses focus or changes tabs, helping prevent stuck movement. Browser audio generally begins after a click, key or touch interaction. Use the sound toggle if effects are muted.
+Save records the mission, active hunters, stalkers, echo beacons and progress ledger. Restart begins a new encounter without deleting the saved snapshot. Restore validates the complete envelope, schema, actor/world fields and integrity checksum before replacing the current round. An invalid save must leave that round intact.
 
-For smaller displays, start with the Fold-safe graphics preset and verify performance on the actual device. A phone-sized browser capture is not a physical-phone test.
+Both hunter save formats use schema 1, with separate keys:
 
-## Reference tabs and unavailable graphics
+- `dead_ringer_abyssal_hunters_solo_v1`.
+- `dead_ringer_abyssal_hunters_together_v1`.
 
-If 3D startup fails, the game shows a graphics error and leaves the Design and Godot-reference tabs usable. This fallback is not a successful game launch.
+The older `dead_ringer_hadal_slice01_save_v3` and `dead_ringer_hadal_together_save_v1` slots remain separate legacy data and are not imported as hunter saves. Saving in this edition must not overwrite them.
 
-The Godot-reference tab can copy a selected excerpt. If both browser clipboard methods fail, it reports the failure and asks you to select and copy the code manually. A displayed excerpt remains reference material rather than a runnable native build.
+Saves belong to the browser origin: changing host, port or scheme changes access to local storage. Clearing site data removes it. When storage is denied, the game reports a session-only save; keep the page open. A failed hash operation or corrupt snapshot must report failure, retain the current mission and allow a retry. The checksum detects corruption; it is not encryption or authentication.
+
+## Focus, sound and graphics
+
+Changing tabs, opening controls, losing focus or hiding the page clears held input and pauses gameplay where applicable. Audio begins after browser user activation. SFX ON / MUTED controls the procedural sound effects. If audio initialization or synthesis fails, AUDIO UNAVAILABLE is shown while play continues; select it to retry.
+
+Choose Low, Balanced, High or Ultra graphics. Low is the initial choice on small/coarse-pointer displays. Presets adjust rendering cost, not a guaranteed frame rate. Browser zoom is permitted; test target-device readability and control reach.
+
+If graphics initialization fails, the game should display the failure while leaving Art Direction and Field Guide usable. Those panels do not establish a successful game launch. Copy Field Notes reports clipboard failure honestly when copying is denied.

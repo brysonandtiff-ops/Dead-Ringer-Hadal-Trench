@@ -1,0 +1,504 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS",
+  "suite": "together",
+  "startedAt": "2026-12-13T13:06:50.814Z",
+  "status": "fail",
+  "phase": "current",
+  "testFilter": null,
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.",
+  "source": {
+    "commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+    "workingTree": "M AGENTS.md\n M README.md\n M THIRD_PARTY_NOTICES.md\n M docs/COMBAT_SYSTEM.md\n M docs/CONTROLS.md\n M docs/HADAL_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/MIGRATION.md\n M docs/PERFORMANCE_REPORT.md\n M docs/TOGETHER_WORK_IN_PROGRESS.md\n M docs/VERIFICATION.md\n M docs/VISUAL_IDENTITY.md\n M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-together.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/hunters-proof/\n?? artifacts/together-proof/baseline-20/failure-13.png\n?? artifacts/together-proof/baseline-20/failure-15.png\n?? artifacts/together-proof/baseline-20/together-two-actors.png\n?? artifacts/together-proof/diagnostic-baseline-failure-02.png\n?? artifacts/together-proof/diagnostic-baseline-failure-03.png\n?? artifacts/together-proof/failure-13.png\n?? artifacts/together-proof/failure-15.png\n?? artifacts/together-proof/hunters/\n?? artifacts/together-proof/solo-core-initial/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core-initial/failure-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core/dead-ringer-phone.png\n?? artifacts/together-proof/solo-core/dead-ringer-restored.png\n?? artifacts/together-proof/solo-core/dead-ringer-touch.webm\n?? artifacts/together-proof/together-two-actors.png\n?? assets/dead-ringer-abyssal-hunters-concept.png\n?? css/dead-ringer-hunters.css\n?? docs/ART_DIRECTION.md\n?? docs/HISTORICAL_CONVERSION_VERIFICATION.md\n?? docs/WORK_ORDER.md\n?? js/dead-ringer-world.js\n?? scripts/browser-hunters.cjs\n?? tests/hunters-state.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "7b31262a729fd01d457fbaedadb4733c254829e05871e8233b76f74cf3e17614",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256AfterTests": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "7b31262a729fd01d457fbaedadb4733c254829e05871e8233b76f74cf3e17614",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "7b31262a729fd01d457fbaedadb4733c254829e05871e8233b76f74cf3e17614",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Together creates two separate rendered hunter operators cameras and state",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:06:51.863Z",
+      "graphics": {
+        "tier": "PC_BALANCED",
+        "pixelRatio": 1,
+        "shadows": true
+      },
+      "detail": {
+        "count": 2,
+        "ids": [
+          0,
+          1
+        ],
+        "joined": [
+          true,
+          true
+        ],
+        "separateStates": true,
+        "separateGroups": true,
+        "separateCameras": true,
+        "inScene": true,
+        "noPropForm": true,
+        "renderCalls": 236,
+        "cameras": [
+          0,
+          1
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:07:22.020Z"
+    },
+    {
+      "name": "Two controllers move and aim two actors independently at the same time",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:07:22.031Z",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "before": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": 0,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 61.44600000000003,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.5,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 60.432000000000016,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ],
+        "after": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": -0.26465374048658746,
+            "z": 11.752022049001347,
+            "yaw": 0.22536585365853654,
+            "hp": 100,
+            "shield": 62.838000000000086,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.235346259513412,
+            "z": 16.247977950998653,
+            "yaw": -0.22536585365853654,
+            "hp": 100,
+            "shield": 61.82400000000007,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:07:39.242Z"
+    },
+    {
+      "name": "Keyboard/mouse P1 and controller P2 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:07:39.250Z",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:08:27.854Z"
+    },
+    {
+      "name": "Keyboard/mouse P2 and controller P1 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:08:27.887Z",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:09:12.258Z"
+    },
+    {
+      "name": "Controller deadzone prevents drift and retains proportional analog movement",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:09:12.265Z",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "slow": 0.4829268292682798,
+        "fast": 1.7999999999999883
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:10:01.781Z"
+    },
+    {
+      "name": "Firing and reloading modify only the owning player magazine",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:10:01.789Z",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "error": "page.evaluate: Target crashed ",
+      "stack": "page.evaluate: Target crashed \n    at advance (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:83:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:597:7\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:288:22)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:592:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:10:52.710Z"
+    },
+    {
+      "name": "Pressure Surge and Brace belong to each operator without any prop transformation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:10:52.747Z",
+      "error": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n\n    at ready (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:214:14)\n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:278:87)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:602:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:08.394Z"
+    },
+    {
+      "name": "Ability cooldowns and Echo Beacon ownership remain with the acting operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:08.430Z",
+      "error": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n\n    at ready (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:214:14)\n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:278:87)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:617:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:09.829Z"
+    },
+    {
+      "name": "Fresh Menu presses join two simulated controllers without triggering gameplay",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:09.860Z",
+      "error": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40205/\", waiting until \"load\"\u001b[22m\n\n    at ready (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:214:14)\n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:278:87)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:626:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:10.856Z"
+    },
+    {
+      "name": "Disconnect clears held input and freezes both actors and shared simulation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:10.908Z",
+      "error": "browserContext.newPage: Target crashed ",
+      "stack": "browserContext.newPage: Target crashed \n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:276:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:634:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:11.093Z"
+    },
+    {
+      "name": "Rejoin with a changed controller index retains player ownership and the round",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:11.099Z",
+      "error": "browserContext.newPage: Target crashed ",
+      "stack": "browserContext.newPage: Target crashed \n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:276:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:642:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:11.328Z"
+    },
+    {
+      "name": "Per-player keyboard remapping persists and routes to the selected operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:11.332Z",
+      "error": "page.waitForFunction: Target crashed ",
+      "stack": "page.waitForFunction: Target crashed \n    at ready (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:215:14)\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:278:81)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:653:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [
+        {
+          "type": "console",
+          "message": "THREE.WebGLRenderer: Error creating WebGL context."
+        },
+        {
+          "type": "console",
+          "message": "Error: Error creating WebGL context.\n    at new ws (http://127.0.0.1:40205/vendor/three-r128.min.js:30:337663)\n    at initThreeSlice (http://127.0.0.1:40205/js/dead-ringer.js:153:16)\n    at window.onload (http://127.0.0.1:40205/js/dead-ringer.js:846:13)"
+        }
+      ],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:12.750Z"
+    },
+    {
+      "name": "Per-player controller remapping retains the other map and reset restores selected defaults",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:12.763Z",
+      "error": "browserContext.newPage: Target crashed ",
+      "stack": "browserContext.newPage: Target crashed \n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:276:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:665:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:13.168Z"
+    },
+    {
+      "name": "Reference-tab pause and blur clear both operators held inputs",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:13.170Z",
+      "error": "browserContext.newPage: Target crashed ",
+      "stack": "browserContext.newPage: Target crashed \n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:276:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:686:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:13.900Z"
+    },
+    {
+      "name": "Portrait resizing stacks usable views and keeps canvas and camera dimensions aligned",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:13.992Z",
+      "error": "browserContext.newPage: Target crashed ",
+      "stack": "browserContext.newPage: Target crashed \n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:276:28)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:698:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.340Z"
+    },
+    {
+      "name": "Shared time and carrier extraction advance once per frame with two operators",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.384Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:711:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.394Z"
+    },
+    {
+      "name": "New Solo and Together slots preserve incompatible legacy save bytes",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit old-format storage fixtures; no automatic conversion claim.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.394Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:723:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.396Z"
+    },
+    {
+      "name": "Together save restart and restore preserve both actors world hunters and owned beacons",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.396Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:737:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.398Z"
+    },
+    {
+      "name": "Malformed schema invalid actor and wrong digest cannot replace a Together round",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit hostile storage envelopes only.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.401Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:757:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.404Z"
+    },
+    {
+      "name": "Returning to Solo removes the second active view and keeps exclusive keyboard ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.404Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:769:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.405Z"
+    },
+    {
+      "name": "Extra world fields cannot mask an invalid player in a correctly hashed Together save",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Hostile world and actor fields with independently valid SHA-256.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.405Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:783:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.410Z"
+    },
+    {
+      "name": "P2 can carry and extract the cell while a non-carrier cannot finish from the platform",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.411Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:792:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.414Z"
+    },
+    {
+      "name": "A downed carrier drops the cell and a nearby standing partner revives them",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused. Lethal production damage is injected to exercise the downed-player boundary.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.414Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:805:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.419Z"
+    },
+    {
+      "name": "Forged beacon ownership cannot restore into another player slot",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. A correctly hashed envelope contains an out-of-range beacon owner.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:11:14.419Z",
+      "error": "browser.newContext: Target page, context or browser has been closed",
+      "stack": "browser.newContext: Target page, context or browser has been closed\n    at async Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:272:17)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:823:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:482:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:514:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:11:14.426Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "together-two-operators.png",
+      "label": "Actual redesigned two-player scene; simulated controller hardware and controlled time.",
+      "sha256": "18eff7510f33a1f13c8a554d1aca6316ee231a04fa36c173d2b8fae5b3e4f58e"
+    }
+  ],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Repair functional failures before recording a successful showcase."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard gamepads; Playwright keyboard/pointer and CDP touch",
+    "functionalGraphics": "Supported Low (FOLD_SAFE) preset selected through the public UI; initial visual, portrait and preset checks retain their startup preset. Desktop recordings use Balanced; phone recordings use the automatic phone preset.",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false
+  },
+  "summary": {
+    "total": 24,
+    "passed": 5,
+    "failed": 19
+  },
+  "finishedAt": "2026-12-13T13:11:14.484Z"
+}

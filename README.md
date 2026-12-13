@@ -1,86 +1,87 @@
-# DEAD RINGER: HADAL // TRENCH
+# DEAD RINGER: HADAL // TRENCH — Abyssal Hunters
 
-**Drained Seabed Prop Royale — browser slice 01.**
+**Version 0.2.0 — browser playtest.**
 
-**Verification status — 13 December 2026:** repository renamed, browser game converted and the tested repairs published to `main` at [`1567271`](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench/commit/15672711c10c35baedb8186761a24daeb51fa829). The recorded checks total **56 passes**: 9 HTTP, 12 core browser, 17 recovery/input and 18 controlled mechanics checks. Genuine runtime screenshots, desktop/touch recordings and generated game audio are available. See [verification](docs/VERIFICATION.md) for exact source identity, test methods and publication correspondence.
+Enter the abandoned R-7 station, face the creatures of the trench, recover its relay power cell and return to extraction. Abyssal Hunters is the owner-approved direction for the existing Three.js browser game: industrial diving armor, a weathered research station, cold teal depths and warm amber lights.
 
-Explore a drained abyssal basin, disguise yourself as ocean-floor props, ambush rival divers and secure the telemetry beacon. This repository contains the playable Three.js browser edition of the supplied game.
-
-The game uses its approved obsidian, cyan and emerald identity. The Design tab includes the supplied concept image; the Play tab renders the actual game. The Godot tab contains six reference excerpts and is not a complete native project.
+**Current status: WIP / HOLD.** Source checks and all 35 Node tests pass. All 22 Solo browser assertions pass, but that run remains partial because its video capture failed. Final Together acceptance and a successful current video are not complete. The feature-branch checkpoint preserves current work, original failures and exact source records; it is not a finished release. See [verification](docs/VERIFICATION.md) and the [work order](docs/WORK_ORDER.md).
 
 ## Play locally
 
-Use Node.js 20 or later. No third-party runtime packages or build step are required.
+Use Node.js 20 or later. The game has no third-party runtime package installation or build step.
 
 ```sh
 npm start
 ```
 
-Open `http://localhost:8080`. The server binds to `127.0.0.1` by default; `HOST` and `PORT` can be set explicitly for another authorized environment. Serve the repository through HTTP so all local assets load under one origin. The application assets are bundled; no CDN or backend is required to play.
+Open the address printed by the server (default port 8080). The default bind address is `127.0.0.1`; set `HOST` and `PORT` explicitly for another authorized environment. Serve the game through HTTP so its local assets share one browser origin. Three.js, styles and game assets are bundled.
 
-Move with **WASD**, turn with the arrow keys or drag across the game view, and fire with **Space**. On touch screens, use the left stick and action buttons. Walk close to a prop and press **Q** to morph. Follow the cyan beam and remain near the beacon until it reaches 100%.
+### Your hunter's kit
 
-Use **Save → Restart → Restore** to check recovery. Saves belong to the browser and origin where they were created. If browser storage is blocked, the game labels the save as session-only; keep the page open.
+| Action | Default keyboard control |
+| --- | --- |
+| Move | WASD |
+| Aim | Drag the game view or use the left/right arrow keys |
+| Harpoon / reload | Space / R |
+| Pressure surge | Q |
+| Brace | L |
+| Trench blade | V |
+| Echo beacon | E |
+| Sonar | F |
+| Jet dash | Shift |
 
-See [all controls](docs/CONTROLS.md) and [combat and prop rules](docs/COMBAT_SYSTEM.md).
+The on-screen stick and action buttons support touch input. Open **Controls** to assign devices, inspect current bindings or remap actions for either hunter. A standard controller's left stick moves and right stick aims; Menu joins or reconnects. Browser recognition and mapping vary by controller, so use the displayed bindings for custom devices.
 
-## What is implemented
+**Together** is local play in one browser with two views and two actors. It is not online multiplayer. Real hardware acceptance remains a separate verification step.
 
-- A procedural 3D basin with five tidepools, a destroyer ramp and deck, vents, an oil rig and a contracting ocean wall.
-- Six prop forms, anchoring, mine breach damage, coral shield regeneration and other prop powers.
-- Harpoon, blade, ink clone, sonar, jet-dash and four local rival bots.
-- A beacon objective and a nine-step play/save/recovery tracker.
-- Keyboard, pointer and touch controls, graphics presets and procedural sound effects.
-- Validated version 3 save snapshots for the player, bots, decoys and progress.
+### Mission, reference and field guide
 
-## Verify the conversion
+The **Mission** tab contains the running game. **Art Direction** displays the approved concept as a reference, clearly labeled as concept art. **Field Guide** contains mission notes, threat cues and controls rather than engine code excerpts. The interface keeps the viewport prominent and allows browser zoom.
+
+Use **Save → Restart → Restore** to recover a run. Saves belong to the browser origin that created them. The new save slots use schema 1:
+
+- Solo: `dead_ringer_abyssal_hunters_solo_v1`.
+- Together: `dead_ringer_abyssal_hunters_together_v1`.
+
+The earlier `dead_ringer_hadal_slice01_save_v3` and `dead_ringer_hadal_together_save_v1` slots remain separate legacy data. They must not be overwritten or interpreted as hunter saves. If persistent storage is unavailable, follow the game's session-only recovery message.
+
+## Verification
 
 ```sh
-npm test
-npm run check
-```
-
-These commands check the repository and server; `npm run verify` runs both. Browser checks require Playwright and an available Chromium executable:
-
-```sh
+npm run verify
 npm run test:browser
-TEST_PHASE=retest node scripts/browser-extended.cjs
-node scripts/browser-mechanics.cjs
+npm run test:browser:together
 ```
 
-Set `CHROMIUM_EXECUTABLE_PATH` to the browser binary when it is not found automatically. The extended suite tests persistence, graphics, input and explicitly injected error conditions. The mechanics suite runs real rendering with controlled player/bot fixtures and a controlled clock; it is not a natural playthrough.
+`npm run verify` runs source/asset checks and the explicit HTTP, input-router and hunter-save test files. The save tests evaluate actual shipped validation code with controlled fixtures; they do not establish browser rendering.
 
-[Verification](docs/VERIFICATION.md) records the actual source hashes, results and genuine screenshots/video. These browser runs use software WebGL and automated keyboard/pointer/touch input. They establish browser behavior, not physical-device or native-engine certification.
+The current browser commands require Playwright and a compatible Chromium executable. Set `CHROMIUM_EXECUTABLE_PATH` when needed. `npm run test:browser:all` runs the current hunter and Together suites. Reports distinguish direct player-visible input from simulated gamepads, controlled clocks and world fixtures. Browser emulation does not establish physical-phone, Bluetooth or controller-hardware acceptance.
 
-## Runtime evidence
+Historical harnesses remain available under `test:legacy:browser`, `test:legacy:extended` and `test:legacy:mechanics`. Their original rules belong to the earlier game and matching historical source revisions; they are not the current hunter acceptance suite. Preserve earlier failing reports and genuine captures unchanged.
 
-[Watch the 42-second runtime video](artifacts/dead-ringer-proof/dead-ringer-end-to-end.mp4).
+## Art direction and evidence
 
-These are captures of the actual game in Chromium with software WebGL and automated input. The phone-sized view is browser emulation, not a physical-phone acceptance test. The video combines desktop and touch recordings; the desktop segment includes actual game audio with approximate synchronization, and the phone segment is silent. [Media provenance](artifacts/dead-ringer-proof/media-export.json) records the sources and edits.
+The owner approved **Abyssal Hunters** on 13 December 2026. [Art direction](docs/ART_DIRECTION.md) records the exact concept hash, palette, character and station requirements, and reference-to-runtime boundaries. It supersedes the earlier active prop direction. Original artwork and migration provenance are preserved.
 
-![Actual Dead Ringer desktop runtime](artifacts/dead-ringer-proof/dead-ringer-desktop.png)
+The archived [Together work-in-progress record](docs/TOGETHER_WORK_IN_PROGRESS.md) retains the 18/20 baseline and its unresolved findings at that checkpoint. [Current verification](docs/VERIFICATION.md) records the hunter work. The separate [historical conversion record](docs/HISTORICAL_CONVERSION_VERIFICATION.md) and `artifacts/dead-ringer-proof/` describe the preceding game. New runtime proof must identify the hunter source it actually exercised.
 
-![Actual Dead Ringer phone-sized browser runtime](artifacts/dead-ringer-proof/dead-ringer-phone.png)
+S.I.R.E.'s original offline proof CLI can archive and check evidence bytes. Its integrity result is not runtime certification, independent signing authority, or a claim that a cloud runner executed the game.
 
-[Desktop recording](artifacts/dead-ringer-proof/dead-ringer-gameplay.webm) · [Touch recording](artifacts/dead-ringer-proof/dead-ringer-touch.webm) · [Captured game audio](artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm)
-
-## Current boundary
-
-This is a **single-player browser training slice**, with local bots. It has no online multiplayer, controller support or two-player Together Mode. The native Godot project, packaging and physical phone/controller acceptance remain open. Its training rules do not yet include a complete battle royale death/win flow.
-
-No previous project's performance measurements or proof images certify this game. See [known limitations](docs/KNOWN_LIMITATIONS.md) and [performance evidence requirements](docs/PERFORMANCE_REPORT.md).
-
-## Project files
+## Project structure
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Browser entry point and interface |
-| `js/dead-ringer.js` | Game rules, rendering, input, sound and saves |
-| `css/dead-ringer.css` | Game-specific visual layout |
-| `css/tailwind-3.4.17.min.css` | Bundled utility styles and license |
-| `vendor/three-r128.min.js` | Bundled Three.js renderer and license |
-| `assets/dead-ringer-hadal-trench-concept.jpg` | Supplied concept art, not runtime proof |
-| `server.js` | Local static server |
-| `docs/` | Current game documentation and provenance |
+| `index.html` | Mission interface, art reference and field guide |
+| `js/dead-ringer.js` | Hunter rules, encounter, sound, UI and saves |
+| `js/dead-ringer-input.js` | Independent input assignment and per-player bindings |
+| `js/dead-ringer-world.js` | Procedural station, hunter and creature visuals |
+| `css/dead-ringer-hunters.css` | Active navy/teal/ivory/copper/amber interface |
+| `assets/dead-ringer-abyssal-hunters-concept.png` | Exact approved concept reference; not runtime proof |
+| `server.js` | Bounded local static server |
+| `tests/` and `scripts/` | Source, HTTP, validation and browser verification |
 
-The [baseline](docs/HADAL_BASELINE.md) records the source and technology inventory. The [migration record](docs/MIGRATION.md) explains repository naming, retired content and history recovery. Preserve the [visual identity](docs/VISUAL_IDENTITY.md) and original artwork when developing further.
+The retained legacy stylesheets, original concept JPG and [reference manifest](docs/REFERENCE_MANIFEST.json) preserve the migration baseline. The [migration record](docs/MIGRATION.md) explains naming and history recovery.
+
+## Scope still requiring separate proof
+
+Native Godot builds and packaging, real phone performance, physical controllers and Bluetooth, online networking, independent release review and device accessibility acceptance are not established by this browser playtest. Approved concept art is not evidence that every detail has reached the live scene.
