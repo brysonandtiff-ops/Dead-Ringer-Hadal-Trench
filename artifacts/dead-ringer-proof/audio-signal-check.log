@@ -1,0 +1,22 @@
+Input #0, matroska,webm, from 'artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm':
+  Metadata:
+    encoder         : Chrome
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0(eng): Audio: opus, 48000 Hz, stereo, fltp (default)
+[Parsed_volumedetect_0 @ 0x562f72c78e00] n_samples: 0
+Stream mapping:
+  Stream #0:0 -> #0:0 (opus (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0(eng): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        encoder         : Lavc61.19.101 pcm_s16le
+[Parsed_volumedetect_0 @ 0x7f4864003140] n_samples: 172800
+[Parsed_volumedetect_0 @ 0x7f4864003140] mean_volume: -30.5 dB
+[Parsed_volumedetect_0 @ 0x7f4864003140] max_volume: -15.0 dB
+[Parsed_volumedetect_0 @ 0x7f4864003140] histogram_15db: 54
+[Parsed_volumedetect_0 @ 0x7f4864003140] histogram_16db: 272
+[out#0/null @ 0x562f72c41540] video:0KiB audio:338KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:21.02 bitrate=N/A speed=4.7e+03x    

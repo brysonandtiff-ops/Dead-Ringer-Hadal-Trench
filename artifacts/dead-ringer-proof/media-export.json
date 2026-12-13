@@ -1,0 +1,97 @@
+{
+  "sourceReport": "browser-results.json",
+  "status": "pass",
+  "output": "dead-ringer-end-to-end.mp4",
+  "outputSha256": "8afb2b0324799023a474806223dedeaec29ea9a6a7422c2dca369cfdce68872a",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 800,
+        "r_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "41.960000",
+      "size": "4432707"
+    }
+  },
+  "desktopDurationSeconds": 34.16,
+  "touchDurationSeconds": 7.8,
+  "audioLeadMs": 1339,
+  "audioSync": "Approximate end alignment to desktop recording; actual game audio timestamps retained and gaps filled with silence. Not frame-accurate or physical-speaker certification.",
+  "edits": [
+    "Transcoded the two genuine captures to H.264 MP4",
+    "Appended phone-size touch capture with letterboxing and scope captions",
+    "Muxed captured game Web Audio into the desktop segment; touch segment silent"
+  ],
+  "noGeneratedGameplay": true,
+  "ffmpegArgv": [
+    "ffmpeg",
+    "-hide_banner",
+    "-y",
+    "-i",
+    "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-gameplay.webm",
+    "-i",
+    "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm",
+    "-i",
+    "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-touch.webm",
+    "-filter_complex",
+    "[0:v]setpts=PTS-STARTPTS,fps=25,setsar=1[v0];[2:v]setpts=PTS-STARTPTS,scale=-2:800,pad=1280:800:(ow-iw)/2:0:color=0x04070d,fps=25,setsar=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='PHONE-SIZE BROWSER':fontcolor=white:fontsize=22:x=24:y=80,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Automated touch input':fontcolor=0x00efc7:fontsize=18:x=24:y=116,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='390 x 844 viewport':fontcolor=white:fontsize=18:x=24:y=148[v1];[v0][v1]concat=n=2:v=1:a=0[v];[1:a]aresample=48000:async=1:first_pts=0,adelay=1339:all=1,apad,atrim=duration=34.16[a0];anullsrc=r=48000:cl=stereo,atrim=duration=7.8[a1];[a0][a1]concat=n=2:v=0:a=1[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-movflags",
+    "+faststart",
+    "-threads",
+    "2",
+    "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-end-to-end.mp4"
+  ],
+  "validation": {
+    "fullDecodeExitCode": 0,
+    "fullDecodeCommand": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "dead-ringer-end-to-end.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "visuallyInspectedFrameSeconds": [
+      7,
+      14,
+      27,
+      38
+    ],
+    "actualSourceAudioSignal": {
+      "meanDb": -30.5,
+      "peakDb": -15.0,
+      "log": "audio-signal-check.log"
+    },
+    "physicalPlaybackVerified": false
+  }
+}

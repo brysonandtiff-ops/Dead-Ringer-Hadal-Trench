@@ -1,0 +1,347 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "phase": "retest",
+  "startedAt": "2026-12-13T11:35:10.537Z",
+  "status": "pass",
+  "scope": "Local production server plus real Chromium/WebGL. Automated inputs and explicitly labeled fault injection. No physical phone, controller, native Godot or network multiplayer claim.",
+  "source": {
+    "commit": "f70baaaf6dca913a250a860103e3a9b7dfde2fb0",
+    "sha256": {
+      "index.html": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+      "js/dead-ringer.js": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "scripts/browser-extended.cjs": "739f22cdc9b6b7826fba09661db8ad18ec4586d97d902655c20d3ab42da0d96f"
+    }
+  },
+  "results": [
+    {
+      "name": "Restore without any saved snapshot leaves the round intact",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:11.053Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "preserved": {
+          "x": 0,
+          "z": 11.925830000000003,
+          "objectiveDone": false
+        },
+        "message": "No readable save on this device. Save before restarting."
+      },
+      "durationMs": 2961
+    },
+    {
+      "name": "Save survives a real page reload and restores its position",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:14.016Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "persistedDigest": "d8abed53ece26ea05588a7c78730b97d1d0896bbb5aad0533a504fee26bb8222",
+        "restored": {
+          "x": 0,
+          "z": 10.818610000000003,
+          "objectiveDone": false
+        },
+        "actualPageReload": true
+      },
+      "durationMs": 3569
+    },
+    {
+      "name": "Denied storage supports session recovery and warns that refresh loses it",
+      "method": "Injected Storage SecurityError; public Save, Restart, Restore, and real Reload",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:17.585Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "sessionRestore": true,
+        "refreshLostSessionSave": true,
+        "warningAccurate": true
+      },
+      "durationMs": 5880
+    },
+    {
+      "name": "Restore rejects malformed-json without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:23.466Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "malformed-json",
+        "positionPreserved": true,
+        "message": "No readable save on this device. Save before restarting."
+      },
+      "durationMs": 4272
+    },
+    {
+      "name": "Restore rejects unsupported-schema without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:27.738Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "unsupported-schema",
+        "positionPreserved": true,
+        "message": "Invalid save. Your current round is unchanged."
+      },
+      "durationMs": 3919
+    },
+    {
+      "name": "Restore rejects invalid-field-with-valid-hash without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:31.657Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "invalid-field-with-valid-hash",
+        "positionPreserved": true,
+        "message": "Invalid save. Your current round is unchanged."
+      },
+      "durationMs": 2997
+    },
+    {
+      "name": "Restart and Restore cannot interrupt an in-flight Save",
+      "method": "Digest completion held by test promise; Save, Restart and Restore clicked through UI",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:34.655Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "overlappingActionsIgnored": true,
+        "recoveredAfterSave": true
+      },
+      "durationMs": 3067
+    },
+    {
+      "name": "Desktop startup applies the selected Balanced tier at DPR 2",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:37.723Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "selected": "PC_BALANCED",
+        "devicePixelRatio": 2,
+        "pixelRatio": 1.25,
+        "shadows": true,
+        "fog": 0.0082
+      },
+      "durationMs": 780
+    },
+    {
+      "name": "All four graphics tier selections update resolution shadows and fog",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:38.503Z",
+      "events": [],
+      "network": [],
+      "detail": [
+        {
+          "tier": "FOLD_SAFE",
+          "ratio": 0.85,
+          "shadows": false,
+          "fog": 0.0082
+        },
+        {
+          "tier": "PC_BALANCED",
+          "ratio": 1.25,
+          "shadows": true,
+          "fog": 0.0082
+        },
+        {
+          "tier": "PC_HIGH",
+          "ratio": 1.75,
+          "shadows": true,
+          "fog": 0.0082
+        },
+        {
+          "tier": "HORIZON_ULTRA",
+          "ratio": 2,
+          "shadows": true,
+          "fog": 0.0065
+        }
+      ],
+      "durationMs": 1082
+    },
+    {
+      "name": "Audio mute and unmute update the public control and synthesizer state",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:39.586Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "audioContext": "running",
+        "mute": true,
+        "unmute": true,
+        "waveformCoverage": "Recorded separately by the main gameplay capture"
+      },
+      "durationMs": 1777
+    },
+    {
+      "name": "Mouse drag aims without firing and a separate canvas click shoots",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:41.364Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "yawChange": -0.3375,
+        "dragDidNotFire": true,
+        "clickConsumedOneRound": true
+      },
+      "durationMs": 2186
+    },
+    {
+      "name": "Blur cancels a held movement key without leaving drift",
+      "method": "Real keyboard movement followed by an explicitly dispatched browser blur boundary event",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:43.551Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "stopped": {
+          "x": 0,
+          "z": 11.925000000000004,
+          "objectiveDone": false
+        },
+        "inputBoundary": "Synthetic blur, not physical OS focus testing"
+      },
+      "durationMs": 2442
+    },
+    {
+      "name": "Resize keeps the canvas and camera aligned across portrait and landscape",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:45.993Z",
+      "events": [],
+      "network": [],
+      "detail": [
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "canvasWidth": 376,
+          "canvasHeight": 663,
+          "cameraAspect": 0.5671191553544495
+        },
+        {
+          "width": 844,
+          "documentWidth": 844,
+          "canvasWidth": 830,
+          "canvasHeight": 300,
+          "cameraAspect": 2.7666666666666666
+        },
+        {
+          "width": 1100,
+          "documentWidth": 1100,
+          "canvasWidth": 1058,
+          "canvasHeight": 547,
+          "cameraAspect": 1.9341864716636197
+        }
+      ],
+      "durationMs": 2535
+    },
+    {
+      "name": "Two touch contacts can move and aim independently and cancel safely",
+      "method": "Chromium CDP touch events delivered as two contacts, then touchCancel",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:48.529Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "before": {
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "ammo": 28
+        },
+        "cancelled": {
+          "x": 0.10769072419198633,
+          "z": 11.247826133155284,
+          "yaw": -0.2625,
+          "ammo": 28,
+          "joyX": 0,
+          "joyY": 0
+        },
+        "movementAndAimIndependent": true
+      },
+      "durationMs": 3419
+    },
+    {
+      "name": "Graphics initialization failure leaves a usable documented fallback",
+      "method": "Before load, replace WebGLRenderer constructor with a deterministic context-unavailable exception",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:51.949Z",
+      "events": [
+        {
+          "type": "console-error",
+          "message": "Error: TEST_WEBGL_CONTEXT_UNAVAILABLE\n    at new THREE.WebGLRenderer (<anonymous>:3:51)\n    at initThreeSlice (http://127.0.0.1:35213/js/dead-ringer.js:375:18)\n    at window.onload (http://127.0.0.1:35213/js/dead-ringer.js:1672:13)",
+          "injected": true
+        }
+      ],
+      "network": [],
+      "detail": {
+        "fallbackMessage": true,
+        "navigationUsable": true
+      },
+      "durationMs": 1300
+    },
+    {
+      "name": "Digest rejection during Restore reports failure and preserves the current round",
+      "method": "Save through UI, restart, then inject a rejecting crypto digest before public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:53.250Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "before": {
+          "x": 0,
+          "z": 14,
+          "objectiveDone": false
+        },
+        "preserved": true,
+        "message": "Could not verify this save. Your current round is unchanged. Try Restore again."
+      },
+      "durationMs": 3166
+    },
+    {
+      "name": "Denied clipboard and failed copy fallback do not report success",
+      "method": "Inject rejected clipboard.writeText and false execCommand(copy), then use Copy Selected File",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:35:56.416Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "attempts": {
+          "modern": 1,
+          "fallback": 1
+        },
+        "message": "Copy failed. Select the code and copy it manually."
+      },
+      "durationMs": 1397
+    }
+  ],
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "hardware": "Software WebGL in Chromium; no physical device",
+    "videoCaptured": false
+  },
+  "finishedAt": "2026-12-13T11:35:58.288Z",
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  }
+}

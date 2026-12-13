@@ -6,7 +6,7 @@ No previous game's frame-rate, memory or draw-call figures apply to this game. T
 
 The browser exposes Fold-safe, Balanced, High and Ultra presets. Their pixel-ratio caps are 0.85, 1.25, 1.75 and 2.0 respectively, further limited by the device pixel ratio. Fold-safe disables shadows. Ultra changes the fog density.
 
-The supplied startup path can use a different initial pixel ratio from the default Balanced selector until a preset change is applied. Verify the final integrated startup behavior before claiming that the selected preset was used in a measurement.
+The integrated startup path applies the selected preset before the animation loop starts. Desktop Balanced is capped at 1.25 even at device pixel ratio 2; small/coarse-pointer displays start in Fold-safe. The extended browser suite reproduced the original startup mismatch and passed this boundary after repair. This correction does not establish a physical-device frame rate.
 
 ## Runtime costs to measure
 
@@ -25,4 +25,4 @@ Every reported performance run should identify:
 - Frame-time distribution, dropped frames, errors, draw calls and memory where measurable.
 - Screenshot/video location and any capture overhead.
 
-A functional headless browser run can prove rendered behavior and interaction. It cannot establish the frame rate of a physical Galaxy Fold, native Godot build or Xbox-controlled play session.
+The recorded functional browser runs use Chromium 147.0.7727.0 with SwiftShader software WebGL on Linux. They prove the exercised rendering and interaction paths. They do not establish the frame rate of a physical Galaxy Fold, native Godot build or Xbox-controlled play session. No average FPS, minimum FPS or hardware memory budget is certified here.

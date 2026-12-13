@@ -1,0 +1,15 @@
+{
+  "repository": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+  "repositoryId": 1326070549,
+  "branch": "main",
+  "commit": "15672711c10c35baedb8186761a24daeb51fa829",
+  "tree": "0d0d6a71956f5bfb20841a2bcb7d4ec805ca4903",
+  "localEquivalentCommit": "480981654fb48a56381e12ed9413024525591f82",
+  "parent": "f70baaaf6dca913a250a860103e3a9b7dfde2fb0",
+  "expectedParentGuard": true,
+  "force": false,
+  "remoteReadbackMatches": true,
+  "verifiedAt": "2026-12-13T11:41:19.142Z",
+  "gameScriptSha256": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+  "scope": "Tested repaired source and test harnesses. Subsequent docs/media archive may advance main without changing these source files."
+}

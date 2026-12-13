@@ -1,44 +1,240 @@
 {
   "project": "DEAD RINGER: HADAL // TRENCH",
-  "startedAt": "2026-12-13T11:15:14.074Z",
-  "finishedAt": "2026-12-13T11:15:14.471Z",
-  "status": "blocked",
+  "startedAt": "2026-12-13T11:36:58.400Z",
+  "finishedAt": "2026-12-13T11:37:44.572Z",
+  "status": "pass",
   "scope": "Local browser application; no deployment, native engine, physical device, controller or multiplayer verification",
   "source": {
-    "baselineCommit": "385c9de45409c82e12a438e40d4b2d7a23fba533",
-    "workingTree": "M README.md\n D RUN_HYPERSTRIKE_SUPER_GATES.ps1\n D artifacts/hyperstrike-proof/combat_boss_encounter.jpg\n D artifacts/hyperstrike-proof/main_menu_super_art.jpg\n D css/styles.css\n M docs/COMBAT_SYSTEM.md\n D docs/HYPERSTRIKE_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/PERFORMANCE_REPORT.md\n D docs/SUPER_ART_REPORT.md\n M index.html\n D js/ai/bossOmega.js\n D js/ai/botFSM.js\n D js/ai/botManager.js\n D js/audio/soundFX.js\n D js/engine/battlepass.js\n D js/engine/clan.js\n D js/engine/combat.js\n D js/engine/graphics.js\n D js/engine/inventory.js\n D js/engine/killfeed.js\n D js/engine/map.js\n D js/engine/multiplayer.js\n D js/engine/physics.js\n D js/engine/ranked.js\n D js/engine/texture_generator.js\n D js/engine/vfx_sfx_engine.js\n D js/engine/weather.js\n D js/heroes/Aegis.js\n D js/heroes/Chronos.js\n D js/heroes/Hero.js\n D js/heroes/Ignis.js\n D js/heroes/Nyx.js\n D js/heroes/Solaris.js\n D js/heroes/Titanus.js\n D js/heroes/Valkyrie.js\n D js/heroes/Volt.js\n D js/heroes/Zephyr.js\n D js/main.js\n D js/ui/buyMenu.js\n D js/ui/hud.js\n D js/ui/menu.js\n D js/ui/rankedUI.js\nD  overwatch-nexus\n M server.js\n M test_suite.js\n?? .gitignore\n?? RUN_DEAD_RINGER_GATES.ps1\n?? THIRD_PARTY_NOTICES.md\n?? artifacts/dead-ringer-proof/\n?? assets/\n?? css/dead-ringer.css\n?? css/tailwind-3.4.17.min.css\n?? docs/CONTROLS.md\n?? docs/HADAL_BASELINE.md\n?? docs/MIGRATION.md\n?? docs/REFERENCE_MANIFEST.json\n?? docs/VISUAL_IDENTITY.md\n?? js/dead-ringer.js\n?? package.json\n?? scripts/\n?? tests/\n?? vendor/",
+    "baselineCommit": "f70baaaf6dca913a250a860103e3a9b7dfde2fb0",
+    "workingTree": "M artifacts/dead-ringer-proof/browser-results.json\n M js/dead-ringer.js\n M package.json\n M scripts/browser-smoke.cjs\n?? artifacts/dead-ringer-proof/browser-results-before-repairs.json\n?? artifacts/dead-ringer-proof/dead-ringer-desktop.png\n?? artifacts/dead-ringer-proof/dead-ringer-gameplay.webm\n?? artifacts/dead-ringer-proof/dead-ringer-phone.png\n?? artifacts/dead-ringer-proof/dead-ringer-restored.png\n?? artifacts/dead-ringer-proof/extended/\n?? artifacts/dead-ringer-proof/mechanics/\n?? scripts/browser-extended.cjs\n?? scripts/browser-mechanics.cjs",
     "sha256": {
       "index.html": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
-      "js/dead-ringer.js": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "js/dead-ringer.js": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
       "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
       "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
       "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
       "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
-      "scripts/browser-smoke.cjs": "2ee1d10f90652c9367632a5942d00c8ba036fe82117c9b645135fc1789ee303e"
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "scripts/browser-smoke.cjs": "096eb1cbb1cb3478c7ee7cf9c7eceb8a689e72706d59bda04493ee93c3ab83b9"
     }
   },
-  "results": [],
+  "results": [
+    {
+      "name": "Desktop starts the actual Three.js WebGL scene without external requests",
+      "status": "pass",
+      "startOffsetMs": 667,
+      "durationMs": 4183,
+      "detail": {
+        "revision": "128",
+        "calls": 90,
+        "triangles": 6514,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "props": 12,
+        "tidepools": 5,
+        "rivals": 4,
+        "stages": [
+          "START_GAME",
+          "ENTER_LEVEL"
+        ]
+      }
+    },
+    {
+      "name": "Keyboard movement, mine morph, anchor and movement release work",
+      "status": "pass",
+      "startOffsetMs": 6251,
+      "durationMs": 2532,
+      "detail": {
+        "from": {
+          "x": 0,
+          "z": 14
+        },
+        "to": {
+          "x": 0,
+          "z": 3.4332699999999985,
+          "prop": "naval_mine"
+        }
+      }
+    },
+    {
+      "name": "Mine breach, harpoon ammunition and reload respond to public controls",
+      "status": "pass",
+      "startOffsetMs": 10184,
+      "durationMs": 3258,
+      "detail": {
+        "magazine": 28,
+        "mineBreachVisual": true,
+        "reloaded": true,
+        "webAudioContext": "running",
+        "audioLimitation": "This assertion verifies AudioContext execution. Any recorded output is documented separately; physical-speaker quality is unverified."
+      }
+    },
+    {
+      "name": "Sonar, ink clone, blade and jet-dash controls perform their actions",
+      "status": "pass",
+      "startOffsetMs": 14849,
+      "durationMs": 815,
+      "detail": {
+        "dashMetres": 7.8,
+        "sonarRevealsMimics": true,
+        "decoyCount": 1
+      }
+    },
+    {
+      "name": "The player reaches and captures the telemetry beacon through keyboard movement",
+      "status": "pass",
+      "startOffsetMs": 17064,
+      "durationMs": 8925,
+      "detail": {
+        "position": {
+          "x": 0,
+          "z": -17.23089999999997
+        },
+        "beacon": 100,
+        "objective": true
+      }
+    },
+    {
+      "name": "Save writes a valid schema 3 snapshot with independently verified SHA-256",
+      "status": "pass",
+      "startOffsetMs": 27391,
+      "durationMs": 194,
+      "detail": {
+        "schema": 3,
+        "digest": "5bcb7d0d390e4b5f2f1748f5805049bc48337a97c24ddc65017f9189a27ee4f3",
+        "player": {
+          "x": 0,
+          "z": -17.23089999999997
+        },
+        "bots": 4
+      }
+    },
+    {
+      "name": "Restart resets the round; Restore recovers saved progress and all nine slice stages",
+      "status": "pass",
+      "startOffsetMs": 28985,
+      "durationMs": 2534,
+      "detail": {
+        "restarted": {
+          "x": 0,
+          "z": 14,
+          "objective": false,
+          "beacon": 0
+        },
+        "restored": {
+          "x": 0,
+          "z": -17.23089999999997,
+          "objective": true,
+          "beacon": 100,
+          "stages": 9
+        }
+      }
+    },
+    {
+      "name": "A corrupted save is refused without resetting the current player position",
+      "status": "pass",
+      "startOffsetMs": 32921,
+      "durationMs": 287,
+      "detail": {
+        "faultInjection": "Incorrect stored digest",
+        "currentPositionPreserved": true
+      }
+    },
+    {
+      "name": "Changing tabs cancels held movement and returning does not leave the player drifting",
+      "status": "pass",
+      "startOffsetMs": 34609,
+      "durationMs": 942,
+      "detail": {
+        "pausedZ": -18.060899999999968,
+        "stoppedOnReturn": true
+      }
+    },
+    {
+      "name": "Phone-size viewport renders with the Fold tier and no horizontal overflow",
+      "status": "pass",
+      "startOffsetMs": 38500,
+      "durationMs": 308,
+      "detail": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "canvas": {
+          "width": 319,
+          "height": 563
+        }
+      }
+    },
+    {
+      "name": "Chromium touch input moves the joystick, morphs, anchors and releases cleanly",
+      "status": "pass",
+      "startOffsetMs": 40209,
+      "durationMs": 2601,
+      "detail": {
+        "input": "CDP synthetic touch delivered by Chromium",
+        "stoppedZ": 4.179440000000002,
+        "mineMorph": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Both browser sessions finish without application or asset errors",
+      "status": "pass",
+      "startOffsetMs": 44211,
+      "durationMs": 0,
+      "detail": {
+        "browserErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0
+      }
+    }
+  ],
   "observations": {
     "environment": {
+      "browser": "147.0.7727.0",
+      "executable": "/tmp/chromium",
       "node": "v24.24.0",
       "host": "linux",
-      "searchedExecutables": [
-        "/home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-        "/usr/lib/chromium/chromium",
-        "/usr/bin/chromium-browser",
-        "/usr/bin/google-chrome",
-        "/opt/google/chrome/chrome"
-      ],
-      "browserStarted": false,
+      "automatedInput": "Playwright keyboard/mouse and CDP touch events",
+      "rendering": "Headless Chromium with software WebGL (SwiftShader); not a physical GPU/device test",
       "nativeGodotTested": false,
       "physicalPhoneTested": false,
-      "physicalGamepadsTested": false
+      "physicalGamepadsTested": false,
+      "localCoopTested": false
+    },
+    "audioCapture": {
+      "available": true,
+      "startedAt": 1797161822539,
+      "contextState": "running",
+      "method": "Parallel MediaStreamDestination tap of real game Web Audio output",
+      "bytes": 29269,
+      "stoppedAt": 1797161855360,
+      "tappedConnections": 14,
+      "file": "dead-ringer-runtime-audio.webm",
+      "videoStartedAt": 1797161819034,
+      "audioOffsetMs": 3505,
+      "scope": "Actual generated game audio; does not certify physical-speaker playback quality."
+    },
+    "webgl": {
+      "revision": "128",
+      "calls": 90,
+      "triangles": 6514,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "props": 12,
+      "tidepools": 5,
+      "rivals": 4,
+      "stages": [
+        "START_GAME",
+        "ENTER_LEVEL"
+      ]
     }
   },
   "browserErrors": [],
   "networkErrors": [],
   "externalRequests": [],
-  "screenshots": [],
-  "video": null,
-  "error": "No installed Chromium binary is available. The test has not run any gameplay checks. Install Playwright Chromium in an authorized environment or set CHROMIUM_EXECUTABLE_PATH to an existing browser binary."
+  "screenshots": [
+    "dead-ringer-desktop.png",
+    "dead-ringer-restored.png",
+    "dead-ringer-phone.png"
+  ],
+  "video": "dead-ringer-gameplay.webm",
+  "touchVideo": "dead-ringer-touch.webm"
 }

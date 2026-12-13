@@ -13,9 +13,15 @@ The migration establishes the supplied browser game as the current project. It d
 | Match rules | Health floors keep the player alive; an objective does not end the round | Complete and test death, round end, victory and retry rules |
 | Collision | Movement clamps arena bounds and follows a ramp height function; world props do not provide complete collision | Implement and test geometry collision and shot occlusion |
 | Balance | Repeated morphing can refill shield | Define and test the intended recharge/cooldown policy |
-| Persistence | Saves belong to one browser/origin; fallback survives only in the open page | Test origin/storage failure cases; add explicit migration/export support if required |
+| Persistence | Saves belong to one browser/origin; fallback survives only in the open page | Reload, denied-storage and corrupt/digest-failure behavior have browser coverage; cross-origin export/migration is not implemented |
 | Accessibility | Touch controls and readable labels are present; full assistive-technology and remapping acceptance is unverified | Perform keyboard, focus, contrast, zoom and assistive-technology checks |
 | Performance | No hardware-wide frame-rate or memory certification | Measure on named target devices using the actual scene |
+
+## Repaired browser boundaries
+
+The current integration applies the selected graphics preset at startup, leaves the reference tabs usable when 3D initialization fails, reports Restore digest failures while retaining the current round, and reports clipboard denial without claiming a copy succeeded. The extended suite reproduced all four defects on the original game script and passed all 17 checks after repair. See [verification](VERIFICATION.md) for source identity and fault-injection scope.
+
+These repairs do not change the gameplay rules, save namespace, palette, artwork or geometry limits below.
 
 ## Reference geometry gaps
 

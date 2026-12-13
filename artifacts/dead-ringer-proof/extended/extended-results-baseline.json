@@ -1,0 +1,343 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "phase": "baseline",
+  "startedAt": "2026-12-13T11:31:04.411Z",
+  "status": "fail",
+  "scope": "Local production server plus real Chromium/WebGL. Automated inputs and explicitly labeled fault injection. No physical phone, controller, native Godot or network multiplayer claim.",
+  "source": {
+    "commit": "f70baaaf6dca913a250a860103e3a9b7dfde2fb0",
+    "sha256": {
+      "index.html": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+      "js/dead-ringer.js": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "scripts/browser-extended.cjs": "739f22cdc9b6b7826fba09661db8ad18ec4586d97d902655c20d3ab42da0d96f"
+    }
+  },
+  "results": [
+    {
+      "name": "Restore without any saved snapshot leaves the round intact",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:05.077Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "preserved": {
+          "x": 0,
+          "z": 11.925000000000004,
+          "objectiveDone": false
+        },
+        "message": "No readable save on this device. Save before restarting."
+      },
+      "durationMs": 2945
+    },
+    {
+      "name": "Save survives a real page reload and restores its position",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:08.022Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "persistedDigest": "1e3b02fdeb241682776bbb9d8e84d48b077e20de30738c2ea41e753a2d5173cd",
+        "restored": {
+          "x": 0,
+          "z": 10.818610000000007,
+          "objectiveDone": false
+        },
+        "actualPageReload": true
+      },
+      "durationMs": 3144
+    },
+    {
+      "name": "Denied storage supports session recovery and warns that refresh loses it",
+      "method": "Injected Storage SecurityError; public Save, Restart, Restore, and real Reload",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:11.167Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "sessionRestore": true,
+        "refreshLostSessionSave": true,
+        "warningAccurate": true
+      },
+      "durationMs": 3136
+    },
+    {
+      "name": "Restore rejects malformed-json without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:14.304Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "malformed-json",
+        "positionPreserved": true,
+        "message": "No readable save on this device. Save before restarting."
+      },
+      "durationMs": 3346
+    },
+    {
+      "name": "Restore rejects unsupported-schema without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:17.651Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "unsupported-schema",
+        "positionPreserved": true,
+        "message": "Invalid save. Your current round is unchanged."
+      },
+      "durationMs": 1383
+    },
+    {
+      "name": "Restore rejects invalid-field-with-valid-hash without changing the round",
+      "method": "Explicit persisted-save fault injection followed by public Restore",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:19.035Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "fault": "invalid-field-with-valid-hash",
+        "positionPreserved": true,
+        "message": "Invalid save. Your current round is unchanged."
+      },
+      "durationMs": 3361
+    },
+    {
+      "name": "Restart and Restore cannot interrupt an in-flight Save",
+      "method": "Digest completion held by test promise; Save, Restart and Restore clicked through UI",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:22.397Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "overlappingActionsIgnored": true,
+        "recoveredAfterSave": true
+      },
+      "durationMs": 2464
+    },
+    {
+      "name": "Desktop startup applies the selected Balanced tier at DPR 2",
+      "method": "Public UI with read-only state assertions",
+      "status": "fail",
+      "startedAt": "2026-12-13T11:31:24.862Z",
+      "events": [],
+      "network": [],
+      "error": "Balanced is selected, so initial render ratio must be capped at 1.25\n\n2 !== 1.25\n",
+      "screenshot": "baseline-desktop-startup-applies-the-selected-balanced-tier-at-dpr-2.png",
+      "visibleStatus": "HT\nDEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n7.SAVE\n8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\n7. SAVE\n8. RESTART\n9. RESTORE\nSUIT: CHROMATOPHORE DIVER\n200M OCEAN WALL: 94m\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nMove forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.\nTIDEPOOL & OCEAN WALL RADAR\nWASD / STICK MOVE • DRAG AIM\n[Q] MORPH\nMove Near Vessel\n[L] ANCHOR\nSeabed Lock\n[SPC] HARPOON\nKestrel-H9\n[V] BLADE\nVolt-Fin\n[E] INK CLONE\nREADY\n[F] SONAR\nREADY\n[SHF] JET-DASH\nREADY\n[R] RELOAD\n28/28",
+      "durationMs": 3570
+    },
+    {
+      "name": "All four graphics tier selections update resolution shadows and fog",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:28.433Z",
+      "events": [],
+      "network": [],
+      "detail": [
+        {
+          "tier": "FOLD_SAFE",
+          "ratio": 0.85,
+          "shadows": false,
+          "fog": 0.0082
+        },
+        {
+          "tier": "PC_BALANCED",
+          "ratio": 1.25,
+          "shadows": true,
+          "fog": 0.0082
+        },
+        {
+          "tier": "PC_HIGH",
+          "ratio": 1.75,
+          "shadows": true,
+          "fog": 0.0082
+        },
+        {
+          "tier": "HORIZON_ULTRA",
+          "ratio": 2,
+          "shadows": true,
+          "fog": 0.0065
+        }
+      ],
+      "durationMs": 1430
+    },
+    {
+      "name": "Audio mute and unmute update the public control and synthesizer state",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:29.866Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "audioContext": "running",
+        "mute": true,
+        "unmute": true,
+        "waveformCoverage": "Recorded separately by the main gameplay capture"
+      },
+      "durationMs": 1884
+    },
+    {
+      "name": "Mouse drag aims without firing and a separate canvas click shoots",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:31.751Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "yawChange": -0.3375,
+        "dragDidNotFire": true,
+        "clickConsumedOneRound": true
+      },
+      "durationMs": 1359
+    },
+    {
+      "name": "Blur cancels a held movement key without leaving drift",
+      "method": "Real keyboard movement followed by an explicitly dispatched browser blur boundary event",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:33.110Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "stopped": {
+          "x": 0,
+          "z": 11.924170000000004,
+          "objectiveDone": false
+        },
+        "inputBoundary": "Synthetic blur, not physical OS focus testing"
+      },
+      "durationMs": 1891
+    },
+    {
+      "name": "Resize keeps the canvas and camera aligned across portrait and landscape",
+      "method": "Public UI with read-only state assertions",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:35.001Z",
+      "events": [],
+      "network": [],
+      "detail": [
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "canvasWidth": 376,
+          "canvasHeight": 663,
+          "cameraAspect": 0.5671191553544495
+        },
+        {
+          "width": 844,
+          "documentWidth": 844,
+          "canvasWidth": 830,
+          "canvasHeight": 300,
+          "cameraAspect": 2.7666666666666666
+        },
+        {
+          "width": 1100,
+          "documentWidth": 1100,
+          "canvasWidth": 1058,
+          "canvasHeight": 547,
+          "cameraAspect": 1.9341864716636197
+        }
+      ],
+      "durationMs": 4399
+    },
+    {
+      "name": "Two touch contacts can move and aim independently and cancel safely",
+      "method": "Chromium CDP touch events delivered as two contacts, then touchCancel",
+      "status": "pass",
+      "startedAt": "2026-12-13T11:31:39.401Z",
+      "events": [],
+      "network": [],
+      "detail": {
+        "before": {
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "ammo": 28
+        },
+        "cancelled": {
+          "x": 0.10769072419198633,
+          "z": 11.800606133155283,
+          "yaw": -0.2625,
+          "ammo": 28,
+          "joyX": 0,
+          "joyY": 0
+        },
+        "movementAndAimIndependent": true
+      },
+      "durationMs": 2858
+    },
+    {
+      "name": "Graphics initialization failure leaves a usable documented fallback",
+      "method": "Before load, replace WebGLRenderer constructor with a deterministic context-unavailable exception",
+      "status": "fail",
+      "startedAt": "2026-12-13T11:31:42.259Z",
+      "events": [
+        {
+          "type": "console-error",
+          "message": "Error: TEST_WEBGL_CONTEXT_UNAVAILABLE\n    at new THREE.WebGLRenderer (<anonymous>:3:51)\n    at initThreeSlice (http://127.0.0.1:37389/js/dead-ringer.js:375:18)\n    at window.onload (http://127.0.0.1:37389/js/dead-ringer.js:1661:13)",
+          "injected": true
+        },
+        {
+          "type": "unhandled-page-error",
+          "message": "Cannot read properties of null (reading 'addEventListener')",
+          "injected": false
+        }
+      ],
+      "network": [],
+      "error": "Graphics fallback must not cause secondary uncaught errors while binding missing controls\n+ actual - expected\n\n+ [\n+   {\n+     injected: false,\n+     message: \"Cannot read properties of null (reading 'addEventListener')\",\n+     type: 'unhandled-page-error'\n+   }\n+ ]\n- []\n",
+      "screenshot": "baseline-graphics-initialization-failure-leaves-a-usable-documented-fallback.png",
+      "visibleStatus": "HT\nDEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\nGodot 4.7.2 excerpts • Referenced archive (dead-ringer-godot47-slice01.zip)\n\nThis HTML contains six excerpts. The separate ZIP, main scene and startup scripts are missing.\n\nCOPY SELECTED FILE\nproject.godotscripts/world/tidepool_tell_zone.gdscripts/player/operator_controller.gdshaders/horizon_ocean_wall.gdshadershaders/horizon_chromatophore_morph.gdshader.sire/run_sire_autotest.ps1\nproject.godot\nGodot 4.7.2 • HADAL // TRENCH\n; Godot 4.7.2 Configuration — DEAD RINGER: HADAL // TRENCH (Slice 01)\nconfig_version=5\n\n[application]\nconfig/name=\"DEAD RINGER: HADAL // TRENCH (Slice 01)\"\nconfig/version=\"0.2.0-hadal-slice01\"\nrun/main_scene=\"res://scenes/main_slice01.tscn\"\nconfig/features=PackedStringArray(\"4.7\", \"Forward Plus\")\n\n[autoload]\nHorizonTierManager=\"*res://autoloads/horizon_tier_manager.gd\"\nSireSliceTracker=\"*res://autoloads/sire_slice_tracker.gd\"\nDeadRingerSaveManager=\"*res://autoloads/dead_ringer_save_manager.gd\"\nProceduralSfxBus=\"*res://autoloads/procedural_sfx_bus.gd\"",
+      "durationMs": 2886
+    },
+    {
+      "name": "Digest rejection during Restore reports failure and preserves the current round",
+      "method": "Save through UI, restart, then inject a rejecting crypto digest before public Restore",
+      "status": "fail",
+      "startedAt": "2026-12-13T11:31:45.146Z",
+      "events": [
+        {
+          "type": "unhandled-page-error",
+          "message": "TEST_DIGEST_REJECTION",
+          "injected": true
+        }
+      ],
+      "network": [],
+      "error": "Restore digest failure needs a truthful user-facing failure message",
+      "screenshot": "baseline-digest-rejection-during-restore-reports-failure-and-preserves-the-curren.png",
+      "visibleStatus": "HT\nDEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\n✓ 1.START\n✓ 2.ENTER\n3.MOVE\n4.INTERACT\n5.MORPH\n6.OBJECTIVE\n7.SAVE\n✓ 8.RESTART\n9.RESTORE\nFold\nBalanced\nHigh\nUltra\nSFX ON\n7. SAVE\n8. RESTART\n9. RESTORE\nSUIT: CHROMATOPHORE DIVER\n200M OCEAN WALL: 94m\nHULL HP\n100\nPRESSURE SHIELD\n50\nHARPOON-H9: 28/28\nRIVALS: 0/4\nBEACON: 0%\nNew round. Restore to return to your saved position.\nTIDEPOOL & OCEAN WALL RADAR\nWASD / STICK MOVE • DRAG AIM\n[Q] MORPH\nMove Near Vessel\n[L] ANCHOR\nSeabed Lock\n[SPC] HARPOON\nKestrel-H9\n[V] BLADE\nVolt-Fin\n[E] INK CLONE\nREADY\n[F] SONAR\nREADY\n[SHF] JET-DASH\nREADY\n[R] RELOAD\n28/28",
+      "durationMs": 3549
+    },
+    {
+      "name": "Denied clipboard and failed copy fallback do not report success",
+      "method": "Inject rejected clipboard.writeText and false execCommand(copy), then use Copy Selected File",
+      "status": "fail",
+      "startedAt": "2026-12-13T11:31:48.696Z",
+      "events": [],
+      "network": [],
+      "error": "A failed clipboard operation must not claim success",
+      "screenshot": "baseline-denied-clipboard-and-failed-copy-fallback-do-not-report-success.png",
+      "visibleStatus": "HT\nDEAD RINGER: HADAL // TRENCH\nPLAY\nDESIGN\nGODOT NOTES\nGodot 4.7.2 excerpts • Referenced archive (dead-ringer-godot47-slice01.zip)\n\nThis HTML contains six excerpts. The separate ZIP, main scene and startup scripts are missing.\n\nCOPY SELECTED FILE\nproject.godotscripts/world/tidepool_tell_zone.gdscripts/player/operator_controller.gdshaders/horizon_ocean_wall.gdshadershaders/horizon_chromatophore_morph.gdshader.sire/run_sire_autotest.ps1\nproject.godot\nCOPIED TO CLIPBOARD ✓\n; Godot 4.7.2 Configuration — DEAD RINGER: HADAL // TRENCH (Slice 01)\nconfig_version=5\n\n[application]\nconfig/name=\"DEAD RINGER: HADAL // TRENCH (Slice 01)\"\nconfig/version=\"0.2.0-hadal-slice01\"\nrun/main_scene=\"res://scenes/main_slice01.tscn\"\nconfig/features=PackedStringArray(\"4.7\", \"Forward Plus\")\n\n[autoload]\nHorizonTierManager=\"*res://autoloads/horizon_tier_manager.gd\"\nSireSliceTracker=\"*res://autoloads/sire_slice_tracker.gd\"\nDeadRingerSaveManager=\"*res://autoloads/dead_ringer_save_manager.gd\"\nProceduralSfxBus=\"*res://autoloads/procedural_sfx_bus.gd\"",
+      "durationMs": 2182
+    }
+  ],
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "hardware": "Software WebGL in Chromium; no physical device",
+    "videoCaptured": false
+  },
+  "finishedAt": "2026-12-13T11:31:50.935Z",
+  "summary": {
+    "total": 17,
+    "passed": 13,
+    "failed": 4
+  }
+}

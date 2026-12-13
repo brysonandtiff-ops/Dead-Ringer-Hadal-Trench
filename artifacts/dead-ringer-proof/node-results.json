@@ -1,13 +1,32 @@
 {
   "project": "DEAD RINGER: HADAL // TRENCH",
-  "timestamp": "2026-12-13T11:15:13.978228+00:00",
-  "command": "node test_suite.js",
-  "exit_code": 0,
-  "source_asset_syntax_checks": "passed",
-  "server_tests": {
+  "command": [
+    "node",
+    "test_suite.js"
+  ],
+  "startedAt": "2026-12-13T11:39:37.013181+00:00",
+  "finishedAt": "2026-12-13T11:39:38.014776+00:00",
+  "exitCode": 0,
+  "status": "pass",
+  "httpTests": {
+    "total": 9,
     "passed": 9,
     "failed": 0,
     "skipped": 0
   },
-  "scope": "Source, package and real HTTP behavior. No browser rendering or physical-device coverage."
+  "sourceChecks": [
+    "Project identity",
+    "Local asset links",
+    "JavaScript syntax"
+  ],
+  "sourceSha256": {
+    "index.html": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681",
+    "js/dead-ringer.js": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+    "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+    "scripts/verify-dead-ringer.cjs": "34745788b649d63da51249ff7de7323d1f8bdbbc9cc5ced5676a33bfaad2927c",
+    "test_suite.js": "06abfe61d56c8c07b01ce6c0658c086502be2f4eb349ce40ce89fb27c31b691b",
+    "tests/server.test.cjs": "b8a4e026629260adbbee718b38492df55293e0cf356c8e039fc78d3e7390ec5a",
+    "package.json": "3c664e51abe5a1d5510475d5954eacec9ff6cb9958afe50d85cfe96ec2bc3f45"
+  },
+  "scope": "Source and real Node HTTP tests; gameplay is covered separately by browser reports."
 }

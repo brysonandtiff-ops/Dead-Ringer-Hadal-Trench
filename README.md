@@ -2,7 +2,7 @@
 
 **Drained Seabed Prop Royale — browser slice 01.**
 
-**Conversion status — 13 December 2026:** repository renamed, source published and nine server tests passed. Fresh browser capture is blocked in the current execution environment; no runtime screenshots or video are claimed. See [verification](docs/VERIFICATION.md).
+**Verification status — 13 December 2026:** repository renamed, browser game converted and the tested repairs published to `main` at [`1567271`](https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench/commit/15672711c10c35baedb8186761a24daeb51fa829). The recorded checks total **56 passes**: 9 HTTP, 12 core browser, 17 recovery/input and 18 controlled mechanics checks. Genuine runtime screenshots, desktop/touch recordings and generated game audio are available. See [verification](docs/VERIFICATION.md) for exact source identity, test methods and publication correspondence.
 
 Explore a drained abyssal basin, disguise yourself as ocean-floor props, ambush rival divers and secure the telemetry beacon. This repository contains the playable Three.js browser edition of the supplied game.
 
@@ -40,7 +40,29 @@ npm test
 npm run check
 ```
 
-These commands check the repository and server; `npm run verify` runs both. Browser runtime checks use `npm run test:browser`, which requires Playwright as test tooling. Browser evidence and its exact scope are recorded in [verification](docs/VERIFICATION.md). Passing a source or server check does not establish real-device playability.
+These commands check the repository and server; `npm run verify` runs both. Browser checks require Playwright and an available Chromium executable:
+
+```sh
+npm run test:browser
+TEST_PHASE=retest node scripts/browser-extended.cjs
+node scripts/browser-mechanics.cjs
+```
+
+Set `CHROMIUM_EXECUTABLE_PATH` to the browser binary when it is not found automatically. The extended suite tests persistence, graphics, input and explicitly injected error conditions. The mechanics suite runs real rendering with controlled player/bot fixtures and a controlled clock; it is not a natural playthrough.
+
+[Verification](docs/VERIFICATION.md) records the actual source hashes, results and genuine screenshots/video. These browser runs use software WebGL and automated keyboard/pointer/touch input. They establish browser behavior, not physical-device or native-engine certification.
+
+## Runtime evidence
+
+[Watch the 42-second runtime video](artifacts/dead-ringer-proof/dead-ringer-end-to-end.mp4).
+
+These are captures of the actual game in Chromium with software WebGL and automated input. The phone-sized view is browser emulation, not a physical-phone acceptance test. The video combines desktop and touch recordings; the desktop segment includes actual game audio with approximate synchronization, and the phone segment is silent. [Media provenance](artifacts/dead-ringer-proof/media-export.json) records the sources and edits.
+
+![Actual Dead Ringer desktop runtime](artifacts/dead-ringer-proof/dead-ringer-desktop.png)
+
+![Actual Dead Ringer phone-sized browser runtime](artifacts/dead-ringer-proof/dead-ringer-phone.png)
+
+[Desktop recording](artifacts/dead-ringer-proof/dead-ringer-gameplay.webm) · [Touch recording](artifacts/dead-ringer-proof/dead-ringer-touch.webm) · [Captured game audio](artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm)
 
 ## Current boundary
 

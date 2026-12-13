@@ -1,0 +1,165 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "createdAt": "2026-12-13T11:43:14.092631+00:00",
+  "sourceCommit": "15672711c10c35baedb8186761a24daeb51fa829",
+  "scope": "Current and explicitly historical proof files. The manifest excludes itself to avoid a self-referential hash. Git records the enclosing evidence commit.",
+  "totalFiles": 31,
+  "totalBytes": 10991687,
+  "files": [
+    {
+      "path": "E2E-results.json",
+      "bytes": 2760,
+      "sha256": "f30120fabf1775b745610d13bdce73bb7be9c8ed606d77981fe12325bf910c0e"
+    },
+    {
+      "path": "audio-signal-check.log",
+      "bytes": 1125,
+      "sha256": "50bd5646eb67cea0c96fbcce856fdd867b9f8cc9eca95f8e2fe15558136ae247"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 7953,
+      "sha256": "fcbd4d545368de337c21c38cb352503a2457a99f9dd1703e66a0c43b59a06af8"
+    },
+    {
+      "path": "current-reference-integrity.json",
+      "bytes": 1924,
+      "sha256": "0c5d9493281f69590b5a32feec3f9d698257c7a2e7b8b7225c40b18f557022dc"
+    },
+    {
+      "path": "dead-ringer-desktop.png",
+      "bytes": 186628,
+      "sha256": "812fc2c3399b096e887af45b0ecbd46d78a117f38066f151811abe8dbc23029c"
+    },
+    {
+      "path": "dead-ringer-end-to-end.mp4",
+      "bytes": 4432707,
+      "sha256": "8afb2b0324799023a474806223dedeaec29ea9a6a7422c2dca369cfdce68872a"
+    },
+    {
+      "path": "dead-ringer-gameplay.webm",
+      "bytes": 4013516,
+      "sha256": "e863750473a15d62d1e380b0735577ddf05863ef955a54cc146b3e8899b6c307"
+    },
+    {
+      "path": "dead-ringer-phone.png",
+      "bytes": 112031,
+      "sha256": "e1c66ff3c35d021a9e258b388907677ce58b5320be15d5cc2905ca8ce98cffbf"
+    },
+    {
+      "path": "dead-ringer-restored.png",
+      "bytes": 185672,
+      "sha256": "6a6aa4c9f21e339d083dcff7d2d17a1e2394ff6dd09baa9024eac0f167ebe2f2"
+    },
+    {
+      "path": "dead-ringer-runtime-audio.webm",
+      "bytes": 29269,
+      "sha256": "f4ce184bf4dcac95f4601466f685c21603d7bc2b320e11057ca37fbae60d835b"
+    },
+    {
+      "path": "dead-ringer-touch.webm",
+      "bytes": 634947,
+      "sha256": "f699c04beb0eb1ab7ea45cbd2797737610e59d7a4b505b7c306956cdd9773a80"
+    },
+    {
+      "path": "extended/baseline-denied-clipboard-and-failed-copy-fallback-do-not-report-success.png",
+      "bytes": 92743,
+      "sha256": "71f1f3efcc9c3425fc11c40819b75f0fc4db5f9d97b496dc9274549c28c2cba7"
+    },
+    {
+      "path": "extended/baseline-desktop-startup-applies-the-selected-balanced-tier-at-dpr-2.png",
+      "bytes": 333241,
+      "sha256": "dfa602c5bf24d2e785592e0a332a96140c36ab51f2d93ef71a1f0c13d9899d65"
+    },
+    {
+      "path": "extended/baseline-digest-rejection-during-restore-reports-failure-and-preserves-the-curren.png",
+      "bytes": 148637,
+      "sha256": "365f482e9e9846aae406b5ba1ee01b6d9ff132596104ac8059a04b190996fab2"
+    },
+    {
+      "path": "extended/baseline-graphics-initialization-failure-leaves-a-usable-documented-fallback.png",
+      "bytes": 92677,
+      "sha256": "889f1aa64826319811ea2f4c87f24b88aa903ebe74d2b9097f66788da11ab28f"
+    },
+    {
+      "path": "extended/extended-results-baseline.json",
+      "bytes": 15399,
+      "sha256": "77e621cb5e0c1b6d9288e80ba9917178d1de782a8556a439dba94d22566bb7b7"
+    },
+    {
+      "path": "extended/extended-results-retest.json",
+      "bytes": 11162,
+      "sha256": "0714026c2f255177edece85bca89f43823c42c9325e8481d3b800145fb7a05f4"
+    },
+    {
+      "path": "mechanics/coral-anchored-controlled.png",
+      "bytes": 246298,
+      "sha256": "9f3182b7b2a8ec2c64257f8b244f46bdde5cbcf6d7242e9cd749f8ecae587ab4"
+    },
+    {
+      "path": "mechanics/mechanics-results.json",
+      "bytes": 11757,
+      "sha256": "b6a2773bfb9da12af8fc4ab3d2ed70187a490e7debe66cf2873c5d1c0c7c9bc3"
+    },
+    {
+      "path": "mechanics/restored-disguise-clone-controlled.png",
+      "bytes": 221317,
+      "sha256": "1a9c8ac8506752253132326cc6819b67bca834356b263970da22178ea0f7064a"
+    },
+    {
+      "path": "mechanics/run.log",
+      "bytes": 1189,
+      "sha256": "861a59e6b82539853936a3e731bf997fdf8e292bcdd2cb03c154e04c4bdc6338"
+    },
+    {
+      "path": "mechanics/shipwreck-deck-controlled.png",
+      "bytes": 180214,
+      "sha256": "88b69fbfaa98c3ab47484a093a785617b7b77fa078279c14b39f829ae63f99fd"
+    },
+    {
+      "path": "media-export.json",
+      "bytes": 3214,
+      "sha256": "5df1104cb0298199aa41c9ef31b31d5536381d6e76efaf1c17d4010bb3737091"
+    },
+    {
+      "path": "media-export.log",
+      "bytes": 6028,
+      "sha256": "175f30c144ac31450c9ebc65a387a67cf9346db17066226479e3739d488a7862"
+    },
+    {
+      "path": "node-results.json",
+      "bytes": 1193,
+      "sha256": "57ed03b48cf086ad55b961a24ebd3df685e44c395f31b6ec647a9dd4c71b770b"
+    },
+    {
+      "path": "node-verification.log",
+      "bytes": 972,
+      "sha256": "1c66b0c0f9471798ff07520b91f3deb1c59d33f951817e492b4db472a518049e"
+    },
+    {
+      "path": "reference-integrity.json",
+      "bytes": 1882,
+      "sha256": "63e1ffe9f51a5f7c0e5585bc0071ce2b64996255b6b85bd76d6758dc1ed3cbe6"
+    },
+    {
+      "path": "source-correspondence.json",
+      "bytes": 9745,
+      "sha256": "90defe718d23590b9fa64de79c78460c28e9e90ffe5b68d0e17c9b07d4a8b803"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 3778,
+      "sha256": "3401b346246b16efb3cfbe5e6f6d01ebc5875970a2d1912d6d0d00791b7ca467"
+    },
+    {
+      "path": "source-publication-e2e.json",
+      "bytes": 709,
+      "sha256": "b806bb9af2f2c6460750cdd827f3d4056e203f2a8b3508e0745defaaf48168b8"
+    },
+    {
+      "path": "source-publication.json",
+      "bytes": 1000,
+      "sha256": "38fd4341971284370abc7836199d39857a21c2043ac6ce3d21a555c3a8c184f1"
+    }
+  ]
+}

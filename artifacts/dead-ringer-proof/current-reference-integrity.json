@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-12-13T11:42:46.907989+00:00",
+  "sourceCommit": "15672711c10c35baedb8186761a24daeb51fa829",
+  "originalAttachmentSha256": "65fd7196f7fde765c4a3e95c47b9320f0a99ff620a9c076a9b6ac83defa328a9",
+  "parts": [
+    {
+      "path": "css/tailwind-3.4.17.min.css",
+      "originalExtractionSha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "currentSha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "unchanged": true,
+      "reason": "Original bytes preserved"
+    },
+    {
+      "path": "css/dead-ringer.css",
+      "originalExtractionSha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "currentSha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "unchanged": true,
+      "reason": "Original bytes preserved"
+    },
+    {
+      "path": "vendor/three-r128.min.js",
+      "originalExtractionSha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "currentSha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "unchanged": true,
+      "reason": "Original bytes preserved"
+    },
+    {
+      "path": "js/dead-ringer.js",
+      "originalExtractionSha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "currentSha256": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+      "unchanged": false,
+      "reason": "Four verified browser recovery/startup repairs"
+    },
+    {
+      "path": "assets/dead-ringer-hadal-trench-concept.jpg",
+      "originalExtractionSha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "currentSha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "unchanged": true,
+      "reason": "Original bytes preserved"
+    }
+  ],
+  "historicalExtractionRecord": "reference-integrity.json"
+}

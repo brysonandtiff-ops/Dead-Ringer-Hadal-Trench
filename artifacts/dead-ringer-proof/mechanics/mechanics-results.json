@@ -1,0 +1,342 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "startedAt": "2026-12-13T11:35:13.228Z",
+  "finishedAt": "2026-12-13T11:36:29.525Z",
+  "status": "pass",
+  "evidenceClass": "Controlled browser scenario integration tests with synthetic timing and explicit world/player/bot fixtures; not input-driven end-to-end or physical-device proof.",
+  "source": {
+    "commit": "f70baaaf6dca913a250a860103e3a9b7dfde2fb0",
+    "appSha256Before": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+    "appSha256After": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+    "stableDuringRun": true,
+    "harnessSha256": "a831030f5c7b6ca9af3fde647e6c453d7d929cfebcaefb0cd05c1c80d7c8bbf4"
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "renderer": "Headless Chromium software WebGL / SwiftShader",
+    "graphicsPreset": "FOLD_SAFE",
+    "clock": "Playwright controlled Date/performance/requestAnimationFrame clock",
+    "input": "Visible public buttons via Chromium pointer clicks; keyboard for movement",
+    "fixturePolicy": "Player/bot positions and boundary states are deliberately assigned on the paused Design tab.",
+    "audioTested": false,
+    "physicalDeviceTested": false,
+    "controllerTested": false,
+    "nativeGodotTested": false,
+    "actualWebGL": {
+      "threeRevision": "128",
+      "calls": 90,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  },
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "name": "naval_mine: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real naval_mine world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 5067,
+      "detail": {
+        "shieldGain": 35,
+        "movementMultiplier": 0.9,
+        "simulationSeconds": 0.24,
+        "distance": 1.792800000000001,
+        "breach": {
+          "damageAt6Units": 65,
+          "damageAt7Units": 0,
+          "nearHp": 25,
+          "farHp": 90,
+          "blasts": 1,
+          "disguised": false,
+          "ambush": 2.2
+        }
+      }
+    },
+    {
+      "name": "coral_pod: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real coral_pod world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 15223,
+      "detail": {
+        "shieldGain": 20,
+        "movementMultiplier": 0.96,
+        "simulationSeconds": 0.24,
+        "distance": 1.9123200000000002,
+        "power": {
+          "shieldPerSecond": 6,
+          "measuredIncrease": 5.951999999999856,
+          "seconds": 0.992,
+          "cap": 100
+        }
+      }
+    },
+    {
+      "name": "diving_bell: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real diving_bell world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 1947,
+      "detail": {
+        "shieldGain": 45,
+        "movementMultiplier": 0.85,
+        "simulationSeconds": 0.24,
+        "distance": 1.6931999999999947,
+        "power": "45 extra pressure shield, verified above"
+      }
+    },
+    {
+      "name": "vent_chimney: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real vent_chimney world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 5167,
+      "detail": {
+        "shieldGain": 30,
+        "movementMultiplier": 0.92,
+        "simulationSeconds": 0.24,
+        "distance": 1.8326399999999943,
+        "power": {
+          "before": 3.507999999999999,
+          "after": 1.7539999999999996,
+          "fractionRemaining": 0.5
+        }
+      }
+    },
+    {
+      "name": "ship_bell: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real ship_bell world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 2707,
+      "detail": {
+        "shieldGain": 25,
+        "movementMultiplier": 0.95,
+        "simulationSeconds": 0.24,
+        "distance": 1.8924000000000074,
+        "power": {
+          "revealAt13Units": true,
+          "revealAt15Units": false,
+          "near": 2.5,
+          "far": 0
+        }
+      }
+    },
+    {
+      "name": "bathy_buoy: morph shield, movement multiplier and defined power",
+      "status": "pass",
+      "fixtureDescription": "Start next to a real bathy_buoy world prop with 10 shield; rivals placed away except explicit range fixtures.",
+      "durationMs": 3564,
+      "detail": {
+        "shieldGain": 15,
+        "movementMultiplier": 1.14,
+        "simulationSeconds": 0.24,
+        "distance": 2.2708799999999947,
+        "power": "1.14× disguised movement, verified above"
+      }
+    },
+    {
+      "name": "Harpoon base damage, fire cooldown and reload",
+      "status": "pass",
+      "fixtureDescription": "One human rival with 90 HP is placed 10 units directly in front of a stationary diver.",
+      "durationMs": 8345,
+      "detail": {
+        "baseDamage": 24,
+        "fireCooldownSeconds": 0.14,
+        "reloadSeconds": 1.25,
+        "finalMagazine": 28
+      }
+    },
+    {
+      "name": "Harpoon ambush gains 45% rounded damage",
+      "status": "pass",
+      "fixtureDescription": "Diver morphs at a real diving bell; a 90 HP human rival is placed 10 units ahead before the public Fire action.",
+      "durationMs": 663,
+      "detail": {
+        "baseDamage": 24,
+        "multiplier": 1.45,
+        "roundedDamage": 35,
+        "hp": 55,
+        "disguised": false,
+        "ammo": 27
+      }
+    },
+    {
+      "name": "Blade against human uses expected damage",
+      "status": "pass",
+      "fixtureDescription": "A 90 HP rival is placed 2 units away; time is paused so the mimic cannot independently break disguise before the attack.",
+      "durationMs": 1126,
+      "detail": {
+        "baseDamage": 48,
+        "multiplier": 1,
+        "expectedDamage": 48,
+        "hp": 42,
+        "mimic": false,
+        "cooldown": 0.42
+      }
+    },
+    {
+      "name": "Blade against mimic uses expected damage",
+      "status": "pass",
+      "fixtureDescription": "A 90 HP rival is placed 2 units away; time is paused so the mimic cannot independently break disguise before the attack.",
+      "durationMs": 854,
+      "detail": {
+        "baseDamage": 48,
+        "multiplier": 1.6,
+        "expectedDamage": 77,
+        "hp": 13,
+        "mimic": false,
+        "cooldown": 0.42
+      }
+    },
+    {
+      "name": "Elimination increments kills and completes the objective once",
+      "status": "pass",
+      "fixtureDescription": "One human rival is placed in the harpoon line with 24 HP.",
+      "durationMs": 1915,
+      "detail": {
+        "hp": 0,
+        "alive": false,
+        "visible": false,
+        "kills": 1,
+        "objective": true,
+        "ledger": true
+      }
+    },
+    {
+      "name": "False prop shot charges exactly four shield",
+      "status": "pass",
+      "fixtureDescription": "Diver is placed directly behind the real eastern naval mine; all rivals are out of the shot line.",
+      "durationMs": 355,
+      "detail": {
+        "shieldTax": 4,
+        "shield": 46,
+        "hp": 100,
+        "ammo": 27,
+        "toast": "FALSE VESSEL! Cavitation Backlash (-4 Shield). Watch Tidepool ripples or cleave silently with [V]!"
+      }
+    },
+    {
+      "name": "Sonar range, clone/dash/melee cooldowns and expiry boundaries",
+      "status": "pass",
+      "fixtureDescription": "Rival mimics are placed at 35 and 37 units. Later cooldown/clone timers are explicitly placed 0.1 seconds before expiry.",
+      "durationMs": 3508,
+      "detail": {
+        "sonarRange": 36,
+        "revealedAt35": true,
+        "revealedAt37": false,
+        "cloneCooldown": 9,
+        "cloneLife": 12,
+        "dashCooldown": 4.5,
+        "dashDistance": 7.8,
+        "measuredSeconds": 0.992,
+        "afterOneSecond": {
+          "sonar": 10.008,
+          "clone": 8.008,
+          "dash": 3.507999999999999,
+          "melee": 0,
+          "ttl": 11.008
+        },
+        "expiryBoundaryPassed": true
+      }
+    },
+    {
+      "name": "Tidepool movement and gunfire create reveals",
+      "status": "pass",
+      "fixtureDescription": "Diver starts at the center of a real tidepool; public W movement and Fire cause ripples.",
+      "durationMs": 1738,
+      "detail": {
+        "wake": 1.6,
+        "ripples": 2,
+        "x": -6.5,
+        "z": -0.8200000000000006
+      }
+    },
+    {
+      "name": "A tidepool mimic emits its tell at the 2.2-second boundary",
+      "status": "pass",
+      "fixtureDescription": "One stationary mimic is placed in the western tidepool; diver is far away and all tell timers start at zero.",
+      "durationMs": 4902,
+      "detail": {
+        "threshold": 2.2,
+        "firstSeconds": 2.176,
+        "ripples": 1,
+        "timer": 0.032,
+        "disguised": true
+      }
+    },
+    {
+      "name": "Shipwreck ramp interpolates height and deck reaches 3.4 units",
+      "status": "pass",
+      "fixtureDescription": "Diver begins at the documented ramp foot (-17.2, -1.5); keyboard W walks up and S returns down.",
+      "durationMs": 10344,
+      "detail": {
+        "ramp": {
+          "z": -5.616799999999995,
+          "y": 1.999588571428569
+        },
+        "deck": {
+          "z": -9.733599999999983,
+          "y": 3.4
+        },
+        "returnedToSeabed": true,
+        "nativeThreeTierWorldClaimed": false
+      }
+    },
+    {
+      "name": "Ocean-wall damage drains health at five per second and stops at training floor",
+      "status": "pass",
+      "fixtureDescription": "Diver is placed outside a radius-30 wall with 100 HP and 50 shield; rivals are far away. Second fixture starts at 10.1 HP.",
+      "durationMs": 5867,
+      "detail": {
+        "damagePerSecond": 5,
+        "measuredSeconds": 0.992,
+        "hp": 95.0400000000001,
+        "shield": 50,
+        "radius": 30,
+        "floor": 10,
+        "deathFlowImplemented": false
+      }
+    },
+    {
+      "name": "Save/restart/restore preserves disguise, dead rival and active clone",
+      "status": "pass",
+      "fixtureDescription": "A 24 HP rival is placed ahead of a real diving-bell prop. Public actions eliminate it, morph/anchor, create a clone, save, restart and restore.",
+      "durationMs": 2204,
+      "detail": {
+        "schema": 3,
+        "digest": "f9c63a85d6b382e262d6c2c0e9db3b16ae27f90e4d4c705db979fcced1aff669",
+        "restored": {
+          "x": -8.2,
+          "z": -6.25,
+          "prop": "diving_bell",
+          "disguise": true,
+          "anchor": true,
+          "kills": 1,
+          "deadBot": true,
+          "deadBotVisible": false,
+          "clone": {
+            "pid": "diving_bell",
+            "x": -8.2,
+            "z": -8.55,
+            "ttl": 12
+          },
+          "recovery": true
+        },
+        "ledgerIsNotReleaseCertificate": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "coral-anchored-controlled.png",
+      "label": "Actual Chromium screenshot of a controlled integration fixture; not a natural playthrough."
+    },
+    {
+      "file": "shipwreck-deck-controlled.png",
+      "label": "Actual Chromium screenshot of a controlled integration fixture; not a natural playthrough."
+    },
+    {
+      "file": "restored-disguise-clone-controlled.png",
+      "label": "Actual Chromium screenshot of a controlled integration fixture; not a natural playthrough."
+    }
+  ]
+}

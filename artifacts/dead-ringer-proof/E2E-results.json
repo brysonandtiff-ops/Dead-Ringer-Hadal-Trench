@@ -1,0 +1,69 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "datePerth": "2026-12-13",
+  "status": "pass",
+  "completionScope": "Browser test-and-repair task with genuine recorded evidence; full native/physical-device/co-op release is not certified",
+  "sourceCommit": "15672711c10c35baedb8186761a24daeb51fa829",
+  "sourceTree": "0d0d6a71956f5bfb20841a2bcb7d4ec805ca4903",
+  "gameScriptSha256": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa",
+  "tests": {
+    "passed": 56,
+    "failed": 0,
+    "groups": [
+      {
+        "name": "Core playthrough",
+        "report": "browser-results.json",
+        "passed": 12,
+        "failed": 0,
+        "scope": "Real browser with automated keyboard, mouse and touch; corrupt-save injection is explicitly identified"
+      },
+      {
+        "name": "Browser recovery and input",
+        "report": "extended/extended-results-retest.json",
+        "passed": 17,
+        "failed": 0,
+        "scope": "Real browser with automated inputs and explicit fault injection"
+      },
+      {
+        "name": "Controlled mechanics",
+        "report": "mechanics/mechanics-results.json",
+        "passed": 18,
+        "failed": 0,
+        "scope": "Real browser with positioned fixtures and controlled clock"
+      },
+      {
+        "name": "Production HTTP",
+        "report": "node-results.json",
+        "passed": 9,
+        "failed": 0,
+        "scope": "Actual local server HTTP behavior, including file and method boundaries"
+      }
+    ]
+  },
+  "repairs": [
+    "Selected graphics preset applied at startup",
+    "Graphics initialization failure no longer causes a secondary uncaught error",
+    "Restore digest failures retain the current round and report failure",
+    "Denied clipboard operations no longer claim success"
+  ],
+  "historicalFailureBaseline": "extended/extended-results-baseline.json",
+  "sourceCorrespondence": "source-correspondence.json",
+  "artAndStyleIntegrity": "current-reference-integrity.json",
+  "media": {
+    "video": "dead-ringer-end-to-end.mp4",
+    "durationSeconds": 41.96,
+    "sha256": "8afb2b0324799023a474806223dedeaec29ea9a6a7422c2dca369cfdce68872a",
+    "exportDetails": "media-export.json",
+    "actualGameAudio": true,
+    "audioSync": "Approximate; desktop segment only",
+    "shownInlineInChat": true,
+    "standaloneVideoSaved": true
+  },
+  "remaining": [
+    "Physical Galaxy Fold performance and touch acceptance not tested",
+    "Physical Xbox controllers and two-player Together Mode not implemented or certified",
+    "Native Godot build, network multiplayer and packaging not verified",
+    "Training-mode rule, collision, accessibility and geometry limits remain documented in KNOWN_LIMITATIONS.md"
+  ],
+  "countsAreScenarioChecksNotExhaustiveCoverage": true
+}

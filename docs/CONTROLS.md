@@ -38,10 +38,16 @@ To finish all nine tracker steps, complete movement, interaction, morphing and a
 
 The save key remains `dead_ringer_hadal_slice01_save_v3`. Browser storage is tied to the origin: changing host, scheme or port can make an existing save unavailable under the new address. Clearing site data also removes it.
 
-If storage is unavailable, the on-screen message says **Session save only**. Keep that page open to restore the temporary snapshot. Invalid data is rejected with an on-screen message; the current round is retained.
+If storage is unavailable, the on-screen message says **Session save only**. Keep that page open to restore the temporary snapshot. Invalid data is rejected with an on-screen message; the current round is retained. If digest verification itself fails, Restore reports that the save could not be verified, retains the round and allows another attempt.
 
 ## Focus and sound
 
 Input state clears when the page loses focus or changes tabs, helping prevent stuck movement. Browser audio generally begins after a click, key or touch interaction. Use the sound toggle if effects are muted.
 
 For smaller displays, start with the Fold-safe graphics preset and verify performance on the actual device. A phone-sized browser capture is not a physical-phone test.
+
+## Reference tabs and unavailable graphics
+
+If 3D startup fails, the game shows a graphics error and leaves the Design and Godot-reference tabs usable. This fallback is not a successful game launch.
+
+The Godot-reference tab can copy a selected excerpt. If both browser clipboard methods fail, it reports the failure and asks you to select and copy the code manually. A displayed excerpt remains reference material rather than a runnable native build.

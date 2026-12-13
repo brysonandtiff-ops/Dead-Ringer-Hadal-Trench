@@ -1,0 +1,78 @@
+Input #0, matroska,webm, from '/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-gameplay.webm':
+  Metadata:
+    ENCODER         : Lavf61.7.103
+  Duration: 00:00:34.16, start: 0.000000, bitrate: 939 kb/s
+  Stream #0:0(eng): Video: vp8, yuv420p(pc, bt470bg/unknown/unknown, progressive), 1280x800, SAR 1:1 DAR 8:5, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.19.101 libvpx
+        DURATION        : 00:00:34.160000000
+Input #1, matroska,webm, from '/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-runtime-audio.webm':
+  Metadata:
+    encoder         : Chrome
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #1:0(eng): Audio: opus, 48000 Hz, stereo, fltp (default)
+Input #2, matroska,webm, from '/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-touch.webm':
+  Metadata:
+    ENCODER         : Lavf61.7.103
+  Duration: 00:00:07.80, start: 0.000000, bitrate: 651 kb/s
+  Stream #2:0(eng): Video: vp8, yuv420p(pc, bt470bg/unknown/unknown, progressive), 390x844, SAR 1:1 DAR 195:422, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.19.101 libvpx
+        DURATION        : 00:00:07.800000000
+Stream mapping:
+  Stream #0:0 (vp8) -> setpts:default
+  Stream #1:0 (opus) -> aresample:default
+  Stream #2:0 (vp8) -> setpts:default
+  concat:out:v0 -> Stream #0:0 (libx264)
+  concat:out:a0 -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+[libx264 @ 0x557aeeb0d740] using SAR=1/1
+[libx264 @ 0x557aeeb0d740] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x557aeeb0d740] profile High, level 3.2, 4:2:0, 8-bit
+[libx264 @ 0x557aeeb0d740] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=2 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/dead-ringer-proof/dead-ringer-end-to-end.mp4':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 1280x800 [SAR 1:1 DAR 8:5], q=2-31, 25 fps, 12800 tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s
+      Metadata:
+        encoder         : Lavc61.19.101 aac
+frame=   52 fps=0.0 q=25.0 size=       0KiB time=00:00:02.00 bitrate=   0.2kbits/s speed=   4x    
+frame=  130 fps=130 q=25.0 size=     256KiB time=00:00:05.12 bitrate= 409.7kbits/s speed=5.12x    
+frame=  198 fps=132 q=25.0 size=     512KiB time=00:00:07.84 bitrate= 535.0kbits/s speed=5.23x    
+frame=  267 fps=133 q=25.0 size=    1280KiB time=00:00:10.60 bitrate= 989.3kbits/s speed= 5.3x    
+frame=  343 fps=137 q=25.0 size=    1536KiB time=00:00:13.64 bitrate= 922.5kbits/s speed=5.45x    
+frame=  395 fps=132 q=25.0 size=    1792KiB time=00:00:15.72 bitrate= 933.9kbits/s speed=5.24x    
+frame=  443 fps=127 q=25.0 size=    2048KiB time=00:00:17.64 bitrate= 951.1kbits/s speed=5.04x    
+frame=  515 fps=129 q=25.0 size=    2560KiB time=00:00:20.52 bitrate=1022.0kbits/s speed=5.13x    
+frame=  603 fps=134 q=25.0 size=    2816KiB time=00:00:24.04 bitrate= 959.6kbits/s speed=5.34x    
+frame=  671 fps=134 q=25.0 size=    2816KiB time=00:00:26.76 bitrate= 862.1kbits/s speed=5.35x    
+frame=  755 fps=137 q=25.0 size=    3328KiB time=00:00:30.16 bitrate= 904.0kbits/s speed=5.48x    
+frame=  821 fps=137 q=25.0 size=    3584KiB time=00:00:32.76 bitrate= 896.2kbits/s speed=5.45x    
+frame=  919 fps=141 q=25.0 size=    4096KiB time=00:00:36.68 bitrate= 914.8kbits/s speed=5.64x    
+[mp4 @ 0x557aeeb1e4c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x557aeeae33c0] video:4252KiB audio:45KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.754195%
+frame= 1049 fps=150 q=-1.0 Lsize=    4329KiB time=00:00:41.88 bitrate= 846.7kbits/s speed=   6x    
+[libx264 @ 0x557aeeb0d740] frame I:6     Avg QP:12.67  size:114084
+[libx264 @ 0x557aeeb0d740] frame P:301   Avg QP:17.16  size: 10045
+[libx264 @ 0x557aeeb0d740] frame B:742   Avg QP:18.36  size:   869
+[libx264 @ 0x557aeeb0d740] consecutive B-frames:  3.1%  5.9%  6.0% 85.0%
+[libx264 @ 0x557aeeb0d740] mb I  I16..4: 48.9% 17.8% 33.3%
+[libx264 @ 0x557aeeb0d740] mb P  I16..4:  3.6%  2.1%  1.2%  P16..4: 14.1%  2.7%  1.7%  0.0%  0.0%    skip:74.6%
+[libx264 @ 0x557aeeb0d740] mb B  I16..4:  0.6%  0.2%  0.0%  B16..8:  3.7%  0.5%  0.0%  direct: 1.3%  skip:93.6%  L0:48.0% L1:49.3% BI: 2.8%
+[libx264 @ 0x557aeeb0d740] 8x8 transform intra:26.2% inter:41.6%
+[libx264 @ 0x557aeeb0d740] coded y,uvDC,uvAC intra: 23.9% 54.9% 43.5% inter: 1.9% 4.9% 2.3%
+[libx264 @ 0x557aeeb0d740] i16 v,h,dc,p: 44% 47%  6%  2%
+[libx264 @ 0x557aeeb0d740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 20% 27% 45%  1%  1%  1%  2%  1%  2%
+[libx264 @ 0x557aeeb0d740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 25% 36% 18%  2%  3%  2%  7%  2%  4%
+[libx264 @ 0x557aeeb0d740] i8c dc,h,v,p: 39% 43% 16%  2%
+[libx264 @ 0x557aeeb0d740] Weighted P-Frames: Y:0.3% UV:0.3%
+[libx264 @ 0x557aeeb0d740] ref P L0: 77.0% 23.0%
+[libx264 @ 0x557aeeb0d740] ref B L0: 85.3% 14.7%
+[libx264 @ 0x557aeeb0d740] ref B L1: 95.6%  4.4%
+[libx264 @ 0x557aeeb0d740] kb/s:829.95
+[aac @ 0x557aeeb15300] Qavg: 63272.367

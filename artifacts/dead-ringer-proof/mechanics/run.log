@@ -1,0 +1,19 @@
+PASS naval_mine: morph shield, movement multiplier and defined power
+PASS coral_pod: morph shield, movement multiplier and defined power
+PASS diving_bell: morph shield, movement multiplier and defined power
+PASS vent_chimney: morph shield, movement multiplier and defined power
+PASS ship_bell: morph shield, movement multiplier and defined power
+PASS bathy_buoy: morph shield, movement multiplier and defined power
+PASS Harpoon base damage, fire cooldown and reload
+PASS Harpoon ambush gains 45% rounded damage
+PASS Blade against human uses expected damage
+PASS Blade against mimic uses expected damage
+PASS Elimination increments kills and completes the objective once
+PASS False prop shot charges exactly four shield
+PASS Sonar range, clone/dash/melee cooldowns and expiry boundaries
+PASS Tidepool movement and gunfire create reveals
+PASS A tidepool mimic emits its tell at the 2.2-second boundary
+PASS Shipwreck ramp interpolates height and deck reaches 3.4 units
+PASS Ocean-wall damage drains health at five per second and stops at training floor
+PASS Save/restart/restore preserves disguise, dead rival and active clone
+PASS: 18/18 controlled mechanics scenarios; stable source: true

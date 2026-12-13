@@ -11,11 +11,14 @@
 | Source HTML size | 4,735,432 bytes |
 | Source HTML SHA-256 | `65fd7196f7fde765c4a3e95c47b9320f0a99ff620a9c076a9b6ac83defa328a9` |
 | Git baseline before conversion | `385c9de45409c82e12a438e40d4b2d7a23fba533` |
+| Published repaired source | `15672711c10c35baedb8186761a24daeb51fa829` |
 | Displayed title | `DEAD RINGER: HADAL // TRENCH` |
 | Repository name | `Dead-Ringer-Hadal-Trench` |
 | Package slug | `dead-ringer-hadal-trench` |
 
-The source HTML supplies the game, utility styles, renderer and concept image. Extracted asset hashes and any intentional integration changes belong in [the reference manifest](REFERENCE_MANIFEST.json). Post-conversion test and capture results belong in [verification](VERIFICATION.md).
+The source HTML supplies the game, utility styles, renderer and concept image. The `parts_at_extraction` entries in [the reference manifest](REFERENCE_MANIFEST.json) record the original byte-identical extraction. They are historical provenance, not a claim that every current source file still has its original hash.
+
+The current game script intentionally includes four narrow repairs: graphics preset startup, failed graphics initialization, Restore digest failure reporting, and clipboard denial reporting. Its SHA-256 is `4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa`. Both CSS files, the bundled Three.js file and the concept JPEG retain their original extraction hashes. Gameplay rules, save namespace and visual identity are unchanged. Current tests, captures and publication correspondence belong in [verification](VERIFICATION.md).
 
 ## Technology inventory
 

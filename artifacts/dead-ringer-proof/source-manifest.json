@@ -1,190 +1,103 @@
 {
-  "project": "DEAD RINGER: HADAL // TRENCH",
-  "source_commit": "2a00381b0b39a991278e73b74d3bbeeeaa257328",
-  "tree": "e2ae1332a8796bab633546f5cc8c124941e0a48e",
+  "sourceCommit": "15672711c10c35baedb8186761a24daeb51fa829",
+  "scope": "Runtime files, configuration and test harnesses at the published repaired source commit. Documentation and evidence files are recorded separately.",
+  "createdAt": "2026-12-13T11:42:46.907989+00:00",
   "files": [
     {
       "path": ".gitignore",
-      "mode": "100644",
-      "git_blob": "c4746e02bde23bb617269ff0d4fa36202d537d23",
+      "gitBlob": "c4746e02bde23bb617269ff0d4fa36202d537d23",
       "bytes": 84,
       "sha256": "a1ee641d28c25d25cdcddd3285017117f553dcdef3d33bf8c57d047e5be45e47"
     },
     {
-      "path": "AGENTS.md",
-      "mode": "100644",
-      "git_blob": "6f1994692b7e66b94ffbfb81434dfb3620f2f83c",
-      "bytes": 1726,
-      "sha256": "4146b847ffeab496c59639b392c1724968b616a0599adb83f55999a434a63aa2"
-    },
-    {
-      "path": "README.md",
-      "mode": "100644",
-      "git_blob": "8419523b0f3e68042c44f7877d817642f14e9866",
-      "bytes": 3886,
-      "sha256": "854aba66849923100a55cd285753d21ce850d564efadf5958bc747b1b9c8fc11"
-    },
-    {
       "path": "RUN_DEAD_RINGER_GATES.ps1",
-      "mode": "100644",
-      "git_blob": "8c44f761cbacdb27935c074eaf693ae992382dde",
+      "gitBlob": "8c44f761cbacdb27935c074eaf693ae992382dde",
       "bytes": 577,
       "sha256": "ff7f1b3b6fceb67f44d4135b5fddbffce1500a03acdbbf24f85eafa5207dc9c9"
     },
     {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "mode": "100644",
-      "git_blob": "9df84ae11b6738fa28a24747ec32cf05c817726d",
-      "bytes": 870,
-      "sha256": "931a39b88d00082a164d10e1efe2bb0a352efed049eac2e74c6d3ec7926e7881"
-    },
-    {
       "path": "assets/dead-ringer-hadal-trench-concept.jpg",
-      "mode": "100644",
-      "git_blob": "23d2d47735c024ee3d99aa9891336e2116eb64eb",
+      "gitBlob": "23d2d47735c024ee3d99aa9891336e2116eb64eb",
       "bytes": 3010689,
       "sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9"
     },
     {
       "path": "css/dead-ringer.css",
-      "mode": "100644",
-      "git_blob": "a9237012d0af21dd6c35e3453fa2b82fea9128d3",
+      "gitBlob": "a9237012d0af21dd6c35e3453fa2b82fea9128d3",
       "bytes": 7847,
       "sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381"
     },
     {
       "path": "css/tailwind-3.4.17.min.css",
-      "mode": "100644",
-      "git_blob": "f6f5624b96cd48ace5d26ed92fbd2d0cdb433f73",
+      "gitBlob": "f6f5624b96cd48ace5d26ed92fbd2d0cdb433f73",
       "bytes": 18348,
       "sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9"
     },
     {
-      "path": "docs/COMBAT_SYSTEM.md",
-      "mode": "100644",
-      "git_blob": "5435ca6c989f6258d19c02afea3e764d5850ed13",
-      "bytes": 3240,
-      "sha256": "9a4611425bc4b5c4f50124082127f334a103d581674bf3eafe9c9e3c937af23e"
-    },
-    {
-      "path": "docs/CONTROLS.md",
-      "mode": "100644",
-      "git_blob": "d50a52cfbdeae540def500c810b51e0ffd18a431",
-      "bytes": 2812,
-      "sha256": "6b448cb0159d6a04f9e5dd45f2bff0f1724146359b3fff250e648ba6be682f7c"
-    },
-    {
-      "path": "docs/HADAL_BASELINE.md",
-      "mode": "100644",
-      "git_blob": "6c501a15e990891a695ebcc64ad8c9986ad41199",
-      "bytes": 3562,
-      "sha256": "143165ed587a04ac0f2f973b3945545c15a68afef6aea586744f985f623d663f"
-    },
-    {
-      "path": "docs/KNOWN_LIMITATIONS.md",
-      "mode": "100644",
-      "git_blob": "42b868db26db68a90a1a8d70b30dd8182c4e1d8b",
-      "bytes": 2944,
-      "sha256": "f95e8c595c8c6e96e9fe82920e4a205ce15a79c75ab4384c49a137cd8d8db973"
-    },
-    {
-      "path": "docs/MIGRATION.md",
-      "mode": "100644",
-      "git_blob": "3306d4fdd78b1d323702dfcbb2e8c28265aa260c",
-      "bytes": 3510,
-      "sha256": "61da183a9e9b50ef5167c87320108ac578b25e11116697d0931d6484b6ed2738"
-    },
-    {
-      "path": "docs/PERFORMANCE_REPORT.md",
-      "mode": "100644",
-      "git_blob": "9508789d6eaac2f2f7ba4287042d737047207b16",
-      "bytes": 1895,
-      "sha256": "7dc168d499bc34926c3aca5bbaf24e694fe52d8a46c94af94a02245d475f9580"
-    },
-    {
-      "path": "docs/REFERENCE_MANIFEST.json",
-      "mode": "100644",
-      "git_blob": "a85de82b6f765284f61ef060628cec5c8791f2ba",
-      "bytes": 1805,
-      "sha256": "eeaf045d2ea52198ec3f10e4e6834aba8392311365a34f1e3fe320c16dd16160"
-    },
-    {
-      "path": "docs/VERIFICATION.md",
-      "mode": "100644",
-      "git_blob": "d349cea890d27f21716fe22a62b560caab13c788",
-      "bytes": 3958,
-      "sha256": "cc894b5ad07171e66f7a351917e9bc37935c23f67822e309b7373a24821f9a97"
-    },
-    {
-      "path": "docs/VISUAL_IDENTITY.md",
-      "mode": "100644",
-      "git_blob": "e63a07b565eb789880e2571b3a824ccadbe1db2d",
-      "bytes": 2042,
-      "sha256": "ec16cf1b1e3f0a16944fc10292a0cbc734b7d0dd2547dd4e4cda52aaf3951cae"
-    },
-    {
       "path": "index.html",
-      "mode": "100644",
-      "git_blob": "127824953c404ba4852bc6e53b7eeb90c7c00516",
+      "gitBlob": "127824953c404ba4852bc6e53b7eeb90c7c00516",
       "bytes": 20612,
       "sha256": "2651e0bf77bc00f5cd916bef167789230c12e20662424814418b755a07fc6681"
     },
     {
       "path": "js/dead-ringer.js",
-      "mode": "100644",
-      "git_blob": "4d1bfedf564b809a024644857a7e17a47c3b77e2",
-      "bytes": 70217,
-      "sha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb"
+      "gitBlob": "8de1acc5449bbadf1601f36d6c909bdefd8f21a7",
+      "bytes": 70834,
+      "sha256": "4eb4c2a38b76c9e07a0d4206f85013bca78b7a8be844c5be8330ea6a8ca71afa"
     },
     {
       "path": "package.json",
-      "mode": "100644",
-      "git_blob": "2cf0339f0354fdd5f058fedbf35d6ee16b2d7bff",
-      "bytes": 590,
-      "sha256": "00ca695b346deda16510ffc4fd8cad5a2a6ee2a1e15c6627a0c48d1840d09c44"
+      "gitBlob": "9e3ce72385b340cbe97689a3aad27e8aac2fda7b",
+      "bytes": 897,
+      "sha256": "3c664e51abe5a1d5510475d5954eacec9ff6cb9958afe50d85cfe96ec2bc3f45"
+    },
+    {
+      "path": "scripts/browser-extended.cjs",
+      "gitBlob": "2479150f8403963326583c3895760b7486d0d7a5",
+      "bytes": 23956,
+      "sha256": "739f22cdc9b6b7826fba09661db8ad18ec4586d97d902655c20d3ab42da0d96f"
+    },
+    {
+      "path": "scripts/browser-mechanics.cjs",
+      "gitBlob": "9c141e0f4ffd8771d12e99be4e46a08c75c2f4c4",
+      "bytes": 26209,
+      "sha256": "a831030f5c7b6ca9af3fde647e6c453d7d929cfebcaefb0cd05c1c80d7c8bbf4"
     },
     {
       "path": "scripts/browser-smoke.cjs",
-      "mode": "100644",
-      "git_blob": "3aad05a294da0c187bb98b4bbbfa75ac23e32c56",
-      "bytes": 19007,
-      "sha256": "2ee1d10f90652c9367632a5942d00c8ba036fe82117c9b645135fc1789ee303e"
+      "gitBlob": "aac0504f6e2ffb2cab1cf0b068108d58623dfb16",
+      "bytes": 23579,
+      "sha256": "096eb1cbb1cb3478c7ee7cf9c7eceb8a689e72706d59bda04493ee93c3ab83b9"
     },
     {
       "path": "scripts/verify-dead-ringer.cjs",
-      "mode": "100644",
-      "git_blob": "9f459f36ab84b11db08777fbd08a471df8f1c5ef",
+      "gitBlob": "9f459f36ab84b11db08777fbd08a471df8f1c5ef",
       "bytes": 2394,
       "sha256": "34745788b649d63da51249ff7de7323d1f8bdbbc9cc5ced5676a33bfaad2927c"
     },
     {
       "path": "server.js",
-      "mode": "100644",
-      "git_blob": "2f5db85ebcc2ba0cabcd884c387a5a2cc288e30a",
+      "gitBlob": "2f5db85ebcc2ba0cabcd884c387a5a2cc288e30a",
       "bytes": 4581,
       "sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8"
     },
     {
       "path": "test_suite.js",
-      "mode": "100644",
-      "git_blob": "3fc562272936458a9dd013b9f41034f14656fc07",
+      "gitBlob": "3fc562272936458a9dd013b9f41034f14656fc07",
       "bytes": 496,
       "sha256": "06abfe61d56c8c07b01ce6c0658c086502be2f4eb349ce40ce89fb27c31b691b"
     },
     {
       "path": "tests/server.test.cjs",
-      "mode": "100644",
-      "git_blob": "a74b06fc3cf621f5c5bb3381ba58e6faefe74ad3",
+      "gitBlob": "a74b06fc3cf621f5c5bb3381ba58e6faefe74ad3",
       "bytes": 6580,
       "sha256": "b8a4e026629260adbbee718b38492df55293e0cf356c8e039fc78d3e7390ec5a"
     },
     {
       "path": "vendor/three-r128.min.js",
-      "mode": "100644",
-      "git_blob": "87374c5be11f0a9a9cee2d7ad2905d4c3c47f336",
+      "gitBlob": "87374c5be11f0a9a9cee2d7ad2905d4c3c47f336",
       "bytes": 604534,
       "sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
     }
-  ],
-  "scope": "Published source commit before this evidence-only update."
+  ]
 }
