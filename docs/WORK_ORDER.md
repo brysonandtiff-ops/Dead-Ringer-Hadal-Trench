@@ -52,3 +52,18 @@ Physical controllers/Bluetooth, the owner's phone, native Godot startup/export, 
 ## Residual repository metadata item
 
 The repository slug/title are correct. Its external GitHub About description still uses the earlier prop-training wording. The available connector has no description-update operation, and the inspected GitHub browser session is signed out with no About edit control. No credentials were requested during the build. Updating that one field remains an authentication-dependent metadata follow-up; the game files and evidence already use Abyssal Hunters.
+
+## Hadal Royale studio continuation — 14 December 2026
+
+The owner requested the existing S.I.R.E. model/Blender and full gameplay teams for the separate Three.js Royale mode. Base 899c4f8; preserve the original mission, Pressure War duel, canon artwork and save/input contracts. Use the canonical professional-game roster as role ownership, not fabricated live workers. The current native production planner is Godot-only and cannot certify this browser project. No worker is launched by the roster; the legacy simulated dispatcher is prohibited as execution evidence.
+
+| Work package | Canonical ownership / route | Current checkpoint |
+|---|---|---|
+| Model inventory and source exports | Character & Creature Art Lead, World Art Lead, LAW-108 Modeling, Asset Forge | 13 static GLBs exported and structurally inspected; PBR texture images not embedded; no new topology certified |
+| Blender/HELIX | Animation Director, Modeling, UV/PBR, Rig/GLB | BLOCKED: no Blender executor or bpy; next: verified existing Blender runner, import candidates, texture/LOD/rig work, four views and complete native clips |
+| Gameplay/KRAIT | Design Director, Gameplay Engineering Lead, LAW-108 Kernel Rules/Mechanics | Direct authorized execution: bot obstacle awareness repair; 12 controlled match simulations; next: balance AI reaction/pressure, replay, map verticality and match progression |
+| HORIZON/LILITH integration | Technical Director, Engine Tools Lead, Integration and Technical Art/VFX | Three.js CPU path verified; full WebGL blocked; native Godot separate |
+| Controls/UX/QA | Input & Controller Lead, UX/HUD, Runtime QA, Performance Lead | Actual browser Solo, simulated Together, compact layout and graphics retry; physical Xbox/Fold and GPU pending |
+| Independent review / release | Independent Art, Technical, Runtime and Release Review; Release Custodian | BLOCKED/NOT RUN: Codex usage limit; no release or main merge |
+
+This is the single continuation work order. The real roster and execution availability are in [Studio V6 evidence](../artifacts/hadal-royale-proof/studio-v6/README.md). No new systems, agents, runner credits or deployment. Do not mark disconnected seats as running. Full production expansion requires connected, authorized specialist executors and independently verified evidence.

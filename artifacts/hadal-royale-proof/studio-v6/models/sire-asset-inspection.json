@@ -1,0 +1,380 @@
+{
+  "status": "STRUCTURAL_INSPECTION_PASS_NOT_CERTIFIED",
+  "models": [
+    {
+      "id": "prop-0-mine",
+      "inspection": {
+        "artifact_sha256": "8502a15867fcf5bbce516ca61baecc3ce1cdadef2ab6f747f5743fc1562964e5",
+        "file_size_bytes": 11900,
+        "triangle_count": 462,
+        "primitive_count": 9,
+        "material_count": 3,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "prop-1-coral",
+      "inspection": {
+        "artifact_sha256": "c79a60272e128e6e6faace8192287e99472f82d99f817cc4b4d665cca229daa8",
+        "file_size_bytes": 8408,
+        "triangle_count": 1008,
+        "primitive_count": 6,
+        "material_count": 2,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2",
+          "Part 3",
+          "Part 4",
+          "Part 5"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "prop-2-vent",
+      "inspection": {
+        "artifact_sha256": "e7e01555a3ab99bbe1718f67ada442bbed10a8f888542c0b3130f479f2776d1d",
+        "file_size_bytes": 11416,
+        "triangle_count": 264,
+        "primitive_count": 3,
+        "material_count": 3,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "prop-3-bell",
+      "inspection": {
+        "artifact_sha256": "7f82debef7041d4ead943d01ce8ba9f290d659fd564333cea7972f14951a059d",
+        "file_size_bytes": 11364,
+        "triangle_count": 384,
+        "primitive_count": 3,
+        "material_count": 3,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "prop-4-chime",
+      "inspection": {
+        "artifact_sha256": "d8035241f2270ceb498ef93b54ea252a896a646cc401a16e55de1bf5f302c3b2",
+        "file_size_bytes": 12860,
+        "triangle_count": 234,
+        "primitive_count": 3,
+        "material_count": 2,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "prop-5-buoy",
+      "inspection": {
+        "artifact_sha256": "5c406d6bdf67bbb51721c88e5d9f903df0b201174ac5ec4ea397229d0a1abce9",
+        "file_size_bytes": 11788,
+        "triangle_count": 432,
+        "primitive_count": 4,
+        "material_count": 4,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 2",
+          "Part 3"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "weapon-0",
+      "inspection": {
+        "artifact_sha256": "dc19d04f13f38d24bc6a5dedeb4cd90c3f0a2212e4682592427a20c3af4f09c9",
+        "file_size_bytes": 9288,
+        "triangle_count": 240,
+        "primitive_count": 13,
+        "material_count": 7,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 2",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "weapon-1",
+      "inspection": {
+        "artifact_sha256": "b1e179c736049318e1fbc1dc327bf3aebe1bcf9fa9ce01a695ae6a8a7316efb5",
+        "file_size_bytes": 9028,
+        "triangle_count": 200,
+        "primitive_count": 12,
+        "material_count": 7,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 2",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "weapon-2",
+      "inspection": {
+        "artifact_sha256": "bd7f3ee304685f275b1e37b79ea4d1b902ecc025dc7224034a3e94ca7ddac1dc",
+        "file_size_bytes": 9568,
+        "triangle_count": 252,
+        "primitive_count": 14,
+        "material_count": 7,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 13",
+          "Part 2",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "landmark-0",
+      "inspection": {
+        "artifact_sha256": "fc7bf26573efc2c21858f32608b74ff0cca6433cf4532e19d0800d41a1708285",
+        "file_size_bytes": 15588,
+        "triangle_count": 552,
+        "primitive_count": 43,
+        "material_count": 5,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 13",
+          "Part 14",
+          "Part 15",
+          "Part 16",
+          "Part 17",
+          "Part 18",
+          "Part 19",
+          "Part 2",
+          "Part 20",
+          "Part 21",
+          "Part 22",
+          "Part 23",
+          "Part 24",
+          "Part 25",
+          "Part 26",
+          "Part 27",
+          "Part 28",
+          "Part 29",
+          "Part 3",
+          "Part 30",
+          "Part 31",
+          "Part 32",
+          "Part 33",
+          "Part 34",
+          "Part 35",
+          "Part 36",
+          "Part 37",
+          "Part 38",
+          "Part 39",
+          "Part 4",
+          "Part 40",
+          "Part 41",
+          "Part 42",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "landmark-1",
+      "inspection": {
+        "artifact_sha256": "f14988f1d5e84fc5c1a7f89ff71857a20107357d88fdc91c2e460bc63240583d",
+        "file_size_bytes": 11656,
+        "triangle_count": 468,
+        "primitive_count": 39,
+        "material_count": 6,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 13",
+          "Part 14",
+          "Part 15",
+          "Part 16",
+          "Part 17",
+          "Part 18",
+          "Part 19",
+          "Part 2",
+          "Part 20",
+          "Part 21",
+          "Part 22",
+          "Part 23",
+          "Part 24",
+          "Part 25",
+          "Part 26",
+          "Part 27",
+          "Part 28",
+          "Part 29",
+          "Part 3",
+          "Part 30",
+          "Part 31",
+          "Part 32",
+          "Part 33",
+          "Part 34",
+          "Part 35",
+          "Part 36",
+          "Part 37",
+          "Part 38",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "landmark-2",
+      "inspection": {
+        "artifact_sha256": "5ca05513da3aa6ccb01d8ba2e5b16ddd291303fd7e26e7d32033d193250a7d43",
+        "file_size_bytes": 14060,
+        "triangle_count": 420,
+        "primitive_count": 22,
+        "material_count": 6,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 13",
+          "Part 14",
+          "Part 15",
+          "Part 16",
+          "Part 17",
+          "Part 18",
+          "Part 19",
+          "Part 2",
+          "Part 20",
+          "Part 21",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    },
+    {
+      "id": "landmark-3",
+      "inspection": {
+        "artifact_sha256": "7834474ee879b1a01185abc9e751dedea58c2180441b7b7d2333addce576626c",
+        "file_size_bytes": 17336,
+        "triangle_count": 1056,
+        "primitive_count": 22,
+        "material_count": 3,
+        "animation_count": 0,
+        "node_names": [
+          "Part 0",
+          "Part 1",
+          "Part 10",
+          "Part 11",
+          "Part 12",
+          "Part 13",
+          "Part 14",
+          "Part 15",
+          "Part 16",
+          "Part 17",
+          "Part 18",
+          "Part 19",
+          "Part 2",
+          "Part 20",
+          "Part 21",
+          "Part 3",
+          "Part 4",
+          "Part 5",
+          "Part 6",
+          "Part 7",
+          "Part 8",
+          "Part 9"
+        ],
+        "joint_names": []
+      }
+    }
+  ]
+}

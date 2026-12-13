@@ -101,7 +101,11 @@
     const actions=[];
     const near=q&&!danger&&distance(p,q)<guns[p.gun].range;
     if(p.ammo===0)actions.push('reload');
-    if(near&&Math.abs(err)<.08&&!p.reload&&p.pressure>=guns[p.gun].cost)actions.push('fire');
+    // Use the same hit query as combat. A known world prop in the shot path
+    // should trigger a reposition, not a repeated self-damaging burst.
+    const sight=near&&Math.abs(err)<.08?firstHit(s,p,guns[p.gun].range,.78):null;
+    const propObstructs=sight?.best?.kind==='prop';
+    if(near&&Math.abs(err)<.08&&!propObstructs&&!p.reload&&p.pressure>=guns[p.gun].cost)actions.push('fire');
     if(q&&distance(p,q)<2.5&&Math.abs(err)<.4)actions.push('melee');
     if(!near&&!danger&&p.disguise===null&&p.think<.06&&s.random()<.12)actions.push('morph');
     if(p.disguise!==null&&!p.anchored&&!near&&!danger)actions.push('anchor');
@@ -109,7 +113,10 @@
     if(danger&&p.dash===0&&Math.abs(err)<.2)actions.push('dash');
     if(!q&&!p.sonar&&p.think<.06&&s.random()<.1)actions.push('sonar');
     const stuck=!p.anchored&&!near&&!danger&&isBlocked(p.x+heading(p).x,zForward(p),.7);
-    return {forward:p.anchored||near&&distance(p,q)<13?0:Math.abs(err)<.8?1:.15,strafe:stuck?.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+    const f=heading(p),preferred=p.id%2?-1:1;
+    const sidestep=sign=>!isBlocked(p.x-f.z*sign*1.1,p.z+f.x*sign*1.1,.48);
+    const evade=sidestep(preferred)?preferred:sidestep(-preferred)?-preferred:0;
+    return {forward:p.anchored||propObstructs||near&&distance(p,q)<13?0:Math.abs(err)<.8?1:.15,strafe:stuck||propObstructs?evade*.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
   }
   function zForward(p){return p.z+heading(p).z;}
   function firstHit(s,p,range,halfWidth){
