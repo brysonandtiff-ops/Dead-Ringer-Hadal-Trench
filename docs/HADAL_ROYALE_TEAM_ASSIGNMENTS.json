@@ -1,0 +1,3065 @@
+{
+  "schema": "hadal-royale-team-areas/v1",
+  "baseline_id": "HADAL-ROYALE-WORLD-ART-V1",
+  "scope": "Existing Dead Ringer browser Royale review branch; no authority expansion",
+  "source_game_sha": "99c56a624708135908edc444fd297f5b05e33249",
+  "source_sire_sha": "e56ae0abb60217440b590a2b8d67f8a9a3766621",
+  "source_registry_files": [
+    {
+      "path": "sire/sire/professional_game_build_team.py",
+      "sha256": "63063c06f5572758a1e78c78efa001040b4816b5a248901c5ee2e166117ed27d"
+    },
+    {
+      "path": "docs/game-development/sire-master-game-catalog-v3/teams.json",
+      "sha256": "c763c8c280907bfbfd86c685fa617707a1b060b48333a5405e626127890e4041"
+    }
+  ],
+  "work_order": "docs/WORK_ORDER.md",
+  "assignment_status": "OWNERSHIP_ASSIGNED_NOT_DISPATCHED",
+  "readiness_snapshot": {
+    "professional_seats": 82,
+    "professional_status_counts": {
+      "PLANNED_NOT_CONNECTED": 32,
+      "NOT_CONNECTED": 50
+    },
+    "catalog_roles": 214,
+    "catalog_departments": 18,
+    "catalog_state": "ROLE_DESIGN_ONLY_NO_AGENTS_DISPATCHED",
+    "registered_native_runners": 0,
+    "blender_available": false,
+    "gpu_runtime": "BLOCKED_PREVIOUS_TERMUX_PROBE",
+    "independent_certification": "NOT_RUN",
+    "note": "Overlapping rosters, not additive staffing. Verified local Termux can perform safe source work; no live specialist workers are asserted. Refresh actual readiness before any claim."
+  },
+  "areas": {
+    "P00": {
+      "title": "Direction and production",
+      "accountable_role": "studio.production_director",
+      "route": "S.I.R.E. existing work order",
+      "depends_on": [],
+      "deliverable": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "acceptance": "Approved reference hash, source SHA, actual executor permission and dependencies verified.",
+      "readiness": "ASSIGNMENT_ONLY",
+      "write_boundary": "Existing work order and planning records only."
+    },
+    "P01": {
+      "title": "GPU readiness and render budget",
+      "accountable_role": "studio.technical_director",
+      "route": "HORIZON / LILITH / GUIDING STAR",
+      "depends_on": [
+        "P00"
+      ],
+      "deliverable": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "acceptance": "Real GPU scene, measured timing/settings, retained CPU fallback.",
+      "readiness": "BLOCKED_GPU_EXECUTOR",
+      "write_boundary": "Renderer readiness and diagnostics; shared entrypoints integrated by P08."
+    },
+    "P02": {
+      "title": "World layout, wreck and coast",
+      "accountable_role": "studio.design_director",
+      "route": "KRAIT / world blueprint / greybox",
+      "depends_on": [
+        "P00"
+      ],
+      "deliverable": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "acceptance": "Traversal, camera, height-aware cover/rays, AI routes and storm tests; preserve original modes.",
+      "readiness": "SOURCE_WORK_POSSIBLE",
+      "write_boundary": "Map and height/movement contracts; coordinate any rules-file change with P06."
+    },
+    "P03": {
+      "title": "Concept, models and environment art",
+      "accountable_role": "studio.world_art_lead",
+      "route": "HELIX / Asset Forge",
+      "depends_on": [
+        "P00",
+        "P02"
+      ],
+      "deliverable": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "acceptance": "Four real orthographic views per new model; provenance, topology, LOD and actual import checks.",
+      "readiness": "BLOCKED_BLENDER_NATIVE_ASSETS",
+      "write_boundary": "New asset source only; existing approved art read-only."
+    },
+    "P04": {
+      "title": "UV, PBR and surface art",
+      "accountable_role": "studio.art_director",
+      "route": "HELIX / technical art",
+      "depends_on": [
+        "P03"
+      ],
+      "deliverable": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "acceptance": "Real material import, budgets and multi-angle material proof against V1.",
+      "readiness": "BLOCKED_BLENDER_AND_GPU_ACCEPTANCE",
+      "write_boundary": "Material source and isolated material modules; no collision edits."
+    },
+    "P05": {
+      "title": "Rigging and animation",
+      "accountable_role": "studio.animation_director",
+      "route": "HELIX / rig and GLB",
+      "depends_on": [
+        "P03"
+      ],
+      "deliverable": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "acceptance": "Complete actual loops/clips and transitions; LAW-105 native clips where applicable.",
+      "readiness": "BLOCKED_BLENDER",
+      "write_boundary": "Rig/clip assets; preserve original animation pivots pending integration."
+    },
+    "P06": {
+      "title": "Gameplay, AI and progression",
+      "accountable_role": "studio.gameplay_engineering_lead",
+      "route": "KRAIT",
+      "depends_on": [
+        "P02"
+      ],
+      "deliverable": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "acceptance": "Regression and seeded matches, independent local inputs; no unauthorized balance changes.",
+      "readiness": "SOURCE_WORK_AFTER_MAP_CONTRACT",
+      "write_boundary": "Royale rules and targeted tests; single writer for shared rules files."
+    },
+    "P07": {
+      "title": "Water, cinematic lighting and VFX",
+      "accountable_role": "studio.technical_art_director",
+      "route": "HORIZON / LILITH / HELIX",
+      "depends_on": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "deliverable": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "acceptance": "Actual motion and multi-angle GPU evidence, bounded particles and preserved gameplay tells.",
+      "readiness": "FULL_GPU_ACCEPTANCE_BLOCKED_SOURCE_FIXTURES_POSSIBLE",
+      "write_boundary": "Water/shaders/VFX modules; P08 integrates shared scene."
+    },
+    "P08": {
+      "title": "Three.js integration and build",
+      "accountable_role": "studio.engine_tools_lead",
+      "route": "HORIZON / LILITH / Git Stop",
+      "depends_on": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "deliverable": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "acceptance": "Exact-SHA build, actual runtime import, end-to-end bindings and rollback.",
+      "readiness": "WAITING_DEPENDENCIES",
+      "write_boundary": "Sole integration owner for shared scene/runtime entrypoints and build scripts."
+    },
+    "P09": {
+      "title": "Audio and game feel",
+      "accountable_role": "studio.audio_director",
+      "route": "S.I.R.E. audio / KRAIT",
+      "depends_on": [
+        "P02"
+      ],
+      "deliverable": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "acceptance": "Actual synchronized sound/video, accessible cues, provenance and volume controls.",
+      "readiness": "SOURCE_WORK_POSSIBLE",
+      "write_boundary": "Audio assets/event definitions; shared event hooks handed to P08."
+    },
+    "P10": {
+      "title": "HUD, accessibility and controls",
+      "accountable_role": "studio.ux_accessibility_lead",
+      "route": "S.I.R.E. UX / Together / mobile",
+      "depends_on": [
+        "P02"
+      ],
+      "deliverable": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "acceptance": "Keyboard/touch focus, legibility, responsive layout and physical controller/phone acceptance.",
+      "readiness": "SOURCE_WORK_POSSIBLE_HARDWARE_GATE_OPEN",
+      "write_boundary": "Royale UI/styles and scoped input work; preserve shared router."
+    },
+    "P11": {
+      "title": "Online and session design",
+      "accountable_role": "studio.technical_director",
+      "route": "S.I.R.E. networking / security",
+      "depends_on": [
+        "P06"
+      ],
+      "deliverable": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "acceptance": "Approved threat model and service authority before implementation; local modes preserved.",
+      "readiness": "DESIGN_ONLY_NO_SERVICE_AUTHORITY",
+      "write_boundary": "Specifications only; no account, database, paid service or deployment."
+    },
+    "P12": {
+      "title": "QA, profiling and recovery",
+      "accountable_role": "studio.qa_director",
+      "route": "S.I.R.E. QA / performance",
+      "depends_on": [
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "deliverable": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "acceptance": "Fresh exact-SHA test evidence, real media, device/thermal metrics, no carried PASS.",
+      "readiness": "WAITING_INTEGRATION_AND_HARDWARE",
+      "write_boundary": "Tests and evidence; certifier does not implement own review target."
+    },
+    "P13": {
+      "title": "Independent assurance and release",
+      "accountable_role": "studio.release_custodian",
+      "route": "Independent review / Git Stop / Proof Vault",
+      "depends_on": [
+        "P12"
+      ],
+      "deliverable": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "acceptance": "All required gates and owner approval; exact remote/deployment equality; no self-certification.",
+      "readiness": "HOLD_NO_CERTIFICATION",
+      "write_boundary": "Evidence/review only; no unauthorized promotion or main merge."
+    },
+    "P14": {
+      "title": "Narrative, product and community",
+      "accountable_role": "studio.game_director",
+      "route": "S.I.R.E. narrative / product",
+      "depends_on": [
+        "P00"
+      ],
+      "deliverable": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "acceptance": "Consistent lore and honest concept/runtime labels; no external publishing or monetisation without authority.",
+      "readiness": "SOURCE_DESIGN_POSSIBLE",
+      "write_boundary": "Design/planning only; no external account or service changes."
+    }
+  },
+  "professional_seats": [
+    {
+      "role_id": "studio.executive_producer",
+      "title": "Executive Producer",
+      "department": "leadership",
+      "authority": "direction",
+      "canonical_mission": "Own scope, funding assumptions, priority and final business acceptance.",
+      "area": "P00",
+      "assignment": "Scope and zero-cost consent; escalate material decisions to owner, no delegated spending/release approval.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.game_director",
+      "title": "Game Director",
+      "department": "leadership",
+      "authority": "direction",
+      "canonical_mission": "Own player experience, creative intent and game-wide coherence.",
+      "area": "P14",
+      "assignment": "Own player experience, creative intent and game-wide coherence. Apply within Narrative, product and community for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.production_director",
+      "title": "Production Director",
+      "department": "production",
+      "authority": "production",
+      "canonical_mission": "Own milestones, WIP, dependencies, risks and delivery flow.",
+      "area": "P00",
+      "assignment": "Own milestones, WIP, dependencies, risks and delivery flow. Apply within Direction and production for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.feature_producer",
+      "title": "Feature Producer",
+      "department": "production",
+      "authority": "production",
+      "canonical_mission": "Run the single active vertical slice and daily handoffs.",
+      "area": "P00",
+      "assignment": "One active vertical slice and isolated ownership claims in the existing work order.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.design_director",
+      "title": "Design Director",
+      "department": "design",
+      "authority": "direction",
+      "canonical_mission": "Own mechanics, levels, pacing, goals and encounter language.",
+      "area": "P02",
+      "assignment": "Own mechanics, levels, pacing, goals and encounter language. Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.narrative_director",
+      "title": "Narrative Director",
+      "department": "design",
+      "authority": "direction",
+      "canonical_mission": "Own story, characters, dialogue, world logic and narrative continuity.",
+      "area": "P14",
+      "assignment": "Own story, characters, dialogue, world logic and narrative continuity. Apply within Narrative, product and community for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.art_director",
+      "title": "Art Director",
+      "department": "art",
+      "authority": "direction",
+      "canonical_mission": "Own visual language, silhouettes, materials, lighting and art consistency.",
+      "area": "P04",
+      "assignment": "Enforce World Art V1; review concept breakdown, surface coherence and materials, not independent certification.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.character_art_lead",
+      "title": "Character & Creature Art Lead",
+      "department": "art",
+      "authority": "build",
+      "canonical_mission": "Own character/creature source quality, topology and model readiness.",
+      "area": "P03",
+      "assignment": "Own character/creature source quality, topology and model readiness. Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.world_art_lead",
+      "title": "World Art Lead",
+      "department": "art",
+      "authority": "build",
+      "canonical_mission": "Own environments, props, terrain, dressing and world readability.",
+      "area": "P03",
+      "assignment": "Own environments, props, terrain, dressing and world readability. Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.animation_director",
+      "title": "Animation Director",
+      "department": "animation",
+      "authority": "direction",
+      "canonical_mission": "Own rig, motion language, deformation, state transitions and animation quality.",
+      "area": "P05",
+      "assignment": "Own rig, motion language, deformation, state transitions and animation quality. Apply within Rigging and animation for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.technical_art_director",
+      "title": "Technical Art & VFX Director",
+      "department": "technical_art",
+      "authority": "direction",
+      "canonical_mission": "Own shaders, VFX, art tools, import budgets and visual performance.",
+      "area": "P07",
+      "assignment": "Own shaders, VFX, art tools, import budgets and visual performance. Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.vfx_lead",
+      "title": "VFX Lead",
+      "department": "technical_art",
+      "authority": "build",
+      "canonical_mission": "Own gameplay VFX readability, lifecycle, cleanup and fallbacks.",
+      "area": "P07",
+      "assignment": "Own gameplay VFX readability, lifecycle, cleanup and fallbacks. Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.audio_director",
+      "title": "Audio Director",
+      "department": "audio",
+      "authority": "direction",
+      "canonical_mission": "Own music, SFX, Foley, spatial mix, events and audio accessibility.",
+      "area": "P09",
+      "assignment": "Own music, SFX, Foley, spatial mix, events and audio accessibility. Apply within Audio and game feel for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.technical_director",
+      "title": "Technical Director",
+      "department": "engineering",
+      "authority": "direction",
+      "canonical_mission": "Own architecture, engine constraints, integration and technical risk.",
+      "area": "P01",
+      "assignment": "Own actual GPU readiness and Three.js integration architecture; additionally accountable for P11 future online architecture, design only.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.gameplay_engineering_lead",
+      "title": "Gameplay Engineering Lead",
+      "department": "engineering",
+      "authority": "build",
+      "canonical_mission": "Own gameplay code, state, AI and mechanics implementation.",
+      "area": "P06",
+      "assignment": "Own gameplay code, state, AI and mechanics implementation. Apply within Gameplay, AI and progression for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.engine_tools_lead",
+      "title": "Engine, Tools & Pipeline Lead",
+      "department": "engineering",
+      "authority": "build",
+      "canonical_mission": "Own build tools, import/export automation, reproducibility and developer tooling.",
+      "area": "P08",
+      "assignment": "Own build tools, import/export automation, reproducibility and developer tooling. Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.build_release_engineer",
+      "title": "Build & Release Engineer",
+      "department": "engineering",
+      "authority": "build",
+      "canonical_mission": "Own deterministic builds, packaging, artifact hashes and release candidates.",
+      "area": "P08",
+      "assignment": "Own deterministic builds, packaging, artifact hashes and release candidates. Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.ux_accessibility_lead",
+      "title": "UX, HUD & Accessibility Lead",
+      "department": "ux_accessibility",
+      "authority": "direction",
+      "canonical_mission": "Own HUD, menus, readability, scaling, reduced motion and inclusive interaction.",
+      "area": "P10",
+      "assignment": "Own HUD, menus, readability, scaling, reduced motion and inclusive interaction. Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.mobile_platform_lead",
+      "title": "Mobile Platform Lead",
+      "department": "platform",
+      "authority": "build",
+      "canonical_mission": "Own Android phone constraints, lifecycle, storage, thermals and device compatibility.",
+      "area": "P10",
+      "assignment": "Own Android phone constraints, lifecycle, storage, thermals and device compatibility. Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.input_controller_lead",
+      "title": "Input & Controller Lead",
+      "department": "platform",
+      "authority": "build",
+      "canonical_mission": "Own touch, Xbox/PS controller mapping, focus, haptics and input parity.",
+      "area": "P10",
+      "assignment": "Own touch, Xbox/PS controller mapping, focus, haptics and input parity. Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.qa_director",
+      "title": "QA Director",
+      "department": "quality",
+      "authority": "qa",
+      "canonical_mission": "Own test strategy, defect triage, acceptance matrix and regression discipline.",
+      "area": "P12",
+      "assignment": "Own test strategy, defect triage, acceptance matrix and regression discipline. Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.visual_qa_lead",
+      "title": "Visual QA Lead",
+      "department": "quality",
+      "authority": "qa",
+      "canonical_mission": "Own model views, materials, animation presentation, lighting and visual regression.",
+      "area": "P12",
+      "assignment": "Own model views, materials, animation presentation, lighting and visual regression. Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.runtime_qa_lead",
+      "title": "Runtime QA Lead",
+      "department": "quality",
+      "authority": "qa",
+      "canonical_mission": "Own launch, gameplay, input, save/load, restart and end-to-end runtime tests.",
+      "area": "P12",
+      "assignment": "Own launch, gameplay, input, save/load, restart and end-to-end runtime tests. Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.performance_lead",
+      "title": "Performance Lead",
+      "department": "quality",
+      "authority": "qa",
+      "canonical_mission": "Own measured frame time, FPS, memory, GPU/CPU cost, startup and thermal budgets.",
+      "area": "P12",
+      "assignment": "Own measured frame time, FPS, memory, GPU/CPU cost, startup and thermal budgets. Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.security_lead",
+      "title": "Game Security Lead",
+      "department": "assurance",
+      "authority": "qa",
+      "canonical_mission": "Own provenance, permissions, unsafe input, auth boundaries and tamper checks.",
+      "area": "P13",
+      "assignment": "Own provenance, permissions, unsafe input, auth boundaries and tamper checks. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.recovery_lead",
+      "title": "Recovery & Persistence Lead",
+      "department": "assurance",
+      "authority": "qa",
+      "canonical_mission": "Own save integrity, LKG, rollback, crash recovery and interrupted-update behavior.",
+      "area": "P12",
+      "assignment": "Own save integrity, LKG, rollback, crash recovery and interrupted-update behavior. Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.evidence_custodian",
+      "title": "Evidence Custodian",
+      "department": "assurance",
+      "authority": "qa",
+      "canonical_mission": "Own hashes, receipts, screenshots, videos, manifests and evidence completeness.",
+      "area": "P13",
+      "assignment": "Own hashes, receipts, screenshots, videos, manifests and evidence completeness. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.independent_art_reviewer",
+      "title": "Independent Art Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "canonical_mission": "Review visual/art evidence independently of the producing team.",
+      "area": "P13",
+      "assignment": "Review visual/art evidence independently of the producing team. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.independent_technical_reviewer",
+      "title": "Independent Technical Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "canonical_mission": "Review source, integration, performance and technical evidence independently.",
+      "area": "P13",
+      "assignment": "Review source, integration, performance and technical evidence independently. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.independent_runtime_reviewer",
+      "title": "Independent Runtime Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "canonical_mission": "Review real-device gameplay and runtime evidence independently.",
+      "area": "P13",
+      "assignment": "Review real-device gameplay and runtime evidence independently. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.independent_release_reviewer",
+      "title": "Independent Release Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "canonical_mission": "Review final evidence chain and release equality independently.",
+      "area": "P13",
+      "assignment": "Review final evidence chain and release equality independently. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "studio.release_custodian",
+      "title": "Release Custodian",
+      "department": "release",
+      "authority": "release",
+      "canonical_mission": "Only role allowed to recommend promotion after every required gate is proven.",
+      "area": "P13",
+      "assignment": "Only role allowed to recommend promotion after every required gate is proven. Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "PLANNED_NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.concept_art.art_director",
+      "title": "Art Director",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "canonical_mission": "Visual identity and art bible",
+      "area": "P03",
+      "assignment": "Visual identity and art bible Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.concept_art.character_concept",
+      "title": "Character Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "canonical_mission": "Anatomy, silhouettes, costume and expression",
+      "area": "P03",
+      "assignment": "Anatomy, silhouettes, costume and expression Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.concept_art.environment_concept",
+      "title": "Environment Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "canonical_mission": "Biomes, landmarks, palette and mood",
+      "area": "P03",
+      "assignment": "Biomes, landmarks, palette and mood Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.concept_art.narrative_concept",
+      "title": "Narrative Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "canonical_mission": "Visual storytelling and player-readable intent",
+      "area": "P14",
+      "assignment": "Visual storytelling and player-readable intent Apply within Narrative, product and community for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.level_blueprint.world_architect",
+      "title": "World Architect",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "canonical_mission": "World topology, scale and traversal routes",
+      "area": "P02",
+      "assignment": "World topology, scale and traversal routes Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.level_blueprint.level_designer",
+      "title": "Level Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "canonical_mission": "Level flow, pacing and greybox specifications",
+      "area": "P02",
+      "assignment": "Level flow, pacing and greybox specifications Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.level_blueprint.encounter_designer",
+      "title": "Encounter Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "canonical_mission": "Threat placement, challenge and interaction beats",
+      "area": "P02",
+      "assignment": "Threat placement, challenge and interaction beats Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.level_blueprint.mission_designer",
+      "title": "Mission Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "canonical_mission": "Quests, goals, difficulty and completion criteria",
+      "area": "P06",
+      "assignment": "Quests, goals, difficulty and completion criteria Apply within Gameplay, AI and progression for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.kernel_rules.systems_architect",
+      "title": "Systems Architect",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "canonical_mission": "Gameplay contracts and state transitions",
+      "area": "P06",
+      "assignment": "Gameplay contracts and state transitions Apply within Gameplay, AI and progression for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.kernel_rules.engine_architect",
+      "title": "Engine Architect",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "canonical_mission": "Engine version, platform constraints and dependency locks",
+      "area": "P01",
+      "assignment": "Engine version, platform constraints and dependency locks Apply within GPU readiness and render budget for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.kernel_rules.safety_engineer",
+      "title": "Safety Engineer",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "canonical_mission": "Command permissions, provenance and threat boundaries",
+      "area": "P13",
+      "assignment": "Command permissions, provenance and threat boundaries Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.kernel_rules.performance_planner",
+      "title": "Performance Planner",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "canonical_mission": "Target-device frame, memory and quality budgets",
+      "area": "P01",
+      "assignment": "Target-device frame, memory and quality budgets Apply within GPU readiness and render budget for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.modeling.sculptor",
+      "title": "Sculptor",
+      "department": "law108.modeling",
+      "authority": "build",
+      "canonical_mission": "Blender sculpt anatomy, volume and primary forms",
+      "area": "P03",
+      "assignment": "Blender sculpt anatomy, volume and primary forms Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.modeling.retopology_td",
+      "title": "Retopology Td",
+      "department": "law108.modeling",
+      "authority": "build",
+      "canonical_mission": "Production mesh topology, normals and LODs",
+      "area": "P03",
+      "assignment": "Production mesh topology, normals and LODs Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.modeling.procedural_modeler",
+      "title": "Procedural Modeler",
+      "department": "law108.modeling",
+      "authority": "build",
+      "canonical_mission": "Geometry Nodes, modular components and scale",
+      "area": "P03",
+      "assignment": "Geometry Nodes, modular components and scale Apply within Concept, models and environment art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.modeling.turnaround_reviewer",
+      "title": "Turnaround Reviewer",
+      "department": "law108.modeling",
+      "authority": "build",
+      "canonical_mission": "Real 0/90/180/270 source-render proof and hashes",
+      "area": "P03",
+      "assignment": "Four-angle real source-model views/hashes; this is production QA, not independent certification.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.uv_pbr.uv_specialist",
+      "title": "Uv Specialist",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "canonical_mission": "Unwrap, seams, texel density and atlasing",
+      "area": "P04",
+      "assignment": "Unwrap, seams, texel density and atlasing Apply within UV, PBR and surface art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.uv_pbr.material_artist",
+      "title": "Material Artist",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "canonical_mission": "Physically based surfaces, roughness and normal response",
+      "area": "P04",
+      "assignment": "Physically based surfaces, roughness and normal response Apply within UV, PBR and surface art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.uv_pbr.texture_baker",
+      "title": "Texture Baker",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "canonical_mission": "Baked AO, normal, maps and provenance",
+      "area": "P04",
+      "assignment": "Baked AO, normal, maps and provenance Apply within UV, PBR and surface art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.uv_pbr.material_qa",
+      "title": "Material Qa",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "canonical_mission": "Native material import, UV integrity and texture budgets",
+      "area": "P04",
+      "assignment": "Native material import, UV integrity and texture budgets Apply within UV, PBR and surface art for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.rig_glb.character_rigger",
+      "title": "Character Rigger",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "canonical_mission": "Skeleton hierarchy, skin weights and sockets",
+      "area": "P05",
+      "assignment": "Skeleton hierarchy, skin weights and sockets Apply within Rigging and animation for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.rig_glb.animation_td",
+      "title": "Animation Td",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "canonical_mission": "Locomotion, states, blend trees and deformation",
+      "area": "P05",
+      "assignment": "Locomotion, states, blend trees and deformation Apply within Rigging and animation for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.rig_glb.retargeting_td",
+      "title": "Retargeting Td",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "canonical_mission": "Morphs, IK and animation retargeting",
+      "area": "P05",
+      "assignment": "Morphs, IK and animation retargeting Apply within Rigging and animation for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.rig_glb.glb_export_validator",
+      "title": "Glb Export Validator",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "canonical_mission": "Independent GLB parse, animation and import proof",
+      "area": "P05",
+      "assignment": "Actual GLB structural/import/clip checks; separate final review under P13.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.greybox.world_blockout",
+      "title": "World Blockout",
+      "department": "law108.greybox",
+      "authority": "build",
+      "canonical_mission": "Player-scale geometry, routes and landmarks",
+      "area": "P02",
+      "assignment": "Player-scale geometry, routes and landmarks Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.greybox.collision_architect",
+      "title": "Collision Architect",
+      "department": "law108.greybox",
+      "authority": "build",
+      "canonical_mission": "Physics shapes, boundaries and traversal",
+      "area": "P02",
+      "assignment": "Physics shapes, boundaries and traversal Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.greybox.navigation_specialist",
+      "title": "Navigation Specialist",
+      "department": "law108.greybox",
+      "authority": "build",
+      "canonical_mission": "Navmesh and dynamic obstacle planning",
+      "area": "P02",
+      "assignment": "Navmesh and dynamic obstacle planning Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.greybox.greybox_playtester",
+      "title": "Greybox Playtester",
+      "department": "law108.greybox",
+      "authority": "build",
+      "canonical_mission": "Route, accessibility and interaction smoke test",
+      "area": "P02",
+      "assignment": "Route, accessibility and interaction smoke test Apply within World layout, wreck and coast for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.mechanics.gameplay_programmer",
+      "title": "Gameplay Programmer",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "canonical_mission": "Godot GDScript behavior and compilation",
+      "area": "P06",
+      "assignment": "Canonical GDScript-specific role: held for separately authorized native development; browser rules owned by studio.gameplay_engineering_lead.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.mechanics.input_specialist",
+      "title": "Input Specialist",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "canonical_mission": "Touch, controller and keyboard bindings",
+      "area": "P10",
+      "assignment": "Touch, controller and keyboard bindings Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.mechanics.ai_behaviour_designer",
+      "title": "Ai Behaviour Designer",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "canonical_mission": "Agents, combat reactions and enemy behaviour",
+      "area": "P06",
+      "assignment": "Agents, combat reactions and enemy behaviour Apply within Gameplay, AI and progression for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.mechanics.gameplay_state_tester",
+      "title": "Gameplay State Tester",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "canonical_mission": "Real input, gameplay state change and persistence",
+      "area": "P06",
+      "assignment": "Real input, gameplay state change and persistence Apply within Gameplay, AI and progression for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.integration.scene_integrator",
+      "title": "Scene Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "canonical_mission": "Import and scene tree binding",
+      "area": "P08",
+      "assignment": "Import and scene tree binding Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.integration.rig_animation_integrator",
+      "title": "Rig Animation Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "canonical_mission": "Animation clips, sockets, events and blending",
+      "area": "P08",
+      "assignment": "Animation clips, sockets, events and blending Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.integration.physics_integrator",
+      "title": "Physics Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "canonical_mission": "Collision, transforms, interaction bounds",
+      "area": "P08",
+      "assignment": "Collision, transforms, interaction bounds Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.integration.resource_integrity_tester",
+      "title": "Resource Integrity Tester",
+      "department": "law108.integration",
+      "authority": "build",
+      "canonical_mission": "Resource hashes, paths and actual engine reload",
+      "area": "P08",
+      "assignment": "Resource hashes, paths and actual engine reload Apply within Three.js integration and build for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.lighting_director",
+      "title": "Lighting Director",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "canonical_mission": "World light, tone and atmosphere",
+      "area": "P07",
+      "assignment": "World light, tone and atmosphere Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.vfx_supervisor",
+      "title": "Vfx Supervisor",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "canonical_mission": "Combat, weather, destruction and particle event direction",
+      "area": "P07",
+      "assignment": "Combat, weather, destruction and particle event direction Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.shader_engineer",
+      "title": "Shader Engineer",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "canonical_mission": "Shader graphs, compilation and quality fallback",
+      "area": "P07",
+      "assignment": "Shader graphs, compilation and quality fallback Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.effects_integrator",
+      "title": "Effects Integrator",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "canonical_mission": "Effect triggers, lifetime and sound synchronisation",
+      "area": "P07",
+      "assignment": "Effect triggers, lifetime and sound synchronisation Apply within Water, cinematic lighting and VFX for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.vfx_performance_qa",
+      "title": "Vfx Performance Qa",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "canonical_mission": "Frame time, GPU overdraw and accessibility measurements",
+      "area": "P12",
+      "assignment": "Frame time, GPU overdraw and accessibility measurements Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.ux_hud_designer",
+      "title": "Ux Hud Designer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "canonical_mission": "HUD hierarchy, legible prompts and visual feedback",
+      "area": "P10",
+      "assignment": "HUD hierarchy, legible prompts and visual feedback Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.telemetry_engineer",
+      "title": "Telemetry Engineer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "canonical_mission": "Real state to UI and S.I.R.E. overlays",
+      "area": "P10",
+      "assignment": "Real state to UI and S.I.R.E. overlays Apply within HUD, accessibility and controls for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.mobile_controller_qa",
+      "title": "Mobile Controller Qa",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "canonical_mission": "Touch/gamepad focus, mapping and usability",
+      "area": "P12",
+      "assignment": "Touch/gamepad focus, mapping and usability Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.accessibility_reviewer",
+      "title": "Accessibility Reviewer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "canonical_mission": "Contrast, reduced motion, scaling and colour-independent cues",
+      "area": "P12",
+      "assignment": "Contrast, reduced motion, scaling and colour-independent cues Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.gold_seal.playthrough_qa",
+      "title": "Playthrough Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "canonical_mission": "End-to-end real game run and acceptance",
+      "area": "P12",
+      "assignment": "End-to-end real game run and acceptance Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.gold_seal.security_qa",
+      "title": "Security Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "canonical_mission": "Authorization, input safety and artifact trust",
+      "area": "P13",
+      "assignment": "Authorization, input safety and artifact trust Apply within Independent assurance and release for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.gold_seal.recovery_qa",
+      "title": "Recovery Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "canonical_mission": "Save/load, crash recovery and regression replay",
+      "area": "P12",
+      "assignment": "Save/load, crash recovery and regression replay Apply within QA, profiling and recovery for Hadal Royale.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.gold_seal.independent_reviewer",
+      "title": "Independent Reviewer",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "canonical_mission": "Separate evidence review and signed approval",
+      "area": "P13",
+      "assignment": "Read-only independent review after P12; no builder may sign own output.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "role_id": "law108.gold_seal.release_custodian",
+      "title": "Release Custodian",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "canonical_mission": "Exact SHA, deployment equality and blocked-state governance",
+      "area": "P13",
+      "assignment": "Check exact release equality; cannot authorize promotion or substitute owner consent.",
+      "registry_status": "NOT_CONNECTED",
+      "execution_status": "NOT_DISPATCHED"
+    }
+  ],
+  "catalog_roles": [
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "creative director",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "game director",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "executive producer",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "production director",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "associate producer",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "project manager",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "program manager",
+      "area": "P00",
+      "focus": "Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "art director",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "technical director",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "CREATIVE LEADERSHIP",
+      "role": "design director",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "gameplay director",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "principal game designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "systems designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "combat designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "economy designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "progression designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "enemy designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "AI encounter designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "puzzle designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "sandbox designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "loot designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLAYER & SYSTEMS DESIGN",
+      "role": "multiplayer systems designer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "narrative director",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "worldbuilding designer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "story architect",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "lead writer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "quest writer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "dialogue writer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "narrative systems engineer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "script editor",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "narrative UX designer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "lore librarian",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "cultural consultant",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "NARRATIVE & RESEARCH",
+      "role": "sensitivity reader",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "concept art director",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "visual development artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "environment concept artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "character concept artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "creature concept artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "vehicle concept artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "prop designer",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "weapon concept artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "key art painter",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "storyboard artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "colour script artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PREPRODUCTION & CONCEPT ART",
+      "role": "art-reference archivist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "level design director",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "level designer",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "mission designer",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "encounter layout artist",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "world designer",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "environment artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "terrain artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "architectural modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "foliage artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "set dressing artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "lighting designer",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENVIRONMENT & LEVELS",
+      "role": "destruction designer",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "hard-surface modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "organic sculptor",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "character sculptor",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "creature sculptor",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "anatomy modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "vehicle modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "weapon modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "prop modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "modular kit designer",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "retopology artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "photogrammetry supervisor",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "OPTIONAL_TOOL_OR_ACQUISITION_REQUIRES_AUTHORITY",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "3D MODEL & SCULPT",
+      "role": "LOD modeller",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "material artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "texture artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "PBR surfacing artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "look-development artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "shader artist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "substance procedural artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "OPTIONAL_TOOL_OR_ACQUISITION_REQUIRES_AUTHORITY",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "UV artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "texture-baking specialist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "trim-sheet artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "decal artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "weathering artist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "MATERIALS & TEXTURES",
+      "role": "colour-management specialist",
+      "area": "P04",
+      "focus": "Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "rigging supervisor",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "technical rigger",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "skin-weight artist",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "facial rigger",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "animator",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "creature animator",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "locomotion animator",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "combat animator",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "cinematic animator",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "motion editor",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "animation programmer",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "RIGGING & ANIMATION",
+      "role": "IK/retargeting specialist",
+      "area": "P05",
+      "focus": "Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "VFX art director",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "particle artist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "simulation TD",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "destruction VFX artist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "volumetric FX artist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "cinematographer",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "virtual camera operator",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "sequencer editor",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "cutscene director",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "virtual production artist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "OPTIONAL_TOOL_OR_ACQUISITION_REQUIRES_AUTHORITY",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "compositing specialist",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "VFX & CINEMATICS",
+      "role": "motion graphic designer",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "audio director",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "sound designer",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "foley artist",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "field recordist",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "OPTIONAL_TOOL_OR_ACQUISITION_REQUIRES_AUTHORITY",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "ambience artist",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "creature vocal designer",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "composer",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "interactive music designer",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "dialogue director",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "voice-over editor",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "audio programmer",
+      "area": "P09",
+      "focus": "Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "AUDIO & MUSIC",
+      "role": "audio QA engineer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "Unreal C++ engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "Blueprint gameplay engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "Unreal plugin engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "gameplay ability system engineer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "physics engineer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "AI behavior-tree engineer",
+      "area": "P06",
+      "focus": "Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "navmesh engineer",
+      "area": "P02",
+      "focus": "Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "UI gameplay integrator",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "save systems engineer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "tools engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "engine integration engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ENGINE & GAMEPLAY CODE",
+      "role": "build systems engineer",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "rendering engineer",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "technical art director",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "procedural PCG artist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "Houdini technical artist",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "Geometry Nodes specialist",
+      "area": "P03",
+      "focus": "Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "Unreal Control Rig TD",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "Niagara VFX engineer",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "shader HLSL developer",
+      "area": "P07",
+      "focus": "Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "asset import/export TD",
+      "area": "P08",
+      "focus": "Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "render pipeline engineer",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "GPU optimisation specialist",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "GRAPHICS & TECHNICAL ART",
+      "role": "platform graphics specialist",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "network gameplay engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "replication engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "backend engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "server infrastructure engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "database designer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "matchmaking engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "security engineer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "anti-cheat specialist",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "live operations engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "telemetry engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "replay engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "ONLINE & SERVERS",
+      "role": "session recovery engineer",
+      "area": "P11",
+      "focus": "Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_SERVICE_DEPLOYMENT",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "UI art director",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "UX researcher",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "interaction designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "information architect",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "HUD designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "menu designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "accessibility designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "localisation engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "subtitle designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "input mapping engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "motion accessibility specialist",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "UI UX & ACCESSIBILITY",
+      "role": "player onboarding designer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "PC build engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "Android engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "iOS engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "console integration engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "WebAssembly engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "WebGL graphics engineer",
+      "area": "P01",
+      "focus": "Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "PWA engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "browser compatibility engineer",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "controller QA specialist",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "device profiling engineer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "store compliance specialist",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "ENGINE_OR_PLATFORM_SPECIFIC_HOLD",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PLATFORMS & WEB",
+      "role": "offline-save specialist",
+      "area": "P10",
+      "focus": "Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "QA lead",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "test automation engineer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "functional QA analyst",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "playtest researcher",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "game feel designer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "combat balance tester",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "accessibility tester",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "performance analyst",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "crash triage engineer",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "save/recovery tester",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "security tester",
+      "area": "P12",
+      "focus": "Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "QA & GAME FEEL",
+      "role": "independent visual reviewer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "release manager",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "source provenance reviewer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "asset rights/licensing specialist",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "open-source compliance engineer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "privacy reviewer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "community safety lead",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "customer support lead",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "localisation producer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "build archive manager",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "cost and quota auditor",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "technical writer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "OPERATIONS & LEGAL",
+      "role": "disaster recovery engineer",
+      "area": "P13",
+      "focus": "Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "PLANNING_ONLY_EXECUTOR_REQUIRED",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "player experience lead",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "community manager",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "multiplayer moderation lead",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "game analytics specialist",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "marketing artist",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "trailer editor",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "brand strategist",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "social media manager",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "creator partnerships lead",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "player support specialist",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "distribution planner",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    },
+    {
+      "department": "PRODUCT & COMMUNITY",
+      "role": "live event designer",
+      "area": "P14",
+      "focus": "World lore, onboarding, rights, player support and future community/release messaging.",
+      "registry_status": "ROLE_DEFINED_NOT_STAFFED",
+      "activation_constraint": "DESIGN_ONLY_NO_EXTERNAL_PUBLICATION",
+      "execution_status": "NOT_DISPATCHED"
+    }
+  ],
+  "coordination": {
+    "active_work_order_only": true,
+    "one_write_lease_per_file": true,
+    "release_authorized": false,
+    "zero_cost": true,
+    "activation": "Verify actual executor, authorization, clean base SHA, dependencies and write boundary. Claim smallest ready independent task. Record original evidence, no simulated dispatcher or self-certification.",
+    "priority": "P01 GPU readiness first. If unavailable, preserve that gate and advance reversible P02 height-aware contract/greybox design or controlled source prototype. Parallel nonconflicting read/spec work only where tools are available.",
+    "dependency_semantics": "Dependencies define integration and acceptance of the selected deliverable, not permission to start every job. An independently testable, reversible source prototype or planning/read-only task may proceed while GPU/Blender gates remain blocked. Do not transfer unfinished upstream work into a certified integrated build. P08 integrates bounded increments after their applicable prerequisites; P12/P13 full acceptance remains gated by the complete required evidence."
+  }
+}

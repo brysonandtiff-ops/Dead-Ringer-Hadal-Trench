@@ -26,6 +26,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **World Art Baseline V1:** [owner-approved Hadal Royale visual target](docs/HADAL_ROYALE_ART_BASELINE.md) with exact concept PNG, world/model/material/animation/VFX acceptance criteria and proof rules. The current game is not yet at that visual quality; original mission art remains locked separately.
 
+**Studio ownership:** [15 project areas and all existing S.I.R.E. game-role assignments](docs/WORK_ORDER.md#current-studio-ownership--world-art-baseline-v1). [Complete machine-readable register](docs/HADAL_ROYALE_TEAM_ASSIGNMENTS.json): 82 production seats and 214 overlapping catalogue definitions, not active staffing. Existing executor, art, GPU, hardware and independent release gates remain binding.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

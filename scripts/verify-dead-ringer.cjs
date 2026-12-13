@@ -79,6 +79,41 @@ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 
 assert.ok(fs.existsSync(path.join(root, 'docs/HADAL_ROYALE_ART_BASELINE.md')));
 console.log('PASS — immutable Royale world-art reference and original mission art (not runtime certification).');
 
+// Verify the project ownership snapshot; this is not worker readiness or certification.
+const studioAreas = JSON.parse(fs.readFileSync(path.join(root, 'docs/HADAL_ROYALE_TEAM_ASSIGNMENTS.json'), 'utf8'));
+assert.equal(studioAreas.baseline_id, royaleArt.id);
+assert.equal(studioAreas.assignment_status, 'OWNERSHIP_ASSIGNED_NOT_DISPATCHED');
+assert.equal(studioAreas.work_order, 'docs/WORK_ORDER.md');
+assert.equal(studioAreas.professional_seats.length, 82);
+assert.equal(studioAreas.catalog_roles.length, 214);
+assert.equal(new Set(studioAreas.catalog_roles.map(x => x.department)).size, 18);
+const studioRoleIds = new Set(studioAreas.professional_seats.map(x => x.role_id));
+assert.equal(studioRoleIds.size, 82);
+assert.equal(new Set(studioAreas.catalog_roles.map(x => x.department + ':' + x.role)).size, 214);
+assert.equal(Object.keys(studioAreas.areas).length, 15);
+assert.equal(studioAreas.coordination.active_work_order_only, true);
+assert.equal(studioAreas.coordination.one_write_lease_per_file, true);
+assert.equal(studioAreas.coordination.release_authorized, false);
+for (const row of [...studioAreas.professional_seats, ...studioAreas.catalog_roles]) {
+  assert.equal(row.execution_status, 'NOT_DISPATCHED');
+  assert.ok(Object.hasOwn(studioAreas.areas, row.area));
+}
+assert.equal(new Set([...studioAreas.professional_seats, ...studioAreas.catalog_roles].map(x => x.area)).size, 15);
+for (const [key, area] of Object.entries(studioAreas.areas)) {
+  assert.ok(studioRoleIds.has(area.accountable_role), 'Unregistered area owner: ' + key);
+  assert.ok(area.deliverable && area.acceptance && area.write_boundary);
+  for (const dep of area.depends_on) assert.ok(Object.hasOwn(studioAreas.areas, dep));
+}
+function verifyAreaDependencies(key, ancestors = new Set()) {
+  assert.ok(!ancestors.has(key), 'Studio area dependency cycle: ' + key);
+  const next = new Set([...ancestors, key]);
+  for (const dep of studioAreas.areas[key].depends_on) verifyAreaDependencies(dep, next);
+}
+for (const key of Object.keys(studioAreas.areas)) verifyAreaDependencies(key);
+assert.ok(studioAreas.areas.P13.depends_on.includes('P12'));
+assert.ok(studioAreas.areas.P11.readiness.includes('NO_SERVICE_AUTHORITY'));
+console.log('PASS — studio ownership snapshot: 82 production seats, 214 overlapping catalogue roles, 15 acyclic areas; not dispatched.');
+
 // Hadal Royale uses only the bundled renderer, rules, art and input modules.
 const royale = fs.readFileSync(path.join(root, 'royale.html'), 'utf8');
 assert.match(royale, /LAST SIGNAL STANDING/);

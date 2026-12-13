@@ -76,3 +76,40 @@ Connected four sector encounters and eight validated ground routes; richer wave/
 
 ### Owner-approved Royale world art target — 14 December 2026
 [HADAL-ROYALE-WORLD-ART-V1](HADAL_ROYALE_ART_BASELINE.md) is now the governing art quality target for the continuing Royale work. Exact image and hash are locked; the earlier mission identity and work are preserved. Existing V8 runtime evidence remains historical/current source evidence, not proof of concept-level art. Use the dependency order and acceptance matrix in the baseline rather than creating a second backlog. The next safe implementation checkpoint is real GPU readiness and measured V8 baseline, then a bounded, height-aware enterable wreck prototype and connected natural shoreline. Follow with modular models, materials, animation, breaking waves/splashes, cinematic lighting and actual device/independent review. No Blender/GPU/animation or release gate is closed by this reference approval.
+
+## Current studio ownership — World Art Baseline V1
+
+Owner request: use all existing S.I.R.E. game teams and assign areas. 14 December 2026.
+This section replaces the earlier high-level routing summary for future assignments; it does not erase historical evidence, start jobs, or create a second backlog. The machine-readable [team ownership register](HADAL_ROYALE_TEAM_ASSIGNMENTS.json) maps every canonical production seat and studio catalogue role to an accountable project area, dependencies, deliverables, proof requirements and write boundaries.
+
+**Coverage:** 82 production seats (32 PLANNED_NOT_CONNECTED, 50 NOT_CONNECTED); 214 overlapping catalogue role definitions across 18 departments; 15 project work areas. These are not 296 separately staffed agents. The actual native pipeline has zero registered runners. Blender is unavailable on the connected executor, and the latest actual GPU probe remains blocked. The authorized Termux executor supports safe browser/source work; no independent certification or live specialist dispatch has been established.
+
+| Area | Accountable role / team route | Assigned deliverable | Readiness at assignment |
+| --- | --- | --- | --- |
+| P00 — Direction and production | Production Director; S.I.R.E. existing work order | Single backlog, locked reference, scope, priority, zero-cost budget and isolated claims. | ASSIGNMENT_ONLY |
+| P01 — GPU readiness and render budget | Technical Director; HORIZON / LILITH / GUIDING STAR | Actual WebGL pixel probe; matched V8 render/memory baseline and quality-tier budget. | BLOCKED_GPU_EXECUTOR |
+| P02 — World layout, wreck and coast | Design Director; KRAIT / world blueprint / greybox | Enterable wreck with two exits, decks and stairs/ramps, height-aware collision; then larger connected coast. | SOURCE_WORK_POSSIBLE |
+| P03 — Concept, models and environment art | World Art Lead; HELIX / Asset Forge | Modular hull rooms/ribs, cliffs, bridges, rigs, kelp/coral, props and four distinct diver designs. | BLOCKED_BLENDER_NATIVE_ASSETS |
+| P04 — UV, PBR and surface art | Art Director; HELIX / technical art | Wet basalt, corrosion, algae, UVs, baked AO/normals, roughness and texture atlases. | BLOCKED_BLENDER_AND_GPU_ACCEPTANCE |
+| P05 — Rigging and animation | Animation Director; HELIX / rig and GLB | Diver rigs/sockets, slope locomotion, morph/breach/dash/reload, cables and environmental motion. | BLOCKED_BLENDER |
+| P06 — Gameplay, AI and progression | Gameplay Engineering Lead; KRAIT | Height-aware combat, fair bot navigation/reaction, abilities, replay, match flow and extraction. | SOURCE_WORK_AFTER_MAP_CONTRACT |
+| P07 — Water, cinematic lighting and VFX | Technical Art & VFX Director; HORIZON / LILITH / HELIX | Breaking surf, shoreline splashes, wet reflections, foam/mist, amber interior and cyan exterior lighting. | FULL_GPU_ACCEPTANCE_BLOCKED_SOURCE_FIXTURES_POSSIBLE |
+| P08 — Three.js integration and build | Engine, Tools & Pipeline Lead; HORIZON / LILITH / Git Stop | Integrate reviewed isolated candidates, deterministic imports/build, scene and animation bindings. | WAITING_DEPENDENCIES |
+| P09 — Audio and game feel | Audio Director; S.I.R.E. audio / KRAIT | Ocean roar, wreck creaks, splash Foley, pressure weapons, spatial cues and adaptive ambience. | SOURCE_WORK_POSSIBLE |
+| P10 — HUD, accessibility and controls | UX, HUD & Accessibility Lead; S.I.R.E. UX / Together / mobile | Elevation HUD/map, responsive Fold, Xbox/mixed input, independent remapping and join/rejoin. | SOURCE_WORK_POSSIBLE_HARDWARE_GATE_OPEN |
+| P11 — Online and session design | Technical Director; S.I.R.E. networking / security | Future server authority, matchmaking, rejoin, replay, moderation, privacy and limits. | DESIGN_ONLY_NO_SERVICE_AUTHORITY |
+| P12 — QA, profiling and recovery | QA Director; S.I.R.E. QA / performance | Integrated functional/visual tests, physical Fold/Xbox, accessibility, save/recovery and measured performance. | WAITING_INTEGRATION_AND_HARDWARE |
+| P13 — Independent assurance and release | Release Custodian; Independent review / Git Stop / Proof Vault | Independent visual/technical/runtime/release review, security, provenance, archive and release recommendation. | HOLD_NO_CERTIFICATION |
+| P14 — Narrative, product and community | Game Director; S.I.R.E. narrative / product | World lore, onboarding, rights, player support and future community/release messaging. | SOURCE_DESIGN_POSSIBLE |
+
+### Production coordination
+- Start from the immutable [World Art Baseline V1](HADAL_ROYALE_ART_BASELINE.md), exact current remote SHA and existing work order. No new repositories, queues, paid tools or unrelated system changes.
+- P00 owns scheduling and the one active slice. P01 owns real GPU readiness. If GPU access is blocked, record it and advance a reversible P02 height-aware contract/enterable wreck prototype with controlled tests. Source progress does not close a blocked hardware gate.
+- Independent, read-only planning and nonconflicting source tasks may be batched; claim write paths explicitly. No two workers modify a shared file simultaneously. P08 owns integration of reviewed isolated increments; no arbitrary branch merging.
+- Dependencies apply to the selected integration deliverable. Do not delay safe, bounded source prototypes merely because full Blender/GPU completion is pending. Do not certify an integrated deliverable with an unfinished prerequisite.
+- P03–P05 use real HELIX/Asset Forge/Blender access when available. P06 uses the existing gameplay route; native-only LAW-108/GDScript and Unreal/platform-specific catalogue roles remain held, not silently used as browser implementers. P11 is design-only, with Technical Director accountable and catalogue network roles assigned; online deployment requires separate authority. P14 plans product/community tasks, not publication.
+- P12 independently verifies integrated acceptance relative to the producer; P13 requires separate art, technical, runtime and release reviewers. An implementation or production QA seat cannot certify its own output. The Release Custodian can recommend promotion, not bypass owner consent, protected branches or Git Stop.
+- Every job must have a genuinely authorized executor, source SHA, dependency state, file scope, acceptance criteria and actual returned proof before it can be counted as executed. Unconnected role assignments remain NOT_DISPATCHED. Do not invoke the simulated dispatcher as evidence.
+- **Next checkpoint:** P01 native browser/GPU readiness and baseline measurement; if blocked, P02 bounded height-aware wreck prototype. Parallel read/spec work for P09 audio, P10 accessibility/input and P14 lore may support that slice. Keep all physical Fold/Xbox, GPU, Blender and independent-review blockers explicit.
+
+The ownership register is a project routing record, not a live scheduler or new workforce. Refresh the canonical registry and executor readiness before claiming work; no role is elevated beyond its existing authority. The original mission, Pressure War, approved art, gameplay and save boundaries remain preserved.
