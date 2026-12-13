@@ -1,0 +1,46 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "source": {
+    "filename": "Dead-Ringer-Hadal-Trench.html",
+    "bytes": 4735432,
+    "sha256": "65fd7196f7fde765c4a3e95c47b9320f0a99ff620a9c076a9b6ac83defa328a9"
+  },
+  "migration_baseline_commit": "385c9de45409c82e12a438e40d4b2d7a23fba533",
+  "parts_at_extraction": [
+    {
+      "path": "css/tailwind-3.4.17.min.css",
+      "bytes": 18348,
+      "sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "extraction": "byte-identical payload from approved attachment"
+    },
+    {
+      "path": "css/dead-ringer.css",
+      "bytes": 7847,
+      "sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "extraction": "byte-identical payload from approved attachment"
+    },
+    {
+      "path": "vendor/three-r128.min.js",
+      "bytes": 604534,
+      "sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+      "extraction": "byte-identical payload from approved attachment"
+    },
+    {
+      "path": "js/dead-ringer.js",
+      "bytes": 70217,
+      "sha256": "27e142f7d903fd6df3b56e88a9e5caf32307d72462ec3c1530e1661cf63978eb",
+      "extraction": "byte-identical payload from approved attachment"
+    },
+    {
+      "path": "assets/dead-ringer-hadal-trench-concept.jpg",
+      "bytes": 3010689,
+      "sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "extraction": "byte-identical payload from approved attachment"
+    }
+  ],
+  "notes": [
+    "The HTML wrapper references local files; runtime script, styles, bundled engine and concept image extracted without changing their bytes.",
+    "The concept JPEG is design reference, not runtime evidence.",
+    "Any subsequent source changes are recorded in Git and verification evidence."
+  ]
+}

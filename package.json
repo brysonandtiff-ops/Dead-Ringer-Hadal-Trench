@@ -1,0 +1,20 @@
+{
+  "name": "dead-ringer-hadal-trench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DEAD RINGER: HADAL // TRENCH — an offline-capable abyssal prop combat browser slice.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.cjs",
+    "check": "node scripts/verify-dead-ringer.cjs",
+    "verify": "node test_suite.js",
+    "test:browser": "node scripts/browser-smoke.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brysonandtiff-ops/Dead-Ringer-Hadal-Trench.git"
+  }
+}

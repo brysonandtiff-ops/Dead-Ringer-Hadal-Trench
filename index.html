@@ -1,452 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AETHERIA: HYPERSTRIKE - SUPER ART & GAMEPLAY EDITION</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Dead Ringer: Hadal // Trench — an offline abyssal prop royale browser training slice. Morph, ambush, capture the beacon and save your progress." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:," />
+  <title>DEAD RINGER: HADAL // TRENCH — Abyssal Prop Royale | S.I.R.E. Slice 01</title>
+  <link rel="stylesheet" href="css/tailwind-3.4.17.min.css" />
+  <script src="vendor/three-r128.min.js"></script>
+
+  <link rel="stylesheet" href="css/dead-ringer.css" />
 </head>
-<body>
-  <div id="game-container"></div>
-
-  <div id="ui-layer">
-    
-    <!-- FULL CINEMATIC MAIN MENU TITLE SCREEN -->
-    <div id="main-menu-screen" class="full-screen-menu">
-      <div class="menu-background-overlay"></div>
-      <div class="menu-content-container glass-panel-heavy">
-        <div class="menu-header">
-          <h1 class="main-logo-title">AETHERIA <span class="gold-glow">HYPERSTRIKE</span></h1>
-          <p class="main-logo-sub">TACTICAL 5v5 ESPORTS HERO SHOOTER</p>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP S.I.R.E. COMMAND HEADER -->
+  <header class="glass sticky top-0 z-40 px-3 sm:px-5 py-2.5 border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-purple-500 p-[1.5px]">
+          <div class="w-full h-full bg-[#04070d] rounded-[10px] flex items-center justify-center font-black text-xs tracking-tighter text-emerald-300">HT</div>
         </div>
-
-        <div class="main-menu-nav">
-          <button id="btn-menu-play" class="btn-menu-primary">⚔️ PLAY COMPETITIVE MATCH</button>
-          <button id="btn-menu-ranked" class="btn-menu-secondary">⚡ RANKED ELO [R]</button>
-          <button id="btn-menu-battlepass" class="btn-menu-secondary">🏆 BATTLE PASS S1 [P]</button>
-          <button id="btn-menu-replay" class="btn-menu-secondary">🎬 REPLAY STUDIO [Y]</button>
-          <button id="btn-menu-weather" class="btn-menu-secondary">🌩️ WEATHER &amp; HAZARDS [W]</button>
-          <button id="btn-menu-clan" class="btn-menu-secondary">🛡️ CLAN WARS [C]</button>
-          <button id="btn-menu-inventory" class="btn-menu-secondary">💎 INVENTORY &amp; SKILL TREE [I]</button>
-          <button id="btn-menu-custom" class="btn-menu-secondary">⚙️ CUSTOM LOBBY &amp; MATCH RULES</button>
-          <button id="btn-menu-heroes" class="btn-menu-secondary">🥷 HEROES GALLERY (9 OPERATIVES)</button>
-        </div>
-
-        <div class="menu-footer-info">
-          <span>SLICE RELEASE v25.0.0</span> | <span>5 NEW VERTICAL SLICES LIVE</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-white">DEAD RINGER: HADAL // TRENCH</h1>
+            <span class="mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/15 text-emerald-300 border border-emerald-400/40 font-semibold">DIRECTION 3 LOCKED</span>
+            <span class="hidden md:inline-block mono text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">200M OCEAN WALL</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-tight">Drained Seabed Prop Royale • Sunken Shipwrecks + Naval Mine Morphs + Tidepool Tells • <span class="mono text-cyan-300">Offline browser edition</span></p>
         </div>
       </div>
+
+      <nav class="flex items-center gap-1.5" aria-label="Inspector Tabs">
+        <button id="tab-btn-play" type="button" class="tab-active px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 transition">
+          <span class="wide">1. PLAY HADAL SLICE 01</span><span class="compact">PLAY</span>
+        </button>
+        <button id="tab-btn-design" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-slate-300 hover:text-white transition">
+          <span class="wide">2. HADAL DESIGN BIBLE</span><span class="compact">DESIGN</span>
+        </button>
+        <button id="tab-btn-repo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-slate-300 hover:text-white transition">
+          <span class="wide">3. GODOT EXCERPTS</span><span class="compact">GODOT NOTES</span>
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- INVENTORY & PROGRESSION DRAWER MODAL (I Key) -->
-    <div id="inventory-modal" class="modal-overlay hidden">
-      <div class="inventory-box glass-panel-heavy">
-        <div class="inv-header">
-          <h2>OPERATIVE INVENTORY & SKILL TREE</h2>
-          <button id="btn-close-inventory" class="btn-close-modal">✖ CLOSE</button>
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-5 py-3">
+    <!-- ==================== TAB 1: PLAYABLE 3D HADAL TRENCH SLICE 01 ==================== -->
+    <section id="view-play" class="space-y-2.5">
+      <!-- 9-STEP ONE PLAYABLE SLICE TRACKER BAR -->
+      <div class="glass rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap" id="slice-stages-strip"></div>
+        <div class="tools flex items-center gap-1.5 ml-auto">
+          <select id="tier-select" aria-label="HORIZON Graphics Tier" class="mono text-[11px] bg-slate-900/90 border border-cyan-400/30 text-cyan-200 rounded-lg px-2 py-1">
+            <option value="FOLD_SAFE">Fold</option>
+            <option value="PC_BALANCED" selected>Balanced</option>
+            <option value="PC_HIGH">High</option>
+            <option value="HORIZON_ULTRA">Ultra</option>
+          </select>
+          <button id="btn-audio-toggle" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 border border-white/15 text-slate-200 hover:border-cyan-400/50">
+            SFX ON
+          </button>
+          <button id="btn-save-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">
+            <span class="key">7. </span>SAVE
+          </button>
+          <button id="btn-restart-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">
+            <span class="key">8. </span>RESTART
+          </button>
+          <button id="btn-restore-slice" type="button" class="action-btn mono text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">
+            <span class="key">9. </span>RESTORE
+          </button>
         </div>
+      </div>
 
-        <div class="inv-body">
-          <div class="inv-stats-panel glass-panel">
-            <h3>LEVEL & PROGRESSION</h3>
-            <div>LEVEL: <span id="inv-level-val" class="gold-glow">LVL 1</span></div>
-            <div>XP: <span id="inv-xp-val">0 / 100</span></div>
-            <div>SKILL POINTS: <span id="inv-sp-val" class="gold-glow">0</span></div>
-            <div>CYBER CORES: <span id="inv-cores-val">$150</span></div>
-          </div>
+      <!-- 3D GAME VIEWPORT -->
+      <div id="viewport-wrap">
+        <canvas id="three-canvas"></canvas>
 
-          <div class="inv-skills-panel glass-panel">
-            <h3>SKILL TREE UPGRADES</h3>
-            <div class="skill-upgrade-row">
-              <span>ATTACK POWER (+10%)</span>
-              <button id="btn-upg-atk" class="btn-skill-upg">UPGRADE</button>
+        <!-- TOP-LEFT ABYSSAL TACTICAL HUD -->
+        <div class="hud absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md pointer-events-none space-y-2">
+          <div class="glass rounded-xl p-2.5 border border-cyan-400/20">
+            <div class="flex items-center justify-between gap-3 mb-1.5">
+              <span id="hud-form-badge" class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/50">
+                SUIT: CHROMATOPHORE DIVER
+              </span>
+              <span id="hud-ring-timer" class="mono text-[11px] font-bold text-emerald-300">
+                200M OCEAN WALL: 94m
+              </span>
             </div>
-            <div class="skill-upgrade-row">
-              <span>MOVEMENT SPEED (+8%)</span>
-              <button id="btn-upg-speed" class="btn-skill-upg">UPGRADE</button>
+            <!-- HP & SHIELD BARS -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <div class="flex justify-between text-[10px] mono text-slate-300 mb-0.5">
+                  <span>HULL HP</span><span id="hud-hp-val">100</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="hud-hp-bar" class="h-full bg-emerald-400 transition-all" style="width:100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mono text-slate-300 mb-0.5">
+                  <span>PRESSURE SHIELD</span><span id="hud-shd-val">50</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="hud-shd-bar" class="h-full bg-cyan-400 transition-all" style="width:50%"></div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ESPORTS BROADCAST SPECTATOR HUD (F8 Key) -->
-    <div id="spectator-hud-overlay" class="hidden">
-      <div class="spec-side-panel left-side glass-panel">
-        <h4 class="spec-team-title blue">ATTACKERS (BLUE)</h4>
-        <div id="blue-squad-cards" class="squad-cards-list"></div>
-      </div>
-
-      <div class="spec-center-banner glass-panel">
-        <div class="spec-banner-title">BROADCAST SPECTATOR MODE</div>
-        <div class="spec-banner-sub">FREE-CAM OBSERVER CAMERA ENGAGED</div>
-      </div>
-
-      <div class="spec-side-panel right-side glass-panel">
-        <h4 class="spec-team-title red">DEFENDERS (RED)</h4>
-        <div id="red-squad-cards" class="squad-cards-list"></div>
-      </div>
-    </div>
-
-    <!-- CUSTOM LOBBY SETTINGS MODAL -->
-    <div id="custom-lobby-modal" class="modal-overlay hidden">
-      <div class="lobby-box glass-panel-heavy">
-        <div class="lobby-header">
-          <h2>CUSTOM MATCH LOBBY SETTINGS</h2>
-          <button id="btn-close-lobby" class="btn-close-modal">✖ CLOSE</button>
-        </div>
-
-        <div class="lobby-settings-grid">
-          <div class="setting-item">
-            <label>GAME MODE:</label>
-            <select id="setting-mode">
-              <option value="snd">SEARCH & DESTROY (3 SITES)</option>
-              <option value="tdm">TEAM DEATHMATCH (FIRST TO 50)</option>
-              <option value="ffa">FREE FOR ALL (DEATHMATCH)</option>
-            </select>
-          </div>
-
-          <div class="setting-item">
-            <label>ROUND LIMIT:</label>
-            <select id="setting-rounds">
-              <option value="7">FIRST TO 7 ROUNDS (COMPETITIVE)</option>
-              <option value="13">FIRST TO 13 ROUNDS (PRO TOURNAMENT)</option>
-            </select>
-          </div>
-
-          <div class="setting-item">
-            <label>STARTING ECONOMY:</label>
-            <select id="setting-economy">
-              <option value="800">STANDARD ECONOMY ($800)</option>
-              <option value="16000">UNLIMITED BUY ($16,000)</option>
-            </select>
-          </div>
-        </div>
-
-        <button id="btn-start-custom-match" class="btn-primary-glow">START CUSTOM MATCH</button>
-      </div>
-    </div>
-
-    <!-- HEROES GALLERY INSPECTOR SCREEN -->
-    <div id="heroes-gallery-modal" class="modal-overlay hidden">
-      <div class="gallery-box glass-panel-heavy">
-        <div class="gallery-header">
-          <h2>HERO OPERATIVES DOSSIER</h2>
-          <button id="btn-close-gallery" class="btn-close-modal">✖ CLOSE</button>
-        </div>
-
-        <div class="gallery-body">
-          <div class="gallery-grid 9-hero-grid">
-            <div class="gallery-card active" data-hero="volt"><span class="g-avatar">⚡</span><h4>VOLT</h4><p>DUELIST</p></div>
-            <div class="gallery-card" data-hero="chronos"><span class="g-avatar">⌛</span><h4>CHRONOS</h4><p>CONTROLLER</p></div>
-            <div class="gallery-card" data-hero="valkyrie"><span class="g-avatar">🪽</span><h4>VALKYRIE</h4><p>SUPPORT</p></div>
-            <div class="gallery-card" data-hero="aegis"><span class="g-avatar">🛡️</span><h4>AEGIS</h4><p>JUGGERNAUT</p></div>
-            <div class="gallery-card" data-hero="solaris"><span class="g-avatar">☀️</span><h4>SOLARIS</h4><p>ELEMENTALIST</p></div>
-            <div class="gallery-card" data-hero="zephyr"><span class="g-avatar">🌀</span><h4>ZEPHYR</h4><p>DUELIST</p></div>
-            <div class="gallery-card" data-hero="ignis"><span class="g-avatar">🔥</span><h4>IGNIS</h4><p>ELEMENTALIST</p></div>
-            <div class="gallery-card" data-hero="nyx"><span class="g-avatar">🌙</span><h4>NYX</h4><p>INFILTRATOR</p></div>
-            <div class="gallery-card" data-hero="titanus"><span class="g-avatar">🤖</span><h4>TITANUS</h4><p>HEAVY</p></div>
-          </div>
-
-          <div class="gallery-dossier-panel glass-panel">
-            <h3 id="dossier-name">VOLT</h3>
-            <div class="dossier-role" id="dossier-role">ROLE: DUELIST</div>
-            <div class="dossier-stats">
-              <div>HEALTH: <span id="dossier-hp">200 HP</span></div>
-              <div>SHIELD: <span id="dossier-shield">25 HP</span></div>
-              <div>WEAPON: <span id="dossier-weapon">PLASMA KATANA</span></div>
-            </div>
-            <div class="dossier-abilities">
-              <h4>SPECIAL ABILITIES & ULTIMATE</h4>
-              <p><strong>[SHIFT] PHASE WARP:</strong> Teleports forward 14m through physical obstacles.</p>
-              <p><strong>[E] ARC SHURIKEN:</strong> Throws kinetic plasma blade dealing 60 DMG.</p>
-              <p><strong>[Q] OVERCLOCK BLADE DANCE:</strong> 100% Attack Speed + 2.0x Move Speed + 95 DMG Slashes!</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tactical Minimap Radar -->
-    <div id="minimap-container" class="glass-panel">
-      <canvas id="minimap-canvas" width="140" height="140"></canvas>
-      <div class="minimap-label">RADAR SCAN</div>
-    </div>
-
-    <!-- In-Game Chat Box System -->
-    <div id="chat-box-container" class="glass-panel">
-      <div id="chat-messages-log">
-        <div class="chat-msg system-msg">[SYSTEM]: Match Started. Welcome to Aetheria Hyperstrike.</div>
-        <div class="chat-msg bot-msg">[TEAM] Aegis-Bot: Defending Site A!</div>
-      </div>
-      <input type="text" id="chat-input" placeholder="Press [ENTER] to chat (/all, /team)..." autocomplete="off">
-    </div>
-
-    <!-- Crosshair -->
-    <div id="crosshair" class="crosshair-standard">
-      <div class="ch-dot"></div>
-      <div class="ch-line top"></div>
-      <div class="ch-line bottom"></div>
-      <div class="ch-line left"></div>
-      <div class="ch-line right"></div>
-      <div id="hitmarker"></div>
-    </div>
-
-    <!-- Top Bar -->
-    <div id="top-bar" class="glass-panel">
-      <div class="team-score blue-team">
-        <span class="team-name">ATTACKERS</span>
-        <span id="blue-score" class="score-num">0</span>
-      </div>
-      
-      <div id="match-objective">
-        <div class="objective-header" id="objective-status-text">SEARCH & DESTROY (3 SITES)</div>
-        <div id="round-timer-display" class="timer-num">1:45</div>
-        <div id="round-indicator" class="round-text">ROUND 1 / 12 (BUY PHASE)</div>
-      </div>
-
-      <div class="theme-matrix-container">
-        <label for="theme-select" class="matrix-label">LIGHTING MATRIX:</label>
-        <select id="theme-select" class="matrix-select">
-          <option value="midnight">MIDNIGHT OBSIDIAN</option>
-          <option value="monsoon">MONSOON RAIN 🌧️</option>
-          <option value="blueprint">INDIGO BLUEPRINT 📐</option>
-          <option value="aged_copper">AGED COPPER 🔴</option>
-          <option value="sacred_parchment">SACRED PARCHMENT 📜</option>
-        </select>
-      </div>
-
-      <div class="team-score red-team">
-        <span id="red-score" class="score-num">0</span>
-        <span class="team-name">DEFENDERS</span>
-      </div>
-    </div>
-
-    <!-- Killfeed Container -->
-    <div id="killfeed-container"></div>
-
-    <!-- Damage Numbers Layer -->
-    <div id="damage-numbers-layer"></div>
-
-    <!-- Announcement Banner -->
-    <div id="announcement-banner" class="hidden">
-      <div id="announcement-title">BUY PHASE</div>
-      <div id="announcement-subtitle">PRESS [ENTER] CHAT | [B] SHOP | [I] INVENTORY | [F] INSPECT</div>
-    </div>
-
-    <!-- Spike Plant / Defuse Progress Bar -->
-    <div id="spike-action-bar-container" class="hidden">
-      <div id="spike-action-label">PLANTING SPIKE...</div>
-      <div class="spike-bar-bg">
-        <div id="spike-bar-fill" class="spike-bar-fill"></div>
-      </div>
-    </div>
-
-    <!-- POTG Replay Banner -->
-    <div id="potg-banner" class="hidden">
-      <div class="potg-header">PLAY OF THE MATCH</div>
-      <div id="potg-player-name" class="potg-player">PLAYER (VANDAL 1-TAP)</div>
-      <div class="potg-sub">CS2 / VALORANT REPLAY</div>
-    </div>
-
-    <!-- Bottom HUD -->
-    <div id="bottom-hud">
-      <div class="hud-section left-section glass-panel">
-        <div class="hero-portrait-frame">
-          <div id="hero-portrait" class="hero-avatar volt-avatar">⚡</div>
-          <div id="hero-class-tag" class="class-tag">AGENT</div>
-        </div>
-        <div class="health-container">
-          <div class="hero-name-label" id="hud-hero-name">VOLT</div>
-          <div class="health-bar-bg">
-            <div id="health-bar-fill" class="health-fill" style="width: 100%;"></div>
-            <div id="shield-bar-fill" class="shield-fill" style="width: 0%;"></div>
-          </div>
-          <div class="health-num-label">
-            <span id="hp-current">100</span> / <span id="hp-max">150</span> HP
-          </div>
-        </div>
-      </div>
-
-      <div class="hud-section center-section">
-        <div id="ult-container" class="ult-wheel-frame glass-panel">
-          <svg class="ult-svg" viewBox="0 0 100 100">
-            <circle class="ult-bg-circle" cx="50" cy="50" r="42"></circle>
-            <circle id="ult-progress-circle" class="ult-progress-circle" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"></circle>
-          </svg>
-          <div class="ult-content">
-            <div id="ult-percent" class="ult-percent-text">0%</div>
-            <div id="ult-key-badge" class="key-badge">Q</div>
-          </div>
-          <div id="ult-ready-glow" class="ult-ready-glow hidden">READY</div>
-        </div>
-      </div>
-
-      <div class="hud-section right-section glass-panel">
-        <div class="abilities-group">
-          <div class="ability-card" id="ability-1-card">
-            <div class="ability-icon" id="abil-1-icon">⚡</div>
-            <div class="ability-cooldown-overlay" id="abil-1-cd-overlay"></div>
-            <div class="ability-cd-text" id="abil-1-cd-text"></div>
-            <div class="ability-key">SHIFT</div>
-            <div class="ability-name" id="abil-1-name">PHASE WARP</div>
-          </div>
-
-          <div class="ability-card" id="ability-2-card">
-            <div class="ability-icon" id="abil-2-icon">🌀</div>
-            <div class="ability-cooldown-overlay" id="abil-2-cd-overlay"></div>
-            <div class="ability-cd-text" id="abil-2-cd-text"></div>
-            <div class="ability-key">E</div>
-            <div class="ability-name" id="abil-2-name">ARC SHURIKEN</div>
-          </div>
-        </div>
-
-        <div class="ammo-container">
-          <div class="weapon-name" id="weapon-name-label">VANDAL RIFLE</div>
-          <div class="ammo-num">
-            <span id="ammo-current">25</span> / 75
-          </div>
-          <div class="ammo-sub">PRESS [B] SHOP</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Buy Shop Modal -->
-    <div id="buy-shop-modal" class="modal-overlay hidden">
-      <div class="shop-box glass-panel-heavy">
-        <div class="shop-header">
-          <h2>BUY MENU & WEAPON TEXTURE STUDIO</h2>
-          <div class="credits-badge">CREDITS: <span id="shop-credits-num">$800</span></div>
-        </div>
-
-        <div class="skin-selector-bar">
-          <span class="skin-label">WEAPON TEXTURE:</span>
-          <button class="skin-btn active" data-skin="cyan">CYBER CYAN</button>
-          <button class="skin-btn" data-skin="purple">OBSIDIAN CARBON 🖤</button>
-          <button class="skin-btn" data-skin="gold">DAMASCENE GOLD 🟡</button>
-          <button class="skin-btn" data-skin="green">ACID MESH 🟢</button>
-        </div>
-
-        <div class="shop-grid">
-          <div class="shop-column">
-            <h3>PISTOLS & MELEE</h3>
-            <div class="shop-item-card" data-item="classic" data-cost="0">
-              <div class="item-name">CLASSIC PISTOL</div>
-              <div class="item-cost">FREE</div>
-            </div>
-            <div class="shop-item-card" data-item="karambit" data-cost="500">
-              <div class="item-name">KARAMBIT KNIFE [3]</div>
-              <div class="item-cost">$500</div>
-            </div>
-            <div class="shop-item-card" data-item="sheriff" data-cost="800">
-              <div class="item-name">SHERIFF / DEAGLE</div>
-              <div class="item-cost">$800 (1-TAP)</div>
+            <!-- OBJECTIVE & WEAPON READOUT -->
+            <div class="mt-2 pt-1.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+              <span id="hud-weapon-txt" class="text-white font-semibold">HARPOON-H9: 28/28</span>
+              <span id="hud-kills-txt" class="text-amber-300">RIVALS: 0/4</span>
+              <span id="hud-beacon-txt" class="text-emerald-300">BEACON: 0%</span>
             </div>
           </div>
 
-          <div class="shop-column">
-            <h3>RIFLES & SNIPERS</h3>
-            <div class="shop-item-card" data-item="specter" data-cost="1600">
-              <div class="item-name">SPECTRE SMG</div>
-              <div class="item-cost">$1600</div>
-            </div>
-            <div class="shop-item-card" data-item="vandal" data-cost="2900">
-              <div class="item-name">VANDAL / AK-47</div>
-              <div class="item-cost">$2900 (1-TAP)</div>
-            </div>
-            <div class="shop-item-card" data-item="phantom" data-cost="2900">
-              <div class="item-name">PHANTOM / M4A1</div>
-              <div class="item-cost">$2900</div>
-            </div>
-            <div class="shop-item-card" data-item="operator" data-cost="4700">
-              <div class="item-name">OPERATOR / AWP</div>
-              <div class="item-cost">$4700</div>
-            </div>
+          <!-- LIVE TACTICAL FEED BANNER -->
+          <div id="hud-toast" role="status" class="glass rounded-lg px-3 py-1.5 text-xs font-semibold text-emerald-200 border-l-4 border-emerald-400">
+            Move forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.
           </div>
+        </div>
 
-          <div class="shop-column">
-            <h3>ARMOR & UTILITY</h3>
-            <div class="shop-item-card" data-item="heavy_armor" data-cost="1000">
-              <div class="item-name">HEAVY ARMOR (+50 HP)</div>
-              <div class="item-cost">$1000</div>
+        <!-- TOP-RIGHT BATHYMETRIC & TIDEPOOL RADAR -->
+        <div class="radar hidden sm:block absolute top-3 right-3 glass rounded-xl p-2 border border-cyan-400/20 pointer-events-none">
+          <div class="mono text-[9px] text-cyan-300 text-center mb-1">TIDEPOOL &amp; OCEAN WALL RADAR</div>
+          <canvas id="radar-canvas" width="128" height="128" class="rounded-lg bg-[#030912] border border-emerald-500/30"></canvas>
+        </div>
+
+        <!-- CENTER AIM & NEAREST ABYSSAL VESSEL PROMPT -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="flex flex-col items-center">
+            <div id="crosshair-ring" class="w-6 h-6 rounded-full border-2 border-emerald-300/85 flex items-center justify-center">
+              <div class="w-1.5 h-1.5 rounded-full bg-cyan-300"></div>
             </div>
-            <div class="shop-item-card" data-item="defuse_kit" data-cost="400">
-              <div class="item-name">DEFUSE KIT (3.5s DEFUSE)</div>
-              <div class="item-cost">$400</div>
+            <div id="scan-prompt" class="mt-2 px-2.5 py-0.5 rounded-full bg-black/80 border border-emerald-400/60 mono text-[10px] text-emerald-200 hidden">
+              MORPH VESSEL: [Q]
             </div>
           </div>
         </div>
 
-        <p class="shop-hint">Press [B] or [ESC] to close shop</p>
-      </div>
-    </div>
+        <!-- BOTTOM CONTROLS: FOLD TOUCH JOYSTICK + RIGHT THUMB ABYSSAL COMBAT CLUSTER -->
+        <div class="controls absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 pointer-events-none">
+          <!-- VIRTUAL THUMBSTICK -->
+          <div class="stick pointer-events-auto flex flex-col items-center gap-1">
+            <div id="joy-zone" class="joy-zone">
+              <div id="joy-knob" class="joy-knob"></div>
+            </div>
+            <span class="mono text-[9px] text-slate-300 bg-black/75 px-2 py-0.5 rounded">WASD / STICK MOVE • DRAG AIM</span>
+          </div>
 
-    <!-- Hero Selection Modal -->
-    <div id="hero-select-modal" class="modal-overlay hidden">
-      <div class="hero-select-box glass-panel-heavy">
-        <div class="modal-header">
-          <h1 class="logo-title">AETHERIA <span class="logo-sub">HYPERSTRIKE CENTURION</span></h1>
-          <p class="modal-subtitle">SELECT YOUR OPERATIVE FOR COMBAT</p>
-        </div>
-
-        <div class="hero-grid nine-hero-grid">
-          <div class="hero-card active" data-hero="volt"><div class="card-badge duelist-badge">DUELIST</div><div class="card-avatar">⚡</div><h3>VOLT</h3></div>
-          <div class="hero-card" data-hero="chronos"><div class="card-badge controller-badge">CONTROLLER</div><div class="card-avatar">⌛</div><h3>CHRONOS</h3></div>
-          <div class="hero-card" data-hero="valkyrie"><div class="card-badge support-badge">SUPPORT</div><div class="card-avatar">🪽</div><h3>VALKYRIE</h3></div>
-          <div class="hero-card" data-hero="aegis"><div class="card-badge tank-badge">JUGGERNAUT</div><div class="card-avatar">🛡️</div><h3>AEGIS</h3></div>
-          <div class="hero-card" data-hero="solaris"><div class="card-badge elementalist-badge">ELEMENTALIST</div><div class="card-avatar">☀️</div><h3>SOLARIS</h3></div>
-          <div class="hero-card" data-hero="zephyr"><div class="card-badge duelist-badge">DUELIST</div><div class="card-avatar">🌀</div><h3>ZEPHYR</h3></div>
-          <div class="hero-card" data-hero="ignis"><div class="card-badge elementalist-badge">ELEMENTALIST</div><div class="card-avatar">🔥</div><h3>IGNIS</h3></div>
-          <div class="hero-card" data-hero="nyx"><div class="card-badge controller-badge">INFILTRATOR</div><div class="card-avatar">🌙</div><h3>NYX</h3></div>
-          <div class="hero-card" data-hero="titanus"><div class="card-badge tank-badge">HEAVY</div><div class="card-avatar">🤖</div><h3>TITANUS</h3></div>
-        </div>
-
-        <div class="modal-footer">
-          <button id="btn-deploy" class="btn-primary-glow">DEPLOY TO MATCH</button>
-          <div class="controls-hint">
-            <span>WASD: Move</span> | <span>LMB: Shoot</span> | <span>Enter: Chat</span> | <span>B: Shop</span> | <span>I: Inventory</span> | <span>F: Inspect</span>
+          <!-- ACTION CLUSTER -->
+          <div class="pointer-events-auto grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-w-md">
+            <button id="act-morph" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-purple-400/75 shadow-lg text-left">
+              <div class="mono text-[10px] text-purple-300 font-bold"><span class="key">[Q] </span>MORPH</div>
+              <div id="lbl-morph-sub" class="text-[10px] text-slate-200 truncate">Scan Vessel</div>
+            </button>
+            <button id="act-lock" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-emerald-400/50 text-left">
+              <div class="mono text-[10px] text-emerald-300 font-bold"><span class="key">[L] </span>ANCHOR</div>
+              <div id="lbl-lock-sub" class="text-[10px] text-slate-300">Seabed Lock</div>
+            </button>
+            <button id="act-fire" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-cyan-400/80 shadow-lg text-left">
+              <div class="mono text-[10px] text-cyan-300 font-bold"><span class="key">[SPC] </span>HARPOON</div>
+              <div class="text-[10px] text-slate-200">Kestrel-H9</div>
+            </button>
+            <button id="act-melee" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border-2 border-amber-400/80 shadow-lg text-left">
+              <div class="mono text-[10px] text-amber-300 font-bold"><span class="key">[V] </span>BLADE</div>
+              <div class="text-[10px] text-slate-200">Volt-Fin</div>
+            </button>
+            <button id="act-decoy" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
+              <div class="mono text-[10px] text-cyan-200 font-bold"><span class="key">[E] </span>INK CLONE</div>
+              <div id="cd-decoy" class="mono text-[10px] text-emerald-300">READY</div>
+            </button>
+            <button id="act-sonar" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
+              <div class="mono text-[10px] text-cyan-200 font-bold"><span class="key">[F] </span>SONAR</div>
+              <div id="cd-sonar" class="mono text-[10px] text-emerald-300">READY</div>
+            </button>
+            <button id="act-dash" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
+              <div class="mono text-[10px] text-emerald-200 font-bold"><span class="key">[SHF] </span>JET-DASH</div>
+              <div id="cd-dash" class="mono text-[10px] text-emerald-300">READY</div>
+            </button>
+            <button id="act-reload" type="button" class="action-btn glass px-2.5 py-2 rounded-xl border border-white/15 text-left">
+              <div class="mono text-[10px] text-slate-200 font-bold"><span class="key">[R] </span>RELOAD</div>
+              <div id="cd-reload" class="mono text-[10px] text-slate-400">28/28</div>
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Scoreboard Modal -->
-    <div id="scoreboard-modal" class="modal-overlay hidden">
-      <div class="scoreboard-box glass-panel-heavy">
-        <h2 class="sb-title">MATCH SCOREBOARD</h2>
-        <div class="sb-tables-container">
-          <div class="sb-team blue">
-            <h3>ATTACKERS (SQUAD)</h3>
-            <table id="blue-team-table">
-              <thead><tr><th>HERO</th><th>PLAYER</th><th>KILLS</th><th>DEATHS</th><th>DAMAGE</th><th>HEAL</th></tr></thead>
-              <tbody></tbody>
-            </table>
+    <!-- ==================== TAB 2: HADAL // TRENCH DESIGN & DEPTH BIBLE ==================== -->
+    <section id="view-design" class="hidden space-y-5 pb-8">
+      <div class="glass rounded-2xl overflow-hidden border border-emerald-400/25 grid lg:grid-cols-12">
+        <div class="lg:col-span-7 bg-black flex items-center">
+          <img src="assets/dead-ringer-hadal-trench-concept.jpg" alt="DEAD RINGER HADAL TRENCH Drained Seabed and 200m Ocean Wall Key Art" class="max-w-full h-auto w-full object-cover" />
+        </div>
+        <div class="lg:col-span-5 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+              LOCKED DIRECTION 3 • HADAL // TRENCH
+            </div>
+            <h2 class="text-2xl font-black tracking-tight text-white">Drained Seabed, 200m Living Ocean Wall &amp; Cephalopod Depth</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              An abyssal containment array holds back a <strong>200-meter vertical roaring wall of bioluminescent seawater</strong>. Inside the drained basin, operatives in cuttlefish-spliced chromatophore suits fight across glowing tidepools, smoking hydrothermal vents, rusted oil rigs, and tilted sunken destroyers.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-200">
+              <li class="flex gap-2"><span class="text-amber-400 font-bold">01.</span><span><strong>Naval Mine Breach Blast:</strong> Morphing into a Barnacle Naval Mine isn't passive—shattering disguise detonates the outer shell for <strong>65 explosive damage</strong> within 6.5m.</span></li>
+              <li class="flex gap-2"><span class="text-cyan-400 font-bold">02.</span><span><strong>Bioluminescent Tidepool Tells:</strong> Walking or shooting across shallow tidepools sends glowing cyan shockwaves across the water, and hidden mimics in water pulse every 2.2s.</span></li>
+              <li class="flex gap-2"><span class="text-emerald-400 font-bold">03.</span><span><strong>3-Tier Shipwreck Verticality:</strong> Climb the tilted Sunken Destroyer hull ramp (+3.8m) to snipe with the <strong>Kestrel-H9 Harpoon-Carbine</strong> or drop-assassinate with the <strong>Volt-Fin Trench Blade</strong>.</span></li>
+            </ul>
           </div>
-          <div class="sb-team red">
-            <h3>DEFENDERS (ENEMIES)</h3>
-            <table id="red-team-table">
-              <thead><tr><th>HERO</th><th>PLAYER</th><th>KILLS</th><th>DEATHS</th><th>DAMAGE</th><th>HEAL</th></tr></thead>
-              <tbody></tbody>
-            </table>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">Godot 4.7.2 Forward+ / Mobile</span>
+            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">6 Godot excerpts</span>
+            <span class="mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10">Local snapshot</span>
           </div>
         </div>
-        <p class="sb-hint">Press TAB or ESC to close</p>
       </div>
-    </div>
 
-    <div id="click-to-play" class="modal-overlay hidden">
-      <div class="click-box glass-panel">
-        <h2>CLICK TO ENGAGE COMBAT</h2>
-        <p>Click screen to capture mouse camera view</p>
+      <!-- FUNCTIONAL ABYSSAL VESSELS & WEAPONS TABLE -->
+      <div class="glass rounded-2xl p-5 border border-white/10">
+        <h3 class="text-base font-bold text-white mb-3">Hadal Functional Prop Vessels, Tidepool Tells &amp; Abyssal Loadout</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/15 text-slate-400 mono">
+                <th class="py-2 pr-3">VESSEL / WEAPON</th>
+                <th class="py-2 pr-3">SHIELD / STATS</th>
+                <th class="py-2 pr-3">FUNCTIONAL DEPTH MECHANIC</th>
+                <th class="py-2">HUNTER COUNTER-TELL</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-slate-200">
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-amber-300">Barnacle Naval Mine</td>
+                <td class="py-2.5 pr-3 mono">+35 SHD • 0.90x Spd</td>
+                <td class="py-2.5 pr-3">Detonates outer mine shell on breach for <strong>65 AoE DMG</strong> (6.5m).</td>
+                <td class="py-2.5">Spawns tidepool pressure rings if sitting in water.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-emerald-300">Bioluminescent Coral Pod</td>
+                <td class="py-2.5 pr-3 mono">+20 SHD • 0.96x Spd</td>
+                <td class="py-2.5 pr-3">Regenerates <strong>+6 Pressure Shield/sec</strong> while Anchored [L].</td>
+                <td class="py-2.5">Faint bioluminescent pulse + Bathymetric Sonar glitch.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-orange-300">Hydrothermal Smoker Spire</td>
+                <td class="py-2.5 pr-3 mono">+30 SHD • 0.92x Spd</td>
+                <td class="py-2.5 pr-3">Vents thermal steam on breach &amp; halves <strong>Jet-Dash</strong> cooldown.</td>
+                <td class="py-2.5">Out-of-place spires away from basalt vents stand out.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-cyan-300">Kestrel-H9 Harpoon-Carbine</td>
+                <td class="py-2.5 pr-3 mono">24 DMG • 28 Flechettes</td>
+                <td class="py-2.5 pr-3">Pressurized cavitation darts; +45% Ambush Surge damage.</td>
+                <td class="py-2.5">Triggers Tidepool Wake &amp; -4 Shield Backlash on false props.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-purple-300">Volt-Fin Trench Blade [V]</td>
+                <td class="py-2.5 pr-3 mono">48 DMG (77 vs Mimics)</td>
+                <td class="py-2.5 pr-3">Silent bio-electric arc cleave; 1.6x bonus vs disguised vessels.</td>
+                <td class="py-2.5">Zero gunfire radar ping and zero false-prop Backlash Tax.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
 
-  </div>
+      <!-- S.I.R.E. 10-STEP PREP & HORIZON 12-STAGE PIPELINE -->
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <h3 class="text-sm font-bold text-cyan-300 mono mb-3">ORIGINAL PRODUCTION NOTES • UNVERIFIED</h3>
+          <div class="space-y-1.5 text-xs" id="sire-10step-list"></div>
+        </div>
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <h3 class="text-sm font-bold text-emerald-300 mono mb-3">S.I.R.E. × HORIZON • DESIGN TARGETS</h3>
+          <div class="space-y-1.5 text-xs" id="horizon-12stage-list"></div>
+        </div>
+      </div>
+    </section>
 
-  <script type="module" src="js/main.js"></script>
+    <!-- ==================== TAB 3: GODOT 4.7.2 REPO EXPLORER ==================== -->
+    <section id="view-repo" class="hidden space-y-4 pb-8">
+      <div class="glass rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">Godot 4.7.2 excerpts • Referenced archive (<span class="mono text-emerald-300">dead-ringer-godot47-slice01.zip</span>)</h2>
+          <p class="text-xs text-slate-400">This HTML contains six excerpts. The separate ZIP, main scene and startup scripts are missing.</p>
+        </div>
+        <button id="btn-copy-code" type="button" class="action-btn mono text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-semibold">
+          COPY SELECTED FILE
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 glass rounded-2xl p-3 border border-white/10 space-y-1" id="repo-file-list"></div>
+        <div class="lg:col-span-8 glass rounded-2xl p-4 border border-white/10">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+            <span id="repo-active-filename" class="mono text-xs font-bold text-emerald-300">project.godot</span>
+            <span id="repo-copy-status" class="mono text-[11px] text-slate-400">Godot 4.7.2 • HADAL // TRENCH</span>
+          </div>
+          <pre id="repo-code-preview" class="mono text-[11px] leading-relaxed text-slate-200 overflow-x-auto max-h-[520px] overflow-y-auto p-2 rounded-lg bg-black/60"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dead-ringer.js"></script>
 </body>
 </html>

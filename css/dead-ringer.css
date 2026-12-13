@@ -1,0 +1,175 @@
+
+
+    :root {
+      --obsidian: #04070d;
+      --panel: rgba(6, 12, 20, 0.92);
+      --gold: #fbbf24;
+      --cyan: #00d6ff;
+      --emerald: #00efc7;
+      --violet: #a855f7;
+      --crimson: #ff3b5c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: #f3f6fc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 214, 255, 0.16);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(0, 214, 255, 0.24), rgba(0, 239, 199, 0.16));
+      border-color: rgba(0, 239, 199, 0.72);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 239, 199, 0.2);
+    }
+    .action-btn {
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+    .action-btn:active { transform: scale(0.94); }
+    #viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 128px);
+      min-height: 500px;
+      max-height: 820px;
+      background: #040c14;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 239, 199, 0.2);
+    }
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .joy-zone {
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background: rgba(4, 10, 18, 0.72);
+      border: 1.5px solid rgba(0, 239, 199, 0.42);
+      position: relative;
+      touch-action: none;
+    }
+    .joy-knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #00efc7 0%, #0284c7 100%);
+      position: absolute;
+      left: 34px;
+      top: 34px;
+      box-shadow: 0 0 16px rgba(0, 239, 199, 0.6);
+      pointer-events: none;
+    }
+    html { color-scheme:dark; }
+    button, select { touch-action:manipulation; }
+    #view-play:not(.hidden) { display:flex; flex-direction:column; min-height:0; height:calc(100dvh - var(--top, 62px) - 24px); }
+    #viewport-wrap { height:auto; min-height:400px; flex:1 0 400px; max-height:none; }
+    #three-canvas {position:absolute; inset:0}
+    #hud-toast { line-height:1.3; }
+    #repo-file-list button, #repo-active-filename {overflow-wrap:anywhere}
+    #scan-prompt { text-align:center; max-width:90vw; }
+    .tools {flex-wrap:wrap; justify-content:flex-end}
+    .tools button,.tools select {min-height:32px; white-space:nowrap}
+    #view-play .controls button {min-width:0}
+    .compact {display:none}
+    #slice-stages-strip {flex:1 0 auto}
+    @media (max-width:1190px) {
+      header p,header h1 ~ span {display:none!important}
+      header nav button {padding:6px 10px!important}
+      .wide {display:none}
+      .compact {display:inline}
+      #slice-stages-strip {flex-wrap:nowrap; gap:4px; justify-content:space-between; width:100%}
+      #slice-stages-strip span {flex:1;text-align:center}
+    }
+    @media (max-width:800px),(max-height:560px) {
+      header.glass {padding:6px 10px}
+      header .w-9 {display:none}
+      header h1 {font-size:13px!important; white-space:nowrap}
+      header nav {gap:4px!important}
+      header nav button {padding:5px 9px!important;font-size:11px!important}
+      main.flex-1 {padding:6px}
+      #view-play:not(.hidden) {height:calc(100dvh - var(--top, 76px) - 12px - env(safe-area-inset-bottom,0px))}
+      #view-play>div:first-child {padding:6px; gap:6px;}
+      #view-play #viewport-wrap {margin-top:6px; border-radius:12px}
+      .tools {width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) auto auto auto auto;gap:4px}
+      .tools button,.tools select {padding:4px; font-size:10px; min-width:0;}
+      #slice-stages-strip {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+      #slice-stages-strip span {font-size:9px;padding:2px 1px;white-space:nowrap}
+      #viewport-wrap>.hud {left:7px;top:7px;right:7px;max-width:425px}
+      .hud>div:first-child {padding:6px 8px}
+      .hud>div:first-child>div {margin:0; gap:3px}
+      .hud>div:first-child>div:last-child {margin-top:4px;padding-top:3px;font-size:10px}
+      #hud-form-badge,#hud-ring-timer {font-size:9px}
+      #hud-toast {font-size:11px;padding:5px 8px;margin-top:4px}
+      #viewport-wrap>.controls {left:8px;right:8px;bottom:8px;}
+      #viewport-wrap .stick span {display:none}
+      .joy-zone {width:92px;height:92px}
+      .joy-knob {top:23px;left:23px}
+      .controls .grid {flex:1;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))}
+      .controls .grid button {padding:4px 2px;text-align:center;min-height:44px; line-height:1.2; border-radius:9px; border:1px solid #42768d}
+      .controls .grid button>div:first-child {font-size:10px;white-space:nowrap}
+      .controls .grid button>div+div {font-size:9px; white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+      .controls .key {display:none}
+    }
+    @media(max-width:625px) {
+      header>div {justify-content:center!important;gap:4px!important}
+      header nav {width:100%}
+      header nav button {flex:1}
+      #view-play .controls .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+      #view-play .controls #act-reload {grid-column:span 2}
+      #slice-stages-strip {grid-template-columns:repeat(5,minmax(0,1fr))}
+      #slice-stages-strip span {font-size:9px;line-height:14px}
+      #view-play #viewport-wrap {min-height:380px; flex-basis:380px}
+      #viewport-wrap .hud .grid {column-gap:10px}
+      #hud-ring-timer {max-width:128px;text-align:right}
+      #scan-prompt {font-size:10px}
+      .controls .grid button>div+div {display:none}
+      #view-play .controls .grid button>[id^="cd-"] {display:block}
+      #act-morph,#act-lock {background:#180d34}
+    }
+    @media(max-width:365px) {
+      #view-play .controls .grid button>div:first-child {font-size:9px}
+      #view-play .tools button,.tools select {font-size:9px;padding:3px}
+      #slice-stages-strip span {font-size:8px}
+      #view-play .controls .stick {transform:scale(.88);transform-origin:left bottom; margin-right:-10px}
+    }
+    @media(max-height:560px) and (min-width:580px) {
+      header.glass {padding:2px 9px;position:static}
+      header>div {justify-content:space-between!important}
+      header nav {width:auto}
+      header h1 {font-size:11px!important}
+      header nav button {padding:4px 7px!important;white-space:nowrap}
+      #view-play>div:first-child {padding:2px; display:grid; grid-template-columns:1fr minmax(323px,54%)}
+      #view-play #slice-stages-strip {grid-template-columns:repeat(9,1fr)}
+      #slice-stages-strip span {font-size:0}
+      #slice-stages-strip span:before {content:attr(data-num);font-size:10px}
+      #view-play #viewport-wrap {min-height:220px;flex-basis:220px}
+      #viewport-wrap .hud {max-width:36%;top:4px;left:4px}
+      .hud>div:first-child>div:first-child, .hud>div:first-child>div:last-child>span:first-child {display:none}
+      #hud-toast {font-size:10px}
+      #viewport-wrap .radar {display:none}
+      #view-play .controls .grid {grid-template-columns:repeat(4,1fr);max-width:46%}
+      #view-play .controls #act-reload {grid-column:auto}
+      #view-play .controls .grid button>div:first-child {font-size:9px}
+      #view-play .controls .grid button {min-height:38px}
+      #scan-prompt {max-width:36vw;font-size:9px}
+    }
+    @media (max-width: 410px) {
+      .tools button .key {display:none}
+      header nav button {padding:5px!important;white-space:nowrap!important;}
+      #slice-stages-strip span {padding-inline:0;letter-spacing:-.3px}
+      #view-play .tools button,#view-play .tools select {font-size:10px}
+    }
+  
