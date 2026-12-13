@@ -1,0 +1,12 @@
+✔ three actual fictional weapon models have distinct geometry and nondegenerate bounds (15.183385ms)
+✔ dress retains original rig pivots and equips exactly one visual loadout without changing gameplay (90.589479ms)
+✔ four orthographic projections of each new weapon use the real CPU renderer without invalid drawing coordinates (26.580208ms)
+✔ scenic art pass leaves all collision cover dimensions and pool positions unchanged (19.107708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 506.56901

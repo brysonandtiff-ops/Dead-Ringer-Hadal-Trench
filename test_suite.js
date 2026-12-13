@@ -6,7 +6,7 @@ const path = require('node:path');
 
 for (const args of [
   [path.join(__dirname, 'scripts/verify-dead-ringer.cjs')],
-  ['--test', path.join(__dirname, 'tests/server.test.cjs'), path.join(__dirname, 'tests/input-router.test.cjs'), path.join(__dirname, 'tests/hunters-state.test.cjs'), path.join(__dirname, 'tests/pressure-war.test.cjs'), path.join(__dirname, 'tests/hadal-royale.test.cjs'), path.join(__dirname, 'tests/hadal-basin-world.test.cjs'), path.join(__dirname, 'tests/hadal-visual-v2.test.cjs')],
+  ['--test', path.join(__dirname, 'tests/server.test.cjs'), path.join(__dirname, 'tests/input-router.test.cjs'), path.join(__dirname, 'tests/hunters-state.test.cjs'), path.join(__dirname, 'tests/pressure-war.test.cjs'), path.join(__dirname, 'tests/hadal-royale.test.cjs'), path.join(__dirname, 'tests/hadal-basin-world.test.cjs'), path.join(__dirname, 'tests/hadal-visual-v2.test.cjs'), path.join(__dirname, 'tests/hadal-visual-v3.test.cjs')],
 ]) {
   const result = spawnSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
   if (result.error || result.status !== 0) process.exit(result.status || 1);

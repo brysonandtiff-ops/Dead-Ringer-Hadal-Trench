@@ -1,0 +1,380 @@
+[
+  {
+    "file": "ortho-weapon-0.png",
+    "model": "KESTREL-H9",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 116,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 118,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 116,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 118,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-weapon-1.png",
+    "model": "CAVITATION SMG",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 100,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 95,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 100,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 95,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-weapon-2.png",
+    "model": "RAIL-SPEARGUN",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 133,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 123,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 133,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 123,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-hunter-0.png",
+    "model": "Ivory deep diver / hunter 01",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2429,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2340,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2437,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2344,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-hunter-1.png",
+    "model": "Teal scout / hunter 02",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2822,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2739,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2828,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2736,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-0.png",
+    "model": "Shipwreck Graveyard / non-playable skyline",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 136,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 119,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 135,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 119,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-1.png",
+    "model": "Sunken Oil Derrick / non-playable skyline",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 125,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 104,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 125,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 104,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-2.png",
+    "model": "Abyssal Kelp Laboratory / non-playable skyline",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 79,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 72,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 79,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 72,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-landmark-3.png",
+    "model": "Hydrothermal Caldera / non-playable skyline",
+    "views": [
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 562,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 554,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 562,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 554,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  }
+]

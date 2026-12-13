@@ -15,13 +15,14 @@
   const fill=new T.DirectionalLight(0x00efc7,.55);fill.position.set(35,14,-15);scene.add(fill);
   let state=R.create(),world=null,worldTier='',mode='lobby',paused=false,renderW=0,renderH=0,raf=0,last=0,accumulator=0,hudAt=-1,lobbySeed=42;
   const cameras=[0,1].map(()=>new T.PerspectiveCamera(68,1,.1,330));
+  const art=DeadRingerRoyaleArt.create(T);
   const actors=state.players.map((p,i)=>{
     const group=new T.Group(),hunter=DeadRingerWorld.createHunter(i%2);group.userData.groundShadow={x:.64,z:.56,shape:'ellipse',strength:.34};group.add(hunter);scene.add(group);
     const mark=new T.Mesh(new T.TorusGeometry(.8,.025,6,24),new T.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.85,depthWrite:false}));mark.rotation.x=-Math.PI/2;mark.position.y=.08;group.add(mark);
-    return {group,hunter,mark,prop:null,type:null};
+    return {group,hunter,rig:art.dress(hunter,i),mark,prop:null,type:null};
   });
   const objects=new T.Group(),decoyGroup=new T.Group();scene.add(objects,decoyGroup);const decoys=new Map();
-  const tracers=Array.from({length:32},()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3));const l=new T.Line(g,new T.LineBasicMaterial({color:0x00d6ff,transparent:true,opacity:.9}));l.frustumCulled=false;l.visible=false;scene.add(l);return l;});
+  const tracers=Array.from({length:32},()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3));const l=new T.Line(g,new T.LineBasicMaterial({color:0x9ef6ff,transparent:true,opacity:.9,depthWrite:false}));l.userData.strokeWidth=1.4;l.frustumCulled=false;l.visible=false;scene.add(l);return l;});
   const rippleGeo=new T.TorusGeometry(1,.018,6,40);
   const ripples=Array.from({length:32},()=>{const o=new T.Mesh(rippleGeo,new T.MeshBasicMaterial({color:0x00d6ff,transparent:true,opacity:0,depthWrite:false}));o.rotation.x=-Math.PI/2;o.visible=false;scene.add(o);return o;});
   const pending=[new Set(),new Set()],look=[0,0],stick={x:0,y:0,id:null},firePointers=new Set();
@@ -42,6 +43,7 @@
   function panel(){
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
+    document.body.dataset.screen=mode;
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -138,8 +140,9 @@
       const a=actors[i];a.group.visible=p.alive;a.group.position.set(p.x,0,p.z);a.group.rotation.y=p.yaw;
       if(a.type!==p.disguise){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=p.disguise;if(p.disguise!==null){a.prop=world.prop(p.disguise);a.group.add(a.prop);}}
       a.hunter.visible=p.disguise===null;
-      if(p.alive&&a.hunter.visible)DeadRingerWorld.animateHunter(a.hunter,{moving:p.moving,time:state.time,fire:p.fx,melee:p.melee>.5,dash:p.dash>3.8,brace:false});
-      a.mark.visible=p.alive&&(p.reveal>0||p.surge>0);a.mark.material.color.setHex(p.surge>0?0xfbbf24:0xa855f7);
+      art.equip(a.rig,mode==='lobby'&&i===0?+$("gun0").value:p.gun);
+      if(p.alive&&a.hunter.visible)DeadRingerWorld.animateHunter(a.hunter,{moving:p.moving,time:state.time,fire:Math.min(1,p.fx/.12),melee:p.melee>.5,dash:p.dash>3.8,brace:false});
+      a.mark.visible=mode!=='lobby'&&p.alive&&(p.reveal>0||p.surge>0);a.mark.material.color.setHex(p.surge>0?0xfbbf24:0xa855f7);
     });
     for(const d of state.decoys){if(!decoys.has(d.id)){const o=world.prop(d.type);o.position.set(d.x,0,d.z);decoys.set(d.id,o);decoyGroup.add(o);}}
     for(const [id,o] of decoys)if(!state.decoys.some(d=>d.id===id)){decoyGroup.remove(o);decoys.delete(id);}
@@ -182,7 +185,11 @@
       const p=state.players[i],cam=cameras[i],f=R.heading(p);
       let sw=w,sh=h,x=0,y=0;
       if(count===2){if(portrait){sh=i===0?h-hh:hh;y=i===0?hh:0;}else{sw=i===0?hw:w-hw;x=i*hw;}}
-      if(mode==='lobby'){const t=now*.00013;cam.position.set(Math.sin(t)*30,10,Math.cos(t)*30);cam.lookAt(0,1.8,0);}
+      if(mode==='lobby'){
+        const t=.42+Math.sin(now*.00035)*.30;
+        cam.position.set(p.x+Math.sin(t)*3.8,2.35,p.z-Math.cos(t)*3.8);
+        cam.lookAt(p.x+(w>700?.90:0),1.16,p.z);
+      }
       else{
         let back=5.3;while(back>1.1&&(R.isBlocked(p.x-f.x*back,p.z-f.z*back,.12)||R.segment(p,{x:p.x-f.x*back,z:p.z-f.z*back})<1))back-=.3;
         cam.position.set(p.x-f.x*back,3.3,p.z-f.z*back);cam.lookAt(p.x+f.x*8,1.3,p.z+f.z*8);
@@ -213,5 +220,5 @@
   }
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);mode='result';overlay.hidden=false;$('lobby').hidden=true;$('panel-title').textContent='GRAPHICS CONTEXT LOST';$('panel-text').textContent='Reload the page using FOLD_SAFE.';$('start').disabled=true;});
   createWorld('FOLD_SAFE');refreshControls(true);viewMode();panel();raf=requestAnimationFrame(frame);
-  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);router.destroy();world.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
+  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);router.destroy();world.dispose();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
 })();

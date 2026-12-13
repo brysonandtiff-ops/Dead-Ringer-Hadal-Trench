@@ -41,7 +41,10 @@
       if(disposed)return;scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
       const [vx,vy,vw,vh]=view,ox=vx*pixel,oy=(size.h-vy-vh)*pixel,w=vw*pixel,h=vh*pixel;if(w<=0||h<=0)return;
       const px=camera.projectionMatrix.elements[0]*w/2,py=camera.projectionMatrix.elements[5]*h/2;
-      const project=p=>[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
+      const ortho=camera.isOrthographicCamera===true,inspection=scene.userData.inspection===true;
+      const project=p=>ortho
+        ?[w/2+p[0]*px+camera.projectionMatrix.elements[12]*w/2,h/2-p[1]*py-camera.projectionMatrix.elements[13]*h/2]
+        :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
       const polygons=[],lines=[],wall=[],wallLines=[],pools=[],shadows=[],mist=[];
       const add=(poly,m,shade=1,override=null,pass=polygons)=>{if(pass.length>=MAX_POLYGONS)return;poly=clipNear(poly);if(poly.length<3)return;const q=poly.map(project);const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]);if(Math.max(...xs)<0||Math.min(...xs)>w||Math.max(...ys)<0||Math.min(...ys)>h)return;const d=poly.reduce((s,p)=>s+p[2],0)/poly.length;const item={q,d,fill:css(m,d,shade,override),alpha:m?.transparent?clamp(m.opacity??.8,.05,1):1};pass.push(item);return item;};
       function line3(a,b,m,pass=lines,width=1,override=null){
@@ -98,7 +101,7 @@
         }
         if(!g.boundingSphere)g.computeBoundingSphere();const sphere=g.boundingSphere;const ctr=cameraPoint(sphere.center.x,sphere.center.y,sphere.center.z,modelView);const e=matrix.elements;const scale=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]));const radius=sphere.radius*scale;
         if(ctr[2]+radius<near||ctr[2]-radius>camera.far)return;
-        if(ctr[2]>radius+near){const center=project(ctr),r=radius*Math.max(px,py)/Math.max(near,ctr[2]-radius);if(center[0]+r<0||center[0]-r>w||center[1]+r<0||center[1]-r>h)return;}
+        if(ctr[2]>radius+near){const center=project(ctr),r=radius*Math.max(px,py)/(ortho?1:Math.max(near,ctr[2]-radius));if(center[0]+r<0||center[0]-r>w||center[1]+r<0||center[1]-r>h)return;}
         if(g.type==='BoxGeometry'){
           const x=(params.width||1)/2,y=(params.height||1)/2,z=(params.depth||1)/2;
           const faces=[
@@ -115,7 +118,7 @@
             const q=faces[i].map(a=>cameraPoint(...a,modelView));
             const [a,b,c]=q,ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
             const facing=(uy*vz-uz*vy)*a[0]+(uz*vx-ux*vz)*a[1]+(ux*vy-uy*vx)*a[2];
-            if(!mat.transparent&&mat.side!==T.DoubleSide&&facing<0)continue;
+            if(!mat.transparent&&mat.side!==T.DoubleSide&&(ortho?(ux*vy-uy*vx)<0:facing<0))continue;
             const face=add(q,mat,shades[i]);if(!face)continue;
             if(o.userData.surface==='industrial-cover'&&ctr[2]<45){
               face.edge=true;face.detail=[];
@@ -141,7 +144,7 @@
         const useHull=p.n>1200||(ctr[2]>24&&p.n>240)||polygons.length>MAX_POLYGONS-400;
         if(useHull){const arr=p.arr,step=Math.max(1,Math.ceil(p.count/180));const projected=[];for(let i=0;i<p.count;i+=step){const k=i*3,a=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);if(a[2]>=near)projected.push(project(a));}if(projected.length>=3){const q=hull(projected);if(q.length>=3&&q.some(a=>a[0]>=-w&&a[0]<=w*2&&a[1]>=-h&&a[1]<=h*2))polygons.push({q,d:Math.max(near,ctr[2]),fill:css(mat,ctr[2],.82),alpha:mat.transparent?clamp(mat.opacity??.8,.05,1):1,edge:true});}return;}
         const arr=p.arr,idx=p.index;const points3=new Array(p.count);for(let i=0;i<p.count;i++){const k=i*3;points3[i]=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);}
-        for(let i=0;i+2<p.n;i+=3){const a=points3[idx?idx[i]:i],b=points3[idx?idx[i+1]:i+1],c=points3[idx?idx[i+2]:i+2];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1;const facing=nx*a[0]+ny*a[1]+nz*a[2];if(!mat.transparent&&mat.side!==T.DoubleSide&&facing<0)continue;const shade=clamp(.55+.45*Math.abs((nx*light.x+ny*light.y+nz*light.z)/len),.45,1);add([a,b,c],mat,shade);}
+        for(let i=0;i+2<p.n;i+=3){const a=points3[idx?idx[i]:i],b=points3[idx?idx[i+1]:i+1],c=points3[idx?idx[i+2]:i+2];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1;const facing=nx*a[0]+ny*a[1]+nz*a[2];if(!mat.transparent&&mat.side!==T.DoubleSide&&(ortho?(ux*vy-uy*vx)<0:facing<0))continue;const shade=clamp(.55+.45*Math.abs((nx*light.x+ny*light.y+nz*light.z)/len),.45,1);add([a,b,c],mat,shade);}
       }
       scene.traverseVisible(o=>{
         const shadow=o.userData.groundShadow;
@@ -163,7 +166,7 @@
             mist.push({q,r});
           }
         }
-        if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,lines,1.5);}}});
+        if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,lines,o.userData.strokeWidth||1.5);}}});
       ctx.save();ctx.translate(ox,oy);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
       const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#07131e');sky.addColorStop(.56,'#102d3b');sky.addColorStop(1,'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
       function fill(q,fill,alpha=1,edge=false){if(q.length<3)return;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(edge){ctx.lineWidth=.6;ctx.strokeStyle='#8fb8bd50';ctx.stroke();}}
@@ -173,11 +176,12 @@
         if(l.width>2){stroke({...l,width:l.width*3,alpha:l.alpha*.25});stroke({...l,width:l.width*.7,alpha:Math.min(.65,l.alpha*1.3)});}
         else stroke(l);
       });
+      let groundCount=0;
+      if(!inspection){
       // World-space floor, material breakup, and contact shadows are composited before actors.
       const floor=[[-54,0,-54],[54,0,-54],[54,0,54],[-54,0,54]].map(p=>cameraPoint(...p,camera.matrixWorldInverse));const clipped=clipNear(floor);
       const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,'#20343d');ground.addColorStop(.42,'#182930');ground.addColorStop(1,'#101c25');
       if(clipped.length>2)fill(clipped.map(project),ground,1);
-      let groundCount=0;
       for(const tile of terrain){
         const center=cameraPoint(...tile.center,camera.matrixWorldInverse);
         if(center[2]<-9||center[2]>85)continue;
@@ -215,6 +219,7 @@
         const g=ctx.createRadialGradient(m.q[0],m.q[1],0,m.q[0],m.q[1],m.r);
         g.addColorStop(0,'rgba(90,183,186,.13)');g.addColorStop(1,'rgba(90,183,186,0)');
         ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(m.q[0]-m.r,m.q[1]-m.r,m.r*2,m.r*2);
+      }
       }
       const draws=[...polygons,...lines].sort((a,b)=>b.d-a.d);for(const p of draws){if(p.q){fill(p.q,p.fill,p.alpha,p.edge);if(p.detail&&p.detail.length){ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.detail.forEach(stroke);ctx.restore();}}else stroke(p);}
       stats={polygons:polygons.length,lines:lines.length,ground:groundCount,wall:wall.length,shadow:shadows.length,pools:pools.length,mist:mist.length};

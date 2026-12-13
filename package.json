@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs tests/pressure-war.test.cjs tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs",
+    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs tests/pressure-war.test.cjs tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs",
     "check": "node scripts/verify-dead-ringer.cjs",
     "verify": "node test_suite.js",
     "test:browser": "node scripts/browser-hunters.cjs",
@@ -18,7 +18,7 @@
     "test:legacy:extended": "node -e \"process.env.TEST_PHASE ||= 'current'; require('./scripts/browser-extended.cjs')\"",
     "test:legacy:mechanics": "node scripts/browser-mechanics.cjs",
     "test:arena": "node --test tests/pressure-war.test.cjs",
-    "test:royale": "node --test tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs"
+    "test:royale": "node --test tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs"
   },
   "repository": {
     "type": "git",

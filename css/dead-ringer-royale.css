@@ -21,3 +21,73 @@
   .touch-mid button:last-child{grid-column:span 2}
   .stick{width:76px;height:76px}.stick #stick-knob{width:35px;height:35px;left:20px;top:20px}
 }
+
+/* Art pass 03: unified basin operations interface. Existing targets, controls and IDs retained. */
+.top{background:linear-gradient(112deg,#070e17 0,#10242c 58%,#07111a 100%);box-shadow:0 1px 0 #00d6ff25}
+.brand small{font-size:10px;letter-spacing:.17em}
+.brand h1{letter-spacing:.15em;font-weight:850;text-shadow:0 2px 14px #00d6ff19}
+nav a,nav button,#settings,.panel button:not(.primary),.config button{background:linear-gradient(145deg,#142731,#0a141e);border-color:#38545f;box-shadow:inset 0 1px 0 #bfd8de0c}
+.match-strip{background:linear-gradient(90deg,#0a151f,#13232c 50%,#0b1520);border-top:1px solid #44717a;border-bottom:1px solid #29474e}
+.match-strip>div:not(.live){border-left:1px solid #33525c;padding-left:clamp(6px,1.4vw,18px)}
+.match-strip small{font-weight:700;color:#a7c8ce;letter-spacing:.10em}
+.match-strip strong{font-weight:850}
+#stage{border-color:#3a606a;box-shadow:0 14px 38px #0007}
+.playerhud{background:linear-gradient(130deg,#071019ee,#111e29e5);border-color:#486570;border-left:3px solid #00d6ff;border-radius:5px;box-shadow:0 8px 20px #0004}
+.playerhud .name{letter-spacing:.09em;border-bottom:1px solid #2a424e;padding-bottom:4px;margin-bottom:5px}
+.playerhud .weapon{color:#95e3e2}
+.meter{height:5px;border-radius:1px;background:#263944}
+.hull i{background:linear-gradient(90deg,#a12744,#ff7685)}
+.shield i{background:linear-gradient(90deg,#1780a2,#5ee6f4)}
+.pressure i{background:linear-gradient(90deg,#987333,#f7c46a)}
+.radar{border-color:#507c85;box-shadow:0 0 0 4px #071019b0,0 0 0 5px #2a454f}
+.aim{width:24px;height:24px;border:1px solid #c4f5fa85;box-shadow:none;border-radius:50%}
+.aim::after{background:#e6ffff;top:10px;left:10px}
+.aim::before{content:"";position:absolute;inset:6px -5px;border-top:1px solid #b6edf480;border-bottom:1px solid #b6edf480;opacity:.65}
+.panel{background:linear-gradient(140deg,#10252ef2 0,#08131dee 70%);border:1px solid #527680;border-top:2px solid #72e2d0;box-shadow:0 18px 55px #0009,inset 0 0 0 5px #04070d55;border-radius:8px}
+.panel-index{display:flex;gap:8px;align-items:center;color:#8fb4bd;font-size:9px;letter-spacing:.16em;font-weight:800;margin-bottom:12px}
+.panel-index i{display:inline-block;width:12px;height:12px;border:1px solid #00efc7;transform:rotate(45deg);box-shadow:0 0 12px #00efc740}
+.panel h2{font-weight:900;letter-spacing:.065em}
+.deploy-label{font-size:10px;font-weight:800;letter-spacing:.11em;color:#a2c6cc;border-bottom:1px solid #36515b;padding:6px 0}
+.panel select,.config select,.config input{background:linear-gradient(120deg,#152936,#0b1821);border-color:#405c68}
+.panel .primary{background:linear-gradient(100deg,#80e9d2,#22c4cf);color:#06181c;border:1px solid #b6f4e6;box-shadow:0 5px 18px #00d6ff20}
+.under>div,dialog{background:linear-gradient(125deg,#12232d,#0a141d);border-color:#3a545e}
+#touch button{background:linear-gradient(150deg,#21333b,#0e1c27);border-color:#42616c}
+#touch .fire{background:linear-gradient(145deg,#785025,#36271d);border-color:#dfb16a;color:#ffe4b9}
+#touch [data-action="morph"],#touch [data-action="clone"]{border-color:#8867ac;color:#e3d4f7}
+#touch [data-action="sonar"],#touch [data-action="dash"]{border-color:#439aa5;color:#c4f3f1}
+body[data-screen="lobby"] #view0{visibility:hidden}
+@media(min-width:701px){
+ body[data-screen="lobby"] .overlay{place-items:center start;padding:clamp(12px,2.2vw,32px);background:linear-gradient(90deg,#04070de0 0,#04070d55 46%,#04070d05 83%)}
+ body[data-screen="lobby"] .panel{width:min(420px,44%);max-height:100%;overflow:auto}
+}
+@media(max-width:700px){
+ .brand small{font-size:8px}
+ .match-strip>div:not(.live){padding-left:5px}
+ .panel-index{margin-bottom:5px;font-size:8px}.panel-index i{width:8px;height:8px}
+ .playerhud .name{padding-bottom:2px;margin-bottom:3px}
+ .meter{height:4px}
+ .panel .deploy-label{font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){.panel-index i{box-shadow:none}}
+/* Fit the complete desktop deployment card; settings scroll instead of hiding the actions. */
+@media(min-width:701px){
+ body[data-screen="lobby"] .panel{display:flex;flex-direction:column;padding:15px 18px;overflow:hidden}
+ body[data-screen="lobby"] .panel>*{flex-shrink:0}
+ body[data-screen="lobby"] .panel #lobby{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:4px}
+ body[data-screen="lobby"] .panel-index{margin-bottom:5px}
+ body[data-screen="lobby"] .panel h2{font-size:clamp(19px,2.3vw,27px);margin:6px 0}
+ body[data-screen="lobby"] .panel p{font-size:11px;line-height:1.4;margin:5px 0}
+ body[data-screen="lobby"] .panel label{margin:5px 0;font-size:10px}
+ body[data-screen="lobby"] .panel select{padding:7px 9px;font-size:11px}
+ body[data-screen="lobby"] .panel .fine{font-size:9px}
+ body[data-screen="lobby"] .panel button{min-height:35px;margin-top:6px;padding:7px 10px;font-size:12px}
+ body[data-screen="lobby"] .deploy-label{padding:4px 0;font-size:9px}
+}
+@media(max-width:700px){
+ body[data-screen="lobby"] .panel{padding:11px}
+ body[data-screen="lobby"] .panel h2{margin:5px 0}
+ body[data-screen="lobby"] .panel p{margin:4px 0}
+ body[data-screen="lobby"] .panel label{margin:4px 0}
+ body[data-screen="lobby"] .panel-index{margin-bottom:3px}
+ body[data-screen="lobby"] .panel button{min-height:40px}
+}

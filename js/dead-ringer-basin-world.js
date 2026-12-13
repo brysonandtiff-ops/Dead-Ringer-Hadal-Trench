@@ -58,19 +58,55 @@
     function landmark(a){
       const g=new T.Group();g.position.set(Math.sin(a)*57,0,Math.cos(a)*57);g.rotation.y=a;group.add(g);return g;
     }
-    const wreck=landmark(-2.3);
+    function brace(parent,mat,a,b,thick){
+      const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),mid=A.clone().add(B).multiplyScalar(.5);
+      const o=box(parent,mat,mid.x,mid.y,mid.z,thick,v.length(),thick);
+      o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o;
+    }
+    const wreck=landmark(-2.3);wreck.name='Shipwreck Graveyard / non-playable skyline';
     const hull=mesh(wreck,cylGeo,rust,0,5,0,4.8,27,4.8);hull.rotation.z=Math.PI/2+.15;
     box(wreck,dark,0,9,0,24,2,6);box(wreck,steel,3,12,0,6,7,5);
-    for(let i=0;i<5;i++)box(wreck,cyan,-8+i*4,9.6,3.1,1.4,.15,.1);
-    const rig=landmark(.9);
+    // Broken conning tower, bridge, keel ribs and antenna mast reinforce the existing wreck.
+    box(wreck,steel,3,15.7,0,7.2,.7,5.6);box(wreck,rust,-7,10.7,0,7,2.0,4.5);
+    box(wreck,dark,5.2,19,0,1.1,7.1,1.1);box(wreck,copper,5.2,21.2,0,5.3,.30,.35);
+    for(let i=0;i<5;i++){
+      const x=-8+i*4;box(wreck,cyan,x,9.6,3.1,1.4,.15,.1);
+      box(wreck,dark,x,6.7,4.25,.22,4.0,.16);
+    }
+    for(const x of [1.0,3.0,5.0])box(wreck,cyan,x,13.5,2.53,1.25,.48,.08);
+    brace(wreck,rust,[-12,9.7,3],[-5,14.1,3],.27);
+    brace(wreck,steel,[-12,9.7,-3],[-5,14.1,-3],.27);
+    box(wreck,copper,-12,9.5,0,.35,.25,6.3);
+    const rig=landmark(.9);rig.name='Sunken Oil Derrick / non-playable skyline';
     for(const x of [-6,6])for(const z of [-5,5])box(rig,rust,x,10,z,1.25,20,1.25);
     for(const y of [7,14,20]){box(rig,steel,0,y,0,15,.6,13);for(const x of [-6.5,6.5])box(rig,copper,x,y+1,0,.15,.15,13);}
     box(rig,dark,0,26,0,2.1,12,2.1);box(rig,amber,4,30,0,13,.5,.6);
-    const lab=landmark(2.2);
+    for(const z of [-5,5]){
+      brace(rig,rust,[-6,1,z],[6,14,z],.42);
+      brace(rig,rust,[6,7,z],[-6,20,z],.42);
+      box(rig,cyan,0,14.6,z,10,.16,.1);
+    }
+    brace(rig,steel,[0,30,0],[12,24,0],.45);
+    brace(rig,steel,[0,27,0],[12,24,0],.35);
+    brace(rig,dark,[12,24,0],[12,12,0],.075);
+    box(rig,copper,12,12,0,.7,.75,.7);
+    const lab=landmark(2.2);lab.name='Abyssal Kelp Laboratory / non-playable skyline';
     mesh(lab,sphereGeo,steel,0,3,0,9,6,6);
-    for(let i=-2;i<=2;i++)box(lab,emerald,i*2.2,3.5,5.6,1.4,3,.2);
-    const smoker=landmark(-.5);
+    for(let i=-2;i<=2;i++){
+      box(lab,emerald,i*2.2,3.5,5.6,1.4,3,.2);
+      box(lab,dark,i*2.2-.82,3.5,5.72,.16,3.2,.16);
+    }
+    box(lab,steel,0,6.5,0,12,.45,5.0);box(lab,copper,0,6.9,0,2.5,.3,4.0);
+    box(lab,dark,-8,2.5,0,4.5,5,5.5);box(lab,cyan,-8,3.8,2.8,3.2,.15,.08);
+    for(const x of [-6.5,6.5])brace(lab,rust,[x,0,4.8],[x,5.8,1.2],.26);
+    const smoker=landmark(-.5);smoker.name='Hydrothermal Caldera / non-playable skyline';
     for(let i=0;i<8;i++){const h=6+rand()*9;mesh(smoker,cylGeo,basalt,(i%4-1.5)*4,h/2,Math.floor(i/4)*6,1.3,h,1.3);mesh(smoker,coneGeo,amber,(i%4-1.5)*4,h+.3,Math.floor(i/4)*6,1.2,.7,1.2);}
+    // Additional visible vents use the existing scenic zone, not gameplay prop spawns.
+    for(const x of [-7,5]){
+      mesh(smoker,cylGeo,basalt,x,4,-4,2.1,8,2.1);
+      mesh(smoker,cylGeo,rust,x,7.6,-4,2.35,.55,2.35);
+      mesh(smoker,sphereGeo,amber,x,7.95,-4,1.1,.21,1.1);
+    }
     // A 200m geometry shell is rendered with analytical currents, not fluid simulation.
     const wallUniforms={time:{value:0},radius:{value:rules.START_RADIUS}};
     const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,
