@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path');const root=process.cwd();
+const T=require(path.join(root,'vendor/three-r128.min.js')),R=require(path.join(root,'js/dead-ringer-royale-rules.js'));
+require(path.join(root,'js/dead-ringer-basin-world.js'));
+global.document={createElement(){return {getContext(){return {fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}}}}}};
+const scene=new T.Scene(),world=DeadRingerBasinWorld.build(T,scene,{rules:R}),seen=new Set();let n=0;
+scene.traverse(o=>{const m=o.material;if(!m?.isShaderMaterial||seen.has(m))return;seen.add(m);n++;
+const prefix='#version 100\nprecision highp float;\nprecision highp int;\n';
+fs.writeFileSync(path.join(process.argv[2],'material-'+n+'.vert'),prefix+'attribute vec3 position; attribute vec2 uv;\nuniform mat4 projectionMatrix,modelViewMatrix,modelMatrix,viewMatrix;\n'+m.vertexShader+'\n');
+fs.writeFileSync(path.join(process.argv[2],'material-'+n+'.frag'),prefix+'uniform vec3 cameraPosition;\n'+m.fragmentShader+'\n');
+});
+world.dispose();if(n!==2)throw Error('Expected exact pool and wall shaders');console.log('Extracted '+n+' actual ShaderMaterial pairs');

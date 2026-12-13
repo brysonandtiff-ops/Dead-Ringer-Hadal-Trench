@@ -5,6 +5,7 @@
   function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale}={}){
     const config=tiers[tier]||tiers.FOLD_SAFE,group=new T.Group(),geo=new Set(),mats=new Set(),textures=new Set();scene.add(group);
     const quality=root.DeadRingerEnvironmentQuality;
+    const tidal=root.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);if(!tidal)throw Error('Tidal field unavailable');
     // The dependency is loaded by royale.html; retain standalone Node/world fixtures.
     const detailBudget=quality?quality.profile(tier).detailCount:[80,160,240,320][config.detail];
     const G=(x)=>{geo.add(x);return x;},M=(x)=>{mats.add(x);return x;};
@@ -20,12 +21,18 @@
     const rand=(()=>{let n=0x8f3512;return()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);})();
     function materialTexture(){
       const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#141e27';x.fillRect(0,0,256,256);
-      for(let i=0;i<1800;i++){const v=Math.floor(15+rand()*45);x.fillStyle='rgba('+v+','+(v+8)+','+(v+15)+',.55)';x.fillRect(rand()*256,rand()*256,1+rand()*11,1+rand()*4);}
+      // Layer broad sediment patches, mineral veins, grain and fractured wet edges.
+      const detailRand=(()=>{let n=0x41dd;return()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);})();
+      for(let i=0;i<250;i++){const v=Math.floor(12+detailRand()*24);x.fillStyle='rgba('+v+','+(v+12)+','+(v+19)+',.24)';x.fillRect(detailRand()*256,detailRand()*256,12+detailRand()*45,5+detailRand()*29);}
+      for(let i=0;i<1800;i++){const v=Math.floor(15+rand()*45);x.fillStyle='rgba('+v+','+(v+8)+','+(v+15)+',.45)';x.fillRect(rand()*256,rand()*256,1+rand()*8,1+rand()*3);}
+      for(let i=0;i<500;i++){const v=Math.floor(33+detailRand()*26);x.fillStyle='rgba('+v+','+(v+11)+','+(v+15)+',.28)';x.fillRect(detailRand()*256,detailRand()*256,2+detailRand()*6,.7+detailRand());}
       x.lineWidth=1.4;for(let i=0;i<24;i++){let a=rand()*256,b=rand()*256;x.beginPath();x.moveTo(a,b);for(let j=0;j<4;j++){a+=(rand()-.5)*24;b+=(rand()-.5)*24;x.lineTo(a,b);}x.strokeStyle='#071016';x.stroke();}
       const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(22,22);tex.encoding=T.sRGBEncoding;textures.add(tex);return tex;
     }
     // Two reusable procedural maps; no external assets or new mesh geometry.
     const floorMap=materialTexture();
+    const cliffMap=floorMap.clone();cliffMap.repeat.set(1,1);cliffMap.needsUpdate=true;textures.add(cliffMap);
+    const cliff=M(new T.MeshStandardMaterial({color:linear(0x69747c),roughness:.76,metalness:.08,map:cliffMap}));
     const floor=M(new T.MeshStandardMaterial({color:linear(0xd1dce0),roughness:.36,metalness:.14,map:floorMap}));
     if(quality&&config.detail>0){
       const size=quality.profile(tier).texSize;
@@ -58,7 +65,7 @@
     // Gameplay cover geometry exactly matches the planar collision rectangles.
     for(let k=0;k<rules.cover.length;k++){
       const [x,z,w,d]=rules.cover[k],h=2.5+(k%3)*.55;
-      const body=box(group,k<2?rust:steel,x,h/2,z,w,h,d);body.castShadow=true;body.receiveShadow=true;body.userData.surface='industrial-cover';body.userData.groundShadow={x:w/2,z:d/2,shape:'box',strength:.27};
+      const zone=rules.sectors?.find(v=>v.cover===k);const body=box(group,zone?.id==='caldera'?cliff:zone?.id==='wreck'||k<2?rust:steel,x,h/2,z,w,h,d);body.castShadow=true;body.receiveShadow=true;body.userData.surface='industrial-cover';body.userData.naturalRock=zone?.id==='caldera';body.userData.groundShadow={x:w/2,z:d/2,shape:'box',strength:.27};
       box(group,copper,x,h+.05,z,w,.12,d);
       for(const sign of [-1,1]){
         box(group,dark,x+sign*(w/2-.16),h/2,z,.23,h+.2,d+.06);
@@ -66,6 +73,18 @@
         box(group,steel,x-w*.3,h*.3,z+sign*(d/2+.04),.2,h*.45,.08);
       }
       if(config.detail>0)for(let i=0;i<3;i++)box(group,rust,x-w*.35+i*w*.35,h*.85,z+d/2+.065,w*.14,.18,.13);
+      if(zone){
+        const accent=zone.id==='caldera'?amber:zone.id==='lab'?emerald:zone.id==='wreck'?copper:cyan;
+        for(const side of [-1,1]){
+          box(group,accent,x,h*.74,z+side*(d/2+.026),w*.76,.09,.05);
+          box(group,dark,x+side*(w/2-.3),h*.45,z,.33,h*.85,d*.94);
+        }
+        if(zone.id==='caldera'){
+          for(let j=0;j<3;j++)mesh(group,coneGeo,basalt,x-w*.23+j*w*.23,h+.12,z,w*.21,.3,d*.28);
+        }else{
+          for(let j=0;j<3;j++)box(group,zone.id==='wreck'?rust:dark,x-w*.28+j*w*.28,h+.14,z,w*.18,.24,d*.85);
+        }
+      }
     }
     // Instanced raised plate fittings, within the existing cover faces, with at most 8cm surface relief.
     const fittingGeo=boxGeo;
@@ -103,9 +122,22 @@
     }
     batch('Flush basalt fragments',basalt,sediment);
     const detailCounts={plates:plates.length,rivets:rivets.length,insets:insets.length,lights:lights.length,sediment:sediment.length};
+    const trail=new T.Group();trail.name='Ground-level connected sector routes';group.add(trail);
+    for(const [ri,route] of (rules.routes||[]).entries()){
+      for(let j=1;j<route.length;j++){
+        const [ax,az]=route[j-1],[bx,bz]=route[j],dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);
+        const n=Math.max(1,Math.floor(len/5.5));
+        for(let k=1;k<=n;k++){
+          const t=(k-.5)/n,x=ax+dx*t,z=az+dz*t;
+          if(rules.pools.some(([u,v,r])=>Math.hypot(x-u,z-v)<r+.8))continue;
+          const marker=box(trail,ri<4?copper:dark,x,.009,z,.32,.018,1.05);marker.rotation.y=Math.atan2(dx,dz);
+          marker.userData.routeMark=true;
+        }
+      }
+    }
     // Shallow tidepools are actual gameplay locations, not decorative off-grid clues.
-    const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uvv;uniform float time;void main(){vec2 p=uvv-.5;float r=length(p)*2.;float edge=1.-smoothstep(.8,1.,r);float waves=.5+.5*sin(31.*p.x+17.*p.y+sin(p.y*22.+time*.7)*1.6-time*.9);float shimmer=pow(waves,9.)*(.55+.45*sin(p.y*25.-time*.5));vec3 c=mix(vec3(.009,.055,.074),vec3(.035,.20,.24),waves*.36);c+=vec3(.015,.18,.21)*shimmer;c+=vec3(0.,.36,.40)*exp(-abs(r-.94)*45.);gl_FragColor=vec4(c,edge*.85);}'}));
-    for(const [x,z,r] of rules.pools){const p=mesh(group,G(new T.CircleGeometry(r,48)),poolMat,x,.018,z);p.rotation.x=-Math.PI/2;}
+    const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:tidal.poolVertex,fragmentShader:tidal.poolFragment}));
+    for(const [x,z,r] of rules.pools){const p=mesh(group,G(tidal.disk(T,r,[48,64,80,96][config.detail],[6,10,14,18][config.detail])),poolMat,x,.033,z);p.rotation.x=-Math.PI/2;p.userData.tidalPool=true;}
     // Scenic landmark silhouettes outside the playable collision circle.
     function landmark(a){
       const g=new T.Group();g.position.set(Math.sin(a)*57,0,Math.cos(a)*57);g.rotation.y=a;group.add(g);return g;
@@ -173,11 +205,8 @@
     for(let i=0;i<5;i++)box(lab,steel,-4.4+i*2.2,1.0,5.76,1.5,.35,.16);
     // A 200m geometry shell is rendered with analytical currents, not fluid simulation.
     const wallUniforms={time:{value:0},radius:{value:rules.START_RADIUS}};
-    const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,
-      vertexShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;void main(){vUv=uv;vec3 p=position;float n=sin(uv.x*53.+time*.55+uv.y*21.)*.003+sin(uv.x*117.-time*.8)*.0015;p.xz*=1.+n;vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}',
-      fragmentShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float x=vUv.x*6.2831853,y=vWorld.y;float sw=sin(x*13.+y*.061-time*.83)+.55*sin(x*31.-y*.105+time*.62)+.27*sin(x*67.+y*.24-time*1.3);float fold=.5+.5*sin(x*11.+sw*1.7-y*.036);float flow=.5+.5*sin(x*23.+y*.16+sw*1.9-time*1.6);float veins=pow(max(0.,sin(sw*2.4+x*7.-y*.071+time*.44)),16.);float curtains=pow(max(0.,sin(x*19.+sin(y*.09-time*.28)+time*.19)),5.);float pulse=.62+.25*sin(time*.75+x*3.+y*.033);vec3 base=mix(vec3(.018,.045,.078),vec3(.032,.13,.18),fold*.52+flow*.28);base+=veins*vec3(.015,.38,.46)*pulse;float fringe=exp(-max(0.,y)*.19);base+=vec3(.005,.34,.30)*fringe*(.55+.45*flow);base+=curtains*vec3(.006,.045,.065)*exp(-max(0.,y)*.012);float crest=smoothstep(180.,200.,y);base+=vec3(.02,.17,.22)*crest;float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(base,.76-nearEdge*.29);}'
-    }));
-    const wall=mesh(group,G(new T.CylinderGeometry(1,1,200,config.segments,1,true)),wallMat,0,100,0,rules.START_RADIUS,1,rules.START_RADIUS);
+    const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,vertexShader:tidal.wallVertex,fragmentShader:tidal.wallFragment}));
+    const wall=mesh(group,G(new T.CylinderGeometry(1,1,200,config.segments,[8,16,24,32][config.detail],true)),wallMat,0,100,0,rules.START_RADIUS,1,rules.START_RADIUS);
     wall.renderOrder=4;
     const stormRing=mesh(group,G(new T.TorusGeometry(1,.013,6,config.segments)),M(new T.MeshBasicMaterial({color:0x00efc7,transparent:true,opacity:.85})),0,.09,0,rules.START_RADIUS,rules.START_RADIUS,1);stormRing.rotation.x=-Math.PI/2;
     const mistPos=new Float32Array(config.mist*3),mistGeo=G(new T.BufferGeometry());mistGeo.setAttribute('position',new T.BufferAttribute(mistPos,3));

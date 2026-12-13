@@ -215,7 +215,11 @@
     x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.strokeStyle='#36545b';x.lineWidth=1;
     for(const r of [24,48,65]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();}
     x.strokeStyle='#00efc7';x.beginPath();x.arc(0,0,state.radius*scale,0,Math.PI*2);x.stroke();
+    x.strokeStyle='#8b76534c';x.lineWidth=.8;
+    for(const route of R.routes){x.beginPath();route.forEach(([a,b],j)=>j?x.lineTo(a*scale,b*scale):x.moveTo(a*scale,b*scale));x.stroke();}
+    x.fillStyle='#165465';for(const [cx,cz,r] of R.pools){x.beginPath();x.arc(cx*scale,cz*scale,r*scale,0,Math.PI*2);x.fill();}
     x.fillStyle='#395361';for(const [cx,cz,a,b] of R.cover)x.fillRect((cx-a/2)*scale,(cz-b/2)*scale,a*scale,b*scale);
+    for(const sector of R.sectors){x.fillStyle='#'+sector.color.toString(16).padStart(6,'0');x.fillRect(sector.center[0]*scale-1.5,sector.center[1]*scale-1.5,3,3);}
     for(const q of state.players){if(!q.alive||q!==p&&q.reveal<=0)continue;x.fillStyle=q===p?'#e5f1f2':'#a855f7';x.beginPath();x.arc(q.x*scale,q.z*scale,q===p?3:2.5,0,Math.PI*2);x.fill();}
     x.restore();
   }
@@ -227,7 +231,7 @@
     for(let i=0;i<state.humans;i++){
       const p=state.players[i],g=R.guns[p.gun],label=!p.alive?'ELIMINATED':p.surge>0?'AMBUSH SURGE '+p.surge.toFixed(1)+'s':p.anchored?'ANCHOR LOCK':p.disguise!==null?R.props[p.disguise].name:'DIVER ACTIVE';
       const meter=(name,value,max,style)=>'<span>'+name+'</span><b>'+Math.ceil(value)+'</b><div class="meter '+style+'"><i style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></i></div>';
-      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div><div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
+      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="sector-label">'+R.sectorAt(p.x,p.z)+'</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div><div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
       if(html!==hudCache[i]){$('hud'+i).innerHTML=html;hudCache[i]=html;}
       const near=state.objects.filter(o=>R.distance(p,o)<=6.8&&R.segment(p,o)===1).sort((a,b)=>R.distance(p,a)-R.distance(p,b))[0];
       $('hint'+i).textContent=!p.alive?'SPECTATING':Math.hypot(p.x,p.z)>state.radius?'DANGER · RETURN INSIDE OCEAN WALL':state.beacon.active?'EXTRACTION · HOLD CENTRE 4s'+(state.beacon.owner===i?' · '+state.beacon.hold.toFixed(1)+'s':''):p.disguise!==null?R.props[p.disguise].anchor+' · '+R.props[p.disguise].breach:near?'MORPH: '+R.props[near.type].name+' · '+R.distance(p,near).toFixed(1)+'m':'';

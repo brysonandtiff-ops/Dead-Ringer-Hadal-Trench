@@ -67,3 +67,6 @@ The owner requested the existing S.I.R.E. model/Blender and full gameplay teams 
 | Independent review / release | Independent Art, Technical, Runtime and Release Review; Release Custodian | BLOCKED/NOT RUN: Codex usage limit; no release or main merge |
 
 This is the single continuation work order. The real roster and execution availability are in [Studio V6 evidence](../artifacts/hadal-royale-proof/studio-v6/README.md). No new systems, agents, runner credits or deployment. Do not mark disconnected seats as running. Full production expansion requires connected, authorized specialist executors and independently verified evidence.
+
+### Tides V7 checkpoint — 14 December 2026
+Connected four sector encounters and eight validated ground routes; richer wave/foam/shoreline materials and CPU projections. [Exact source and proof](../artifacts/hadal-royale-proof/tides-v7/README.md). Next dependency: native GPU browser or authorized GPU executor, then expand the walkable map with height-aware collision and three vertical tiers. Do not equate the controlled wave render with fluid physics or certified FPS. Existing model/Blender and independent release gates remain blocked.

@@ -98,3 +98,4 @@ body[data-screen="lobby"] #view0{visibility:hidden}
 #graphics-report{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#d2e8ed}
 #retry-webgl{margin-top:7px;min-height:44px;font-size:11px}
 .graphics-fine{font-size:11px;color:#a2bdc6;margin:8px 0 0}
+.sector-label{font-size:9px;letter-spacing:.07em;color:#a8bfc9;white-space:normal;margin-bottom:3px;font-weight:700}

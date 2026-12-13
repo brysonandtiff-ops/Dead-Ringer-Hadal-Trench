@@ -1,0 +1,202 @@
+[
+  {
+    "file": "ortho-sector-0.png",
+    "model": "SHIPWRECK GRAVEYARD / modular encounter cover",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 66,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 66,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-sector-1.png",
+    "model": "ABYSSAL KELP LAB / modular encounter cover",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 69,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 69,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-sector-2.png",
+    "model": "SUNKEN OIL DERRICK / modular encounter cover",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 66,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 75,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 66,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-sector-3.png",
+    "model": "HYDROTHERMAL CALDERA / modular encounter cover",
+    "views": [
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 108,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 99,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 108,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      },
+      {
+        "components": 0,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 99,
+        "pools": 0,
+        "shadow": 1,
+        "wall": 0,
+        "waveSegments": 0
+      }
+    ]
+  }
+]

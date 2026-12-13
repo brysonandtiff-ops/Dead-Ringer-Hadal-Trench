@@ -15,7 +15,27 @@
     Object.freeze({name:'SHIP BELL',kind:'chime',color:0xbc9152,anchor:'Seabed lock',breach:'14m reveal'}),
     Object.freeze({name:'TELEMETRY BUOY',kind:'buoy',color:0x3c6570,anchor:'Disguised speed +14%',breach:'Ambush surge'})
   ]);
-  const cover=Object.freeze([[-19,-12,5,10],[-9,-24,12,3],[18,-19,8,4],[28,-8,3,9],[-23,19,9,3],[-11,29,4,8],[17,23,11,4],[27,13,4,9],[-6,3,4,9],[8,-4,4,8]].map(Object.freeze));
+  // Preserve the original ten combat obstacles; four sector encounter formations
+  // use the same authoritative collision and ray-query rectangles.
+  const cover=Object.freeze([[-19,-12,5,10],[-9,-24,12,3],[18,-19,8,4],[28,-8,3,9],[-23,19,9,3],[-11,29,4,8],[17,23,11,4],[27,13,4,9],[-6,3,4,9],[8,-4,4,8],[-32,-23,7,3],[32,-20,4,6],[32,23,7,3],[-33,20,4,6]].map(Object.freeze));
+  const sectors=Object.freeze([
+    Object.freeze({id:'wreck',name:'SHIPWRECK GRAVEYARD',center:Object.freeze([-28,-30]),cover:10,color:0xa9784b}),
+    Object.freeze({id:'lab',name:'ABYSSAL KELP LAB',center:Object.freeze([28,-30]),cover:11,color:0x00efc7}),
+    Object.freeze({id:'rig',name:'SUNKEN OIL DERRICK',center:Object.freeze([28,30]),cover:12,color:0x00d6ff}),
+    Object.freeze({id:'caldera',name:'HYDROTHERMAL CALDERA',center:Object.freeze([-28,30]),cover:13,color:0xfbbf24})
+  ]);
+  // Navigation guides are ground-only visual routes; not obstacles, loot or signals.
+  const routes=Object.freeze([
+    [[-28,-30],[0,-35],[28,-30]],
+    [[28,-30],[36,-29],[38,-16],[38,16],[36,29],[28,30]],
+    [[28,30],[0,36],[-12,37],[-28,30]],
+    [[-28,30],[-38,28],[-39,14],[-39,-14],[-38,-28],[-28,-30]],
+    [[-28,-30],[-18,-27],[-18,-20],[-10,-18],[0,0]],
+    [[28,-30],[13,-30],[3,-17],[0,0]],
+    [[28,30],[12,32],[6,13],[0,0]],
+    [[-28,30],[-19,31],[-16,10],[-12,-4],[-7,-4],[0,0]]
+  ].map(r=>Object.freeze(r.map(Object.freeze))));
+  function sectorAt(x,z){if(Math.hypot(x,z)<10)return 'CONTAINMENT HEART';return sectors[z<0?(x<0?0:1):(x>=0?2:3)].name;}
   const pools=Object.freeze([[-17,-1,6],[14,6,5],[0,20,5],[4,-22,6]].map(Object.freeze));
   const num=x=>Number.isFinite(x)?x:0,clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -196,5 +216,5 @@
       s.phase='ended';s.winner=alive.length===1?alive[0].id:s.time>=240&&alive.length?alive.slice().sort((a,b)=>b.hp+b.shield-a.hp-a.shield||b.kills-a.kills||a.id-b.id)[0].id:null;event(s,'MATCH END',s.winner,null);
     }
   }
-  return Object.freeze({guns,props,cover,pools,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,firstHit});
+  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,firstHit});
 });

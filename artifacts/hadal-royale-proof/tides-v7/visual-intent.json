@@ -1,0 +1,16 @@
+{
+  "raw_prompt": "Hadal Royale V7: connected 96m basin encounter zones, preserved ten cover bodies and four gameplay pools, four additive grounded cover formations, readable routes, procedural tidal waves and moving foam, water normals and Fresnel, basalt wet texture detail. Maintain actual collision and gameplay signal separation. No fluid simulation or untested GPU claim.",
+  "theme": "SCI_FI_INDUSTRIAL",
+  "weather": "HEAVY_STORM",
+  "lighting_mood": "EERIE_BIOLUMINESCENCE",
+  "target_quality": "AAA-quality",
+  "target_fps": 60.0,
+  "target_scene": "royale.html",
+  "enable_pbr_materials": true,
+  "enable_wetness_shaders": true,
+  "enable_volumetric_fog": false,
+  "enable_ssr": false,
+  "enable_ssao": false,
+  "enable_mesh_lods": true,
+  "budget_max_draw_calls": 150
+}
