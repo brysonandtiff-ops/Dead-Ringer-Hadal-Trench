@@ -11,6 +11,26 @@
   box('west-ramp',-13,-4.6,-1.8,1.8,-.18,0,'deck',DECK/8.4,DECK*13/8.4,true)
  ];
  const solids=[deck,...ramps];
+ // Three lower compartments connected by 3.6m clear doorways and 2.8m headroom.
+ const rooms=Object.freeze([
+  Object.freeze({id:'cargo',name:'CARGO HOLD',z0:2.6,z1:7}),
+  Object.freeze({id:'engineering',name:'ENGINEERING BAY',z0:-2.6,z1:2.6}),
+  Object.freeze({id:'control',name:'CONTROL ROOM',z0:-7,z1:-2.6})
+ ]);
+ const pools=Object.freeze([Object.freeze([-16,-5,3.6]),Object.freeze([16,5,3.6])]);
+ for(const z of [-2.6,2.6]){
+  solids.push(box('bulkhead-left-'+z,-4.21,-1.8,z-.16,z+.16,0,3.75,'bulkhead'));
+  solids.push(box('bulkhead-right-'+z,1.8,4.21,z-.16,z+.16,0,3.75,'bulkhead'));
+  solids.push(box('portal-header-'+z,-1.8,1.8,z-.16,z+.16,2.8,3.75,'bulkhead'));
+ }
+ for(const sign of [-1,1]){
+  const x=sign*3.18;
+  solids.push(box('cargo-bank-'+sign,x-.68,x+.68,4.05,5.65,0,1.45,'cargo'));
+  solids.push(box('engine-bank-'+sign,x-.68,x+.68,-.9,.9,0,2.15,'machine'));
+  solids.push(box('control-bank-'+sign,x-.68,x+.68,-5.8,-4.1,0,1.2,'machine'));
+  // Deck cargo stays clear of both ramp portals and the central crossover.
+  solids.push(box('deck-cargo-'+sign,x-.60,x+.60,-5.6,-4.0,DECK,DECK+1.4,'cargo'));
+ }
  for(const sign of [-1,1]){
   const x=sign*4.4;
   solids.push(box('lower-hull-'+sign,x-.19,x+.19,-7,7,0,3.75,'hull'));
@@ -77,6 +97,11 @@
   }
   return hit;
  }
+ function roomAt(p){
+  if(p.y>.15||Math.abs(p.x)>=4.1||Math.abs(p.z)>=7)return null;
+  return rooms.find(r=>p.z>=r.z0&&p.z<=r.z1)||null;
+ }
+ function poolAt(x,z){return pools.find(([a,b,r])=>Math.hypot(x-a,z-b)<r)||null;}
  function location(p){
   if(p.y>=DECK-.15)return 'UPPER DECK';
   if(p.y>.18)return 'ACCESS RAMP';
@@ -84,22 +109,29 @@
   return 'SEABED APPROACH';
  }
  function init(s){
-  s.training=true;s.objects=[];s.events=[];s.tracers=[];s.ripples=[];s.decoys=[];s.radius=RADIUS;s.time=0;
+  s.training=true;s.objects=[];s.events=[];s.tracers=[];s.ripples=[];s.decoys=[];s.radius=RADIUS;s.time=0;s.wreckSplashes=[];
   s.players.forEach((p,i)=>{
    p.alive=i<s.humans;p.x=i===0?-1.1:1.1;p.y=0;p.z=11;p.yaw=0;p.moving=false;
    p.disguise=null;p.anchored=false;p.fx=0;p.reveal=0;p.surge=0;
-   p.visits={south:false,interior:false,north:false,deck:false,returned:false};
+   p.visits={south:false,interior:false,north:false,deck:false,returned:false};p.nextSplash=0;
   });
   return s;
  }
  function tick(s,inputs,dt){
   dt=clamp(finite(dt),0,.05);s.time+=dt;
+  // Preview-only water interaction; never creates Royale tells, damage or resource changes.
+  s.wreckSplashes=s.wreckSplashes.filter(v=>s.time-v.start<.65);
+
   for(const p of s.players.slice(0,s.humans)){
    const input=inputs[p.id]||{},v=p.visits;
    p.yaw=(p.yaw+clamp(finite(input.turn),-1,1)*2.7*dt+clamp(finite(input.look),-.5,.5))%(Math.PI*2);
    const f={x:-Math.sin(p.yaw),z:-Math.cos(p.yaw)},a=clamp(finite(input.strafe),-1,1),b=clamp(finite(input.forward),-1,1),m=Math.max(1,Math.hypot(a,b));
    p.moving=move(p,(f.x*b-f.z*a)*4.5*dt/m,(f.z*b+f.x*a)*4.5*dt/m);
    if(p.y<.15&&Math.abs(p.x)<3.8&&p.z>=6.5&&p.z<=8.5)v.south=true;
+   if(p.moving&&p.y<.15&&poolAt(p.x,p.z)&&s.time>=p.nextSplash){
+    s.wreckSplashes.push({x:p.x,z:p.z,start:s.time,id:p.id});p.nextSplash=s.time+.28;
+    if(s.wreckSplashes.length>12)s.wreckSplashes.shift();
+   }
    if(v.south&&p.y<.15&&Math.abs(p.x)<3.8&&Math.abs(p.z)<5)v.interior=true;
    if(v.interior&&p.y<.15&&Math.abs(p.x)<3.8&&p.z<-7.5)v.north=true;
    if(v.north&&p.y>=3.85&&Math.abs(p.x)<4.2&&Math.abs(p.z)<6.5)v.deck=true;
@@ -107,11 +139,36 @@
   }
  }
  function build(T,scene,config){
-  const group=new T.Group();group.name='Hadal enterable wreck greybox V9';scene.add(group);
+  const group=new T.Group();group.name='Hadal Wreck V10 / compartment and coast preview';scene.add(group);
+  const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
+  if(!tidal)throw Error('Existing tidal source missing');
+  const detail=Math.max(0,Math.min(3,config.detail||0));
   const geometries=new Set(),materials=new Set(),textures=new Set();
   const mat=(color,roughness=.65,emissive=0)=>{const m=new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness,metalness:.42,emissive:new T.Color(emissive).convertSRGBToLinear(),emissiveIntensity:emissive?.65:0});materials.add(m);return m;};
-  const style={deck:mat(0x53636b,.52),hull:mat(0x634739,.7),rib:mat(0x34434a,.5),rail:mat(0xaa8556,.55)};
-  const dark=mat(0x21323a,.82),amber=mat(0xc38a41,.4,0xe9a842),cyan=mat(0x388b96,.4,0x21a9b5),rock=mat(0x202a34,.82);
+  const style={deck:mat(0x52666d,.44),hull:mat(0x795143,.62),rib:mat(0x354e56,.47),rail:mat(0x9e7748,.52),
+    bulkhead:mat(0x475e66,.48),cargo:mat(0x725441,.63),machine:mat(0x36545a,.44)};
+  const dark=mat(0x1c303b,.75),amber=mat(0xc38a41,.4,0xe9a842),cyan=mat(0x388b96,.4,0x21a9b5),rock=mat(0x293943,.77);
+  const brass=mat(0xb4925d,.45),oxidized=mat(0x815143,.72),wet=mat(0x324951,.30);
+  // Small deterministic material maps: baked-like panel seams, oxidation and mineral grain.
+  function surfaceMap(kind,size=128){
+   const data=new Uint8Array(size*size*4);
+   const noise=(x,y)=>{let n=Math.imul(x+43,374761393)^Math.imul(y+71,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;};
+   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const u=x/size*Math.PI*2,v=y/size*Math.PI*2,n=noise(x,y),fold=Math.sin(u*4+1.5*Math.sin(v*3))*.5+.5;
+    const seam=x<2||y<2||x===size-1||y===size-1,edge=x<5||y<5||x>size-6||y>size-6;
+    let value=kind==='rock'?112+fold*42+n*28:162+fold*36+n*25;
+    if(seam&&kind!=='rock')value*=.50;else if(edge&&kind!=='rock')value*=1.07;
+    const k=(y*size+x)*4;
+    data[k]=Math.min(255,value*(kind==='rust'?1.08:1));
+    data[k+1]=Math.min(255,value*(kind==='rust'?.81:1));
+    data[k+2]=Math.min(255,value*(kind==='rust'?.69:1.04));data[k+3]=255;
+   }
+   const tex=new T.DataTexture(data,size,size,T.RGBAFormat);tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.needsUpdate=true;textures.add(tex);return tex;
+  }
+  const steelMap=surfaceMap('steel',detail>1?256:128),rustMap=surfaceMap('rust'),rockMap=surfaceMap('rock');
+  for(const [key,m] of Object.entries(style)){m.map=['hull','cargo','rail'].includes(key)?rustMap:steelMap;if(detail>=2){m.bumpMap=m.map;m.bumpScale=.035;}}
+  rock.map=rockMap;rockMap.repeat.set(26,26);
+
   const unit=new T.BoxGeometry(1,1,1);geometries.add(unit);
   function mesh(g,m,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);group.add(o);return o;}
   function solidMesh(o){
@@ -123,7 +180,9 @@
     for(let i=0;i<p.count;i++){const X=p.getX(i)+x;p.setXYZ(i,X,p.getY(i)+y+offset(o,X),p.getZ(i)+z);}
     g.computeVertexNormals();g.computeBoundingSphere();g.type='BufferGeometry';geometries.add(g);m=mesh(g,style[o.style],0,0,0);
    }
-   m.name=o.id;m.userData.wreckSolid=o.id;m.castShadow=true;m.receiveShadow=true;return m;
+   m.name=o.id;m.userData.wreckSolid=o.id;
+   if(['bulkhead','hull','machine','cargo'].includes(o.style))m.userData.surface='industrial-cover';
+   m.castShadow=true;m.receiveShadow=true;return m;
   }
   solids.forEach(solidMesh);
   const floor=new T.PlaneGeometry(108,108);geometries.add(floor);const f=mesh(floor,rock,0,-.025,0);f.rotation.x=-Math.PI/2;f.receiveShadow=true;
@@ -139,11 +198,106 @@
    for(let x=5;x<13;x+=1.1){const r=sign>0?ramps[0]:ramps[1],X=x*sign;mesh(unit,cyan,X,top(r,X)+.008,0,.16,.016,.90);}
   }
   for(let z=-6;z<=6;z+=1.4){mesh(unit,dark,0,DECK+.007,z,7.9,.014,.055);mesh(unit,amber,0,.009,z,.10,.018,.42);}
+  // Interior plating, door frame trims and equipment screens. Surface relief
+  // is kept within 3cm of the authoritative solid faces.
+  const cylinder=new T.CylinderGeometry(1,1,1,10);geometries.add(cylinder);
+  const plate=(m,x,y,z,sx,sy,sz)=>{const o=mesh(unit,m,x,y,z,sx,sy,sz);o.userData.wreckDressing=true;return o;};
+  function pipe(m,a,b,r){
+   const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),mid=A.clone().add(B).multiplyScalar(.5);
+   const o=mesh(cylinder,m,mid.x,mid.y,mid.z,r,v.length(),r);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());o.userData.wreckDressing=true;return o;
+  }
+  // Each room has a distinct surface and warm doorframe.
+  for(const z of [-2.6,2.6])for(const face of [-1,1]){
+   for(const sign of [-1,1]){
+    plate(brass,sign*1.85,1.40,z+face*.171,.10,2.76,.022);
+    plate(amber,sign*2.0,2.4,z+face*.172,.10,.28,.024);
+   }
+   plate(brass,0,2.85,z+face*.171,3.6,.10,.022);
+   plate(amber,0,3.12,z+face*.172,.72,.10,.024);
+  }
+  for(const sign of [-1,1]){
+   const x=sign*3.18,face=x-sign*.68;
+   // Cargo steel straps and machinery gauges face the navigable central aisle.
+   for(const z of [4.32,5.38])plate(brass,face-sign*.012,.74,z,.024,1.4,.11);
+   for(const z of [-.54,0,.54]){
+    plate(dark,face-sign*.011,1.30,z,.022,1.18,.30);
+    plate(cyan,face-sign*.024,1.74,z,.024,.13,.21);
+   }
+   plate(dark,face-sign*.012,.87,-4.94,.024,.38,1.35);
+   for(const z of [-5.42,-4.94,-4.46])plate(cyan,face-sign*.024,.88,z,.024,.22,.38);
+   // Services above head clearance; contained close to ceiling/walls.
+   pipe(oxidized,[sign*4.04,3.30,-6.8],[sign*4.04,3.30,6.8],.09);
+   pipe(brass,[sign*3.79,3.48,-6.8],[sign*3.79,3.48,6.8],.055);
+   for(const z of [-6,-3,0,3,6]){
+    plate(brass,sign*4.18,2.95,z,.03,.24,.30);
+    plate(dark,sign*4.61,2.1,z,.035,3.0,.32);
+   }
+   for(const z of [-5.35,-4.27]){
+    plate(brass,sign*3.18,DECK+1.39,z,1.18,.022,.12);
+    plate(dark,sign*3.18,DECK+.65,-4.0,1.17,.26,.022);
+   }
+  }
+  for(let z=-6.5;z<=6.5;z+=1){
+   // Individual flush plates avoid a giant painter-sorted floor over the actor.
+   plate(Math.round(z+6.5)%2===0?wet:dark,0,.003,z,7.9,.006,.94);
+   plate(brass,0,.009,z,.06,.008,.55);
+  }
+  // Existing V8 optical water shaders in the wreck preview, no duplicated simulation.
+  const poolMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:tidal.poolVertex,fragmentShader:tidal.poolFragment});materials.add(poolMat);
+  for(const [x,z,r] of pools){
+   const g=tidal.disk(T,r,[48,64,80,96][detail],[6,10,14,18][detail]);geometries.add(g);
+   const o=mesh(g,poolMat,x,.033,z);o.rotation.x=-Math.PI/2;o.userData.wreckWater=true;
+  }
+  // Scenic ocean wall is not a competitive shrinking storm in this training mode.
+  const wallMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},radius:{value:29}},vertexShader:tidal.wallVertex,fragmentShader:tidal.wallFragment});materials.add(wallMat);
+  const wallGeo=new T.CylinderGeometry(1,1,200,config.segments||64,[8,16,24,32][detail],true);geometries.add(wallGeo);
+  const wall=mesh(wallGeo,wallMat,0,100,0,29,1,29);wall.renderOrder=4;wall.userData.wreckScenicWall=true;
+  // Reusable bounded splash lines; their state is visual-only and comes from actual movement.
+  const splashes=[];
+  for(let i=0;i<12;i++){
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(6*6),3));geometries.add(g);
+   const m=new T.LineBasicMaterial({color:0x9ac7cf,transparent:true,opacity:0,depthWrite:false});materials.add(m);
+   const o=new T.LineSegments(g,m);o.visible=false;o.frustumCulled=false;o.userData.strokeWidth=1.1;o.userData.wreckSplash=true;group.add(o);splashes.push(o);
+  }
   // Bounded distant silhouette dressing outside the playable circle.
   const stone=new T.DodecahedronGeometry(1,0);geometries.add(stone);
-  for(let i=0;i<18;i++){const a=i/18*Math.PI*2,rr=26+i%3;mesh(stone,rock,Math.sin(a)*rr,.65,Math.cos(a)*rr,1.5+(i%3),1+(i%2),1.7);}
-  for(const z of [-4,4]){const l=new T.PointLight(0xffb458,.72,8,2);l.position.set(0,2.9,z);group.add(l);}
-  return {group,config,update(){},dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  // Irregular low rock banks outside the navigable 24m circle, within the visual wall.
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,rr=26.8+.45*Math.sin(i*2.3),size=1.2+.32*(i%3);
+   const o=mesh(stone,rock,Math.sin(a)*rr,.62,Math.cos(a)*rr,size,1.1+(i%3)*.4,size);o.rotation.set(i*.12,i*.8,i*.07);o.userData.wreckScenicRock=true;
+  }
+  for(const z of [-4.9,0,4.9]){
+   const l=new T.PointLight(0xffb458,.9,7.5,2);l.position.set(0,3.25,z);group.add(l);
+   plate(amber,0,3.71,z,1.4,.08,.26);
+  }
+  // Batch only static decorative fittings. Authoritative collision prisms retain
+  // their own identities and exact geometry; CPU projection still visits each instance.
+  const batches=new Map();
+  for(const o of group.children.filter(x=>x.userData.wreckDressing)){
+   const key=o.geometry.uuid+':'+o.material.uuid;
+   if(!batches.has(key))batches.set(key,[]);batches.get(key).push(o);
+  }
+  for(const items of batches.values()){
+   const first=items[0],inst=new T.InstancedMesh(first.geometry,first.material,items.length);
+   inst.name='Wreck static fittings';inst.userData.wreckDressing=true;inst.frustumCulled=false;
+   items.forEach((o,i)=>{o.updateMatrix();inst.setMatrixAt(i,o.matrix);group.remove(o);});
+   inst.instanceMatrix.needsUpdate=true;group.add(inst);
+  }
+  function update(time,radius,beacon,training){
+   poolMat.uniforms.time.value=time;wallMat.uniforms.time.value=time;
+   const events=training?.wreckSplashes||[];
+   for(let i=0;i<splashes.length;i++){
+    const o=splashes[i],e=events[i];o.visible=!!e;if(!e)continue;
+    const t=Math.max(0,Math.min(.65,time-e.start)),a=o.geometry.attributes.position;
+    o.material.opacity=.65*(1-t/.65);
+    for(let j=0;j<6;j++){
+     const angle=j*Math.PI/3+e.id*.73,dx=Math.cos(angle),dz=Math.sin(angle),r=.08+.95*t,h=Math.max(.035,.05+1.4*t-2.2*t*t);
+     a.setXYZ(j*2,e.x+dx*r,.04,e.z+dz*r);a.setXYZ(j*2+1,e.x+dx*(r+.12),h,e.z+dz*(r+.12));
+    }
+    a.needsUpdate=true;
+   }
+  }
+  return {group,config,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+
  }
- return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,occupied,supportAt,move,segment,location,init,tick,build});
+ return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build});
 });

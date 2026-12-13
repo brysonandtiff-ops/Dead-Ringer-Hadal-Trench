@@ -1,0 +1,18 @@
+{
+  "renderer": "CPU 3D",
+  "scene": "wreck-preview",
+  "mode": "match",
+  "players": 1,
+  "quality": "FOLD_SAFE",
+  "simulationTime": 20.666666666666774,
+  "kind": "completed_canvas_frame",
+  "sourceWidth": 613,
+  "sourceHeight": 334,
+  "width": 612,
+  "height": 334,
+  "mime": "image/png",
+  "audio": false,
+  "bytes": 108142,
+  "capturedAt": "2026-12-13T22:52:38.008Z",
+  "engine": "Three.js r128"
+}

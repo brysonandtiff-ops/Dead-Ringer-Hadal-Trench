@@ -87,7 +87,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
-      $('panel-text').textContent=wreckChoice()?'Traverse the first walkable wreck prototype. Two entrances, two ramps, four-metre deck. No combat or storm damage.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=wreckChoice()?'ENTER WRECK PREVIEW':'DROP INTO THE BASIN';
+      $('panel-text').textContent=wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=wreckChoice()?'ENTER WRECK PREVIEW':'DROP INTO THE BASIN';
     }else if(mode==='result'){
       const winner=state.players.find(p=>p.id===state.winner);
       $('panel-kicker').textContent='CONTAINMENT CLOSED';$('panel-title').textContent=winner?winner.human?'HUNTER '+(winner.id+1)+' SURVIVES':'AI RIVAL SURVIVES':'SIGNAL LOST';
@@ -231,7 +231,7 @@
     ripples.forEach((o,i)=>{const a=state.ripples[i];o.visible=!!a;if(a){const r=(.9-a.life)/.9*(a.blast?6.5:a.small?1.7:3.4)+.15;o.position.set(a.x,.08,a.z);o.scale.set(r,r,1);o.material.color.setHex(a.blast?0xfbbf24:0x00d6ff);o.material.opacity=a.life/.9*(a.small?.42:.82);}});
   }
   function radar(i){
-    if(state.training){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);x.fillStyle='#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
+    if(state.training){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);for(const z of [-2.6,2.6]){x.beginPath();x.moveTo(-4.4*scale,z*scale);x.lineTo(-1.8*scale,z*scale);x.moveTo(1.8*scale,z*scale);x.lineTo(4.4*scale,z*scale);x.stroke();}x.fillStyle='#165465';for(const [a,b,r] of K.pools){x.beginPath();x.arc(a*scale,b*scale,r*scale,0,Math.PI*2);x.fill();}x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);x.fillStyle='#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
     const p=state.players[i],c=$('radar'+i),x=c.getContext('2d'),w=c.width,h=c.height,scale=65/R.START_RADIUS;
     x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.strokeStyle='#36545b';x.lineWidth=1;
     for(const r of [24,48,65]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();}
@@ -252,13 +252,13 @@
       $('phase').textContent=paused?'PREVIEW PAUSED':'WRECK TRAVERSAL';const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
       for(let i=0;i<state.humans;i++){
         const p=state.players[i],v=p.visits,steps=Object.values(v).filter(Boolean).length,el=$('hud'+i);
-        const html='<div class="name">HUNTER 0'+(i+1)+' · TRAVERSAL</div><div>'+K.location(p)+' · '+p.y.toFixed(2)+' m</div><div>X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1)+'</div><div class="weapon">ROUTE CHECKPOINTS '+steps+'/5</div>';
+        const html='<div class="name">HUNTER 0'+(i+1)+' · TRAVERSAL</div><div>'+(K.roomAt(p)?.name||K.location(p))+' · '+p.y.toFixed(2)+' m'+(p.y<.15&&K.poolAt(p.x,p.z)?' · SHORE WATER':'')+'</div><div>X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1)+'</div><div class="weapon">ROUTE CHECKPOINTS '+steps+'/5</div>';
         if(hudCache[i]!==html){el.innerHTML=html;hudCache[i]=html;}
-        el.dataset.wreckPose=JSON.stringify({x:p.x,y:p.y,z:p.z,visits:v});
+        el.dataset.wreckPose=JSON.stringify({x:p.x,y:p.y,z:p.z,visits:v,water:p.y<.15&&!!K.poolAt(p.x,p.z),splashes:state.wreckSplashes.filter(e=>e.id===i).length});
         $('hint'+i).textContent=v.returned?'ROUTE COMPLETE · EXPLORE OR RETURN TO LOBBY':!v.south?'ENTER SOUTH HULL OPENING':!v.interior?'CROSS LOWER INTERIOR':!v.north?'EXIT NORTH OPENING':!v.deck?'CIRCLE OUTSIDE TO A SIDE RAMP · CLIMB TO 4m DECK':'DESCEND EITHER RAMP TO SEABED';
         radar(i);
       }
-      $('feed').textContent='ENGINEERING GREYBOX · Combat disabled · Real height-aware movement and solid collision. No shrinking storm in this preview.';return;
+      $('feed').textContent='WRECK V10 · Cargo / engineering / control rooms · Coastal water and footsteps · Non-combat traversal preview.';return;
     }
     for(const id of ['hud0','hud1'])delete $(id).dataset.wreckPose;
     const alive=state.players.filter(p=>p.alive).length;$('alive').textContent=String(alive).padStart(2,'0');$('field').textContent=Math.ceil(state.radius)+'m';
@@ -281,7 +281,7 @@
     const started=performance.now();
     const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
     if(renderW!==w||renderH!==h){renderW=w;renderH=h;renderer.setSize(w,h,false);}
-    world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active);updateActors();
+    world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active,state.training?state:null);updateActors();
     const count=mode==='match'?state.humans:1,portrait=w<=700,hw=Math.floor(w/2),hh=Math.floor(h/2);
     // Update shared light shadow atlas only once per frame, even with two local views.
     if(renderer.shadowMap?.enabled)renderer.shadowMap.needsUpdate=true;

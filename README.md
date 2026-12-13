@@ -30,6 +30,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Wreck V9:** enterable lower hull, 4m deck and two ramps in a separate Solo/Together traversal preview; completed-frame PNG and continuous browser video controls. [119/119 tests and live capture evidence](artifacts/hadal-royale-proof/wreck-v9-capture/README.md) · [capture contract](docs/HADAL_BROWSER_CAPTURE.md). CPU compatibility proof only, not native GPU or finished art.
 
+**Wreck V10:** connected cargo, engineering and control compartments, detailed industrial fittings, weathered material maps, coastal pools and preview-only footsteps/splashes. [123/123 tests and actual browser/capture proof](artifacts/hadal-royale-proof/wreck-v10/README.md). This remains a non-combat 48m traversal preview with a 4m deck, not full competitive world or GPU certification.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.
