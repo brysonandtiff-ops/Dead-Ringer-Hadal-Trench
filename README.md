@@ -6,6 +6,12 @@ Enter the abandoned R-7 station, face the creatures of the trench, recover its r
 
 **Current verification:** all **81 functional checks pass**: 35 Node, 22 Solo browser and 24 Together browser. Genuine screenshots and an 82-second video show the current game, complete Solo/Together missions and a phone touch demonstration. The reports distinguish controlled fixtures, simulated controllers and browser touch emulation from physical-device acceptance; see [verification](docs/VERIFICATION.md).
 
+## Pressure War — local competitive arena (development preview)
+
+Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.
+
+The arena is a development preview; the recorded 81 mission checks and existing video do **not** certify this new mode. See [Pressure War design and acceptance](docs/PRESSURE_WAR.md). Online matchmaking, physical controllers, native Godot and new arena runtime capture remain separate gates.
+
 ## Play locally
 
 Use Node.js 20 or later. The game has no third-party runtime package installation or build step.

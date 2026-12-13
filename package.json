@@ -2,13 +2,13 @@
   "name": "dead-ringer-hadal-trench",
   "version": "0.2.0",
   "private": true,
-  "description": "DEAD RINGER: HADAL // TRENCH — Abyssal Hunters, an offline browser playtest with local Together controls.",
+  "description": "DEAD RINGER: HADAL // TRENCH \u2014 Abyssal Hunters, an offline browser playtest with local Together controls.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs",
+    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs tests/pressure-war.test.cjs",
     "check": "node scripts/verify-dead-ringer.cjs",
     "verify": "node test_suite.js",
     "test:browser": "node scripts/browser-hunters.cjs",
@@ -16,7 +16,8 @@
     "test:browser:together": "node scripts/browser-together.cjs",
     "test:legacy:browser": "node scripts/browser-smoke.cjs",
     "test:legacy:extended": "node -e \"process.env.TEST_PHASE ||= 'current'; require('./scripts/browser-extended.cjs')\"",
-    "test:legacy:mechanics": "node scripts/browser-mechanics.cjs"
+    "test:legacy:mechanics": "node scripts/browser-mechanics.cjs",
+    "test:arena": "node --test tests/pressure-war.test.cjs"
   },
   "repository": {
     "type": "git",

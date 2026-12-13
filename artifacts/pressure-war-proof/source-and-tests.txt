@@ -1,0 +1,24 @@
+Base: fbe4d4c4de88e26e49066e4aabe797ac1c71637c
+Node: v26.3.1
+Executor: authorized Termux development checkout; not a native or physical gameplay test.
+Command: npm run verify; exit 0.
+Source SHA-256:
+07fd444900a0519546191b6aca4adcf0749a3e745d98438ab211131105226c68  arena.html
+0b2855997ff9b37f93ffb904ca05cafe702a7fe24da2cd88e764a0784b8354b8  css/dead-ringer-arena.css
+14e6c5d0572ae83614ebc13da08a0323b5c9316f07f80decbcf8d2d6748270e0  js/dead-ringer-arena-rules.js
+02d25975fb87c577f8f2f15785481ffa116f869ef7c5d77ec66e2727a13a0ce6  js/dead-ringer-arena.js
+a57fc39d13438c6174c860f79ae3ed215c7859daa63d9d0f7b821c3730270e77  tests/pressure-war.test.cjs
+115b6f63ed92093d6e4ad0bd048c696de259ea45cd3516ad16dbaaaec954dbb8  docs/PRESSURE_WAR.md
+7f7a8790451c22ffb8cdb87ab637ef6f8a74c83348216aa110adcd607ad1a0d1  index.html
+7f12959ccb65e741647c75dfe3d1f12d35118e0162e28d460b3de26db72fb7e7  server.js
+fb705020bed18e57cbce508eb34b63778e5b28a3bc0a9d9d291f8aab6a19b9cd  package.json
+436ce020c09c2cf3f74e5d56e647a1a64174151b0851ef6f8a6f14dbef7026ce  test_suite.js
+98789e86cefefce227d2cd7f5ee865e7de0f554a1c385d993b1e6a460eb81b39  scripts/verify-dead-ringer.cjs
+25dd3b2aff47fcbc05daa397e574b947c9ed0241c27e7028c90d2b86c8dba555  README.md
+e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981  js/dead-ringer.js
+92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17  js/dead-ringer-input.js
+ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09  js/dead-ringer-world.js
+955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca  vendor/three-r128.min.js
+21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856  assets/dead-ringer-abyssal-hunters-concept.png
+ac47915d25d9c59f93221dec65a040ddce64e12f5764a539beb3bc1f4b9325a4  artifacts/pressure-war-proof/node-verify.log
+Browser/native/device/video: NOT RUN; no new arena runtime footage.

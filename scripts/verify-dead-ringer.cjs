@@ -51,6 +51,17 @@ for (const relativePath of ['server.js', 'test_suite.js', 'scripts/verify-dead-r
   assert.equal(result.status, 0, `${relativePath}: ${result.stderr || result.error || 'syntax check failed'}`);
 }
 
+// Pressure War is a separately allowlisted page using bundled assets only.
+const arena = fs.readFileSync(path.join(root, 'arena.html'), 'utf8');
+assert.match(arena, /PRESSURE WAR/);
+for (const m of arena.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
+  const resolved = path.resolve(root, m[1]);
+  assert.ok(resolved.startsWith(root + path.sep) && fs.statSync(resolved).isFile(), 'Invalid arena asset: ' + m[1]);
+}
+for (const file of ['js/dead-ringer-arena-rules.js', 'js/dead-ringer-arena.js', 'tests/pressure-war.test.cjs']) {
+  assert.equal(spawnSync(process.execPath, ['--check', path.join(root, file)], {encoding:'utf8'}).status, 0, file);
+}
+
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 assert.equal(manifest.name, 'dead-ringer-hadal-trench');
 assert.equal(Object.keys(manifest.dependencies || {}).length, 0, 'Runtime dependencies must stay bundled.');

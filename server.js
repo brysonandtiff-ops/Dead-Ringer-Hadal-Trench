@@ -18,6 +18,7 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
 };
+const PUBLIC_PAGES = new Set(['index.html', 'arena.html']);
 const PUBLIC_DIRECTORIES = new Set(['assets', 'css', 'js', 'vendor']);
 
 function sendError(req, res, status, message) {
@@ -61,7 +62,7 @@ function createServer({ root = __dirname } = {}) {
     }
     const relativePath = requestPath === '/' ? 'index.html' : parts.join('/');
     const extension = path.extname(relativePath).toLowerCase();
-    if (relativePath !== 'index.html' &&
+    if (!PUBLIC_PAGES.has(relativePath) &&
         (!PUBLIC_DIRECTORIES.has(parts[0]) || !MIME_TYPES[extension] || extension === '.html')) {
       sendError(req, res, 404, 'Not Found');
       return;
@@ -81,7 +82,7 @@ function createServer({ root = __dirname } = {}) {
       }
       // Also prohibit a public symlink into private files inside the checkout.
       const resolvedParts = resolvedRelative.split(path.sep);
-      if (resolvedRelative !== 'index.html' &&
+      if (!PUBLIC_PAGES.has(resolvedRelative) &&
           (!PUBLIC_DIRECTORIES.has(resolvedParts[0]) ||
            resolvedParts.some(part => part.startsWith('.')) ||
            !MIME_TYPES[path.extname(realFile).toLowerCase()] ||

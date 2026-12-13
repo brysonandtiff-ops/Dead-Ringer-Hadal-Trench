@@ -1,0 +1,65 @@
+
+> dead-ringer-hadal-trench@0.2.0 verify
+> node test_suite.js
+
+PASS — Abyssal Hunters identity, local assets, preserved historical artwork, package identity and JavaScript syntax.
+This check does not verify WebGL rendering, gameplay, audio output or physical devices.
+✔ new Solo and Together envelopes accept independent hunter states (10.001197ms)
+✔ world properties cannot mask an invalid hunter during validation (5.885208ms)
+✔ unknown fields and incomplete world/player schemas are rejected (3.097135ms)
+✔ nonfinite numbers, invalid ranges and type coercion cannot enter hunter state (6.206303ms)
+✔ cell carrier and extraction state must refer to a living active hunter (3.76448ms)
+✔ predator death, health, mode and shared kill count stay consistent (4.028646ms)
+✔ echo beacons enforce player ownership, lifetime and per-player limits (6.252709ms)
+✔ legacy prop envelopes are not interpreted as the hunter save schema (1.284687ms)
+✔ default keyboard keeps movement, action edges and legacy arrows isolated (12.05401ms)
+✔ keyboard and mouse ownership can move to either player without held input leakage (1.976823ms)
+✔ first standard Start claims P1, second claims P2, and join cannot trigger gameplay (7.785729ms)
+✔ explicit keyboard selection makes a joining pad choose the other slot (1.291823ms)
+✔ two controllers keep axes, held fire and discrete action edges independent (1.617083ms)
+✔ deadzone removes resting drift and diagonal stick output never exceeds unit length (0.908958ms)
+✔ neutral latch uses the same radial movement deadzone as active input (1.060781ms)
+✔ disconnect preserves ownership but reconnect needs explicit Start and neutral release (1.639843ms)
+✔ index reuse with a different device cannot inherit gameplay ownership (1.246875ms)
+✔ explicit disconnect lifecycle handles identical ids and indexes between polls (1.655052ms)
+✔ inactive polls suppress actions yet still detect disconnection and rejoin (1.065261ms)
+✔ nonstandard controllers never autojoin and explicit assignment is labeled honestly (0.646719ms)
+✔ remaps swap conflicts, remain per player, and reserve Start for recovery (2.75276ms)
+✔ connected-device remapping cannot select a button that the device lacks (0.470052ms)
+✔ remapping a former alias does not execute both commands (0.384792ms)
+✔ settings persist with validation and a denied or corrupt store remains usable (2.245729ms)
+✔ actual Gamepad API seam handles sparse pads and unavailable access safely (1.23401ms)
+✔ snapshot mutations cannot change live mappings and release clears held input (0.590261ms)
+✔ symmetric spawn and independent magazines (6.639114ms)
+✔ needle hits target, spends pressure, creates tracer (3.361823ms)
+✔ cover blocks gunfire and movement (12.318646ms)
+✔ directional brace mitigates front shots (1.413334ms)
+✔ rear attack bypasses brace (1.095937ms)
+✔ pressure shortage prevents shots (0.598282ms)
+✔ cooldown prevents immediate repeated shots (0.735937ms)
+✔ swapping preserves per-weapon ammo and reload is timed (7.467031ms)
+✔ sonar reveals both signals and consumes pressure (0.787656ms)
+✔ vent boosts pressure only when uncontested (1.158385ms)
+✔ dash costs pressure and stops at solid cover (0.653906ms)
+✔ simultaneous knockout is a draw (4.589323ms)
+✔ first to three, rematch reset, inactive round freezes (0.834948ms)
+✔ pressure field contracts, applies damage, time limit decides winner (0.438542ms)
+✔ invalid input does not produce NaN or move beyond arena (0.700937ms)
+✔ new arena route is explicit and private html remains forbidden (331.584531ms)
+✔ root and explicit entry point support query strings (88.777032ms)
+✔ browser assets have correct types and binary bytes remain intact (24.273385ms)
+✔ HEAD returns GET headers without a response body (9.420156ms)
+✔ write methods are rejected and do not change the served page (15.108958ms)
+✔ repository metadata, tooling and documentation are never served (8.267448ms)
+✔ raw and encoded traversal cannot read private files (12.89349ms)
+✔ symlinks cannot expose files outside or private files inside the checkout (4.77177ms)
+✔ malformed escapes and dangerous separators fail cleanly (6.752135ms)
+✔ missing files and directory requests return a small 404 (5.545312ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1125.537968
