@@ -1,0 +1,11 @@
+SESSION 152.0.2
+PAGE {'canvas': [300, 150], 'disabled': True, 'heading': 'WEBGL UNAVAILABLE', 'ready': 'complete', 'title': 'DEAD RINGER: HADAL // TRENCH — ROYALE', 'webgl': False}
+SCREENSHOT lobby.png
+FAIL RuntimeError("wait timed out: return document.getElementById('start')&&!document.getElementById('start').disabled && document.getElementById('panel-title').textContent==='LAST SIGNAL STANDING'")
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/tmp/hadal-webdriver.rZBjKI/run.py", line 32, in <module>
+    wait_for("return document.getElementById('start')&&!document.getElementById('start').disabled && document.getElementById('panel-title').textContent==='LAST SIGNAL STANDING'")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/tmp/hadal-webdriver.rZBjKI/run.py", line 23, in wait_for
+    raise RuntimeError("wait timed out: "+code)
+RuntimeError: wait timed out: return document.getElementById('start')&&!document.getElementById('start').disabled && document.getElementById('panel-title').textContent==='LAST SIGNAL STANDING'
