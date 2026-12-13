@@ -1,0 +1,351 @@
+{
+  "schema": "dead-ringer.hunters-independent-media-source-review.v1",
+  "reviewedAtUtc": "2026-12-13T13:45:23.397069+00:00",
+  "reviewer": "dead_ringer_docs agent",
+  "status": "pass",
+  "scope": "Independent source/file/checkpoint integrity review of the three finalized main raw recordings. This is separate from functional acceptance, physical-device verification and the later shareable MP4 export.",
+  "method": "Read finalized reports; recompute SHA-256 for source, exact executed helpers, videos, PNGs, checkpoint logs and linked evidence; compare frozen runtime to both accepted source maps and actual Git objects. Review recorded capture code and selected decoded frames without opening a browser or changing gameplay.",
+  "functionalAcceptance": {
+    "path": "artifacts/hunters-proof/functional-acceptance.json",
+    "sha256": "d0b5510bf24a845581401f7551a3c20e4284c6f59d2aeb05971fe5d62e90f4c0"
+  },
+  "functionalSummary": {
+    "total": 81,
+    "passed": 81,
+    "failed": 0,
+    "node": 35,
+    "soloBrowser": 22,
+    "togetherBrowser": 24
+  },
+  "verifiedMedia": {
+    "path": "artifacts/hunters-proof/canvas-capture/verified-media.json",
+    "sha256": "741d18e22e5c1def9cf881dd7c28dc39fed1cbf893ae511d0970284b1f566017"
+  },
+  "source": {
+    "checkpointCommit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+    "runtimeCoreSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+    "all13ProductionFilesMatch": true,
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    }
+  },
+  "clips": [
+    {
+      "mode": "phone",
+      "status": "pass",
+      "report": {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/capture.json",
+        "sha256": "ced538c0872ab9eea9a48b7778173ca4095ceca7d8cbaedfdcf84f4d301eab13"
+      },
+      "video": {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/runtime.webm",
+        "sha256": "a10108496b79ac10bd18736c5b00923bbeb5e85ce04d1d4010a9142222f795a4",
+        "bytes": 672571
+      },
+      "inspection": {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/media-inspection.json",
+        "sha256": "6d8ccf0de3420f10ff400b31fc8d2907c1b85817ba8aaf3e9ee4890ffd0217f6"
+      },
+      "executedHelper": {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/capture-helper-source.cjs",
+        "sha256": "729c0e16affdae603f6b8961750d7b6d88e18ba59e9d49f5826772c317c0b262"
+      },
+      "controllerFixtureFunctionSha256": "07b3bd632358fe16a396103a1b8ffc2567df2b3d1f4d1096feb5346dfd92a484",
+      "checkpoints": {
+        "path": "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/checkpoints.jsonl",
+        "sha256": "498f21f0c32a206443f0b7240d3dc8bfe27c2b49d3a6b42c7f8d6025a89e447b",
+        "count": 14,
+        "matchesReport": true,
+        "monotonicTimeAndElapsed": true
+      },
+      "screenshots": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/page-before.png",
+          "sha256": "cf8298146396db7780724d60079b16e9c183322bb8a494ec8ff34263ad30736d"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/page-after.png",
+          "sha256": "98e7b35b842debb6e60c3480d2bffbaeb7c076a9bbeb564ad56b5ba69dc903dc"
+        }
+      ],
+      "decodedFrames": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/decoded-start.png",
+          "sha256": "fe5130abc4be4a32b5177bb366db2c2551c6bce5a0bd6d8559d5b9fb22311ab0"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/decoded-middle.png",
+          "sha256": "a7c76178cc07dd880194cef6bbd133f3a4415f4f4ad973b920cf777c94b1ec64"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/decoded-end.png",
+          "sha256": "70044edb25ac6c8c88f705bdff4b542fa68914e38e87a0f110861ece280b82c8"
+        }
+      ],
+      "sourceFilesMatched": 13,
+      "recordedSourceCommit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+      "sourceStableDuringRun": true,
+      "allReferencedFileHashesMatch": true,
+      "unexpectedErrors": 0,
+      "externalRequests": 0,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actualCanvasDimensions": [
+        316,
+        464
+      ],
+      "actualEncodedFrames": 120,
+      "firstVideoPTS": 0,
+      "videoSpanSeconds": 13.118,
+      "allStreamPacketEndSeconds": 13.119,
+      "decodedAudio": {
+        "nonzero": true,
+        "finite": true,
+        "peakDbFS": -11.026792,
+        "rmsDbFS": -28.427881,
+        "gameOutputConnections": 9
+      },
+      "missionCompleted": false,
+      "interactions": {
+        "travelledMetres": 29.16083333333335,
+        "input": "CDP synthetic touch and Playwright taps on actual UI",
+        "physicalPhoneTested": false
+      },
+      "scope": "Normal-clock emulated phone touch interaction demonstration, with native canvas video and real game audio if available. This is not a physical-phone or full-mission test."
+    },
+    {
+      "mode": "solo",
+      "status": "pass",
+      "report": {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/capture.json",
+        "sha256": "7c13bc8c88383c2cae971e88373c1b5e789665a616f063bee5b300f9f6fd367a"
+      },
+      "video": {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/runtime.webm",
+        "sha256": "5684682c5c614d0d44868c61415b8f486e6e3f8ae27434165a2dbfacfe56fec6",
+        "bytes": 1002987
+      },
+      "inspection": {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/media-inspection.json",
+        "sha256": "d7f57ff98e0121d86e7447bb0e5834b5b7db088d03cef989575dc78ddb1af0a5"
+      },
+      "executedHelper": {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/capture-helper-source.cjs",
+        "sha256": "2609cf1568bf74415fdca15c44b0e52b2a0d837b13249e4b25bcba17aa67ed93"
+      },
+      "controllerFixtureFunctionSha256": "07b3bd632358fe16a396103a1b8ffc2567df2b3d1f4d1096feb5346dfd92a484",
+      "checkpoints": {
+        "path": "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/checkpoints.jsonl",
+        "sha256": "ef20bbdd5d3b5be4c07786a368c2dc47699fcd30e25cab11e5e9c6349879eae2",
+        "count": 52,
+        "matchesReport": true,
+        "monotonicTimeAndElapsed": true
+      },
+      "screenshots": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/page-before.png",
+          "sha256": "6e7fa3418ea71c8cf58c1f5798399c9221012873f40ee65d179fc876fd45dc12"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/page-after.png",
+          "sha256": "c27932d2a0c24006620ef889dfd0d05d730d52682ece653d083b62c75dd3e605"
+        }
+      ],
+      "decodedFrames": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-start.png",
+          "sha256": "e9e2ff64c12229adfc431873cf4cc54bc67d630e5cfa4e352bdc1247ceb66ca0"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-middle.png",
+          "sha256": "27365ef99043e234a736518a1ba27221092723fccebb39c32685351a96b54a1e"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-end.png",
+          "sha256": "870bbd67e956b3257bb9f18f29941fde82b31bc17357b6d367adb854120068fb"
+        }
+      ],
+      "sourceFilesMatched": 13,
+      "recordedSourceCommit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+      "sourceStableDuringRun": true,
+      "allReferencedFileHashesMatch": true,
+      "unexpectedErrors": 0,
+      "externalRequests": 0,
+      "viewport": {
+        "width": 700,
+        "height": 450
+      },
+      "actualCanvasDimensions": [
+        566,
+        304
+      ],
+      "actualEncodedFrames": 196,
+      "firstVideoPTS": 0.585,
+      "videoSpanSeconds": 35.196999999999996,
+      "allStreamPacketEndSeconds": 35.782999999999994,
+      "decodedAudio": {
+        "nonzero": true,
+        "finite": true,
+        "peakDbFS": -7.140008,
+        "rmsDbFS": -30.32369,
+        "gameOutputConnections": 60
+      },
+      "missionCompleted": true,
+      "interactions": null,
+      "scope": "Continuous normal-clock mission attempt using ordinary keyboard inputs: recover relay cell, return to extraction, remain for the actual3-second objective. Success is claimed only if objectiveDone becomes true."
+    },
+    {
+      "mode": "together",
+      "status": "pass",
+      "report": {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/capture.json",
+        "sha256": "da67338348baacffe0276a7140fcc2f0e1b553c032def21295e3a3679dcc11b3"
+      },
+      "video": {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/runtime.webm",
+        "sha256": "c46fc1f444f7a832f213ce6b956c86fa818cf51819c77cc7b7065f213fcf9a5e",
+        "bytes": 1124276
+      },
+      "inspection": {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/media-inspection.json",
+        "sha256": "a9640878c2d1d897e97fd253c3b9a453c49cd72dc59aadbde0c6e1418e1abe14"
+      },
+      "executedHelper": {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/capture-helper-source.cjs",
+        "sha256": "729c0e16affdae603f6b8961750d7b6d88e18ba59e9d49f5826772c317c0b262"
+      },
+      "controllerFixtureFunctionSha256": "07b3bd632358fe16a396103a1b8ffc2567df2b3d1f4d1096feb5346dfd92a484",
+      "checkpoints": {
+        "path": "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/checkpoints.jsonl",
+        "sha256": "9b929e9a7b6caf141a1adafb78a2ce41acb281003f6e61e042e4ac53afec737a",
+        "count": 46,
+        "matchesReport": true,
+        "monotonicTimeAndElapsed": true
+      },
+      "screenshots": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/page-before.png",
+          "sha256": "26a778d77f9efd0dcc081fb6657cd30d28811feed7d8cd62dcd2bbf821bd3661"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/page-after.png",
+          "sha256": "b1703cbba2fb3853b0aec4da1deecf0f8932bb0998dfc7262406989e2d1795b8"
+        }
+      ],
+      "decodedFrames": [
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/decoded-start.png",
+          "sha256": "54482cce84d070f1f3a7aff6f0c9beb754fe85572cc0230681f7af9ff0e91d8d"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/decoded-middle.png",
+          "sha256": "2c06a4544793b48ac4e8804b0dd6be8bb7fbef8e7762bd55d9b85fe6cbd70fd8"
+        },
+        {
+          "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/decoded-end.png",
+          "sha256": "42d8ee800c02d2bfaf42d48f87ff08db3c8deeec4df6da9cdc045fc0e1a612e1"
+        }
+      ],
+      "sourceFilesMatched": 13,
+      "recordedSourceCommit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+      "sourceStableDuringRun": true,
+      "allReferencedFileHashesMatch": true,
+      "unexpectedErrors": 0,
+      "externalRequests": 0,
+      "viewport": {
+        "width": 700,
+        "height": 450
+      },
+      "actualCanvasDimensions": [
+        566,
+        304
+      ],
+      "actualEncodedFrames": 246,
+      "firstVideoPTS": 0,
+      "videoSpanSeconds": 32.883,
+      "allStreamPacketEndSeconds": 32.884,
+      "decodedAudio": {
+        "nonzero": true,
+        "finite": true,
+        "peakDbFS": -14.161828,
+        "rmsDbFS": -32.443258,
+        "gameOutputConnections": 46
+      },
+      "missionCompleted": true,
+      "interactions": {
+        "p1Travelled": 27.626250000000013,
+        "p2Travelled": 21.816101407153305,
+        "p1Input": "Playwright keyboard",
+        "p2Input": "Explicit navigator.getGamepads standard-controller fixture",
+        "physicalGamepadTested": false
+      },
+      "scope": "Normal-clock Together interaction demonstration: independent keyboard P1 and explicitly simulated standard controller P2, movement, Sonar, echo beacon, harpoon and Brace.  Followed continuously by actual relay recovery, return and completed shared extraction using ordinary inputs."
+    }
+  ],
+  "independentVisualInspection": {
+    "method": "Direct image-viewer inspection of four unmodified decoded frames and three full-page after-screenshots.",
+    "files": [
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-middle.png",
+        "sha256": "27365ef99043e234a736518a1ba27221092723fccebb39c32685351a96b54a1e"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/decoded-middle.png",
+        "sha256": "2c06a4544793b48ac4e8804b0dd6be8bb7fbef8e7762bd55d9b85fe6cbd70fd8"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/decoded-end.png",
+        "sha256": "42d8ee800c02d2bfaf42d48f87ff08db3c8deeec4df6da9cdc045fc0e1a612e1"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/decoded-middle.png",
+        "sha256": "a7c76178cc07dd880194cef6bbd133f3a4415f4f4ad973b920cf777c94b1ec64"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/page-after.png",
+        "sha256": "c27932d2a0c24006620ef889dfd0d05d730d52682ece653d083b62c75dd3e605"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/page-after.png",
+        "sha256": "b1703cbba2fb3853b0aec4da1deecf0f8932bb0998dfc7262406989e2d1795b8"
+      },
+      {
+        "path": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/page-after.png",
+        "sha256": "98e7b35b842debb6e60c3480d2bffbaeb7c076a9bbeb564ad56b5ba69dc903dc"
+      }
+    ],
+    "finding": "Nonblank real station gameplay, hunters, creatures and carried relay cell are visible. Together middle/end frames show distinct camera views and progression to the extraction platform. The Solo and Together after-screenshots show EXTRACTED; the phone screenshot shows a readable portrait interface and all eight touch actions.",
+    "screenshotCaveat": "In the two small desktop full-page screenshots, an offscreen fixed skip link is visible due to the scrolled full-page capture. This is not established as an in-viewport product fault. The clean larger QA screenshot and phone screenshot are suitable interface views."
+  },
+  "captureCodeReview": {
+    "normalBrowserTime": true,
+    "gameplayStateAssignments": false,
+    "rendererCompletionHook": false,
+    "generatedOrInterpolatedFrames": false,
+    "input": "Ordinary Playwright keyboard/pointer or CDP touch, plus explicitly simulated standard Gamepad API devices for Together.",
+    "instrumentation": "Read-only actor/world/render checkpoints and a parallel real Web Audio capture tap. Per-run helper archives match the recorded SHA-256 values."
+  },
+  "limitations": [
+    "Native canvas videos omit the DOM HUD and menus; companion genuine full-page screenshots provide interface and extracted-state evidence.",
+    "Together captures a shared mission completed by the cell carrier. It does not claim that both players physically returned to extraction.",
+    "Phone is an emulated touch demonstration, not a completed mission or a physical-phone test. Simulated gamepads are not physical Xbox/Bluetooth acceptance.",
+    "Low graphics and software SwiftShader produce variable rendering speed. These recordings do not certify native-GPU or physical-device performance.",
+    "Decoded nonzero game audio does not verify physical speakers or listening quality.",
+    "Raw WebM has sparse audio timestamps and no declared container duration. A shareable export must preserve original packet alignment and timestamp gaps.",
+    "This receipt does not cover the later MP4 export, final publication or proof-vault archive."
+  ]
+}

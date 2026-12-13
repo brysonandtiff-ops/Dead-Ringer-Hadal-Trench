@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-12-13T13:40:40.772Z",
+  "method": "Offline ffprobe packet inspection, actual Opus decoding, and lossless PNG extraction of real VP8 frames. No speed changes, interpolated/generated frames or recomposited gameplay.",
+  "clips": [
+    {
+      "mode": "phone",
+      "report": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/capture.json",
+      "reportSha256": "ced538c0872ab9eea9a48b7778173ca4095ceca7d8cbaedfdcf84f4d301eab13",
+      "inspection": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/media-inspection.json",
+      "video": "artifacts/hunters-proof/canvas-capture/phone-20261213T133857Z/runtime.webm",
+      "sha256": "a10108496b79ac10bd18736c5b00923bbeb5e85ce04d1d4010a9142222f795a4",
+      "frames": 120,
+      "spanSeconds": 13.118,
+      "dimensions": [
+        316,
+        464
+      ],
+      "audio": {
+        "codec": "opus",
+        "peakDbFS": -11.026792,
+        "rmsDbFS": -28.427881,
+        "decodedSamplesPerChannel": 69120,
+        "nanCount": 0,
+        "infinityCount": 0,
+        "tappedGameOutputConnections": 9,
+        "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+        "nonzero": true
+      },
+      "distinctFrames": 3,
+      "missionCompleted": false,
+      "inspectionSha256": "6d8ccf0de3420f10ff400b31fc8d2907c1b85817ba8aaf3e9ee4890ffd0217f6",
+      "visualReview": "passed",
+      "packetEndSeconds": 13.119
+    },
+    {
+      "mode": "pilot",
+      "report": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/capture.json",
+      "reportSha256": "81ef2cf5ade6310783301b42fb6f2d97d21fe50c51d66c66bbf0c890fcbd102a",
+      "inspection": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/media-inspection.json",
+      "video": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/runtime.webm",
+      "sha256": "8bdf459410bbd2f973b79952d2b445a85895418af3c90bc28407e16b5ca45577",
+      "frames": 11,
+      "spanSeconds": 9.32,
+      "dimensions": [
+        787,
+        440
+      ],
+      "audio": {
+        "codec": "opus",
+        "peakDbFS": -19.241754,
+        "rmsDbFS": -32.120502,
+        "decodedSamplesPerChannel": 14400,
+        "nanCount": 0,
+        "infinityCount": 0,
+        "tappedGameOutputConnections": 2,
+        "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+        "nonzero": true
+      },
+      "distinctFrames": 3,
+      "missionCompleted": false
+    },
+    {
+      "mode": "pilot",
+      "report": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/capture.json",
+      "reportSha256": "872ed53f7620d00ff7f8e7631b17bbbb75604ecb0b837b1ac67a94ed910849c0",
+      "inspection": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/media-inspection.json",
+      "video": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/runtime.webm",
+      "sha256": "c8cb6bb33f9f88e3f56f6de7b18fc58846d7508cd63921bb9884f0b4da260c81",
+      "frames": 23,
+      "spanSeconds": 9.182,
+      "dimensions": [
+        566,
+        304
+      ],
+      "audio": {
+        "codec": "opus",
+        "peakDbFS": -19.241754,
+        "rmsDbFS": -32.120502,
+        "decodedSamplesPerChannel": 14400,
+        "nanCount": 0,
+        "infinityCount": 0,
+        "tappedGameOutputConnections": 2,
+        "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+        "nonzero": true
+      },
+      "distinctFrames": 3,
+      "missionCompleted": false
+    },
+    {
+      "mode": "solo",
+      "report": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/capture.json",
+      "reportSha256": "7c13bc8c88383c2cae971e88373c1b5e789665a616f063bee5b300f9f6fd367a",
+      "inspection": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/media-inspection.json",
+      "video": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/runtime.webm",
+      "sha256": "5684682c5c614d0d44868c61415b8f486e6e3f8ae27434165a2dbfacfe56fec6",
+      "frames": 196,
+      "spanSeconds": 35.196999999999996,
+      "dimensions": [
+        566,
+        304
+      ],
+      "audio": {
+        "codec": "opus",
+        "peakDbFS": -7.140008,
+        "rmsDbFS": -30.32369,
+        "decodedSamplesPerChannel": 239040,
+        "nanCount": 0,
+        "infinityCount": 0,
+        "tappedGameOutputConnections": 60,
+        "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+        "nonzero": true
+      },
+      "distinctFrames": 3,
+      "missionCompleted": true,
+      "inspectionSha256": "d7f57ff98e0121d86e7447bb0e5834b5b7db088d03cef989575dc78ddb1af0a5",
+      "visualReview": "passed",
+      "packetEndSeconds": 35.782999999999994
+    },
+    {
+      "mode": "together",
+      "report": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/capture.json",
+      "reportSha256": "da67338348baacffe0276a7140fcc2f0e1b553c032def21295e3a3679dcc11b3",
+      "inspection": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/media-inspection.json",
+      "video": "artifacts/hunters-proof/canvas-capture/together-20261213T133741Z/runtime.webm",
+      "sha256": "c46fc1f444f7a832f213ce6b956c86fa818cf51819c77cc7b7065f213fcf9a5e",
+      "frames": 246,
+      "spanSeconds": 32.883,
+      "dimensions": [
+        566,
+        304
+      ],
+      "audio": {
+        "codec": "opus",
+        "peakDbFS": -14.161828,
+        "rmsDbFS": -32.443258,
+        "decodedSamplesPerChannel": 216000,
+        "nanCount": 0,
+        "infinityCount": 0,
+        "tappedGameOutputConnections": 46,
+        "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+        "nonzero": true
+      },
+      "distinctFrames": 3,
+      "missionCompleted": true,
+      "inspectionSha256": "a9640878c2d1d897e97fd253c3b9a453c49cd72dc59aadbde0c6e1418e1abe14",
+      "visualReview": "passed",
+      "packetEndSeconds": 32.884
+    }
+  ],
+  "finalizedAt": "2026-12-13T13:43:40.222Z",
+  "mainClipsFinalized": true,
+  "notes": [
+    "The three main clips have decoded audio, actual packet timestamps and middle/end image samples reviewed. Initial pilots are preserved diagnostics.",
+    "Original WebM bytes are untouched. Sparse Opus packets retain natural timestamps; any shareable export must preserve their alignment, filling timestamp gaps with silence if necessary.",
+    "No further browser or rendering runs were performed during offline inspection."
+  ]
+}

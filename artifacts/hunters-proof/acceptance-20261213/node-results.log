@@ -1,0 +1,50 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dead-ringer-hadal-trench@0.2.0 verify
+> node test_suite.js
+
+PASS — Abyssal Hunters identity, local assets, preserved historical artwork, package identity and JavaScript syntax.
+This check does not verify WebGL rendering, gameplay, audio output or physical devices.
+✔ new Solo and Together envelopes accept independent hunter states (2.161083ms)
+✔ world properties cannot mask an invalid hunter during validation (0.497385ms)
+✔ unknown fields and incomplete world/player schemas are rejected (0.495341ms)
+✔ nonfinite numbers, invalid ranges and type coercion cannot enter hunter state (0.92189ms)
+✔ cell carrier and extraction state must refer to a living active hunter (2.018791ms)
+✔ predator death, health, mode and shared kill count stay consistent (0.759466ms)
+✔ echo beacons enforce player ownership, lifetime and per-player limits (0.942531ms)
+✔ legacy prop envelopes are not interpreted as the hunter save schema (0.285097ms)
+✔ default keyboard keeps movement, action edges and legacy arrows isolated (2.565218ms)
+✔ keyboard and mouse ownership can move to either player without held input leakage (0.616853ms)
+✔ first standard Start claims P1, second claims P2, and join cannot trigger gameplay (4.024803ms)
+✔ explicit keyboard selection makes a joining pad choose the other slot (0.315613ms)
+✔ two controllers keep axes, held fire and discrete action edges independent (2.04493ms)
+✔ deadzone removes resting drift and diagonal stick output never exceeds unit length (0.270064ms)
+✔ neutral latch uses the same radial movement deadzone as active input (0.23363ms)
+✔ disconnect preserves ownership but reconnect needs explicit Start and neutral release (0.382512ms)
+✔ index reuse with a different device cannot inherit gameplay ownership (0.330254ms)
+✔ explicit disconnect lifecycle handles identical ids and indexes between polls (0.462432ms)
+✔ inactive polls suppress actions yet still detect disconnection and rejoin (0.32707ms)
+✔ nonstandard controllers never autojoin and explicit assignment is labeled honestly (0.181952ms)
+✔ remaps swap conflicts, remain per player, and reserve Start for recovery (0.62168ms)
+✔ connected-device remapping cannot select a button that the device lacks (0.978034ms)
+✔ remapping a former alias does not execute both commands (0.107391ms)
+✔ settings persist with validation and a denied or corrupt store remains usable (0.525427ms)
+✔ actual Gamepad API seam handles sparse pads and unavailable access safely (1.743959ms)
+✔ snapshot mutations cannot change live mappings and release clears held input (0.2006ms)
+✔ root and explicit entry point support query strings (34.674133ms)
+✔ browser assets have correct types and binary bytes remain intact (7.916607ms)
+✔ HEAD returns GET headers without a response body (5.513601ms)
+✔ write methods are rejected and do not change the served page (7.133955ms)
+✔ repository metadata, tooling and documentation are never served (2.197279ms)
+✔ raw and encoded traversal cannot read private files (5.909433ms)
+✔ symlinks cannot expose files outside or private files inside the checkout (1.581587ms)
+✔ malformed escapes and dangerous separators fail cleanly (5.570576ms)
+✔ missing files and directory requests return a small 404 (9.972453ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.967292

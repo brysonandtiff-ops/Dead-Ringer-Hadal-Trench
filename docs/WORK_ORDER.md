@@ -8,7 +8,7 @@
 
 **Owner approval:** the owner selected the proposed Abyssal Hunters concept in the active task on 13 December 2026. The exact approved reference and its preservation hash are recorded in [ART_DIRECTION.md](ART_DIRECTION.md).
 
-**Current status: WIP / HOLD.** A durable feature-branch checkpoint preserves the source and completed reports while renderer/video diagnosis and full Together acceptance continue. Source checks and 35 Node tests pass; 22 Solo assertions pass, with that browser run still partial because its video capture failed. This is not a completed feature or native release.
+**Current status:** functional acceptance complete: 35 Node + 22 Solo + 24 Together = 81 passing checks on source checkpoint `5330ef609e83391d9fabbcc4858c93a2df64af08`. Genuine desktop and portrait captures have been reviewed against the approved direction. The genuine normal-clock video has been completed, displayed and checked by the original S.I.R.E. integrity CLI. This evidence revision preserves those tested production bytes; current refs are established by final publication readback. This browser result does not authorize or certify a native release.
 
 ## Authorized execution
 
@@ -48,3 +48,7 @@ The original S.I.R.E. offline proof CLI is available as an exact selected-source
 Use that existing `proof_vault` CLI to capture and verify the final evidence files after they are produced. Its outcomes are `RECORDED_NOT_CERTIFIED` and evidence-byte integrity states such as `ANCHORED_INTEGRITY_ONLY`. It does not generate gameplay media, independently attest the caller-supplied source SHA, certify runtime or release, or prove a connected cloud executor.
 
 Physical controllers/Bluetooth, the owner's phone, native Godot startup/export, online networking, device performance and independent release authority remain separate scopes unless actual evidence and further authorized execution establish them.
+
+## Residual repository metadata item
+
+The repository slug/title are correct. Its external GitHub About description still uses the earlier prop-training wording. The available connector has no description-update operation, and the inspected GitHub browser session is signed out with no About edit control. No credentials were requested during the build. Updating that one field remains an authentication-dependent metadata follow-up; the game files and evidence already use Abyssal Hunters.

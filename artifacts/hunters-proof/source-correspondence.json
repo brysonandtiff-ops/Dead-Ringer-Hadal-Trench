@@ -1,0 +1,222 @@
+{
+  "schema": "dead-ringer.hunters-source-correspondence.v1",
+  "checked_at_utc": "2026-12-13T13:35:29.501524+00:00",
+  "repository": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+  "published_source_commit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+  "method": "Independent SHA-256 comparison of recorded test source identities with bytes read from actual fetched Git objects, and current worktree bytes. Historical report identities retained.",
+  "reports": [
+    {
+      "path": "artifacts/hunters-proof/hunters-results.json",
+      "report_sha256": "aa6607d76ad000933d9dc8f38e018ec4d11639d5c0cbf072420477bc61539ddd",
+      "recorded_commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+      "recorded_summary": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "recorded_status": "partial",
+      "source_stable_during_run": true,
+      "files": [
+        {
+          "path": "assets/dead-ringer-abyssal-hunters-concept.png",
+          "recorded_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "published_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "worktree_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "match": true
+        },
+        {
+          "path": "assets/dead-ringer-hadal-trench-concept.jpg",
+          "recorded_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "published_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "worktree_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer-hunters.css",
+          "recorded_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "published_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "worktree_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer-together.css",
+          "recorded_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "published_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "worktree_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer.css",
+          "recorded_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "published_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "worktree_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "match": true
+        },
+        {
+          "path": "css/tailwind-3.4.17.min.css",
+          "recorded_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "published_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "worktree_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "match": true
+        },
+        {
+          "path": "index.html",
+          "recorded_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "published_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "worktree_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer-input.js",
+          "recorded_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "published_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "worktree_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer-world.js",
+          "recorded_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "published_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "worktree_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer.js",
+          "recorded_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "published_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "worktree_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "match": true
+        },
+        {
+          "path": "package.json",
+          "recorded_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "published_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "worktree_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "match": true
+        },
+        {
+          "path": "server.js",
+          "recorded_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "published_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "worktree_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "match": true
+        },
+        {
+          "path": "vendor/three-r128.min.js",
+          "recorded_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "published_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "worktree_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "match": true
+        }
+      ],
+      "all_compared_files_match": true
+    },
+    {
+      "path": "artifacts/together-proof/hunters/together-results.json",
+      "report_sha256": "20a6da7ead3cf9532fea309388b78aadba382b8bfb263deb68930061d9d6d757",
+      "recorded_commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+      "recorded_summary": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "recorded_status": "partial",
+      "source_stable_during_run": true,
+      "files": [
+        {
+          "path": "assets/dead-ringer-abyssal-hunters-concept.png",
+          "recorded_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "published_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "worktree_sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+          "match": true
+        },
+        {
+          "path": "assets/dead-ringer-hadal-trench-concept.jpg",
+          "recorded_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "published_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "worktree_sha256": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer-hunters.css",
+          "recorded_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "published_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "worktree_sha256": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer-together.css",
+          "recorded_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "published_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "worktree_sha256": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+          "match": true
+        },
+        {
+          "path": "css/dead-ringer.css",
+          "recorded_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "published_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "worktree_sha256": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+          "match": true
+        },
+        {
+          "path": "css/tailwind-3.4.17.min.css",
+          "recorded_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "published_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "worktree_sha256": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+          "match": true
+        },
+        {
+          "path": "index.html",
+          "recorded_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "published_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "worktree_sha256": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer-input.js",
+          "recorded_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "published_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "worktree_sha256": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer-world.js",
+          "recorded_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "published_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "worktree_sha256": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+          "match": true
+        },
+        {
+          "path": "js/dead-ringer.js",
+          "recorded_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "published_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "worktree_sha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+          "match": true
+        },
+        {
+          "path": "package.json",
+          "recorded_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "published_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "worktree_sha256": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+          "match": true
+        },
+        {
+          "path": "server.js",
+          "recorded_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "published_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "worktree_sha256": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+          "match": true
+        },
+        {
+          "path": "vendor/three-r128.min.js",
+          "recorded_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "published_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "worktree_sha256": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca",
+          "match": true
+        }
+      ],
+      "all_compared_files_match": true
+    }
+  ],
+  "all_compared_files_match": true
+}

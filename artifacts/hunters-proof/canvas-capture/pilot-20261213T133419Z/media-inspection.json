@@ -1,0 +1,49 @@
+{
+  "sourceSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+  "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/runtime.webm",
+  "fileSha256": "c8cb6bb33f9f88e3f56f6de7b18fc58846d7508cd63921bb9884f0b4da260c81",
+  "video": {
+    "codec": "vp8",
+    "width": 566,
+    "height": 304,
+    "actualEncodedFrames": 23,
+    "firstFramePTS": 0,
+    "lastFramePTS": 9.182,
+    "observedFrameSpanSeconds": 9.182,
+    "encodedFramesPerSecond": 2.5049008930516226,
+    "allStreamPacketEndSeconds": 9.182,
+    "note": "Live MediaRecorder WebM has no declared container duration; these are actual packet timestamps. Original packets and timing are retained."
+  },
+  "audio": {
+    "codec": "opus",
+    "peakDbFS": -19.241754,
+    "rmsDbFS": -32.120502,
+    "decodedSamplesPerChannel": 14400,
+    "nanCount": 0,
+    "infinityCount": 0,
+    "tappedGameOutputConnections": 2,
+    "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+    "nonzero": true
+  },
+  "frames": [
+    {
+      "requestedTimeSeconds": 0.15,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/decoded-start.png",
+      "sha256": "1f6ac215d226e725334576353d076706782c0c6eb51a446e7d89323712583432",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 4.591,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/decoded-middle.png",
+      "sha256": "ebaf6907e073420241feae311cd85f2c0e35b2fbc5a23f92e07913064b6b3911",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 9.032,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/decoded-end.png",
+      "sha256": "3d510580314b8d3fb4fe88a7eeada2e741bf7173db9846109a5ec3267be8955a",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    }
+  ],
+  "distinctDecodedFrameHashes": 3
+}

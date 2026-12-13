@@ -1,10 +1,10 @@
 # Abyssal Hunters — known limitations
 
-This repository is a browser playtest. Current implementation, observed test results and physical/native acceptance are separate statements. Fresh integrated browser verification is in progress; [VERIFICATION.md](VERIFICATION.md) records the current evidence.
+This repository is a browser playtest. Current implementation, observed test results and physical/native acceptance are separate statements. All 81 functional checks pass on the recorded source; genuine normal-clock media has been captured with explicit input, canvas and software-rendering limits. [VERIFICATION.md](VERIFICATION.md) records the scope and source identity.
 
 | Area | Current boundary |
 | --- | --- |
-| Together | Two local actors, split views, independent input routing, join/rejoin and remapping are implemented. Current suite results and review are required before closing every co-op defect. |
+| Together | Two local actors, split views, independent routing, join/rejoin and remapping passed 24 browser cases with simulated controllers and controlled scenarios. This does not establish hardware or network acceptance. |
 | Physical controllers | Gamepad API routing and simulated controller tests do not prove Xbox/PlayStation hardware, Bluetooth reconnect or custom-device mappings. |
 | Physical phone | Phone-size browser rendering and synthetic touch do not establish acceptance on the owner's actual phone. |
 | Networking | No online multiplayer server, relay, remote peer synchronization or latency handling. Together runs in one browser. |
@@ -22,7 +22,7 @@ This repository is a browser playtest. Current implementation, observed test res
 
 The earlier Together checkpoint `c99185092443ebceab770c73efb317c3a29ada8a` retains its 18/20 baseline, intermittent remapping observation, portrait geometry failure and actor/world save-validation defect. Those historical reports are intentionally preserved in [TOGETHER_WORK_IN_PROGRESS.md](TOGETHER_WORK_IN_PROGRESS.md).
 
-The hunter implementation adds independent strict actor/world validation and regression tests. New interface geometry and input ownership must be verified on the integrated browser build. Historical passes or a single isolated retry cannot close those current acceptance gates.
+The current hunter implementation independently validates actor/world schemas. The complete 24-case Together suite now passes, including portrait geometry, remapping, ownership and the adversarial save regression. The old failures remain unchanged in their reports; current passes are tied to exact source bytes.
 
 ## Evidence interpretation
 

@@ -1,0 +1,49 @@
+{
+  "sourceSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+  "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/runtime.webm",
+  "fileSha256": "8bdf459410bbd2f973b79952d2b445a85895418af3c90bc28407e16b5ca45577",
+  "video": {
+    "codec": "vp8",
+    "width": 787,
+    "height": 440,
+    "actualEncodedFrames": 11,
+    "firstFramePTS": 0,
+    "lastFramePTS": 9.32,
+    "observedFrameSpanSeconds": 9.32,
+    "encodedFramesPerSecond": 1.1802575107296136,
+    "allStreamPacketEndSeconds": 9.32,
+    "note": "Live MediaRecorder WebM has no declared container duration; these are actual packet timestamps. Original packets and timing are retained."
+  },
+  "audio": {
+    "codec": "opus",
+    "peakDbFS": -19.241754,
+    "rmsDbFS": -32.120502,
+    "decodedSamplesPerChannel": 14400,
+    "nanCount": 0,
+    "infinityCount": 0,
+    "tappedGameOutputConnections": 2,
+    "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+    "nonzero": true
+  },
+  "frames": [
+    {
+      "requestedTimeSeconds": 0.15,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/decoded-start.png",
+      "sha256": "e4c220a063c91413f7566d22b6c58d7b56c2709daa820ac3357f4e1614d6129d",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 4.66,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/decoded-middle.png",
+      "sha256": "ec3d5c9a32d7a7127ab5e43b612e8465b1d671e99b026da0a9d4a0f8aa1deef4",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 9.17,
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133031Z/decoded-end.png",
+      "sha256": "69be1cc2677e72b1eb22484e97723cc5c73411f2919f253188c8cdb998cb8605",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    }
+  ],
+  "distinctDecodedFrameHashes": 3
+}

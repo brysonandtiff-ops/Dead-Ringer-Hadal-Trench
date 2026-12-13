@@ -39,6 +39,7 @@ The new save keys are `dead_ringer_abyssal_hunters_solo_v1` and `dead_ringer_aby
 | Published original-browser repairs | `15672711c10c35baedb8186761a24daeb51fa829` |
 | Original proof archive | `782769a44cfa4eb85463ec13064147bbd94a4861` |
 | Together WIP checkpoint | `c99185092443ebceab770c73efb317c3a29ada8a` |
+| Published hunter source checkpoint | `5330ef609e83391d9fabbcc4858c93a2df64af08` |
 | Repository | `brysonandtiff-ops/Dead-Ringer-Hadal-Trench` |
 | Package slug | `dead-ringer-hadal-trench` |
 

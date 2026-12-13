@@ -1,0 +1,105 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS",
+  "suite": "together",
+  "startedAt": "2026-12-13T13:15:32.577Z",
+  "status": "fail",
+  "phase": "render-sync-diagnostic",
+  "testFilter": "Firing and reloading",
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.",
+  "source": {
+    "commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+    "workingTree": "M AGENTS.md\n M README.md\n M THIRD_PARTY_NOTICES.md\n M docs/COMBAT_SYSTEM.md\n M docs/CONTROLS.md\n M docs/HADAL_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/MIGRATION.md\n M docs/PERFORMANCE_REPORT.md\n M docs/TOGETHER_WORK_IN_PROGRESS.md\n M docs/VERIFICATION.md\n M docs/VISUAL_IDENTITY.md\n M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-together.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/hunters-proof/\n?? artifacts/together-proof/baseline-20/failure-13.png\n?? artifacts/together-proof/baseline-20/failure-15.png\n?? artifacts/together-proof/baseline-20/together-two-actors.png\n?? artifacts/together-proof/diagnostic-baseline-failure-02.png\n?? artifacts/together-proof/diagnostic-baseline-failure-03.png\n?? artifacts/together-proof/failure-13.png\n?? artifacts/together-proof/failure-15.png\n?? artifacts/together-proof/hunters/\n?? artifacts/together-proof/solo-core-initial/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core-initial/failure-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core/dead-ringer-phone.png\n?? artifacts/together-proof/solo-core/dead-ringer-restored.png\n?? artifacts/together-proof/solo-core/dead-ringer-touch.webm\n?? artifacts/together-proof/together-two-actors.png\n?? assets/dead-ringer-abyssal-hunters-concept.png\n?? css/dead-ringer-hunters.css\n?? docs/ART_DIRECTION.md\n?? docs/HISTORICAL_CONVERSION_VERIFICATION.md\n?? docs/WORK_ORDER.md\n?? js/dead-ringer-world.js\n?? scripts/browser-hunters.cjs\n?? tests/hunters-state.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "9e4ba91710896a428f5e6c2530153a54f57b28211882b8ae62da44498dc7cd26",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256AfterTests": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "9e4ba91710896a428f5e6c2530153a54f57b28211882b8ae62da44498dc7cd26",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "9e4ba91710896a428f5e6c2530153a54f57b28211882b8ae62da44498dc7cd26",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Firing and reloading modify only the owning player magazine",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "fail",
+      "startedAt": "2026-12-13T13:15:36.491Z",
+      "error": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:38331/\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:38331/\", waiting until \"load\"\u001b[22m\n\n    at ready (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:214:14)\n    at Object.scenario (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:278:87)\n    at async /workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:605:5\n    at async Object.execute (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:495:7)\n    at async runTogether (/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/scripts/browser-together.cjs:527:3)",
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:15:37.695Z"
+    }
+  ],
+  "screenshots": [],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Focused diagnostic run."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard gamepads; Playwright keyboard/pointer and CDP touch",
+    "functionalGraphics": "Supported Low (FOLD_SAFE) preset selected through the public UI; initial visual, portrait and preset checks retain their startup preset. Desktop recordings use Balanced; phone recordings use the automatic phone preset.",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1
+  },
+  "finishedAt": "2026-12-13T13:15:38.260Z"
+}

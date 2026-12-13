@@ -4,7 +4,7 @@
 
 Enter the abandoned R-7 station, face the creatures of the trench, recover its relay power cell and return to extraction. Abyssal Hunters is the owner-approved direction for the existing Three.js browser game: industrial diving armor, a weathered research station, cold teal depths and warm amber lights.
 
-**Current status: WIP / HOLD.** Source checks and all 35 Node tests pass. All 22 Solo browser assertions pass, but that run remains partial because its video capture failed. Final Together acceptance and a successful current video are not complete. The feature-branch checkpoint preserves current work, original failures and exact source records; it is not a finished release. See [verification](docs/VERIFICATION.md) and the [work order](docs/WORK_ORDER.md).
+**Current verification:** all **81 functional checks pass**: 35 Node, 22 Solo browser and 24 Together browser. Genuine screenshots and an 82-second video show the current game, complete Solo/Together missions and a phone touch demonstration. The reports distinguish controlled fixtures, simulated controllers and browser touch emulation from physical-device acceptance; see [verification](docs/VERIFICATION.md).
 
 ## Play locally
 
@@ -65,7 +65,13 @@ The owner approved **Abyssal Hunters** on 13 December 2026. [Art direction](docs
 
 The archived [Together work-in-progress record](docs/TOGETHER_WORK_IN_PROGRESS.md) retains the 18/20 baseline and its unresolved findings at that checkpoint. [Current verification](docs/VERIFICATION.md) records the hunter work. The separate [historical conversion record](docs/HISTORICAL_CONVERSION_VERIFICATION.md) and `artifacts/dead-ringer-proof/` describe the preceding game. New runtime proof must identify the hunter source it actually exercised.
 
-S.I.R.E.'s original offline proof CLI can archive and check evidence bytes. Its integrity result is not runtime certification, independent signing authority, or a claim that a cloud runner executed the game.
+[Watch the genuine 82-second runtime video](https://chatgpt.com/library?file_id=libfile_453b82a15c1c8191b6c7ee2df3af8b11&account_id=personal). The attachment requires file-owner access. It contains actual canvas gameplay and game audio; [video provenance](docs/VIDEO_PROVENANCE.md) identifies complete missions, emulated input, edits, software-rendering limits and exact hashes.
+
+![Actual Abyssal Hunters desktop game](artifacts/hunters-proof/hunters-initial-scene.png)
+
+[Portrait Together view](artifacts/together-proof/hunters/together-portrait.png) · [Phone touch view](artifacts/hunters-proof/hunters-phone-touch.png)
+
+S.I.R.E.'s original offline proof CLI was executed to capture and verify the completed video. Its result is **ANCHORED_INTEGRITY_ONLY**; runtime/release certification flags remain false. It is not independent signing authority or a claim that a cloud runner executed the game.
 
 ## Project structure
 

@@ -1,0 +1,183 @@
+{
+  "schema": "dead-ringer.hunters-functional-acceptance.v1",
+  "project": "DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS",
+  "assembledAtUtc": "2026-12-13T13:36:34.924299+00:00",
+  "status": "pass",
+  "scope": "Functional acceptance only. This derived aggregate does not change historical reports or certify video delivery, physical devices, native engines, release performance or networking.",
+  "summary": {
+    "total": 81,
+    "passed": 81,
+    "failed": 0,
+    "node": 35,
+    "soloBrowser": 22,
+    "togetherBrowser": 24
+  },
+  "source": {
+    "checkpointCommit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+    "runtimeCoreSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+    "method": "SHA-256 equality of both recorded source maps, current bytes and actual Git blobs at the checkpoint. Original dirty-worktree commit identities remain in each raw report.",
+    "all13ProductionFilesMatch": true,
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "independentReceipt": {
+      "path": "artifacts/hunters-proof/source-correspondence.json",
+      "sha256": "d05435243a9ccee851f8232c8c4dcc6db50adb48fe102d9b0e85a92c077614fe"
+    }
+  },
+  "node": {
+    "command": "npm run verify",
+    "status": "pass",
+    "exitCode": 0,
+    "cases": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "categories": {
+      "httpServer": 9,
+      "inputRouter": 18,
+      "hunterSaveValidation": 8
+    },
+    "log": {
+      "path": "artifacts/hunters-proof/acceptance-20261213/node-results.log",
+      "sha256": "f490640aca4eb37cc0845b71c1183e30e515e86e3dc4d1cff4b67b4d8a4226b4"
+    },
+    "currentLog": {
+      "path": "artifacts/hunters-proof/node-functional-final.log",
+      "sha256": "f490640aca4eb37cc0845b71c1183e30e515e86e3dc4d1cff4b67b4d8a4226b4"
+    },
+    "earlierSameRuntimeLog": {
+      "path": "artifacts/hunters-proof/node-final.log",
+      "sha256": "11b9a6adaa0b5933689553ff4bb8108c28f0336e3fb6c36e08e3e8833a47c4a9"
+    },
+    "testedToolingSha256": {
+      "test_suite.js": "379c8ab0f027098f5cf8db7e44967ed24dfa757270bd578f0d7d063e896ee7bf",
+      "tests/hunters-state.test.cjs": "306477e5f12653fb3925685fb1c9a59a4038bdaed6fd8435e416feeec3c140c6",
+      "tests/input-router.test.cjs": "2af95975407df8072a59ef4b6277e9eeb66056cf7b5b41eb0a6d043dfee7f12e",
+      "tests/server.test.cjs": "b8a4e026629260adbbee718b38492df55293e0cf356c8e039fc78d3e7390ec5a",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b"
+    },
+    "toolingMatchesCheckpoint": true
+  },
+  "browserSuites": [
+    {
+      "suite": "solo",
+      "status": "pass",
+      "kind": "full-suite",
+      "cases": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "report": {
+        "path": "artifacts/hunters-proof/hunters-results.json",
+        "sha256": "aa6607d76ad000933d9dc8f38e018ec4d11639d5c0cbf072420477bc61539ddd",
+        "recordedStatus": "partial",
+        "recordedMediaStatus": "failed",
+        "recordedCommit": "c99185092443ebceab770c73efb317c3a29ada8a",
+        "startedAt": "2026-12-13T12:56:30.635Z",
+        "finishedAt": "2026-12-13T13:05:09.282Z"
+      },
+      "preservedReport": {
+        "path": "artifacts/hunters-proof/acceptance-20261213/solo-results.json",
+        "sha256": "aa6607d76ad000933d9dc8f38e018ec4d11639d5c0cbf072420477bc61539ddd"
+      },
+      "executedHarnessSha256": {
+        "artifacts/hunters-proof/functional-harness-20261213/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+        "artifacts/hunters-proof/functional-harness-20261213/browser-together.cjs": "7b31262a729fd01d457fbaedadb4733c254829e05871e8233b76f74cf3e17614",
+        "artifacts/hunters-proof/functional-harness-20261213/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b"
+      },
+      "sourceStableDuringRun": true,
+      "scope": "Actual local HTTP server + Chromium 147 / SwiftShader; automated input; controlled browser clock and explicitly identified boundary/fault fixtures.",
+      "isolation": "Fresh browser context per scenario.",
+      "unexpectedApplicationOrAssetErrors": 0,
+      "externalRequests": 0
+    },
+    {
+      "suite": "together",
+      "status": "pass",
+      "kind": "full-suite",
+      "cases": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "report": {
+        "path": "artifacts/together-proof/hunters/together-results.json",
+        "sha256": "20a6da7ead3cf9532fea309388b78aadba382b8bfb263deb68930061d9d6d757",
+        "recordedStatus": "partial",
+        "recordedMediaStatus": "not-attempted",
+        "recordedCommit": "c99185092443ebceab770c73efb317c3a29ada8a",
+        "startedAt": "2026-12-13T13:23:37.486Z",
+        "finishedAt": "2026-12-13T13:29:13.511Z"
+      },
+      "preservedReport": {
+        "path": "artifacts/hunters-proof/acceptance-20261213/together-results.json",
+        "sha256": "20a6da7ead3cf9532fea309388b78aadba382b8bfb263deb68930061d9d6d757"
+      },
+      "executedHarnessSha256": {
+        "artifacts/together-proof/hunters/render-synchronized-harness/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+        "artifacts/together-proof/hunters/render-synchronized-harness/browser-together.cjs": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+        "artifacts/together-proof/hunters/render-synchronized-harness/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b"
+      },
+      "sourceStableDuringRun": true,
+      "scope": "Actual local HTTP server + Chromium 147 / SwiftShader; automated input; controlled browser clock and explicitly identified boundary/fault fixtures.",
+      "isolation": "Fresh Chromium process per scenario; real WebGL completion after each controlled view draw. No game timing or input assertions changed.",
+      "unexpectedApplicationOrAssetErrors": 0,
+      "externalRequests": 0
+    }
+  ],
+  "methodology": {
+    "runtime": "Local production HTTP server; actual Three.js r128 scene/rendering in headless Chromium 147 on Linux using software SwiftShader WebGL.",
+    "functionalTiming": "Playwright controlled browser clocks. Explicit actor, bot, world and failure-injection fixtures are described per case. Simulation assertions are not normal-clock performance measurements.",
+    "functionalGraphics": "Public Low preset for state-oriented cases; initial visual, portrait and graphics cases keep their startup preset.",
+    "togetherRenderPacing": "Fresh Chromium process per case, with real WebGL finish after each view draw to bound outstanding controlled-clock render work. Game dt, input durations and acceptance assertions are unchanged.",
+    "input": "Automated keyboard, pointer and CDP touch; standard Xbox-style navigator.getGamepads fixtures labelled SIMULATED TEST DEVICE.",
+    "phone": "390×844 viewport and browser touch emulation where specified; no physical phone was tested.",
+    "unverified": [
+      "Physical Xbox/gamepad/Bluetooth hardware",
+      "Physical phone and GPU performance",
+      "Physical-speaker audio quality",
+      "Native engine/package builds",
+      "Online/networked multiplayer"
+    ]
+  },
+  "harnessMaintenance": {
+    "change": "After acceptance, removed obsolete embedded full-page capture and separated functional full-suite/filtered-diagnostic status from independent recording status. Passing functional commands now return zero without implying media completion.",
+    "assertionBodiesAndControllerFixtureUnchanged": true,
+    "currentHarnessSha256": {
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "a692915f92c3689daa9acd1d317432c2c6811b3bb1de648639301e7c1bb49e52",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b"
+    },
+    "validation": "npm run verify passed all 35 Node checks after this report-only/capture-separation change. The expensive unchanged browser assertions were not rerun; their exact executed harnesses are preserved above."
+  },
+  "media": {
+    "status": "reported-separately",
+    "includedIn81Checks": false,
+    "command": "node artifacts/hunters-proof/capture-real-missions.cjs --mode=all --together-mission",
+    "outputDirectory": "artifacts/hunters-proof/canvas-capture",
+    "scope": "Normal-clock, ordinary-input canvas video with actual Web Audio; no controlled clocks, actor/world fixtures or renderer-completion hook. Canvas recording omits the DOM HUD and is paired with full-page screenshots. Final media results are recorded by the separate capture helper."
+  },
+  "history": {
+    "rawReportsPreserved": true,
+    "partialStatusExplanation": "Both accepted raw browser reports retain PARTIAL: Solo completed 22 functional cases but its original full-page recording timed out; Together completed 24 cases with recording intentionally disabled. Their functional pass counts are complete and independent of those media outcomes.",
+    "earlierFailuresAndPartialBaselinesRetained": true
+  }
+}

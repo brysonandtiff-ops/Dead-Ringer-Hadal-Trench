@@ -1,0 +1,3027 @@
+{
+  "mode": "pilot",
+  "startedAt": 1797168859232,
+  "status": "captured",
+  "directory": "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z",
+  "checkpointPath": "/workspace/scratch/814a8dd9abd6/dead-ringer-hadal-trench/artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/checkpoints.jsonl",
+  "source": {
+    "commit": "5330ef609e83391d9fabbcc4858c93a2df64af08",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "functionalEvidence": [
+    {
+      "file": "artifacts/hunters-proof/hunters-results.json",
+      "fileSha256": "aa6607d76ad000933d9dc8f38e018ec4d11639d5c0cbf072420477bc61539ddd",
+      "functionalSummary": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "overallStatus": "partial",
+      "note": "Functional success is checked separately from any failed earlier media attempt."
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "Ready",
+      "nodeWallTime": 1797168865519,
+      "wallTime": 1797168865515,
+      "performanceTime": 5118.4000000003725,
+      "elapsed": 0.5280719999996266,
+      "x": 0,
+      "z": 14,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 61.58421599999887,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 0,
+      "strafe": 0,
+      "renderFrame": 25,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 61.58421599999887,
+          "ammo": 28,
+          "moving": false
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot before W",
+      "nodeWallTime": 1797168871676,
+      "wallTime": 1797168871664,
+      "performanceTime": 11267.200000001118,
+      "elapsed": 1.611471999999626,
+      "x": 0,
+      "z": 14,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 64.83441599999888,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 0,
+      "strafe": 0,
+      "renderFrame": 48,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 14,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 64.83441599999888,
+          "ammo": 28,
+          "moving": false
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168872219,
+      "wallTime": 1797168872213,
+      "performanceTime": 11816.599999999627,
+      "elapsed": 1.677971999999626,
+      "x": 0,
+      "z": 13.50125,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.03391599999888,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 50,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.50125,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.03391599999888,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168872727,
+      "wallTime": 1797168872722,
+      "performanceTime": 12325.200000001118,
+      "elapsed": 1.7279719999996261,
+      "x": 0,
+      "z": 13.12625,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.18391599999889,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 51,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.12625,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.18391599999889,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168873292,
+      "wallTime": 1797168873286,
+      "performanceTime": 12889.599999999627,
+      "elapsed": 1.7279719999996261,
+      "x": 0,
+      "z": 13.12625,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.18391599999889,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 51,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.12625,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.18391599999889,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168873801,
+      "wallTime": 1797168873796,
+      "performanceTime": 13398.800000000745,
+      "elapsed": 1.7279719999996261,
+      "x": 0,
+      "z": 13.12625,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.18391599999889,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 51,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.12625,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.18391599999889,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168874317,
+      "wallTime": 1797168874303,
+      "performanceTime": 13905.800000000745,
+      "elapsed": 1.7279719999996261,
+      "x": 0,
+      "z": 13.12625,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.18391599999889,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 51,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.12625,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.18391599999889,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168874827,
+      "wallTime": 1797168874821,
+      "performanceTime": 14423.800000000745,
+      "elapsed": 1.7279719999996261,
+      "x": 0,
+      "z": 13.12625,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.18391599999889,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 51,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 13.12625,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.18391599999889,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168875348,
+      "wallTime": 1797168875341,
+      "performanceTime": 14943.700000001118,
+      "elapsed": 1.794671999999627,
+      "x": 0,
+      "z": 12.625999999999996,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.3840159999989,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 53,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 12.625999999999996,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.3840159999989,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168875882,
+      "wallTime": 1797168875880,
+      "performanceTime": 15483.599999999627,
+      "elapsed": 1.9112719999996257,
+      "x": 0,
+      "z": 11.751500000000007,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.7338159999989,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 56,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 11.751500000000007,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.7338159999989,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168876387,
+      "wallTime": 1797168876385,
+      "performanceTime": 15988.400000000373,
+      "elapsed": 1.9612719999996258,
+      "x": 0,
+      "z": 11.376500000000007,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 65.8838159999989,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 57,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 11.376500000000007,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 65.8838159999989,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168876892,
+      "wallTime": 1797168876891,
+      "performanceTime": 16493.700000001118,
+      "elapsed": 2.077971999999626,
+      "x": 0,
+      "z": 10.501250000000002,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 66.23391599999891,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 60,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 10.501250000000002,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 66.23391599999891,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168877400,
+      "wallTime": 1797168877397,
+      "performanceTime": 16999.700000001118,
+      "elapsed": 2.1445719999996244,
+      "x": 0,
+      "z": 10.001750000000014,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 66.43371599999891,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 62,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 10.001750000000014,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 66.43371599999891,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168877907,
+      "wallTime": 1797168877905,
+      "performanceTime": 17508.099999999627,
+      "elapsed": 2.2611719999996263,
+      "x": 0,
+      "z": 9.127249999999997,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 66.78351599999893,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 65,
+      "renderCalls": 191,
+      "renderTriangles": 46199,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 9.127249999999997,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 66.78351599999893,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168878415,
+      "wallTime": 1797168878413,
+      "performanceTime": 18016.599999999627,
+      "elapsed": 2.377871999999623,
+      "x": 0,
+      "z": 8.252000000000018,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 67.13361599999892,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 68,
+      "renderCalls": 190,
+      "renderTriangles": 46197,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 8.252000000000018,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 67.13361599999892,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168878921,
+      "wallTime": 1797168878919,
+      "performanceTime": 18521.800000000745,
+      "elapsed": 2.4944719999996248,
+      "x": 0,
+      "z": 7.377500000000002,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 67.48341599999894,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 71,
+      "renderCalls": 189,
+      "renderTriangles": 46195,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 7.377500000000002,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 67.48341599999894,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168879424,
+      "wallTime": 1797168879422,
+      "performanceTime": 19025.300000000745,
+      "elapsed": 2.611171999999625,
+      "x": 0,
+      "z": 6.5022499999999965,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 67.83351599999895,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 74,
+      "renderCalls": 189,
+      "renderTriangles": 46195,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 6.5022499999999965,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 67.83351599999895,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot W held",
+      "nodeWallTime": 1797168879929,
+      "wallTime": 1797168879927,
+      "performanceTime": 19529.700000001118,
+      "elapsed": 2.7278719999996253,
+      "x": 0,
+      "z": 5.626999999999991,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 68.18361599999896,
+      "ammo": 28,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 1,
+      "strafe": 0,
+      "renderFrame": 77,
+      "renderCalls": 188,
+      "renderTriangles": 46067,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 5.626999999999991,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 68.18361599999896,
+          "ammo": 28,
+          "moving": true
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Pilot after release and actions",
+      "nodeWallTime": 1797168881558,
+      "wallTime": 1797168881553,
+      "performanceTime": 21156.400000000373,
+      "elapsed": 3.077871999999624,
+      "x": 0,
+      "z": 5.626999999999991,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 68.18361599999896,
+      "ammo": 27,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 0,
+      "strafe": 0,
+      "renderFrame": 86,
+      "renderCalls": 189,
+      "renderTriangles": 46179,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 5.626999999999991,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 68.18361599999896,
+          "ammo": 27,
+          "moving": false
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    },
+    {
+      "label": "Finished",
+      "nodeWallTime": 1797168882932,
+      "wallTime": 1797168882929,
+      "performanceTime": 22532.5,
+      "elapsed": 3.64457199999962,
+      "x": 0,
+      "z": 5.626999999999991,
+      "yaw": 0,
+      "hp": 100,
+      "shield": 68.18361599999896,
+      "ammo": 27,
+      "cellCarrier": -1,
+      "cellRecovered": false,
+      "objectiveDone": false,
+      "beaconProgress": 0,
+      "failed": false,
+      "forward": 0,
+      "strafe": 0,
+      "renderFrame": 112,
+      "renderCalls": 189,
+      "renderTriangles": 46179,
+      "hasFocus": true,
+      "hidden": false,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "CANVAS",
+        "id": "three-canvas"
+      },
+      "graphics": "FOLD_SAFE",
+      "canvas": {
+        "width": 566,
+        "height": 304
+      },
+      "actors": [
+        {
+          "id": 0,
+          "x": 0,
+          "z": 5.626999999999991,
+          "yaw": 0,
+          "hp": 100,
+          "shield": 68.18361599999896,
+          "ammo": 27,
+          "moving": false
+        }
+      ],
+      "input": {
+        "keyboardOwner": 0,
+        "slots": [
+          {
+            "player": 0,
+            "kind": "keyboard",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": true,
+            "needsConfirmation": false,
+            "neutralReady": true,
+            "requiresCustomBindings": false
+          },
+          {
+            "player": 1,
+            "kind": "none",
+            "index": null,
+            "id": null,
+            "mapping": null,
+            "connected": false,
+            "needsConfirmation": false,
+            "neutralReady": false,
+            "requiresCustomBindings": false
+          }
+        ],
+        "gamepads": [],
+        "bindings": {
+          "buttons": [
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            },
+            {
+              "fire": 7,
+              "morph": 3,
+              "anchor": 12,
+              "melee": 1,
+              "clone": 5,
+              "sonar": 4,
+              "dash": 0,
+              "reload": 2
+            }
+          ],
+          "keys": [
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            },
+            {
+              "forward": "KeyW",
+              "backward": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD",
+              "turnLeft": "ArrowLeft",
+              "turnRight": "ArrowRight",
+              "fire": "Space",
+              "morph": "KeyQ",
+              "anchor": "KeyL",
+              "melee": "KeyV",
+              "clone": "KeyE",
+              "sonar": "KeyF",
+              "dash": "ShiftLeft",
+              "reload": "KeyR"
+            }
+          ],
+          "deadzone": 0.18
+        },
+        "lastError": null,
+        "storage": {
+          "persistent": true
+        }
+      },
+      "audio": {
+        "muted": false,
+        "unavailable": false,
+        "contextState": "running"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/page-before.png",
+      "sha256": "287fbe407fd8ba95b52657d33208269ac1e5d990f261a1e3db770698e5a72d4c",
+      "scope": "Genuine full-page browser screenshot, including DOM HUD and controls. No image generation or compositing."
+    },
+    {
+      "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/page-after.png",
+      "sha256": "17ca3de00463840d6f0c1fc9db9dc27a9cfacfac1e3a6ff8580f281ac61e15df",
+      "scope": "Genuine full-page browser screenshot, including DOM HUD and controls. No image generation or compositing."
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "captureTool": {
+    "file": "artifacts/hunters-proof/capture-real-missions.cjs",
+    "sha256": "2609cf1568bf74415fdca15c44b0e52b2a0d837b13249e4b25bcba17aa67ed93",
+    "fixtureFunctionSha256": "07b3bd632358fe16a396103a1b8ffc2567df2b3d1f4d1096feb5346dfd92a484"
+  },
+  "constraints": {
+    "normalClock": true,
+    "directGameplayStateChanges": false,
+    "rendererModified": false,
+    "generatedFrames": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false,
+    "fullPageVideo": false
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "viewport": {
+      "width": 700,
+      "height": 450
+    },
+    "node": "v24.24.0",
+    "platform": "linux",
+    "deviceScaleFactor": 1,
+    "graphicsPreset": "FOLD_SAFE (Low), selected through public UI",
+    "rendering": "Chromium WebGL / software SwiftShader",
+    "capture": "Native canvas stream; no Playwright recordVideo",
+    "input": "Playwright keyboard/pointer",
+    "clock": "Unmodified browser requestAnimationFrame, performance.now and wall time."
+  },
+  "recording": {
+    "mimeType": "video/webm;codecs=vp8,opus",
+    "width": 566,
+    "height": 304,
+    "requestedCaptureFPS": 10,
+    "startedAt": 1797168871650,
+    "startedPerformance": 11253,
+    "gameElapsedStart": 1.611471999999626,
+    "audioIncluded": true,
+    "audioReason": null,
+    "audioContextState": "running",
+    "method": "Native WebGL canvas.captureStream + MediaRecorder. Real game Web Audio is tapped in parallel into the same MediaStream.",
+    "scope": "Canvas-only video. DOM HUD/menus are absent; companion full-page screenshots show the complete interface.",
+    "file": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/runtime.webm",
+    "stoppedAt": 1797168881605,
+    "stoppedPerformance": 21207.700000001118,
+    "gameElapsedEnd": 3.077871999999624,
+    "chunks": 3,
+    "bytes": 112012,
+    "tappedConnections": 2,
+    "recorderErrors": [],
+    "bytesOnDisk": 112012,
+    "sha256": "c8cb6bb33f9f88e3f56f6de7b18fc58846d7508cd63921bb9884f0b4da260c81",
+    "mediaProbe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "vp8",
+          "codec_type": "video",
+          "width": 566,
+          "height": 304,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "index": 1,
+          "codec_name": "opus",
+          "codec_type": "audio",
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {}
+    }
+  },
+  "scope": "Normal-clock diagnostic pilot: hold W for8seconds, release, then use Sonar and harpoon. No mission-completion claim.",
+  "pilot": {
+    "wallSeconds": 9.889,
+    "simulatedGameSeconds": 1.466399999999998,
+    "gameSecondsPerWallSecond": 0.14828597431489512,
+    "renderFrames": 38,
+    "renderCallsPerWallSecond": 3.842653453331985,
+    "travelledMetres": 8.373000000000008,
+    "seenForwardInput": true,
+    "note": "renderer.info.render.frame counts renderer.render invocations; Together has two invocations per displayed frame."
+  },
+  "finishedAt": 1797168887445,
+  "wallSeconds": 28.213,
+  "decodedValidation": {
+    "inspection": "artifacts/hunters-proof/canvas-capture/pilot-20261213T133419Z/media-inspection.json",
+    "sha256": "dff4b9d77e08bdea3d5711c758f72eac2ecb487ad569fc1c03326a601a7ffd20",
+    "videoFrames": 23,
+    "videoPacketSpanSeconds": 9.182,
+    "audioNonzero": true,
+    "distinctFrames": 3,
+    "visualReviewPending": true
+  }
+}

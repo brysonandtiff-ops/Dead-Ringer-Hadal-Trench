@@ -235,13 +235,18 @@ function createHarness(name) {
   const filter = process.env[`${prefix}_TEST_FILTER`] ? new RegExp(process.env[`${prefix}_TEST_FILTER`], 'i') : null;
   const output = path.join(root, 'artifacts', name === 'hunters' ? 'hunters-proof' : 'together-proof/hunters');
   const reportPath = path.join(output, `${name}-results${phase ? '-' + phase : ''}.json`);
+  const expectedCases = name === 'hunters' ? 22 : 24;
   fs.mkdirSync(output, { recursive: true });
   const report = {
     project: 'DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS', suite: name,
     startedAt: new Date().toISOString(), status: 'running', phase: phase || 'current', testFilter: filter?.source || null,
     scope: 'Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.',
     source: { commit: git(['rev-parse', 'HEAD']), workingTree: git(['status', '--porcelain']), sha256: sourceHashes() },
-    results: [], screenshots: [], media: null,
+    results: [], screenshots: [],
+    acceptance: { kind: filter ? 'filtered-diagnostic' : 'full-suite', expectedFullSuiteCases: expectedCases, status: 'running', fullSuitePassed: false },
+    media: { status: 'not-attempted', separateFromFunctionalAcceptance: true,
+      command: 'node artifacts/hunters-proof/capture-real-missions.cjs --mode=all --together-mission',
+      reason: 'This command verifies functional scenarios. Genuine normal-clock video/audio is recorded separately; functional PASS does not certify media delivery.' },
   };
   const writeReport = () => fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
   const server = createServer();
@@ -326,165 +331,6 @@ function createHarness(name) {
       }
     }
   }
-  async function startAudioCapture(page) {
-    await page.locator('#joy-zone').click();
-    return page.evaluate(() => {
-      const context = typeof Sfx !== 'undefined' ? Sfx.ctx : null;
-      if (!context || !window.MediaRecorder || !MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-        return { available: false, reason: 'The runtime Web Audio output cannot be captured in this browser.' };
-      }
-      const destination = context.createMediaStreamDestination();
-      const nativeConnect = AudioNode.prototype.connect;
-      const recorder = new MediaRecorder(destination.stream, { mimeType: 'audio/webm;codecs=opus' });
-      const proof = { recorder, chunks: [], destination, nativeConnect, startedAt: Date.now(), tappedConnections: 0 };
-      AudioNode.prototype.connect = function (target, ...args) {
-        const value = nativeConnect.call(this, target, ...args);
-        if (this.context === context && target === context.destination) {
-          nativeConnect.call(this, destination); proof.tappedConnections += 1;
-        }
-        return value;
-      };
-      recorder.ondataavailable = event => { if (event.data.size) proof.chunks.push(event.data); };
-      recorder.start(250); window.__huntersAudioProof = proof;
-      return { available: true, startedAt: proof.startedAt, contextState: context.state,
-        method: 'Parallel MediaStreamDestination tap of real game Web Audio output' };
-    });
-  }
-  async function finishAudioCapture(page, initial, filename) {
-    assert.equal(initial.available, true, initial.reason || 'Web Audio capture must be available');
-    const recorded = await page.evaluate(async () => {
-      const proof = window.__huntersAudioProof;
-      await new Promise(resolve => { proof.recorder.addEventListener('stop', resolve, { once: true }); proof.recorder.stop(); });
-      AudioNode.prototype.connect = proof.nativeConnect;
-      const bytes = new Uint8Array(await new Blob(proof.chunks, { type: 'audio/webm;codecs=opus' }).arrayBuffer());
-      let binary = ''; for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
-      return { base64: btoa(binary), bytes: bytes.length, startedAt: proof.startedAt, stoppedAt: Date.now(), tappedConnections: proof.tappedConnections };
-    });
-    fs.writeFileSync(path.join(output, filename), Buffer.from(recorded.base64, 'base64'));
-    const { base64, ...metadata } = recorded;
-    assert.ok(recorded.tappedConnections > 0 && recorded.bytes > 1000, 'Actual game output connections must produce recorded audio bytes');
-    return { ...initial, ...metadata, file: filename, sha256: sha(fs.readFileSync(path.join(output, filename))),
-      scope: 'Actual game-generated Web Audio; physical-speaker quality is unverified.' };
-  }
-  async function captureShowcase(together) {
-    const capture = async mobile => {
-      const suffix = mobile ? 'phone' : 'desktop';
-      const stem = `${name}-${suffix}${phase ? '-' + phase : ''}`;
-      const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
-      const context = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: mobile, isMobile: mobile,
-        recordVideo: { dir: output, size: viewport } });
-      await context.addInitScript(installGamepadFixtures);
-      const videoStartedAt = Date.now();
-      const page = await context.newPage(); const video = page.video(); const errors = [], external = [];
-      const events = []; let audio;
-      const note = async label => events.push({ label, wallTime: Date.now(), actors: await actors(page), world: await world(page) });
-      const realNeutral = async () => {
-        await page.evaluate(() => window.__togetherHardware.neutral());
-        await blurControl(page);
-        await page.waitForFunction(() => inputRouter.snapshot().slots.filter(s => s.kind === 'gamepad' && s.connected && !s.needsConfirmation).every(s => s.neutralReady));
-      };
-      const realButton = async (index, button) => {
-        await padButton(page, index, button, 1); await page.waitForTimeout(100);
-        await padButton(page, index, button, 0); await page.waitForTimeout(250);
-      };
-      const controllerTravel = async (targetX, targetZ, stopForCell = false) => {
-        const deadline = Date.now() + 45000;
-        try {
-          while (Date.now() < deadline) {
-            const current = await page.evaluate(() => ({ x: game.x, z: game.z, yaw: game.yaw, hp: game.hp, failed: game.failed, carrier: game.cellCarrier }));
-            assert.ok(!current.failed && current.hp > 0, 'The recorded hunter must survive the actual mission');
-            const dx = targetX - current.x, dz = targetZ - current.z, distance = Math.hypot(dx, dz);
-            if (stopForCell ? current.carrier === 0 : distance < 1.5) return;
-            const forward = (-Math.sin(current.yaw) * dx - Math.cos(current.yaw) * dz) / Math.max(distance, 1);
-            const strafe = (Math.cos(current.yaw) * dx - Math.sin(current.yaw) * dz) / Math.max(distance, 1);
-            await padAxes(page, 0, [strafe, -forward, 0, 0]); await page.waitForTimeout(100);
-          }
-          throw new Error('Recorded controller traversal did not reach the real mission target within 45 seconds.');
-        } finally { await page.evaluate(() => window.__togetherHardware.neutral()); }
-      };
-      try {
-        await monitor(page, errors, external); await ready(page, origin);
-        audio = await startAudioCapture(page);
-        if (together) {
-          await page.locator('#btn-together').click(); await page.locator('#btn-controls').click();
-          await page.locator('#input-p1').selectOption('none'); await page.locator('#input-p2').selectOption('none');
-          await page.locator('#input-p1').selectOption(mobile ? 'keyboard' : 'pad:0');
-          await page.locator('#input-p2').selectOption(mobile ? 'pad:0' : 'pad:1');
-          await page.waitForTimeout(400); await page.locator('#close-controls').click(); await realNeutral();
-        }
-        await note('Live scene ready; recording uses normal time and public input only.');
-        if (mobile) {
-          const before = (await actors(page))[0];
-          if (together) await padAxes(page, 0, [0.4, -0.6, 0, 0]);
-          await touchHold(page, 1600, false); await page.evaluate(() => window.__togetherHardware.neutral());
-          const after = (await actors(page))[0];
-          assert.ok(Math.hypot(after.x - before.x, after.z - before.z) > 0.5, 'Showcase touch joystick must actually move the player');
-          await page.locator('#act-sonar').tap(); await page.waitForTimeout(700);
-          await page.locator('#act-fire').tap(); await page.waitForTimeout(400);
-          await page.locator('#act-morph').tap(); await page.waitForTimeout(700);
-          await page.locator('#act-decoy').tap(); await page.waitForTimeout(1200);
-          await touchHold(page, 1100, false); await page.waitForTimeout(800);
-        } else if (together) {
-          await padAxes(page, 0, [-0.3, -0.8, 0, 0]); await padAxes(page, 1, [0.3, -0.8, 0, 0]);
-          await page.waitForTimeout(1600); await realNeutral(); await note('Two simulated controllers moved two actual actors.');
-          await realButton(0, 4); await realButton(1, 5);
-          await padButton(page, 0, 7, 1); await padButton(page, 1, 7, 1); await page.waitForTimeout(900); await realNeutral();
-          await realButton(0, 3); await realButton(1, 12); await page.waitForTimeout(700);
-          await page.locator('#btn-controls').click(); await page.locator('#input-p2').selectOption('keyboard');
-          await page.waitForTimeout(400); await page.locator('#close-controls').click(); await realNeutral();
-          await page.keyboard.down('w'); await padAxes(page, 0, [0, 0.6, 0, 0]);
-          await page.waitForTimeout(1000); await page.keyboard.up('w'); await realNeutral();
-          await page.keyboard.press('q'); await page.waitForTimeout(700); await note('Keyboard P2 and simulated controller P1 retained independent ownership.');
-        } else {
-          await blurControl(page); await page.keyboard.down('w');
-          await page.waitForFunction(() => game.z < 3, null, { timeout: 12000 }); await page.keyboard.up('w');
-          await page.keyboard.press('f'); await page.waitForTimeout(700);
-          await page.keyboard.down('Space'); await page.waitForTimeout(850); await page.keyboard.up('Space');
-          await page.keyboard.press('q'); await page.waitForTimeout(700);
-          await page.keyboard.press('e'); await page.waitForTimeout(600);
-          await page.keyboard.press('l'); await page.waitForTimeout(800);
-          await page.keyboard.press('Shift'); await page.waitForTimeout(800);
-        }
-        if (!mobile) {
-          await note('Starting ordinary-input relay recovery and extraction.');
-          if (together) {
-            await controllerTravel(0, -18, true);
-            assert.equal((await world(page)).cellCarrier, 0);
-            await note('P1 recovered the cell through actual movement.');
-            await controllerTravel(0, 14);
-          } else {
-            await blurControl(page); await page.keyboard.down('w');
-            try { await page.waitForFunction(() => game.cellCarrier === 0 || game.failed, null, { timeout: 45000 }); }
-            finally { await page.keyboard.up('w'); }
-            assert.equal((await world(page)).cellCarrier, 0, 'Solo recording must actually recover the relay cell');
-            await note('Solo hunter recovered the cell through actual movement.');
-            await page.keyboard.down('s'); await page.keyboard.down('Space');
-            try { await page.waitForFunction(() => game.z > 12.5 || game.failed, null, { timeout: 45000 }); }
-            finally { await page.keyboard.up('s'); await page.keyboard.up('Space'); }
-          }
-          await page.waitForFunction(() => game.objectiveDone || game.failed, null, { timeout: 30000 });
-          assert.equal((await world(page)).objectiveDone, true, 'Continuous desktop recording must finish the real extraction');
-          await note('Extraction completed in genuine continuous gameplay.');
-          await page.waitForTimeout(1500);
-        }
-        await note('Continuous gameplay interactions finished.');
-        const file = `${stem}.png`;
-        await page.screenshot({ path: path.join(output, file), fullPage: true });
-        report.screenshots.push({ file, label: `Actual ${mobile ? 'emulated phone' : 'desktop'} ${together ? 'two-player' : 'Solo'} runtime. Normal time; automated inputs; gamepads simulated; no direct actor/world fixtures.`, sha256: sha(fs.readFileSync(path.join(output, file))) });
-        audio = await finishAudioCapture(page, audio, `${stem}-audio.webm`);
-        assert.deepEqual(errors, [], 'Showcase must have no application/asset errors');
-        assert.deepEqual(external, [], 'Showcase must not make external requests');
-      } finally { await context.close(); }
-      const rawPath = await video.path(), filename = `${stem}.webm`, destination = path.join(output, filename);
-      if (rawPath !== destination) fs.renameSync(rawPath, destination);
-      assert.ok(fs.statSync(destination).size > 1000, 'Real recording must contain video bytes');
-      return { viewport, video: filename, bytes: fs.statSync(destination).size, sha256: sha(fs.readFileSync(destination)),
-        videoStartedAt, audio, audioOffsetMs: Math.max(0, audio.startedAt - videoStartedAt),
-        synchronization: 'Approximate wall-clock offset between Playwright video start and independent real Web Audio capture.', missionCompleted: !mobile, events,
-        scope: 'Continuous real browser recording. Normal clock, public keyboard/pointer/touch inputs and explicitly simulated controllers. No generated frames or direct actor/world changes.' };
-    };
-    return { status: 'captured', desktop: await capture(false), phone: await capture(true), physicalDeviceTested: false };
-  }
   async function execute(runScenarios) {
     try {
       const lookup = [root, process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES].filter(Boolean);
@@ -495,7 +341,7 @@ function createHarness(name) {
       browser = await launchBrowser();
       report.environment = { browser: await browser.version(), executable, node: process.version, platform: process.platform,
         rendering: 'Chromium software WebGL / SwiftShader', input: 'Simulated standard gamepads; Playwright keyboard/pointer and CDP touch',
-        functionalGraphics: 'Supported Low (FOLD_SAFE) preset selected through the public UI; initial visual, portrait and preset checks retain their startup preset. Desktop recordings use Balanced; phone recordings use the automatic phone preset.',
+        functionalGraphics: 'Supported Low (FOLD_SAFE) preset selected through the public UI; initial visual, portrait and preset checks retain their startup preset. Recording settings are reported by the separate capture helper.',
         isolation: name === 'together' ? 'Fresh Chromium process per scenario; real WebGL completion after each controlled view draw. No game timing or input assertions changed.' : 'Fresh browser context per scenario.',
         physicalControllersTested: false, bluetoothTested: false, physicalDeviceTested: false, nativeEngineTested: false };
       await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
@@ -506,26 +352,24 @@ function createHarness(name) {
       assert.ok(report.summary.total > 0, 'The requested filter must execute at least one real scenario');
       report.source.sha256AfterTests = sourceHashes();
       assert.deepEqual(report.source.sha256AfterTests, report.source.sha256, 'Source changed while the browser tests ran');
-      if (report.summary.failed === 0 && !filter && process.env.DEAD_RINGER_SKIP_CAPTURE !== '1') {
-        try {
-          if (browser) await browser.close();
-          browser = await launchBrowser();
-          report.media = await captureShowcase(name === 'together');
-        }
-        catch (error) { report.media = { status: 'failed', error: error.stack || error.message }; }
-      } else report.media = { status: 'not-attempted', reason: filter ? 'Focused diagnostic run.' : report.summary.failed ? 'Repair functional failures before recording a successful showcase.' : 'Capture was explicitly disabled for this functional run.' };
+      report.acceptance = { kind: filter ? 'filtered-diagnostic' : 'full-suite', expectedFullSuiteCases: expectedCases,
+        completed: report.summary.total, passed: report.summary.passed, failed: report.summary.failed,
+        status: report.summary.failed ? 'fail' : 'pass',
+        fullSuitePassed: !filter && report.summary.total === expectedCases && report.summary.failed === 0 };
+      if (!filter) assert.equal(report.summary.total, expectedCases, 'A complete acceptance run must execute every declared scenario');
       report.source.sha256After = sourceHashes();
       report.source.stableDuringRun = JSON.stringify(report.source.sha256) === JSON.stringify(report.source.sha256After);
-      assert.equal(report.source.stableDuringRun, true, 'Source changed during the suite or media capture');
-      report.status = report.summary.failed ? 'fail' : filter || report.media.status === 'captured' ? 'pass' : 'partial';
-      process.exitCode = report.status === 'pass' ? 0 : report.status === 'partial' ? 2 : 1;
+      assert.equal(report.source.stableDuringRun, true, 'Source changed during the functional suite');
+      report.status = report.summary.failed ? 'fail' : 'pass';
+      process.exitCode = report.status === 'pass' ? 0 : 1;
     } catch (error) {
-      report.status = 'blocked'; report.error = error.stack || error.message;
+      report.status = 'blocked'; report.acceptance.status = 'blocked'; report.acceptance.fullSuitePassed = false;
+      report.error = error.stack || error.message;
       process.stderr.write(`${report.error}\n`); process.exitCode = 2;
     } finally {
       report.finishedAt = new Date().toISOString(); writeReport();
       if (browser) await browser.close(); if (server.listening) await new Promise(resolve => server.close(resolve));
-      process.stdout.write(`${name} browser result: ${report.status}; ${JSON.stringify(report.summary || {})}\n`);
+      process.stdout.write(`${name} ${report.acceptance.kind} functional result: ${report.status}; ${JSON.stringify(report.summary || {})}; media recorded separately\n`);
     }
     return report;
   }

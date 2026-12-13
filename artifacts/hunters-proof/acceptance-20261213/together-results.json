@@ -1,0 +1,1224 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH — ABYSSAL HUNTERS",
+  "suite": "together",
+  "startedAt": "2026-12-13T13:23:37.486Z",
+  "status": "partial",
+  "phase": "current",
+  "testFilter": null,
+  "scope": "Actual production server and Chromium/WebGL; simulated gamepad hardware and automated keyboard/pointer/touch input. Controlled time and world fixtures are identified per test. No physical controller, Bluetooth, native engine or physical device certification.",
+  "source": {
+    "commit": "c99185092443ebceab770c73efb317c3a29ada8a",
+    "workingTree": "M AGENTS.md\n M README.md\n M THIRD_PARTY_NOTICES.md\n M docs/COMBAT_SYSTEM.md\n M docs/CONTROLS.md\n M docs/HADAL_BASELINE.md\n M docs/KNOWN_LIMITATIONS.md\n M docs/MIGRATION.md\n M docs/PERFORMANCE_REPORT.md\n M docs/TOGETHER_WORK_IN_PROGRESS.md\n M docs/VERIFICATION.md\n M docs/VISUAL_IDENTITY.md\n M index.html\n M js/dead-ringer.js\n M package.json\n M scripts/browser-together.cjs\n M scripts/verify-dead-ringer.cjs\n M test_suite.js\n?? artifacts/hunters-proof/\n?? artifacts/together-proof/baseline-20/failure-13.png\n?? artifacts/together-proof/baseline-20/failure-15.png\n?? artifacts/together-proof/baseline-20/together-two-actors.png\n?? artifacts/together-proof/diagnostic-baseline-failure-02.png\n?? artifacts/together-proof/diagnostic-baseline-failure-03.png\n?? artifacts/together-proof/failure-13.png\n?? artifacts/together-proof/failure-15.png\n?? artifacts/together-proof/hunters/\n?? artifacts/together-proof/solo-core-initial/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core-initial/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core-initial/failure-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-desktop.png\n?? artifacts/together-proof/solo-core/dead-ringer-gameplay.webm\n?? artifacts/together-proof/solo-core/dead-ringer-phone.png\n?? artifacts/together-proof/solo-core/dead-ringer-restored.png\n?? artifacts/together-proof/solo-core/dead-ringer-touch.webm\n?? artifacts/together-proof/together-two-actors.png\n?? assets/dead-ringer-abyssal-hunters-concept.png\n?? css/dead-ringer-hunters.css\n?? docs/ART_DIRECTION.md\n?? docs/HISTORICAL_CONVERSION_VERIFICATION.md\n?? docs/WORK_ORDER.md\n?? js/dead-ringer-world.js\n?? scripts/browser-hunters.cjs\n?? tests/hunters-state.test.cjs",
+    "sha256": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256AfterTests": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "sha256After": {
+      "assets/dead-ringer-abyssal-hunters-concept.png": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "assets/dead-ringer-hadal-trench-concept.jpg": "4913d86f3475b3bf3698b64b01e3cb2c8c02bac7755cedc710b44cb945bdcbb9",
+      "css/dead-ringer-hunters.css": "41d5fb2592df9f41bbcd5f5644ef0e0ce2b34f0ec8873cc05ffdbbb2f284efab",
+      "css/dead-ringer-together.css": "69a0fd6aa790240f23d5a0f1f5f38987a4d9a698f42e23450701c2ee2b094de3",
+      "css/dead-ringer.css": "f49f8622da5da2ad04cb352a0cadce3d6bb1b34422b912bea760b3c5970df381",
+      "css/tailwind-3.4.17.min.css": "0828819d995e6d05ac4254c1552246f3b21f2fc8209a256253696bb2ca40b6d9",
+      "index.html": "6791e9e9714fa1a0259f9e4219c9116692e1cb4c9113e9cfdad8a01c570aa1f0",
+      "js/dead-ringer-input.js": "92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17",
+      "js/dead-ringer-world.js": "ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09",
+      "js/dead-ringer.js": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+      "package.json": "2483c80f7de945b5846d514a2220e9787317a4dd9e80dbc82ea878581ade9036",
+      "scripts/browser-hunters.cjs": "1f53cf318a32acc3610febd04da37849dcbfd0538cc253d386811eaf89e5c96b",
+      "scripts/browser-together.cjs": "8d4bb690234057ba324aee49b9a70c046119a510de0c335d3a4e378b077f028a",
+      "scripts/verify-dead-ringer.cjs": "6a792e837baa0114009983a02cb6d21133cd41f410d1b31e2386067fe06c2b3b",
+      "server.js": "498178f2d76b813690f55eaa9d4004361868a385d97b2d424c816903412ca0a8",
+      "vendor/three-r128.min.js": "955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca"
+    },
+    "stableDuringRun": true
+  },
+  "results": [
+    {
+      "name": "Together creates two separate rendered hunter operators cameras and state",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:23:37.717Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "PC_BALANCED",
+        "pixelRatio": 1,
+        "shadows": true
+      },
+      "detail": {
+        "count": 2,
+        "ids": [
+          0,
+          1
+        ],
+        "joined": [
+          true,
+          true
+        ],
+        "separateStates": true,
+        "separateGroups": true,
+        "separateCameras": true,
+        "inScene": true,
+        "noPropForm": true,
+        "renderCalls": 236,
+        "cameras": [
+          0,
+          1
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:23:46.717Z"
+    },
+    {
+      "name": "Two controllers move and aim two actors independently at the same time",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:23:46.807Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "before": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": 0,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 61.482000000000035,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.5,
+            "z": 14,
+            "yaw": 0,
+            "hp": 100,
+            "shield": 60.57600000000002,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ],
+        "after": [
+          {
+            "id": 0,
+            "joined": true,
+            "x": -0.26465374048658746,
+            "z": 11.752022049001347,
+            "yaw": 0.22536585365853654,
+            "hp": 100,
+            "shield": 62.87400000000009,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          },
+          {
+            "id": 1,
+            "joined": true,
+            "x": 3.235346259513412,
+            "z": 16.247977950998653,
+            "yaw": -0.22536585365853654,
+            "hp": 100,
+            "shield": 61.968000000000075,
+            "ammo": 28,
+            "magMax": 28,
+            "bracing": false,
+            "surgeCd": 0,
+            "noiseTimer": 0,
+            "fireCd": 0,
+            "reloadCd": 0,
+            "meleeCd": 0,
+            "decoyCd": 0,
+            "sonarCd": 0,
+            "dashCd": 0
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:23:54.420Z"
+    },
+    {
+      "name": "Keyboard/mouse P1 and controller P2 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:23:59.611Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:24:06.834Z"
+    },
+    {
+      "name": "Keyboard/mouse P2 and controller P1 retain assigned ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:24:11.516Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:24:18.195Z"
+    },
+    {
+      "name": "Controller deadzone prevents drift and retains proportional analog movement",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:24:21.596Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "slow": 0.4829268292682798,
+        "fast": 1.7999999999999883
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:24:29.043Z"
+    },
+    {
+      "name": "Firing and reloading modify only the owning player magazine",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:24:34.855Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:01.047Z"
+    },
+    {
+      "name": "Pressure Surge and Brace belong to each operator without any prop transformation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:05.836Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:12.439Z"
+    },
+    {
+      "name": "Ability cooldowns and Echo Beacon ownership remain with the acting operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:16.784Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:23.123Z"
+    },
+    {
+      "name": "Fresh Menu presses join two simulated controllers without triggering gameplay",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:27.916Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:35.334Z"
+    },
+    {
+      "name": "Disconnect clears held input and freezes both actors and shared simulation",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:36.633Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:43.684Z"
+    },
+    {
+      "name": "Rejoin with a changed controller index retains player ownership and the round",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:44.137Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:25:52.750Z"
+    },
+    {
+      "name": "Per-player keyboard remapping persists and routes to the selected operator",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:25:56.604Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:26:05.042Z"
+    },
+    {
+      "name": "Per-player controller remapping retains the other map and reset restores selected defaults",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:26:10.937Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "trace": [
+          {
+            "label": "Before Apply",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "After Apply",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": false,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "Closed and neutral-ready",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "New button pressed",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 6,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "6"
+          },
+          {
+            "label": "P2 defaults reset",
+            "state": {
+              "keyboardOwner": null,
+              "slots": [
+                {
+                  "player": 0,
+                  "kind": "gamepad",
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                },
+                {
+                  "player": 1,
+                  "kind": "gamepad",
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "connected": true,
+                  "needsConfirmation": false,
+                  "neutralReady": true,
+                  "requiresCustomBindings": false
+                }
+              ],
+              "gamepads": [
+                {
+                  "index": 0,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 0
+                },
+                {
+                  "index": 1,
+                  "id": "Xbox Wireless Controller — SIMULATED TEST DEVICE",
+                  "mapping": "standard",
+                  "standard": true,
+                  "connected": true,
+                  "assignedPlayer": 1
+                }
+              ],
+              "bindings": {
+                "buttons": [
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  },
+                  {
+                    "fire": 7,
+                    "morph": 3,
+                    "anchor": 12,
+                    "melee": 1,
+                    "clone": 5,
+                    "sonar": 4,
+                    "dash": 0,
+                    "reload": 2
+                  }
+                ],
+                "keys": [
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  },
+                  {
+                    "forward": "KeyW",
+                    "backward": "KeyS",
+                    "left": "KeyA",
+                    "right": "KeyD",
+                    "turnLeft": "ArrowLeft",
+                    "turnRight": "ArrowRight",
+                    "fire": "Space",
+                    "morph": "KeyQ",
+                    "anchor": "KeyL",
+                    "melee": "KeyV",
+                    "clone": "KeyE",
+                    "sonar": "KeyF",
+                    "dash": "ShiftLeft",
+                    "reload": "KeyR"
+                  }
+                ],
+                "deadzone": 0.18
+              },
+              "lastError": null,
+              "storage": {
+                "persistent": true
+              }
+            },
+            "selectedPlayer": "1",
+            "selectedAction": "fire",
+            "selectedButton": "7"
+          }
+        ]
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:26:18.493Z"
+    },
+    {
+      "name": "Reference-tab pause and blur clear both operators held inputs",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:26:22.784Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:26:35.144Z"
+    },
+    {
+      "name": "Portrait resizing stacks usable views and keeps canvas and camera dimensions aligned",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:26:40.520Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "PC_BALANCED",
+        "pixelRatio": 1,
+        "shadows": true
+      },
+      "detail": {
+        "width": 372,
+        "height": 546,
+        "wrapWidth": 372,
+        "wrapHeight": 546,
+        "aspects": [
+          1.3626373626373627,
+          1.3626373626373627
+        ],
+        "horizontalOverflow": false,
+        "rendered": true
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:26:48.948Z"
+    },
+    {
+      "name": "Shared time and carrier extraction advance once per frame with two operators",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:26:48.999Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "elapsedSeconds": 0.8,
+        "before": {
+          "collapseRadius": 51.96239999999997,
+          "beaconProgress": 2.1333333333333333,
+          "kills": 0,
+          "objectiveDone": false,
+          "cellCarrier": 0,
+          "cellX": -1,
+          "cellZ": 14,
+          "cellRecovered": true,
+          "failed": false,
+          "elapsed": 0.47000000000000025
+        },
+        "after": {
+          "collapseRadius": 51.8983999999999,
+          "beaconProgress": 28.800000000000036,
+          "kills": 0,
+          "objectiveDone": false,
+          "cellCarrier": 0,
+          "cellX": -1,
+          "cellZ": 14,
+          "cellRecovered": true,
+          "failed": false,
+          "elapsed": 1.270000000000001
+        }
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:26:58.353Z"
+    },
+    {
+      "name": "New Solo and Together slots preserve incompatible legacy save bytes",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit old-format storage fixtures; no automatic conversion claim.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:02.548Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "legacyBytesPreserved": true,
+        "soloKey": "dead_ringer_abyssal_hunters_solo_v1",
+        "togetherKey": "dead_ringer_abyssal_hunters_together_v1",
+        "schema": 1
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:27:07.185Z"
+    },
+    {
+      "name": "Together save restart and restore preserve both actors world hunters and owned beacons",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:07.355Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:27:14.424Z"
+    },
+    {
+      "name": "Malformed schema invalid actor and wrong digest cannot replace a Together round",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit hostile storage envelopes only.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:15.413Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:27:19.490Z"
+    },
+    {
+      "name": "Returning to Solo removes the second active view and keeps exclusive keyboard ownership",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:23.967Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:27:33.312Z"
+    },
+    {
+      "name": "Extra world fields cannot mask an invalid player in a correctly hashed Together save",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Hostile world and actor fields with independently valid SHA-256.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:38.343Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:27:39.233Z"
+    },
+    {
+      "name": "P2 can carry and extract the cell while a non-carrier cannot finish from the platform",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:27:43.453Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:28:30.601Z"
+    },
+    {
+      "name": "A downed carrier drops the cell and a nearby standing partner revives them",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. Explicit actor/bot/world boundary fixtures while the Design tab is paused. Lethal production damage is injected to exercise the downed-player boundary.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:28:34.031Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "detail": {
+        "dropped": {
+          "hp": 0,
+          "carrier": -1,
+          "cellX": 1,
+          "cellZ": 10
+        },
+        "revived": {
+          "id": 1,
+          "joined": true,
+          "x": 1,
+          "z": 10,
+          "yaw": 0,
+          "hp": 50,
+          "shield": 15.576,
+          "ammo": 28,
+          "magMax": 28,
+          "bracing": false,
+          "surgeCd": 0,
+          "noiseTimer": 0,
+          "fireCd": 0,
+          "reloadCd": 0,
+          "meleeCd": 0,
+          "decoyCd": 0,
+          "sonarCd": 0,
+          "dashCd": 0
+        }
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:29:03.034Z"
+    },
+    {
+      "name": "Forged beacon ownership cannot restore into another player slot",
+      "method": "Public UI and simulated standard gamepads; controlled browser clock; read-only gameplay assertions. A correctly hashed envelope contains an out-of-range beacon owner.",
+      "status": "pass",
+      "startedAt": "2026-12-13T13:29:07.279Z",
+      "renderSynchronization": "Real WebGL finish after each view render; controlled tests only. Normal-clock recordings do not install this hook.",
+      "graphics": {
+        "tier": "FOLD_SAFE",
+        "pixelRatio": 0.85,
+        "shadows": false
+      },
+      "errors": [],
+      "externalRequests": [],
+      "finishedAt": "2026-12-13T13:29:13.305Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "together-two-operators.png",
+      "label": "Actual redesigned two-player scene; simulated controller hardware and controlled time.",
+      "sha256": "523df49fe18619acb5e4403dce112b20de8bbd7d02f2528f6e7371796b497071"
+    },
+    {
+      "file": "together-portrait.png",
+      "label": "Actual portrait split view; emulated viewport, simulated controllers, no physical phone.",
+      "sha256": "f58b4590c8799fa10ca73236279f31ff40e2d3ca475f25e2589ea26713b19658"
+    }
+  ],
+  "media": {
+    "status": "not-attempted",
+    "reason": "Capture was explicitly disabled for this functional run."
+  },
+  "environment": {
+    "browser": "147.0.7727.0",
+    "executable": "/tmp/chromium",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "rendering": "Chromium software WebGL / SwiftShader",
+    "input": "Simulated standard gamepads; Playwright keyboard/pointer and CDP touch",
+    "functionalGraphics": "Supported Low (FOLD_SAFE) preset selected through the public UI; initial visual, portrait and preset checks retain their startup preset. Desktop recordings use Balanced; phone recordings use the automatic phone preset.",
+    "isolation": "Fresh Chromium process per scenario; real WebGL completion after each controlled view draw. No game timing or input assertions changed.",
+    "physicalControllersTested": false,
+    "bluetoothTested": false,
+    "physicalDeviceTested": false,
+    "nativeEngineTested": false
+  },
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-13T13:29:13.511Z"
+}

@@ -1,0 +1,67 @@
+{
+  "sourceSha256": "e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981",
+  "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/runtime.webm",
+  "fileSha256": "5684682c5c614d0d44868c61415b8f486e6e3f8ae27434165a2dbfacfe56fec6",
+  "video": {
+    "codec": "vp8",
+    "width": 566,
+    "height": 304,
+    "actualEncodedFrames": 196,
+    "firstFramePTS": 0.585,
+    "lastFramePTS": 35.782,
+    "observedFrameSpanSeconds": 35.196999999999996,
+    "encodedFramesPerSecond": 5.568656419581215,
+    "allStreamPacketEndSeconds": 35.782999999999994,
+    "note": "Live MediaRecorder WebM has no declared container duration; these are actual packet timestamps. Original packets and timing are retained."
+  },
+  "audio": {
+    "codec": "opus",
+    "peakDbFS": -7.140008,
+    "rmsDbFS": -30.32369,
+    "decodedSamplesPerChannel": 239040,
+    "nanCount": 0,
+    "infinityCount": 0,
+    "tappedGameOutputConnections": 60,
+    "note": "Level statistics are over decoded real audio samples; silent timestamp gaps are not synthesized.",
+    "nonzero": true
+  },
+  "frames": [
+    {
+      "requestedTimeSeconds": 0.735,
+      "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-start.png",
+      "sha256": "e9e2ff64c12229adfc431873cf4cc54bc67d630e5cfa4e352bdc1247ceb66ca0",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 18.1835,
+      "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-middle.png",
+      "sha256": "27365ef99043e234a736518a1ba27221092723fccebb39c32685351a96b54a1e",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    },
+    {
+      "requestedTimeSeconds": 35.632,
+      "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-end.png",
+      "sha256": "870bbd67e956b3257bb9f18f29941fde82b31bc17357b6d367adb854120068fb",
+      "scope": "Unmodified frame decoded from the actual recorded WebM."
+    }
+  ],
+  "distinctDecodedFrameHashes": 3,
+  "visualReview": {
+    "reviewer": "game_reference agent",
+    "reviewedAt": "2026-12-13T13:43:40.207Z",
+    "method": "Direct visual inspection of decoded-middle.png and decoded-end.png using the image viewer. No generated or edited frames.",
+    "frames": [
+      {
+        "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-middle.png",
+        "sha256": "27365ef99043e234a736518a1ba27221092723fccebb39c32685351a96b54a1e"
+      },
+      {
+        "file": "artifacts/hunters-proof/canvas-capture/solo-20261213T133456Z/decoded-end.png",
+        "sha256": "870bbd67e956b3257bb9f18f29941fde82b31bc17357b6d367adb854120068fb"
+      }
+    ],
+    "result": "passed",
+    "finding": "The middle decoded frame shows the heavy hunter with the recovered cell at the relay and an Echo Stalker. The end frame shows the hunter on the extraction platform. Both are nonblank rendered station gameplay. Mission success is established by retained objective checkpoints and the companion full-page screenshot, because the canvas video excludes the DOM HUD.",
+    "limitations": "Canvas-only. Low public graphics preset in software-rendered Chromium. This is not a physical-device performance or controller-hardware test."
+  }
+}
