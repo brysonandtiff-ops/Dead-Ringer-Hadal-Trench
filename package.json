@@ -11,7 +11,10 @@
     "test": "node --test tests/server.test.cjs",
     "check": "node scripts/verify-dead-ringer.cjs",
     "verify": "node test_suite.js",
-    "test:browser": "node scripts/browser-smoke.cjs"
+    "test:browser": "node scripts/browser-smoke.cjs",
+    "test:browser:extended": "node -e \"process.env.TEST_PHASE ||= 'current'; require('./scripts/browser-extended.cjs')\"",
+    "test:browser:mechanics": "node scripts/browser-mechanics.cjs",
+    "test:browser:all": "npm run test:browser && npm run test:browser:extended && npm run test:browser:mechanics"
   },
   "repository": {
     "type": "git",

@@ -1096,7 +1096,17 @@ Set-StrictMode -Version Latest
           return;
         }
         const p=env.payload;
-        if (env.schema_version!==3 || !validSnapshot(p) || await fingerprint(p)!==env.digest) {
+        if (env.schema_version!==3 || !validSnapshot(p)) {
+          showToast('Invalid save. Your current round is unchanged.', '#ff3b5c');
+          return;
+        }
+        let digest;
+        try { digest=await fingerprint(p); }
+        catch (_) {
+          showToast('Could not verify this save. Your current round is unchanged. Try Restore again.', '#ff3b5c');
+          return;
+        }
+        if (digest!==env.digest) {
           showToast('Invalid save. Your current round is unchanged.', '#ff3b5c');
           return;
         }
@@ -1510,14 +1520,14 @@ Set-StrictMode -Version Latest
       document.getElementById('btn-restart-slice').addEventListener('click', () => { restartSliceState(); });
       document.getElementById('btn-restore-slice').addEventListener('click', () => { restoreSliceState(); });
 
-      document.getElementById('act-morph').addEventListener('click', actionMorph);
-      document.getElementById('act-lock').addEventListener('click', actionLock);
-      document.getElementById('act-fire').addEventListener('click', actionFire);
-      document.getElementById('act-melee').addEventListener('click', actionMelee);
-      document.getElementById('act-decoy').addEventListener('click', actionDecoy);
-      document.getElementById('act-sonar').addEventListener('click', actionSonar);
-      document.getElementById('act-dash').addEventListener('click', actionDash);
-      document.getElementById('act-reload').addEventListener('click', actionReload);
+      document.getElementById('act-morph')?.addEventListener('click', actionMorph);
+      document.getElementById('act-lock')?.addEventListener('click', actionLock);
+      document.getElementById('act-fire')?.addEventListener('click', actionFire);
+      document.getElementById('act-melee')?.addEventListener('click', actionMelee);
+      document.getElementById('act-decoy')?.addEventListener('click', actionDecoy);
+      document.getElementById('act-sonar')?.addEventListener('click', actionSonar);
+      document.getElementById('act-dash')?.addEventListener('click', actionDash);
+      document.getElementById('act-reload')?.addEventListener('click', actionReload);
 
       document.getElementById('btn-copy-code').addEventListener('click', () => {
         const txt = document.getElementById('repo-code-preview').textContent;
@@ -1526,21 +1536,24 @@ Set-StrictMode -Version Latest
           status.textContent = 'COPIED TO CLIPBOARD ✓';
           setTimeout(() => { status.textContent = 'Godot 4.7.2 • HADAL // TRENCH'; }, 1800);
         };
+        const failed = () => { status.textContent = 'Copy failed. Select the code and copy it manually.'; };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+          navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done, failed));
         } else {
-          fallbackCopy(txt, done);
+          fallbackCopy(txt, done, failed);
         }
       });
 
-      function fallbackCopy(text, cb) {
+      function fallbackCopy(text, onSuccess, onFailure) {
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (_e) {}
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_e) {}
         document.body.removeChild(ta);
-        cb();
+        if (copied) onSuccess();
+        else onFailure();
       }
 
       window.addEventListener('keydown', (e) => {
@@ -1646,12 +1659,10 @@ Set-StrictMode -Version Latest
       observer.observe(wrap);
       window.addEventListener('resize', fit);
       fit();
-      if (window.matchMedia('(max-width: 800px), (pointer:coarse)').matches) {
-        const tier=document.getElementById('tier-select');
-        tier.value='FOLD_SAFE';
-        tier.dispatchEvent(new Event('change'));
-        showToast('Move forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.','#00efc7');
-      }
+      const tier=document.getElementById('tier-select');
+      if (window.matchMedia('(max-width: 800px), (pointer:coarse)').matches) tier.value='FOLD_SAFE';
+      tier.dispatchEvent(new Event('change'));
+      showToast('Move forward with W or the stick. Morph near a prop, then hold the cyan beacon until it reaches 100%.','#00efc7');
     }
 
     window.onload = () => {
@@ -1659,6 +1670,8 @@ Set-StrictMode -Version Latest
       renderSliceStrip();
       populateStaticPanels();
       try { initThreeSlice(); } catch (error) {
+        try { renderer?.dispose(); } catch (_) {}
+        renderer=null;
         const wrap=document.getElementById('viewport-wrap');
         wrap.textContent='3D graphics could not start. Open the downloaded HTML in a WebGL-enabled browser with hardware acceleration on.';
         wrap.style.padding='30px';
@@ -1672,4 +1685,4 @@ Set-StrictMode -Version Latest
       lastTs = performance.now();
       animId = requestAnimationFrame(tick);
     };
-  
+
