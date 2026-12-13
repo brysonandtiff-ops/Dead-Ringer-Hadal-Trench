@@ -1,0 +1,15 @@
+{
+  "mode": "CPU projection into command sink, not real canvas FPS",
+  "frames": 40,
+  "medianMs": 65.58302099999992,
+  "p95Ms": 108.7034369999999,
+  "stats": {
+    "polygons": 7111,
+    "lines": 38,
+    "ground": 214,
+    "wall": 171,
+    "shadow": 10,
+    "pools": 4,
+    "mist": 11
+  }
+}

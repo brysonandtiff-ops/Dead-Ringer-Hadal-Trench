@@ -16,6 +16,8 @@ The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documen
 
 **Art Pass V3:** existing diver armor fittings, three equipped fictional weapon models, skyline detail, live loadout lobby and refined HUD. [82/82 tests and visual proof](artifacts/hadal-royale-proof/art-pass-v3/README.md), including nine four-angle model sheets and actual CPU-mode solo/simulated Together captures. Original gameplay and art reference preserved; no native GPU or hardware certification.
 
+**Graphics V4:** improved close-range armour projection, measured graphics diagnostics and safe WebGL retry. [88/88 tests and runtime proof](artifacts/hadal-royale-proof/graphics-v4/README.md). The failed WebGL retry preserved the existing match; CPU compatibility remains active on the test executor. Real GPU/physical-device acceptance remains outstanding.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.

@@ -1,0 +1,16 @@
+{
+  "raw_prompt": "Hadal Royale graphics readiness and visual fidelity: preserve original models and gameplay; eliminate disconnected baked-part hull bridging in CPU compatibility mode, retain bounded render cost; verify actual WebGL pixel draw, recover lost graphics without resetting match or inputs; report real render submissions without false FPS claims.",
+  "theme": "SCI_FI_INDUSTRIAL",
+  "weather": "HEAVY_STORM",
+  "lighting_mood": "EERIE_BIOLUMINESCENCE",
+  "target_quality": "AAA-quality",
+  "target_fps": 60.0,
+  "target_scene": "royale.html",
+  "enable_pbr_materials": true,
+  "enable_wetness_shaders": true,
+  "enable_volumetric_fog": false,
+  "enable_ssr": false,
+  "enable_ssao": false,
+  "enable_mesh_lods": true,
+  "budget_max_draw_calls": 150
+}

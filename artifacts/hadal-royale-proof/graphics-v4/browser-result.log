@@ -1,0 +1,24 @@
+SESSION 152.0.2
+CAPTURE 01-lobby.png
+LAYOUT desktop {"clientWidth": 1152, "coarse": false, "height": 836, "scrollWidth": 1152, "stageWidth": 1104, "width": 1152}
+DESKTOP_START_FULLY_VISIBLE {'buttonBottom': 660.9500122070312, 'buttonTop': 625.9500122070312, 'panelBottom': 743.3500061035156, 'panelTop': 249.3500061035156}
+CAPTURE loadout-0.png
+CAPTURE loadout-1.png
+CAPTURE loadout-2.png
+CAPTURE 02-solo.png
+COMBAT HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY -> HUNTER 01 · 0 KILLS / KESTREL-H9 · 8/12 / HULL / 100 / SHIELD / 55 / PRESSURE / 90 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+CAPTURE 03-combat.png
+SAMPLED_CAPTURE 12 6.93
+CAPTURE 04-paused.png
+GRAPHICS_RETRY_PRESERVES_MATCH {"before": {"hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 6/12\nHULL\n28\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY", "timer": "00:09"}, "after": {"hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 6/12\nHULL\n28\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY", "quality": "FOLD_SAFE", "sameCanvas": true, "timer": "00:09"}, "health": "CPU 3D \u00b7 WebGL context unavailable\nBuffer: 883 \u00d7 453\nRecent submissions: 90 \u00b7 median 67.0 ms \u00b7 p95 103.0 ms\nSubmission cadence: 11.2 Hz (not display FPS)", "retry": "CPU 3D \u00b7 WebGL context unavailable on retry\nBuffer: 883 \u00d7 453\nRecent submissions: 90 \u00b7 median 57.0 ms \u00b7 p95 103.0 ms\nSubmission cadence: 11.6 Hz (not display FPS)"}
+CAPTURE 05-controls.png
+RESUME_AFTER_RETRY_PASS
+CAPTURE 06-together.png
+TOGETHER_SIMULATED_PAD_PASS HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY HUNTER 02 · 0 KILLS / RAIL-SPEARGUN · 3/4 / HULL / 100 / SHIELD / 75 / PRESSURE / 92 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+LAYOUT compact {"clientWidth": 500, "coarse": false, "height": 715, "scrollWidth": 500, "stageWidth": 484, "width": 500}
+CAPTURE 07-compact-together.png
+CAPTURE 08-compact-lobby.png
+MATCH_FLOW_PASS
+ORTHO_CAPTURE hunter 0 Ivory deep diver / hunter 01
+ORTHO_CAPTURE hunter 1 Teal scout / hunter 02
+PASS actual browser match, graphics retry, simulated Together and two updated rig inspection sheets

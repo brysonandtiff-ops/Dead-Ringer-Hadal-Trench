@@ -1,14 +1,28 @@
 /* HADAL ROYALE. Local browser runtime; no online service or native-engine claims. */
 (function(){
   'use strict';
-  const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,$=id=>document.getElementById(id);
+  const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,G=DeadRingerGraphics,$=id=>document.getElementById(id);
   const stage=$('stage'),dialog=$('controls'),overlay=$('overlay');let canvas=$('game');
-  let renderer;
-  try{renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(error){
-    try{const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;renderer=DeadRingerCpuRenderer.create(T,canvas);$('renderer-note').hidden=false;$('renderer-note').textContent='CPU 3D COMPATIBILITY MODE · WebGL unavailable · reduced material detail and effects';$('quality').value='FOLD_SAFE';$('quality').disabled=true;}
-    catch(fallbackError){$('panel-title').textContent='GRAPHICS UNAVAILABLE';$('panel-text').textContent='Neither WebGL nor the CPU compatibility renderer could initialise. Open this game in a WebGL-enabled browser.';$('start').disabled=true;for(const el of document.querySelectorAll('#lobby select,#overlay-settings,#settings,#pause,#touch button'))el.disabled=true;return;}
+  let renderer,graphicsKind='',graphicsReason='',graphicsFailed=false;
+  const timing=G.meter();
+  function configureRenderer(r){r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.35;r.setScissorTest(true);}
+  function fatalGraphics(){
+    graphicsFailed=true;$('panel-title').textContent='GRAPHICS UNAVAILABLE';$('panel-text').textContent='Neither rendering path could continue. Reload this game in a supported browser.';overlay.hidden=false;$('lobby').hidden=true;
+    $('start').disabled=true;for(const el of document.querySelectorAll('#lobby select,#overlay-settings,#settings,#pause,#touch button,#retry-webgl'))el.disabled=true;
   }
-  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;renderer.setScissorTest(true);
+  function describeGraphics(){
+    $('renderer-note').hidden=!renderer.isCpuRenderer;
+    $('renderer-note').textContent='CPU 3D COMPATIBILITY MODE · '+graphicsReason+' · reduced material detail and effects';
+    $('quality').disabled=renderer.isCpuRenderer;
+    if(renderer.isCpuRenderer)$('quality').value='FOLD_SAFE';
+  }
+  const initial=G.attemptWebGL(T,canvas);
+  if(initial.ok){renderer=initial.renderer;graphicsKind=initial.kind;graphicsReason=initial.reason;}
+  else{
+    try{const replacement=canvas.cloneNode(false);renderer=DeadRingerCpuRenderer.create(T,replacement);canvas.replaceWith(replacement);canvas=replacement;graphicsKind='CPU 3D';graphicsReason=initial.reason;}
+    catch(_){fatalGraphics();return;}
+  }
+  configureRenderer(renderer);describeGraphics();
   const scene=new T.Scene();scene.background=new T.Color(0x04070d);scene.fog=new T.FogExp2(0x081721,.009);
   scene.add(new T.HemisphereLight(0xa3dfeb,0x35404b,2.0));
   const sun=new T.DirectionalLight(0xc5e9ff,1.6);sun.position.set(-24,35,18);scene.add(sun);
@@ -41,6 +55,7 @@
   function buildObjects(){objects.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,0,q.z);objects.add(o);}}
   function viewMode(){stage.classList.toggle('split',state.humans===2&&mode==='match');$('view1').hidden=state.humans!==2||mode!=='match';}
   function panel(){
+    if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
     document.body.dataset.screen=mode;
@@ -85,7 +100,7 @@
   function toLobby(){mode='lobby';paused=false;clear();state=R.create({humans:choice(),seed:lobbySeed});clearWorldObjects();buildObjects();viewMode();hudAt=-1;panel();}
   function togglePause(){if(mode!=='match'||dialog.open)return;if(paused){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});}else{paused=true;clear();}panel();}
   $('start').onclick=start;$('back-lobby').onclick=toLobby;$('pause').onclick=togglePause;
-  function settings(){if(mode==='match'){paused=true;clear();}dialog.showModal();panel();refreshControls(true);}
+  function settings(){if(mode==='match'){paused=true;clear();}dialog.showModal();panel();refreshControls(true);updateGraphicsReport();}
   $('settings').onclick=settings;$('overlay-settings').onclick=settings;$('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{clearLocal();panel();});
   $('mode').onchange=()=>{const n=choice();$('gun1label').hidden=n!==2;if(n===1&&router.snapshot().keyboardOwner===1)router.assignKeyboard(0);panel();};
   $('quality').onchange=()=>{if(mode==='lobby'){createWorld($('quality').value);hudAt=-1;}};
@@ -99,14 +114,57 @@
   });
   window.addEventListener('keyup',e=>router.keyUp(e.code));
   let drag=null;
-  canvas.addEventListener('pointerdown',e=>{
+  function bindCanvas(node){
+  node.addEventListener('pointerdown',e=>{
     if(!active())return;
     const owner=router.snapshot().keyboardOwner;if(owner===null||owner>=state.humans)return;
-    const r=canvas.getBoundingClientRect(),part=state.humans===1?0:stage.clientWidth<=700?Number(e.clientY-r.top>=r.height/2):Number(e.clientX-r.left>=r.width/2);
-    if(owner!==part)return;drag={id:e.pointerId,x:e.clientX,owner};canvas.setPointerCapture(e.pointerId);e.preventDefault();
+    const r=node.getBoundingClientRect(),part=state.humans===1?0:stage.clientWidth<=700?Number(e.clientY-r.top>=r.height/2):Number(e.clientX-r.left>=r.width/2);
+    if(owner!==part)return;drag={id:e.pointerId,x:e.clientX,owner};node.setPointerCapture(e.pointerId);e.preventDefault();
   });
-  canvas.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId&&active()){look[drag.owner]+=(drag.x-e.clientX)*.005;drag.x=e.clientX;}});
-  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(drag?.id===e.pointerId)drag=null;});
+  node.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId&&active()){look[drag.owner]+=(drag.x-e.clientX)*.005;drag.x=e.clientX;}});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(ev,e=>{if(drag?.id===e.pointerId)drag=null;});
+    node.addEventListener('webglcontextlost',e=>{
+      if(node!==canvas||renderer.isCpuRenderer)return;
+      e.preventDefault();recoverGraphics('WebGL context lost');
+    });
+  }
+  bindCanvas(canvas);
+  function installRenderer(candidate,kind,reason){
+    const old=renderer,oldCanvas=canvas;
+    renderer=candidate.renderer;canvas=candidate.canvas;
+    graphicsKind=kind;graphicsReason=reason;
+    configureRenderer(renderer);oldCanvas.replaceWith(canvas);bindCanvas(canvas);
+    try{old.dispose();}catch(_){}
+    timing.reset();lastCpuDraw=-Infinity;renderW=renderH=0;
+    describeGraphics();
+    renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));
+  }
+  function recoverGraphics(reason){
+    if(graphicsFailed||renderer.isCpuRenderer)return false;
+    paused=mode==='match';clear();accumulator=0;
+    try{
+      const replacement=canvas.cloneNode(false);
+      const next={canvas:replacement,renderer:DeadRingerCpuRenderer.create(T,replacement)};
+      installRenderer(next,'CPU 3D',reason);
+      if(worldTier!=='FOLD_SAFE')createWorld('FOLD_SAFE');
+      panel();updateGraphicsReport();return true;
+    }catch(_){fatalGraphics();return false;}
+  }
+  function updateGraphicsReport(){
+    const m=timing.summary(),fmt=x=>x===null?'Not measured':x.toFixed(1);
+    $('graphics-report').textContent=graphicsKind+' · '+graphicsReason+'\nBuffer: '+canvas.width+' × '+canvas.height+'\nRecent submissions: '+m.samples+' · median '+fmt(m.medianMs)+' ms · p95 '+fmt(m.p95Ms)+' ms\nSubmission cadence: '+fmt(m.submissionHz)+' Hz (not display FPS)';
+  }
+  $('retry-webgl').onclick=()=>{
+    if(graphicsFailed||mode==='match'&&!paused)return;
+    if(!renderer.isCpuRenderer){
+      if(G.verify(T,renderer)){renderer.setScissorTest(true);graphicsReason='WebGL pixel test passed';updateGraphicsReport();}
+      else recoverGraphics('WebGL pixel test failed');
+      return;
+    }
+    const replacement=canvas.cloneNode(false),next=G.attemptWebGL(T,replacement);
+    if(!next.ok){graphicsReason=next.reason+' on retry';describeGraphics();updateGraphicsReport();return;}
+    installRenderer(next,next.kind,next.reason);updateGraphicsReport();panel();
+  };
   const stickEl=$('stick');
   function stickMove(e){const r=stickEl.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.36),y=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(x,y));stick.x=x/d;stick.y=-y/d;$('stick-knob').style.transform='translate('+(stick.x*r.width*.25)+'px,'+(-stick.y*r.height*.25)+'px)';}
   stickEl.addEventListener('pointerdown',e=>{if(!active()||router.snapshot().keyboardOwner===null||stick.id!==null)return;stick.id=e.pointerId;stickEl.setPointerCapture(e.pointerId);stickMove(e);e.preventDefault();});
@@ -177,6 +235,7 @@
   let lastCpuDraw=-Infinity;
   function render(now){
     if(renderer.isCpuRenderer&&now-lastCpuDraw<66)return;lastCpuDraw=now;
+    const started=performance.now();
     const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
     if(renderW!==w||renderH!==h){renderW=w;renderH=h;renderer.setSize(w,h,false);}
     world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active);updateActors();
@@ -196,6 +255,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
+    timing.record(started,performance.now());
   }
   function frame(now){
     const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
@@ -215,10 +275,10 @@
       playEvents();
       if(state.phase==='ended'){mode='result';paused=true;clear();viewMode();panel();hudAt=-1;}
     }else{pending.forEach(a=>a.clear());look.fill(0);accumulator=0;}
-    if(now-hudAt>=100||hudAt<0){hud();panel();hudAt=now;}
-    render(now);raf=requestAnimationFrame(frame);
+    if(now-hudAt>=100||hudAt<0){hud();panel();if(dialog.open)updateGraphicsReport();hudAt=now;}
+    try{render(now);}catch(_){if(renderer.isCpuRenderer)fatalGraphics();else recoverGraphics('WebGL render failed');}
+    if(!graphicsFailed)raf=requestAnimationFrame(frame);
   }
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);mode='result';overlay.hidden=false;$('lobby').hidden=true;$('panel-title').textContent='GRAPHICS CONTEXT LOST';$('panel-text').textContent='Reload the page using FOLD_SAFE.';$('start').disabled=true;});
   createWorld('FOLD_SAFE');refreshControls(true);viewMode();panel();raf=requestAnimationFrame(frame);
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);router.destroy();world.dispose();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
 })();

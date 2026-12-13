@@ -91,3 +91,10 @@ body[data-screen="lobby"] #view0{visibility:hidden}
  body[data-screen="lobby"] .panel-index{margin-bottom:3px}
  body[data-screen="lobby"] .panel button{min-height:40px}
 }
+
+/* Graphics readiness uses measured local submissions, not an advertised FPS score. */
+.graphics-health{margin:12px 0;padding:10px;border:1px solid #365460;border-left:2px solid #72e2d0;background:#08141d;border-radius:5px}
+.graphics-health h3{font-size:12px;letter-spacing:.09em;color:#9ddbd9;margin:0 0 7px}
+#graphics-report{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#d2e8ed}
+#retry-webgl{margin-top:7px;min-height:44px;font-size:11px}
+.graphics-fine{font-size:11px;color:#a2bdc6;margin:8px 0 0}
