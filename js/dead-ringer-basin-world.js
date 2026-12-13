@@ -1,0 +1,94 @@
+/* HADAL ROYALE — drained Mariana Basin. Bundled Three.js r128. */
+(function(root){
+  'use strict';
+  const tiers=Object.freeze({FOLD_SAFE:{segments:64,mist:20,detail:0,pixel:1},PC_BALANCED:{segments:96,mist:38,detail:1,pixel:1.4},PC_HIGH:{segments:128,mist:64,detail:2,pixel:1.75},HORIZON_ULTRA:{segments:160,mist:96,detail:3,pixel:2}});
+  function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale}={}){
+    const config=tiers[tier]||tiers.FOLD_SAFE,group=new T.Group(),geo=new Set(),mats=new Set(),textures=new Set();scene.add(group);
+    const G=(x)=>{geo.add(x);return x;},M=(x)=>{mats.add(x);return x;};
+    const metal=(color,roughness=.45,emissive=0,emissiveIntensity=0)=>M(new T.MeshStandardMaterial({color,roughness,metalness:.68,emissive,emissiveIntensity}));
+    const basalt=M(new T.MeshStandardMaterial({color:0x111923,roughness:.42,metalness:.09}));
+    const steel=metal(0x25343b),rust=metal(0x644334,.67),copper=metal(0x9d6a3f),dark=metal(0x0c1820,.72);
+    const cyan=metal(0x00d6ff,.28,0x00d6ff,.65),emerald=metal(0x00efc7,.35,0x00efc7,.55),amber=metal(0xfbbf24,.45,0xff9a19,.8),violet=metal(0xa855f7,.4,0x8c32ef,.6);
+    const boxGeo=G(new T.BoxGeometry(1,1,1)),sphereGeo=G(new T.SphereGeometry(1,12,8)),cylGeo=G(new T.CylinderGeometry(1,1,1,12)),coneGeo=G(new T.ConeGeometry(1,1,6)),ringGeo=G(new T.TorusGeometry(1,.035,6,32));
+    function mesh(parent,g,m,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
+    function box(parent,m,x,y,z,w,h,d){return mesh(parent,boxGeo,m,x,y,z,w,h,d);}
+    const rand=(()=>{let n=0x8f3512;return()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);})();
+    function materialTexture(){
+      const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#141e27';x.fillRect(0,0,256,256);
+      for(let i=0;i<1800;i++){const v=Math.floor(15+rand()*45);x.fillStyle='rgba('+v+','+(v+8)+','+(v+15)+',.55)';x.fillRect(rand()*256,rand()*256,1+rand()*11,1+rand()*4);}
+      x.lineWidth=1.4;for(let i=0;i<24;i++){let a=rand()*256,b=rand()*256;x.beginPath();x.moveTo(a,b);for(let j=0;j<4;j++){a+=(rand()-.5)*24;b+=(rand()-.5)*24;x.lineTo(a,b);}x.strokeStyle='#071016';x.stroke();}
+      const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(22,22);tex.encoding=T.sRGBEncoding;textures.add(tex);return tex;
+    }
+    const floor=M(new T.MeshStandardMaterial({color:0xa8b2b8,roughness:.48,metalness:.12,map:materialTexture()}));
+    mesh(group,G(new T.PlaneGeometry(108,108)),floor,0,-.03,0).rotation.x=-Math.PI/2;
+    const rocks=new T.InstancedMesh(G(new T.DodecahedronGeometry(1,0)),basalt,config.detail?100:56),tmp=new T.Object3D();
+    for(let i=0;i<rocks.count;i++){const a=rand()*Math.PI*2,r=49+rand()*6;tmp.position.set(Math.sin(a)*r,0,Math.cos(a)*r);tmp.rotation.set(rand(),rand()*6,rand());tmp.scale.set(1+rand()*3,.4+rand()*2,1+rand()*3);tmp.updateMatrix();rocks.setMatrixAt(i,tmp.matrix);}
+    group.add(rocks);
+    // Gameplay cover geometry exactly matches the planar collision rectangles.
+    for(let k=0;k<rules.cover.length;k++){
+      const [x,z,w,d]=rules.cover[k],h=2.5+(k%3)*.55;
+      box(group,k<2?rust:steel,x,h/2,z,w,h,d);
+      box(group,copper,x,h+.05,z,w,.12,d);
+      for(const sign of [-1,1]){
+        box(group,dark,x+sign*(w/2-.16),h/2,z,.23,h+.2,d+.06);
+        box(group,cyan,x,h*.68,z+sign*(d/2+.025),w*.68,.065,.06);
+        box(group,steel,x-w*.3,h*.3,z+sign*(d/2+.04),.2,h*.45,.08);
+      }
+      if(config.detail>0)for(let i=0;i<3;i++)box(group,rust,x-w*.35+i*w*.35,h*.85,z+d/2+.065,w*.14,.18,.13);
+    }
+    // Shallow tidepools are actual gameplay locations, not decorative off-grid clues.
+    const poolMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uvv;uniform float time;void main(){vec2 p=uvv-.5;float r=length(p)*2.;float edge=1.-smoothstep(.8,1.,r);float waves=.5+.5*sin(27.*p.x+11.*p.y+sin(p.y*16.)+time*1.7);vec3 c=mix(vec3(.008,.07,.09),vec3(.02,.42,.56),waves*.24);c+=vec3(0.,.48,.48)*exp(-abs(r-.91)*30.);gl_FragColor=vec4(c,edge*.76);}'}));
+    for(const [x,z,r] of rules.pools){const p=mesh(group,G(new T.CircleGeometry(r,48)),poolMat,x,.018,z);p.rotation.x=-Math.PI/2;}
+    // Scenic landmark silhouettes outside the playable collision circle.
+    function landmark(a){
+      const g=new T.Group();g.position.set(Math.sin(a)*57,0,Math.cos(a)*57);g.rotation.y=a;group.add(g);return g;
+    }
+    const wreck=landmark(-2.3);
+    const hull=mesh(wreck,cylGeo,rust,0,5,0,4.8,27,4.8);hull.rotation.z=Math.PI/2+.15;
+    box(wreck,dark,0,9,0,24,2,6);box(wreck,steel,3,12,0,6,7,5);
+    for(let i=0;i<5;i++)box(wreck,cyan,-8+i*4,9.6,3.1,1.4,.15,.1);
+    const rig=landmark(.9);
+    for(const x of [-6,6])for(const z of [-5,5])box(rig,rust,x,10,z,1.25,20,1.25);
+    for(const y of [7,14,20]){box(rig,steel,0,y,0,15,.6,13);for(const x of [-6.5,6.5])box(rig,copper,x,y+1,0,.15,.15,13);}
+    box(rig,dark,0,26,0,2.1,12,2.1);box(rig,amber,4,30,0,13,.5,.6);
+    const lab=landmark(2.2);
+    mesh(lab,sphereGeo,steel,0,3,0,9,6,6);
+    for(let i=-2;i<=2;i++)box(lab,emerald,i*2.2,3.5,5.6,1.4,3,.2);
+    const smoker=landmark(-.5);
+    for(let i=0;i<8;i++){const h=6+rand()*9;mesh(smoker,cylGeo,basalt,(i%4-1.5)*4,h/2,Math.floor(i/4)*6,1.3,h,1.3);mesh(smoker,coneGeo,amber,(i%4-1.5)*4,h+.3,Math.floor(i/4)*6,1.2,.7,1.2);}
+    // A 200m geometry shell is rendered with analytical currents, not fluid simulation.
+    const wallUniforms={time:{value:0},radius:{value:rules.START_RADIUS}};
+    const wallMat=M(new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:wallUniforms,
+      vertexShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;void main(){vUv=uv;vec3 p=position;float n=sin(uv.x*53.+time*.55+uv.y*21.)*.003+sin(uv.x*117.-time*.8)*.0015;p.xz*=1.+n;vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}',
+      fragmentShader:'varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float x=vUv.x*6.2831853,y=vWorld.y;float sw=sin(x*13.+y*.067-time*.9)+.5*sin(x*31.-y*.11+time*.65)+.3*sin(x*67.+y*.24-time*1.3);float veins=pow(max(0.,sin(sw*3.+x*5.-y*.045+time*.6)),12.);float flow=.5+.5*sin(x*23.+y*.19+sw*1.5-time*2.);vec3 base=mix(vec3(.006,.018,.04),vec3(.018,.07,.105),flow*.65);float pulse=.45+.35*sin(time*.75+x*3.);base+=veins*vec3(0.,.36,.45)*pulse;float fringe=exp(-max(0.,y)*.22);base+=vec3(0.,.65,.58)*fringe*(.5+.5*flow);float crest=smoothstep(184.,200.,y);base+=vec3(.02,.22,.28)*crest;float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(base,.70-nearEdge*.32);}'
+    }));
+    const wall=mesh(group,G(new T.CylinderGeometry(1,1,200,config.segments,1,true)),wallMat,0,100,0,rules.START_RADIUS,1,rules.START_RADIUS);
+    wall.renderOrder=4;
+    const stormRing=mesh(group,G(new T.TorusGeometry(1,.013,6,config.segments)),M(new T.MeshBasicMaterial({color:0x00efc7,transparent:true,opacity:.85})),0,.09,0,rules.START_RADIUS,rules.START_RADIUS,1);stormRing.rotation.x=-Math.PI/2;
+    const mistPos=new Float32Array(config.mist*3),mistGeo=G(new T.BufferGeometry());mistGeo.setAttribute('position',new T.BufferAttribute(mistPos,3));
+    const mist=M(new T.PointsMaterial({color:0x64cbd5,size:1.6,transparent:true,opacity:.22,depthWrite:false,blending:T.AdditiveBlending}));
+    const mistPoints=new T.Points(mistGeo,mist);mistPoints.frustumCulled=false;group.add(mistPoints);
+    const beacon=new T.Group();group.add(beacon);
+    mesh(beacon,cylGeo,steel,0,.12,0,2.8,.24,2.8);
+    const halo=mesh(beacon,ringGeo,emerald,0,.27,0,2.7,2.7,1);halo.rotation.x=-Math.PI/2;
+    const beam=mesh(beacon,G(new T.CylinderGeometry(.26,.65,27,16,1,true)),M(new T.MeshBasicMaterial({color:0x00efc7,transparent:true,opacity:.23,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending})),0,13.5,0);
+    beacon.visible=false;
+    function prop(type){
+      const g=new T.Group();
+      if(type===0){mesh(g,sphereGeo,steel,0,.7,0,.63,.63,.63);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const o=mesh(g,coneGeo,rust,Math.sin(a)*.73,.7,Math.cos(a)*.73,.16,.38,.16);o.rotation.z=-Math.sin(a)*Math.PI/2;o.rotation.x=Math.cos(a)*Math.PI/2;}mesh(g,sphereGeo,amber,0,1.36,0,.08,.08,.08);}
+      else if(type===1){mesh(g,sphereGeo,dark,0,.35,0,.57,.35,.57);for(let i=0;i<5;i++){const a=i*2.4;mesh(g,sphereGeo,emerald,Math.sin(a)*.29,.7+i*.1,Math.cos(a)*.29,.2,.42,.2);}}
+      else if(type===2){mesh(g,cylGeo,basalt,0,.85,0,.36,1.7,.36);mesh(g,cylGeo,rust,0,1.63,0,.48,.18,.48);mesh(g,sphereGeo,amber,0,1.68,0,.31,.09,.31);}
+      else if(type===3){mesh(g,sphereGeo,rust,0,.95,0,.78,.93,.78);mesh(g,cylGeo,dark,0,.24,0,.8,.24,.8);mesh(g,sphereGeo,cyan,0,1.02,.68,.23,.23,.10);}
+      else if(type===4){const b=mesh(g,coneGeo,copper,0,.72,0,.62,1.05,.62);b.rotation.z=Math.PI;mesh(g,cylGeo,copper,0,.21,0,.68,.13,.68);mesh(g,sphereGeo,dark,0,1.3,0,.17,.17,.17);}
+      else{mesh(g,cylGeo,rust,0,.35,0,.48,.7,.48);mesh(g,sphereGeo,steel,0,.78,0,.42,.35,.42);mesh(g,cylGeo,dark,0,1.23,0,.07,.83,.07);mesh(g,sphereGeo,cyan,0,1.67,0,.12,.12,.12);}
+      return g;
+    }
+    function update(time,radius,beaconActive=false){beacon.visible=beaconActive;beam.material.opacity=.19+.06*Math.sin(time*4);wallUniforms.time.value=time;wallUniforms.radius.value=radius;wall.scale.set(radius,1,radius);stormRing.scale.set(radius,radius,1);poolMat.uniforms.time.value=time;
+      for(let i=0;i<config.mist;i++){const a=i/config.mist*Math.PI*2+time*.018;mistPos[i*3]=Math.sin(a)*(radius-.6);mistPos[i*3+1]=.35+((i*19%13)/13)*3.1+.25*Math.sin(time+i);mistPos[i*3+2]=Math.cos(a)*(radius-.6);}
+      mistGeo.attributes.position.needsUpdate=true;
+    }
+    function dispose(){scene.remove(group);geo.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
+    return {group,prop,update,dispose,config,tiers};
+  }
+  root.DeadRingerBasinWorld=Object.freeze({build,tiers});
+})(globalThis);

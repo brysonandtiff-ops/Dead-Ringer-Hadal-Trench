@@ -18,7 +18,7 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
 };
-const PUBLIC_PAGES = new Set(['index.html', 'arena.html']);
+const PUBLIC_PAGES = new Set(['index.html', 'arena.html', 'royale.html']);
 const PUBLIC_DIRECTORIES = new Set(['assets', 'css', 'js', 'vendor']);
 
 function sendError(req, res, status, message) {

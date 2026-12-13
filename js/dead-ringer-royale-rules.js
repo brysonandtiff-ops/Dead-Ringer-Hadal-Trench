@@ -1,0 +1,193 @@
+/* HADAL ROYALE — browser vertical slice. Simulation independent of rendering. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HadalRoyale=api;})(globalThis,function(){
+  'use strict';
+  const TAU=Math.PI*2, START_RADIUS=48, MAX_PLAYERS=8;
+  const guns=Object.freeze([
+    Object.freeze({name:'KESTREL-H9',damage:17,interval:.25,clip:12,range:38,noise:1.5,reload:1.1,cost:4}),
+    Object.freeze({name:'CAVITATION SMG',damage:10,interval:.105,clip:25,range:24,noise:1.1,reload:1.35,cost:2}),
+    Object.freeze({name:'RAIL-SPEARGUN',damage:42,interval:.85,clip:4,range:60,noise:3,reload:1.65,cost:12})
+  ]);
+  const props=Object.freeze([
+    Object.freeze({name:'NAVAL MINE',kind:'mine',color:0x535c59,anchor:'Armed disguise',breach:'65 damage / 6.5m'}),
+    Object.freeze({name:'CORAL POD',kind:'coral',color:0x00efc7,anchor:'+6 shield/s',breach:'Ambush surge'}),
+    Object.freeze({name:'SMOKER SPIRE',kind:'vent',color:0x3b4143,anchor:'Seabed lock',breach:'Steam burst + half dash cooldown'}),
+    Object.freeze({name:'DIVING BELL',kind:'bell',color:0x8d6445,anchor:'+45 hull armour',breach:'Ambush surge'}),
+    Object.freeze({name:'SHIP BELL',kind:'chime',color:0xbc9152,anchor:'Seabed lock',breach:'14m reveal'}),
+    Object.freeze({name:'TELEMETRY BUOY',kind:'buoy',color:0x3c6570,anchor:'Disguised speed +14%',breach:'Ambush surge'})
+  ]);
+  const cover=Object.freeze([[-19,-12,5,10],[-9,-24,12,3],[18,-19,8,4],[28,-8,3,9],[-23,19,9,3],[-11,29,4,8],[17,23,11,4],[27,13,4,9],[-6,3,4,9],[8,-4,4,8]].map(Object.freeze));
+  const pools=Object.freeze([[-17,-1,6],[14,6,5],[0,20,5],[4,-22,6]].map(Object.freeze));
+  const num=x=>Number.isFinite(x)?x:0,clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  const heading=p=>({x:-Math.sin(p.yaw),z:-Math.cos(p.yaw)});
+  const targetYaw=(p,q)=>Math.atan2(p.x-q.x,p.z-q.z);
+  const angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+  function rng(seed){let n=seed>>>0;return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);}
+  function isBlocked(x,z,r=.48){
+    return Math.hypot(x,z)>START_RADIUS-r||cover.some(([cx,cz,w,d])=>Math.abs(x-cx)<w/2+r&&Math.abs(z-cz)<d/2+r);
+  }
+  function segment(a,b){
+    let hit=1;
+    for(const [x,z,w,d] of cover){
+      let lo=0,hi=1;
+      for(const [start,end,min,max] of [[a.x,b.x,x-w/2,x+w/2],[a.z,b.z,z-d/2,z+d/2]]){
+        const dv=end-start;
+        if(Math.abs(dv)<1e-9){if(start<min||start>max){lo=2;break;}}
+        else {const u=(min-start)/dv,v=(max-start)/dv;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));}
+      }
+      if(lo<=hi&&hi>=0&&lo<=1)hit=Math.min(hit,Math.max(0,lo));
+    }return hit;
+  }
+  function create({humans=1,seed=42,loadouts=[0,0]}={}){
+    humans=humans===2?2:1;
+    const random=rng(seed),objects=[];
+    for(let j=0;j<6;j++)for(let i=0;i<3;i++){
+      const a=(j*3+i)/18*TAU+.17,r=11+i*9;
+      let x=Math.sin(a)*r,z=Math.cos(a)*r;
+      if(isBlocked(x,z,1.2)){x=Math.sin(a+.28)*r;z=Math.cos(a+.28)*r;}
+      if(!isBlocked(x,z,1.2))objects.push({id:objects.length,type:j,x,z});
+    }
+    const players=Array.from({length:MAX_PLAYERS},(_,id)=>{
+      const a=id/MAX_PLAYERS*TAU;const x=Math.sin(a)*40,z=Math.cos(a)*40;
+      const gun=id<humans?clamp(Math.floor(num(loadouts[id])),0,2):Math.floor(random()*3);
+      return {id,human:id<humans,x,z,yaw:targetYaw({x,z},{x:0,z:0}),hp:100,shield:75,pressure:100,armor:0,armorGranted:false,gun,ammo:guns[gun].clip,alive:true,
+        kills:0,disguise:null,anchored:false,anchorTime:0,surge:0,reveal:0,shot:0,reload:0,melee:0,sonar:0,dash:0,clone:0,morph:0,ripple:0,fx:0,moving:false,think:0,goal:null};
+    });
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random};
+  }
+  function event(s,type,player,other,detail=''){
+    s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
+  }
+  function reveal(p,t){p.reveal=Math.max(p.reveal,t);}
+  function damage(s,p,n,source){
+    if(!p.alive||n<=0)return;
+    const armor=Math.min(p.armor,n);p.armor-=armor;n-=armor;
+    const shield=Math.min(p.shield,n);p.shield-=shield;n-=shield;p.hp=clamp(p.hp-n,0,100);
+    if(p.hp<=0){p.alive=false;p.disguise=null;p.anchored=false;if(source&&source!==p){source.kills++;event(s,'ELIMINATED',source.id,p.id);}else event(s,'PRESSURE LOSS',p.id,null);}
+  }
+  function move(p,dx,dz){
+    const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));for(let k=0;k<n;k++){
+      if(!isBlocked(p.x+dx/n,p.z))p.x+=dx/n;
+      if(!isBlocked(p.x,p.z+dz/n))p.z+=dz/n;
+    }
+  }
+  function inPool(p){return pools.some(([x,z,r])=>Math.hypot(p.x-x,p.z-z)<r);}
+  function ripple(s,p,small){s.ripples.push({x:p.x,z:p.z,life:.9,small:!!small});if(s.ripples.length>32)s.ripples.shift();}
+  function breach(s,p){
+    if(p.disguise===null)return;
+    const type=p.disguise,armed=p.anchored&&p.anchorTime>=.8;
+    p.disguise=null;p.anchored=false;p.anchorTime=0;p.armor=0;p.armorGranted=false;p.morph=1.5;
+    if(armed)p.surge=2.2;
+    reveal(p,1.5);event(s,'BREACH',p.id,null,props[type].name);
+    if(type===0&&armed){for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=6.5&&segment(p,q)===1)damage(s,q,65,p);s.ripples.push({x:p.x,z:p.z,life:.9,blast:true,small:false});}
+    if(type===2){p.dash*=.5;for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=3.5&&segment(p,q)===1){damage(s,q,16,p);reveal(q,2);}}
+    if(type===4)for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=14)reveal(q,2.5);
+  }
+  function morph(s,p){
+    if(p.morph>0)return;
+    if(p.disguise!==null){breach(s,p);return;}
+    const target=s.objects.filter(o=>distance(p,o)<=6.8&&segment(p,o)===1).sort((a,b)=>distance(p,a)-distance(p,b))[0];
+    if(!target||p.pressure<12)return;
+    p.disguise=target.type;p.armorGranted=false;p.pressure-=12;p.anchored=false;p.anchorTime=0;p.morph=.65;event(s,'MORPH',p.id,null,props[target.type].name);
+  }
+  function visibleTarget(p,q){return q.alive&&q!==p&&(q.disguise===null||q.reveal>0||q.moving&&distance(p,q)<10)&&segment(p,q)===1;}
+  function bot(s,p,dt){
+    p.think=Math.max(0,p.think-dt);
+    const qs=s.players.filter(q=>visibleTarget(p,q)).sort((a,b)=>distance(p,a)-distance(p,b));
+    const q=qs[0],danger=Math.hypot(p.x,p.z)>s.radius-3;
+    if(!p.goal||p.think<=0){p.think=.7+s.random()*.5;const a=s.random()*TAU,r=Math.max(2,s.radius*.65*s.random());p.goal={x:Math.sin(a)*r,z:Math.cos(a)*r};}
+    let target=danger?{x:0,z:0}:q||p.goal;
+    const err=angle(p.yaw,targetYaw(p,target));
+    const actions=[];
+    const near=q&&!danger&&distance(p,q)<guns[p.gun].range;
+    if(p.ammo===0)actions.push('reload');
+    if(near&&Math.abs(err)<.08&&!p.reload&&p.pressure>=guns[p.gun].cost)actions.push('fire');
+    if(q&&distance(p,q)<2.5&&Math.abs(err)<.4)actions.push('melee');
+    if(!near&&!danger&&p.disguise===null&&p.think<.06&&s.random()<.12)actions.push('morph');
+    if(p.disguise!==null&&!p.anchored&&!near&&!danger)actions.push('anchor');
+    if(p.anchored&&(near||danger||p.think<.06&&s.random()<.2))actions.push('morph');
+    if(danger&&p.dash===0&&Math.abs(err)<.2)actions.push('dash');
+    if(!q&&!p.sonar&&p.think<.06&&s.random()<.1)actions.push('sonar');
+    const stuck=!p.anchored&&!near&&!danger&&isBlocked(p.x+heading(p).x,zForward(p),.7);
+    return {forward:p.anchored||near&&distance(p,q)<13?0:Math.abs(err)<.8?1:.15,strafe:stuck?.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+  }
+  function zForward(p){return p.z+heading(p).z;}
+  function firstHit(s,p,range,halfWidth){
+    const f=heading(p),end={x:p.x+f.x*range,z:p.z+f.z*range};let t=segment(p,end),best=null;
+    const objects=[...s.players.filter(q=>q!==p&&q.alive).map(q=>({entity:q,kind:'player'})),...s.objects.map(q=>({entity:q,kind:'prop'})),...s.decoys.filter(q=>q.owner!==p.id).map(q=>({entity:q,kind:'clone'}))];
+    for(const {entity:q,kind} of objects){
+      const dx=q.x-p.x,dz=q.z-p.z,along=dx*f.x+dz*f.z,side=Math.abs(dx*f.z-dz*f.x);
+      if(along>.18&&along/range<t&&side<=halfWidth){t=along/range;best={entity:q,kind};}
+    }
+    return {best,ex:p.x+(end.x-p.x)*t,ez:p.z+(end.z-p.z)*t};
+  }
+  function attack(s,p,melee){
+    const g=guns[p.gun];
+    if(melee?p.melee>0:p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
+    if(p.disguise!==null)breach(s,p);
+    if(!p.alive)return;
+    const mult=p.surge>0?1.45:1;
+    if(melee){
+      if(p.melee>0)return;
+      p.melee=.7;p.fx=.2;
+      const {best}=firstHit(s,p,2.6,1.1);
+      if(best?.kind==='player')damage(s,best.entity,30*mult*(best.entity.disguise!==null?1.6:1),p);
+      if(best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==best.entity);reveal(p,2);}
+      event(s,'BLADE',p.id,best?.entity?.id??null);return;
+    }
+    if(p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
+    p.shot=g.interval;p.ammo--;p.pressure-=g.cost;p.fx=.12;reveal(p,g.noise);
+    if(inPool(p))ripple(s,p,false);
+    const hit=firstHit(s,p,g.range,.78);
+    s.tracers.push({owner:p.id,x:p.x,z:p.z,ex:hit.ex,ez:hit.ez,life:.13});
+    if(hit.best?.kind==='player')damage(s,hit.best.entity,g.damage*mult,p);
+    else if(hit.best?.kind==='prop'){p.shield=Math.max(0,p.shield-4);event(s,'CAVITATION BACKLASH',p.id,null);}
+    else if(hit.best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==hit.best.entity);reveal(p,3);event(s,'DECOY TRIGGER',p.id,hit.best.entity.owner);}
+    event(s,'FIRE',p.id,null);
+  }
+  function tick(s,inputs=[],dt=.016){
+    if(s.phase!=='running')return;
+    dt=clamp(num(dt),0,.05);if(!dt)return;s.time+=dt;
+    s.radius=START_RADIUS-40*clamp((s.time-20)/160,0,1);
+    s.ripples=s.ripples.map(r=>({...r,life:r.life-dt})).filter(r=>r.life>0);
+    s.tracers=s.tracers.map(r=>({...r,life:r.life-dt})).filter(r=>r.life>0).slice(-32);
+    s.decoys=s.decoys.filter(d=>d.expire>s.time);
+    const frames=s.players.map(p=>p.human?(inputs[p.id]||{}):p.alive?bot(s,p,dt):{});
+    for(const p of s.players){
+      if(!p.alive)continue;
+      for(const k of ['surge','reveal','shot','melee','sonar','dash','clone','morph','ripple','fx'])p[k]=Math.max(0,p[k]-dt);
+      if(p.reload>0){p.reload=Math.max(0,p.reload-dt);if(!p.reload)p.ammo=guns[p.gun].clip;}
+      p.pressure=clamp(p.pressure+dt*(p.anchored?10:5),0,100);
+      if(Math.hypot(p.x,p.z)>s.radius){damage(s,p,dt*(s.time>160?30:12),null);if(!p.alive)continue;}
+      const input=frames[p.id],acts=new Set(Array.isArray(input.actions)?input.actions:[]);
+      if(acts.has('morph'))morph(s,p);
+      if(acts.has('anchor')&&p.disguise!==null){
+        p.anchored=!p.anchored;p.anchorTime=0;if(p.anchored&&p.disguise===3&&!p.armorGranted){p.armor=45;p.armorGranted=true;}else if(!p.anchored)p.armor=0;
+      }
+      if(p.anchored){p.anchorTime+=dt;if(p.disguise===1)p.shield=clamp(p.shield+6*dt,0,75);}
+      if(!p.anchored)p.yaw=(p.yaw+clamp(num(input.turn),-1,1)*2.7*dt+clamp(num(input.look),-.5,.5))%TAU;
+      const x=clamp(num(input.strafe),-1,1),z=clamp(num(input.forward),-1,1),f=heading(p),m=Math.max(1,Math.hypot(x,z));
+      p.moving=!p.anchored&&Math.hypot(x,z)>.05;
+      if(p.moving){const speed=(p.disguise!==null?4:6)*(p.disguise===5?1.14:1);move(p,(f.x*z-f.z*x)*speed*dt/m,(f.z*z+f.x*x)*speed*dt/m);}
+      if(acts.has('dash')&&!p.dash&&p.pressure>=20){if(p.disguise!==null)breach(s,p);p.pressure-=20;p.dash=4;move(p,f.x*4.5,f.z*4.5);reveal(p,1.8);}
+      if(acts.has('sonar')&&!p.sonar&&p.pressure>=15){p.pressure-=15;p.sonar=9;reveal(p,1.5);for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=36)reveal(q,1.2);event(s,'SONAR',p.id,null);}
+      if(acts.has('clone')&&!p.clone&&p.pressure>=18&&p.disguise!==null){
+        const d={id:s.time+':'+p.id,owner:p.id,type:p.disguise,x:p.x+f.x*1.6,z:p.z+f.z*1.6,expire:s.time+12};if(!isBlocked(d.x,d.z,.7)){p.pressure-=18;p.clone=12;s.decoys.push(d);event(s,'INK CLONE',p.id,null);}
+      }
+      if(acts.has('reload')&&!p.reload&&p.ammo<guns[p.gun].clip)p.reload=guns[p.gun].reload;
+      if(inPool(p)&&!p.ripple&&(p.moving||p.disguise!==null)){ripple(s,p,!p.moving);p.ripple=p.moving?.4:2.2;}
+      if(acts.has('melee'))attack(s,p,true);
+      if(acts.has('fire'))attack(s,p,false);
+    }
+    const alive=s.players.filter(p=>p.alive);
+    s.beacon.active=s.radius<=12;
+    const contestants=s.beacon.active?alive.filter(p=>Math.hypot(p.x,p.z)<=3):[];
+    if(contestants.length===1){const id=contestants[0].id;if(s.beacon.owner!==id){s.beacon.owner=id;s.beacon.hold=0;}s.beacon.hold+=dt;}
+    else {s.beacon.owner=null;s.beacon.hold=0;}
+    if(s.beacon.hold>=4){s.phase='ended';s.winner=s.beacon.owner;event(s,'EXTRACTION',s.winner,null);return;}
+    if(alive.length<=1||!alive.some(p=>p.human)||s.time>=240){
+      s.phase='ended';s.winner=alive.length===1?alive[0].id:s.time>=240&&alive.length?alive.slice().sort((a,b)=>b.hp+b.shield-a.hp-a.shield||b.kills-a.kills||a.id-b.id)[0].id:null;event(s,'MATCH END',s.winner,null);
+    }
+  }
+  return Object.freeze({guns,props,cover,pools,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,firstHit});
+});

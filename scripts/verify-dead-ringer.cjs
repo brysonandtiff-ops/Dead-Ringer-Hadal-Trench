@@ -62,6 +62,17 @@ for (const file of ['js/dead-ringer-arena-rules.js', 'js/dead-ringer-arena.js', 
   assert.equal(spawnSync(process.execPath, ['--check', path.join(root, file)], {encoding:'utf8'}).status, 0, file);
 }
 
+// Hadal Royale uses only the bundled renderer, rules, art and input modules.
+const royale = fs.readFileSync(path.join(root, 'royale.html'), 'utf8');
+assert.match(royale, /LAST SIGNAL STANDING/);
+for (const m of royale.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
+  const resolved = path.resolve(root, m[1]);
+  assert.ok(resolved.startsWith(root + path.sep) && fs.statSync(resolved).isFile(), 'Invalid royale asset: ' + m[1]);
+}
+for (const file of ['js/dead-ringer-basin-world.js', 'js/dead-ringer-royale-rules.js', 'js/dead-ringer-royale.js', 'tests/hadal-royale.test.cjs', 'tests/hadal-basin-world.test.cjs']) {
+  assert.equal(spawnSync(process.execPath, ['--check', path.join(root, file)], {encoding:'utf8'}).status, 0, file);
+}
+
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 assert.equal(manifest.name, 'dead-ringer-hadal-trench');
 assert.equal(Object.keys(manifest.dependencies || {}).length, 0, 'Runtime dependencies must stay bundled.');

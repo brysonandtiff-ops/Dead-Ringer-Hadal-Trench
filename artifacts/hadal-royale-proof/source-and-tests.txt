@@ -1,0 +1,30 @@
+Base: f4572b7f6655fb7b00392556b4f52b91de28c258
+Node: v26.3.1
+Executor: authorized Termux development checkout. Browser/device acceptance not performed.
+Command: npm run verify; exit 0; 75 tests passed.
+Codex independent review: exit 1, usage limit. Art dispatch no output.
+Browser probe: Firefox SWGL framebuffer failure; no genuine runtime image/video.
+SHA-256 of candidate and preserved production sources:
+b28e7a1ef654f260903f732b812ff69084f327a50e65b8fdf36b9f57602cf56a  README.md
+6c73249453a85be4c771b30fe9025582fc25dd5ca1db18ff07b82efe1b654d4b  arena.html
+834456a8d1c440e96208032a0ae4e98de0da5831243343cce6dc818181fa1e29  index.html
+e7550bac9dfc70e0ca345b11e64919847aaa15e566bb56ad827ec2e77e6d0b63  package.json
+f0e69616f0713c5a3de1448f3809456f41f1d641c1eacfce0df59ed1ba09718f  scripts/verify-dead-ringer.cjs
+f2904b429a8166d7f20367dc92b5aac679ad0c8f3437164a99156d7fc8d2b284  server.js
+2b68e5d859ff5c9e13b4f2399830e753df44f40a4fe6704c43d383dbdf7df298  test_suite.js
+85f9ef7c91d990cca6db18b98a9e8bedd82ba4e50334b306f494697cad937439  css/dead-ringer-royale.css
+862145e227ce658e9caea1f9fa73a4afc7ac472c2a847c74c2a73e0e004bcddf  docs/HADAL_ROYALE.md
+bad409f6593bb2fe0753bcdcd9247eb4f1980c7388b58a1c917438201ab211db  js/dead-ringer-basin-world.js
+b97f226a64fe470c4d48a831c79ce685b20feb1431fa3c507a5d7c90efe01b0a  js/dead-ringer-royale-rules.js
+605066ac275fd9d47b4df18895abb519eea6c35ba55ea1b6df01ddcbe42b4a5e  js/dead-ringer-royale.js
+fa5739368b652acc6b98ea098db103ca0d049ad7dbe8cb395fc0f6cca595619b  royale.html
+a026b679d91d4208cb565657da336b9ef450883bf030b800a80c0539a9b0b73d  tests/hadal-basin-world.test.cjs
+9c77487d5eea1ca27b69b754e7ea5f4e7a51fb42d49321652cec9b34173bca35  tests/hadal-royale.test.cjs
+e8814cb926a04e2e555211093b8ed79d6c01ce92f782237a45d873e207c8f981  js/dead-ringer.js
+92ba5f38f6d66ca8088d683098833624c9eaf45081d4ae025186da00c513fc17  js/dead-ringer-input.js
+ace78ee62ded585b2637f95d9a6b5a6c845f4a07dce13dd58567155574c59f09  js/dead-ringer-world.js
+02d25975fb87c577f8f2f15785481ffa116f869ef7c5d77ec66e2727a13a0ce6  js/dead-ringer-arena.js
+14e6c5d0572ae83614ebc13da08a0323b5c9316f07f80decbcf8d2d6748270e0  js/dead-ringer-arena-rules.js
+21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856  assets/dead-ringer-abyssal-hunters-concept.png
+955b279766e6ade4be5646931467c9f3e71c7703b2eb5782619390c6f6bcb0ca  vendor/three-r128.min.js
+ad0bd0b42f6f9dee0dff5f542cbbb4ec45b45516c97ae034fcd0cc2e437db4d6  artifacts/hadal-royale-proof/node-verify.log

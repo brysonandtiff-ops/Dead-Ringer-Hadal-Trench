@@ -6,6 +6,12 @@ Enter the abandoned R-7 station, face the creatures of the trench, recover its r
 
 **Current verification:** all **81 functional checks pass**: 35 Node, 22 Solo browser and 24 Together browser. Genuine screenshots and an 82-second video show the current game, complete Solo/Together missions and a phone touch demonstration. The reports distinguish controlled fixtures, simulated controllers and browser touch emulation from physical-device acceptance; see [verification](docs/VERIFICATION.md).
 
+## Hadal Royale — Last Signal Standing (development vertical slice)
+
+Select **HADAL ROYALE** from the mission or duel. This is a new local Three.js battle royale candidate: eight contestants (Solo vs seven AI rivals or two local competitive players vs six AI rivals), a 200 m animated ocean-wall mesh, six functional morph families, tidepool tells, three weapons, separate local input bindings and a final extraction beacon. The current playable circle starts at 48 m radius; scenery landmarks beyond it are not walkable vertical tiers. Original mission and duel remain available.
+
+The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) separates tested simulation and geometry construction from unverified rendering, actual phone and multiplayer networking. Historical 81-check mission and 51-check duel evidence does not certify the new battle royale. Use FOLD_SAFE as the default quality target; no FPS claim.
+
 ## Pressure War — local competitive arena (development preview)
 
 Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.
