@@ -105,8 +105,49 @@
       // Same animation pivot, slightly outward for the third-person view.
       u.weapon.position.x=rig.originalMountX+.09;
     }
+    // Procedural combat layer on the existing pivots; no new model, collision,
+    // input, damage or animation-file dependency. Every extra channel is absolute.
+    const clamp=(n,l,h)=>Math.max(l,Math.min(h,Number.isFinite(n)?n:0));
+    const envelope=(t)=>Math.sin(Math.PI*clamp(t,0,1));
+    function resetCombat(rig){
+      if(!rig.combatLayer)return;
+      const u=rig.hunter.userData;
+      u.weapon.position.y=1.12;u.weapon.rotation.z=0;u.torso.rotation.y=0;
+      u.blade.rotation.x=0;u.limbs.leftLeg.rotation.z=0;u.limbs.rightLeg.rotation.z=0;
+      rig.combatLayer=false;
+    }
+    function animateCombat(rig,p,time,gun){
+      const u=rig.hunter.userData,motion=p.combatMotion;
+      if(!motion){resetCombat(rig);return;}
+      rig.combatLayer=true;
+      const speed=clamp(motion.speed,0,1),slope=clamp(motion.slope,-1,1),side=clamp(motion.strafe,-1,1);
+      const fire=clamp(motion.fire/.12,0,1),hurt=envelope(1-clamp(motion.hurt/.28,0,1));
+      const reload=p.reload>0?envelope(1-clamp(p.reload/(gun.reload||1),0,1)):0;
+      const melee=p.melee>0?envelope(1-clamp(p.melee/.7,0,1)):0;
+      const dash=clamp(motion.dash/.2,0,1);
+      const guard=p.tactics?.intent==='defend'||p.tactics?.intent==='ambush'||p.tactics?.intent==='retreat'||p.tactics?.intent==='reload';
+      root.DeadRingerWorld.animateHunter(rig.hunter,{time,moving:speed,fire,melee,dash:dash>.05,brace:guard});
+      const wave=Math.sin(motion.phase),step=wave*speed*(guard?.22:.43);
+      u.limbs.leftLeg.rotation.x=step;u.limbs.rightLeg.rotation.x=-step;
+      u.limbs.leftKnee.rotation.x=Math.max(0,-wave)*speed*.44+Math.max(0,slope)*speed*.16;
+      u.limbs.rightKnee.rotation.x=Math.max(0,wave)*speed*.44+Math.max(0,slope)*speed*.16;
+      u.limbs.leftLeg.rotation.z=side*speed*.08;u.limbs.rightLeg.rotation.z=side*speed*.08;
+      u.torso.rotation.x=clamp(dash*.17+speed*slope*.20+hurt*.09+(guard?.07:0),-.24,.36);
+      u.torso.rotation.z=clamp(side*speed*.10+wave*speed*.018,-.12,.12);
+      u.torso.rotation.y=melee*.26-reload*.10;
+      u.limbs.leftArm.rotation.x+=reload*.70;
+      u.limbs.leftElbow.rotation.x-=reload*.55;
+      u.limbs.rightArm.rotation.x+=reload*.25+fire*.12;
+      u.weapon.position.y=1.12-reload*.13;
+      u.weapon.rotation.x=clamp(motion.aimPitch*fire-fire*.10-reload*.20,-.72,.65);
+      u.weapon.rotation.z=reload*.35;
+      u.weapon.position.z=-.52+fire*.12;
+      u.helmet.rotation.x=clamp(-motion.aimPitch*fire*.45+hurt*.08,-.35,.35);
+      u.blade.rotation.x=melee*.75;
+      u.flash.visible=fire>.15&&p.reload<=0;
+    }
     function dispose(){geos.forEach(x=>x.dispose());mats.forEach(x=>x.dispose());geos.clear();mats.clear();}
-    return {dress,equip,weapon,dispose};
+    return {dress,equip,weapon,animateCombat,resetCombat,dispose};
   }
   root.DeadRingerRoyaleArt=Object.freeze({create});
 })(globalThis);

@@ -58,7 +58,8 @@
       if(lo<=hi&&hi>=0&&lo<=1)hit=Math.min(hit,Math.max(0,lo));
     }return hit;
   }
-  function create({humans=1,seed=42,loadouts=[0,0],arena=null}={}){
+  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false}={}){
+    tactical=tactical===true&&arena?.highGround===true;
     humans=humans===2?2:1;
     const random=rng(seed),objects=[];
     if(arena)arena.props.forEach((p,id)=>objects.push({...p,id,type:id%6}));
@@ -74,7 +75,11 @@
       return {id,human:id<humans,x,z,...(arena?{y:arena.spawns[id].y}:{}),yaw:targetYaw({x,z},{x:0,z:0}),hp:100,shield:75,pressure:100,armor:0,armorGranted:false,gun,ammo:guns[gun].clip,alive:true,
         kills:0,disguise:null,anchored:false,anchorTime:0,surge:0,reveal:0,shot:0,reload:0,melee:0,sonar:0,dash:0,clone:0,morph:0,ripple:0,fx:0,moving:false,think:0,goal:null};
     });
-    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {})};
+    if(tactical)for(const p of players){
+      p.combatMotion={phase:0,speed:0,slope:0,strafe:0,fire:0,hurt:0,aimPitch:0,dash:0};
+      if(!p.human)p.tactics={intent:'deploy',goal:null,planAt:0,memory:null,reactAt:0,retreatUntil:0,retreatReady:0};
+    }
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true}: {})};
   }
   function event(s,type,player,other,detail=''){
     s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
@@ -82,6 +87,7 @@
   function reveal(p,t){p.reveal=Math.max(p.reveal,t);}
   function damage(s,p,n,source){
     if(!p.alive||n<=0||s.arena&&s.time<s.arena.grace)return;
+    if(p.combatMotion)p.combatMotion.hurt=.28;
     const armor=Math.min(p.armor,n);p.armor-=armor;n-=armor;
     const shield=Math.min(p.shield,n);p.shield-=shield;n-=shield;p.hp=clamp(p.hp-n,0,100);
     if(p.hp<=0){p.alive=false;p.disguise=null;p.anchored=false;if(source&&source!==p){source.kills++;event(s,'ELIMINATED',source.id,p.id);}else event(s,'PRESSURE LOSS',p.id,null);}
@@ -101,7 +107,7 @@
     return Math.hypot(next.x-p.x-dx,next.z-p.z-dz)<.08;
   }
   function inPool(s,p){return s.arena?s.arena.inPool(p):pools.some(([x,z,r])=>Math.hypot(p.x-x,p.z-z)<r);}
-  function navTarget(s,p,target){
+  function navTarget(s,p,target,routePlanner=null){
     if(!s.arena)return target;
     const old=p.navigation;
     if(s.arena.highGround&&old?.path[old.index]){
@@ -113,7 +119,7 @@
     const stalled=s.arena.highGround&&old&&s.time-old.progressAt>3;
     if(!old||s.arena.distance(old.goal,target)>1.5||s.time>=old.retryAt&&(!s.arena.highGround||!old.path.length||old.index>=old.path.length||stalled)){
       const goal={x:target.x,y:target.y||0,z:target.z};
-      p.navigation={goal,path:s.arena.route(p,goal),index:0,retryAt:s.time+1.5};
+      p.navigation={goal,path:routePlanner?routePlanner(p,goal):s.arena.route(p,goal),index:0,retryAt:s.time+1.5};
     }
     const nav=p.navigation;
     while(nav.index<nav.path.length&&s.arena.distance(p,nav.path[nav.index])<.45)nav.index++;
@@ -139,7 +145,166 @@
     p.disguise=target.type;p.armorGranted=false;p.pressure-=12;p.anchored=false;p.anchorTime=0;p.morph=.65;event(s,'MORPH',p.id,null,props[target.type].name);
   }
   function visibleTarget(s,p,q){return q.alive&&q!==p&&(q.disguise===null||q.reveal>0||q.moving&&distanceBetween(s,p,q)<10)&&visibleBetween(s,p,q);}
+  // Rival movement coordination is a reservation of destinations, NOT a team,
+  // shared target memory, damage immunity or access to concealed opponents.
+  function tacticalPerceive(s,p){
+    const t=p.tactics,forward=heading(p);
+    const visible=s.time<s.arena.grace?[]:s.players.filter(q=>{
+      if(!visibleTarget(s,p,q))return false;
+      const d=distanceBetween(s,p,q);
+      const dx=q.x-p.x,dz=q.z-p.z,h=Math.hypot(dx,dz);
+      return d<=40&&(d<7||h<.01||(dx*forward.x+dz*forward.z)/h>=-.15);
+    }).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b)||a.id-b.id);
+    const q=visible[0];
+    if(q){
+      if(t.memory?.id!==q.id||s.time-t.memory.seenAt>.8)t.reactAt=s.time+.24+(p.id%3)*.09;
+      t.memory={id:q.id,x:q.x,y:q.y,z:q.z,seenAt:s.time};
+    }else if(t.memory&&s.time-t.memory.seenAt>4)t.memory=null;
+    return q||null;
+  }
+  // When retreating, try reachable graph entries that lead away from the
+  // remembered threat instead of blindly entering the nearest graph node.
+  function tacticalRoute(a,p,goal,threat){
+    let best=a.route(p,goal);
+    if(!threat)return best;
+    const range=a.distance(p,threat);
+    const cost=path=>{
+      if(!path.length)return Infinity;
+      let prev=p,length=0;
+      for(const node of path){length+=a.distance(prev,node);prev=node;}
+      const first=path.find(node=>a.distance(p,node)>.6);
+      return length+(first?Math.max(0,range-a.distance(first,threat))*9:0);
+    };
+    const first=best.find(node=>a.distance(p,node)>.6);
+    if(first&&a.distance(first,threat)>=range-.4)return best;
+    let score=cost(best),tries=0;
+    const entries=a.nodes.filter(n=>a.distance(n,p)>.6&&a.distance(n,threat)>=range-.1)
+      .sort((x,y)=>a.distance(x,p)+a.distance(x,goal)-a.distance(y,p)-a.distance(y,goal));
+    for(const entry of entries){
+      if(!a.canWalk(p,entry))continue;
+      if(++tries>3)break;
+      const tail=a.route(entry,goal);
+      if(!tail.length)continue;
+      const path=[entry,...tail],value=cost(path);
+      if(value<score){score=value;best=path;}
+    }
+    return best;
+  }
+  function chooseTacticalGoal(s,p,intent,threat){
+    const a=s.arena,late=s.radius<=20;
+    // Only this rival's observed or short-lived last-seen position informs cover scores.
+    // Other rivals' planned destinations are used solely to spread traffic.
+    const reserved=s.players.filter(q=>q!==p&&q.alive&&!q.human&&q.tactics?.goal).map(q=>q.tactics.goal);
+    const candidates=a.nodes.filter(n=>Math.hypot(n.x,n.z)<=s.radius-2&&(!late||n.y===0)&&(intent!=='climb'||n.y>=11.85));
+    const scored=candidates.map((n,i)=>{
+      const travel=a.distance(p,n);
+      const crowd=reserved.reduce((v,q)=>v+(a.distance(n,q)<2?1:0),0);
+      const covered=threat&&!a.sight(n,threat);
+      const range=threat?a.distance(n,threat):0;
+      let value=-travel*.17-crowd*16;
+      if(intent==='retreat'||intent==='reload'){
+        value+=(covered?19:0)+Math.min(range,25)*.48-travel*.55-Math.abs(n.y-p.y)*.45;
+        if(travel<1)value-=8;
+      }else if(intent==='flank'||intent==='search'){
+        value+=(threat&&a.aimReachable(n,threat,guns[p.gun].range)?11:0);
+        value-=Math.abs(range-11)*.35;
+        if(threat){
+          const dx=p.x-threat.x,dz=p.z-threat.z,ex=n.x-threat.x,ez=n.z-threat.z;
+          const denom=Math.hypot(dx,dz)*Math.hypot(ex,ez);
+          const lateral=denom>1e-6?Math.abs(dx*ez-dz*ex)/denom:0;
+          value+=lateral*7;
+        }
+        if(travel<1)value-=8;
+      }else {
+        // Distinct lanes and a subset of high-ground seekers distribute the opening.
+        value+=(p.id%3===0&&!late?n.y*1.5:p.id%3===1&&n.y===4?8:n.y===0?5:0);
+        value-=Math.abs(i-(p.id*5)%Math.max(1,candidates.length))*.15;
+        if(travel<1)value-=12;
+      }
+      return {n,value,i};
+    }).sort((a,b)=>b.value-a.value||a.i-b.i);
+    // Compare actual walkable route lengths rather than straight-line distance
+    // through decks. Only a bounded number of candidates are path-tested.
+    let best=null,bestValue=-Infinity;
+    for(const c of scored.slice(0,5)){
+      const path=intent==='retreat'||intent==='reload'?tacticalRoute(a,p,c.n,threat):a.route(p,c.n);if(!path.length)continue;
+      let prev=p,cost=0;for(const node of path){cost+=a.distance(prev,node);prev=node;}
+      let value=c.value-Math.max(0,cost-a.distance(p,c.n))*(intent==='retreat'||intent==='reload'?.75:.27);
+      if(threat&&(intent==='retreat'||intent==='reload')){
+        const first=path.find(node=>a.distance(p,node)>.6);
+        // A retreat must not prefer a distant cover position whose first leg
+        // takes the diver back toward the opponent.
+        if(first)value-=Math.max(0,a.distance(p,threat)-a.distance(first,threat))*5;
+      }
+      if(value>bestValue){bestValue=value;best=c.n;}
+    }
+    return best;
+  }
+  function tacticalBot(s,p,dt){
+    const a=s.arena,t=p.tactics,q=tacticalPerceive(s,p),threat=q||t.memory;
+    const evacuating=a.evacuate(p,s.radius)||Math.hypot(p.x,p.z)>s.radius-3;
+    const deployment=s.time<a.grace,gun=guns[p.gun],actions=[];
+    if(!deployment&&!evacuating&&q&&(p.hp<=45||p.shield<=16||p.pressure<gun.cost+5)&&s.time>=t.retreatReady){
+      t.retreatUntil=s.time+3;t.retreatReady=s.time+7;
+    }
+    const needReload=p.reload>0||p.ammo===0||p.ammo<=Math.max(1,Math.floor(gun.clip*.15))&&!q;
+    const climbing=p.id%3===0&&s.radius>20&&p.y<11.85&&p.hp>60&&p.shield>20&&(!q||a.distance(p,q)>12);
+    let intent=evacuating?'evacuate':deployment?'deploy':s.time<t.retreatUntil?'retreat':needReload?'reload':climbing?'climb':
+      q&&a.aimReachable(p,q,gun.range)&&a.distance(p,q)<=Math.min(gun.range,p.y>=11?40:17)?(p.y>=11.85?'ambush':'defend'):
+      q?'flank':threat?'search':'patrol';
+    // Keep a planned flank until reached or its short decision window expires.
+    if((intent==='ambush'||intent==='defend')&&t.intent==='flank'&&t.goal&&s.time<t.planAt&&a.distance(p,t.goal)>.6)intent='flank';
+    // A blocked prop line should cause an actual reposition, not repeated backlash.
+    if((intent==='ambush'||intent==='defend')&&q){
+      const facingError=Math.abs(angle(p.yaw,targetYaw(p,q)));
+      if(facingError<.12&&firstHit(s,p,gun.range,.78).best?.kind==='prop')intent='flank';
+    }
+    const changed=t.intent!==intent;
+    if(changed){t.intent=intent;t.planAt=0;}
+    if(needReload&&p.reload<=0)actions.push('reload');
+    if(p.anchored&&(evacuating||intent!=='ambush'&&intent!=='defend'))actions.push('morph');
+    // Existing cooldowns and prop rules remain authoritative; a disguise is never forced.
+    if(!deployment&&!evacuating&&!q&&intent==='patrol'&&!p.sonar&&p.pressure>=30&&s.time>=t.planAt&&p.id%3===0)actions.push('sonar');
+    if(!deployment&&!evacuating&&!q&&(intent==='search'||intent==='patrol')&&p.disguise===null&&!p.morph&&p.pressure>=32&&s.time>=t.planAt&&p.id%3===1&&
+       s.objects.some(o=>a.distance(p,o)<=6.8&&a.sight(p,o)))actions.push('morph');
+    if(intent==='ambush'||intent==='defend'){
+      t.goal=null;p.navigation=null;
+      const err=angle(p.yaw,targetYaw(p,q)),range=a.distance(p,q);
+      const hit=Math.abs(err)<.08?firstHit(s,p,gun.range,.78):null;
+      if(s.time>=t.reactAt&&hit?.best?.kind==='player'&&hit.best.entity===q&&!p.reload&&p.ammo>0&&p.pressure>=gun.cost)actions.push('fire');
+      if(s.time>=t.reactAt&&range<2.5&&Math.abs(err)<.3&&a.aimReachable(p,q,2.6,true))actions.push('melee');
+      const f=heading(p),sign=p.id%2?1:-1;
+      const side=range<5&&canStep(s,p,-f.z*sign*.7,f.x*sign*.7)?sign*.35:0;
+      return {forward:0,strafe:p.anchored?0:side,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+    }
+    if(!changed&&(intent==='retreat'||intent==='reload')&&t.goal&&a.distance(p,t.goal)<.65&&(!threat||!a.sight(p,threat))){
+      if(p.ammo<gun.clip&&!p.reload)actions.push('reload');
+      return {forward:0,strafe:0,turn:0,actions};
+    }
+    if(evacuating){
+      if(changed||!t.goal)t.goal={x:0,y:0,z:0};
+    }else if(changed||s.time>=t.planAt||t.goal&&(Math.hypot(t.goal.x,t.goal.z)>s.radius-1||s.radius<=20&&t.goal.y>0)){
+      const old=t.goal;
+      const keepClimb=intent==='climb'&&old&&old.y>=11.85&&Math.hypot(old.x,old.z)<=s.radius-2;
+      t.goal=keepClimb?old:chooseTacticalGoal(s,p,intent,threat);
+      t.planAt=s.time+(intent==='deploy'||intent==='patrol'?6:intent==='climb'?8:2.2)+(p.id%3)*.25;
+      if(!t.goal||!old||a.distance(old,t.goal)>.45)p.navigation=null;
+    }
+    if(!t.goal)return {forward:0,strafe:0,turn:0,actions};
+    const target=navTarget(s,p,t.goal,(intent==='retreat'||intent==='reload')?(from,to)=>tacticalRoute(a,from,to,threat):null);
+    const err=angle(p.yaw,targetYaw(p,target));
+    const remaining=Math.hypot(target.x-p.x,target.z-p.z);
+    // Slow only for physically nearby traffic in front on the same support level.
+    // All rivals may still fight one another; there is no global teammate exemption.
+    const f=heading(p);
+    const traffic=s.players.some(q=>q!==p&&q.alive&&Math.abs(q.y-p.y)<.7&&distance(p,q)<1.25&&
+      (q.x-p.x)*f.x+(q.z-p.z)*f.z>.1&&a.sight(p,q));
+    const cap=traffic?.45:1;
+    return {forward:p.anchored||target===p||Math.abs(err)>.10?0:Math.min(cap,remaining/(6*Math.max(dt,.001))),
+      strafe:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+  }
   function bot(s,p,dt){
+    if(s.tactical)return tacticalBot(s,p,dt);
     p.think=Math.max(0,p.think-dt);
     const qs=s.arena&&s.time<s.arena.grace?[]:s.players.filter(q=>visibleTarget(s,p,q)).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b));
     const q=qs[0],evacuating=!!s.arena?.evacuate?.(p,s.radius),danger=Math.hypot(p.x,p.z)>s.radius-3||evacuating;
@@ -207,6 +372,7 @@
     p.shot=g.interval;p.ammo--;p.pressure-=g.cost;p.fx=.12;reveal(p,g.noise);
     if(inPool(s,p))ripple(s,p,false);
     const hit=firstHit(s,p,g.range,.78);
+    if(p.combatMotion){p.combatMotion.fire=.12;p.combatMotion.aimPitch=clamp(Math.atan2((hit.ey??p.y+1.35)-(p.y+1.35),Math.hypot(hit.ex-p.x,hit.ez-p.z)),-.611,.611);}
     s.tracers.push({owner:p.id,x:p.x,z:p.z,ex:hit.ex,ez:hit.ez,...(s.arena?{y:p.y+1.35,ey:hit.ey}:{}),life:.13});
     if(hit.best?.kind==='player')damage(s,hit.best.entity,g.damage*mult,p);
     else if(hit.best?.kind==='prop'){p.shield=Math.max(0,p.shield-4);event(s,'CAVITATION BACKLASH',p.id,null);}
@@ -228,6 +394,8 @@
       p.pressure=clamp(p.pressure+dt*(p.anchored?10:5),0,100);
       if(Math.hypot(p.x,p.z)>s.radius){damage(s,p,dt*(s.time>160?30:12),null);if(!p.alive)continue;}
       const input=frames[p.id],acts=new Set(Array.isArray(input.actions)?input.actions:[]);
+      const motion=p.combatMotion,before=motion?{x:p.x,y:p.y,z:p.z}:null;
+      if(motion)for(const k of ['fire','hurt','dash'])motion[k]=Math.max(0,motion[k]-dt);
       if(acts.has('morph'))morph(s,p);
       if(acts.has('anchor')&&p.disguise!==null){
         p.anchored=!p.anchored;p.anchorTime=0;if(p.anchored&&p.disguise===3&&!p.armorGranted){p.armor=45;p.armorGranted=true;}else if(!p.anchored)p.armor=0;
@@ -237,7 +405,7 @@
       const x=clamp(num(input.strafe),-1,1),z=clamp(num(input.forward),-1,1),f=heading(p),m=Math.max(1,Math.hypot(x,z));
       p.moving=!p.anchored&&Math.hypot(x,z)>.05;
       if(p.moving){const speed=(p.disguise!==null?4:6)*(p.disguise===5?1.14:1);movePlayer(s,p,(f.x*z-f.z*x)*speed*dt/m,(f.z*z+f.x*x)*speed*dt/m);}
-      if(acts.has('dash')&&!p.dash&&p.pressure>=20){if(p.disguise!==null)breach(s,p);p.pressure-=20;p.dash=4;movePlayer(s,p,f.x*4.5,f.z*4.5);reveal(p,1.8);}
+      if(acts.has('dash')&&!p.dash&&p.pressure>=20){if(p.disguise!==null)breach(s,p);p.pressure-=20;p.dash=4;movePlayer(s,p,f.x*4.5,f.z*4.5);if(motion)motion.dash=.20;reveal(p,1.8);}
       if(acts.has('sonar')&&!p.sonar&&p.pressure>=15){p.pressure-=15;p.sonar=9;reveal(p,1.5);for(const q of s.players)if(q!==p&&q.alive&&distanceBetween(s,p,q)<=36)reveal(q,1.2);event(s,'SONAR',p.id,null);}
       if(acts.has('clone')&&!p.clone&&p.pressure>=18&&p.disguise!==null){
         const d={id:s.time+':'+p.id,owner:p.id,type:p.disguise,x:p.x+f.x*1.6,z:p.z+f.z*1.6,expire:s.time+12};const spot=s.arena?s.arena.stand(p,d.x,d.z,.7):null;if(s.arena?!!spot:!isBlocked(d.x,d.z,.7)){if(spot)d.y=spot.y;p.pressure-=18;p.clone=12;s.decoys.push(d);event(s,'INK CLONE',p.id,null);}
@@ -246,6 +414,15 @@
       if(inPool(s,p)&&!p.ripple&&(p.moving||p.disguise!==null)){ripple(s,p,!p.moving);p.ripple=p.moving?.4:2.2;}
       if(acts.has('melee'))attack(s,p,true);
       if(acts.has('fire'))attack(s,p,false);
+      if(motion){
+        const dx=p.x-before.x,dz=p.z-before.z,d=Math.hypot(dx,dz);
+        motion.speed=clamp(d/(6*dt),0,1);
+        motion.slope=d>1e-5?clamp((p.y-before.y)/d,-1,1):0;
+        motion.strafe=d>1e-5?clamp((-f.z*dx+f.x*dz)/d,-1,1):0;
+        // Phase comes from actual travelled distance, not held input against a wall.
+        motion.phase=(motion.phase+Math.min(d,6*dt)*1.65)%TAU;
+        p.moving=d>1e-5;
+      }
     }
     const alive=s.players.filter(p=>p.alive);
     s.beacon.active=s.radius<=12;

@@ -86,7 +86,7 @@
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -95,7 +95,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
-      $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
+      $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover. Tactical rivals spread out, seek high ground, take cover and retreat.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
     }else if(mode==='result'){
       const winner=state.players.find(p=>p.id===state.winner);
       $('panel-kicker').textContent='CONTAINMENT CLOSED';$('panel-title').textContent=winner?winner.human?'HUNTER '+(winner.id+1)+' SURVIVES':'AI RIVAL SURVIVES':'SIGNAL LOST';
@@ -121,7 +121,7 @@
     if(mode==='match'){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});panel();return;}
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
-    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
+    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice()});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
     if(worldTier!==$('quality').value||worldKind!==worldType())createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
@@ -230,7 +230,11 @@
       if(a.type!==p.disguise){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=p.disguise;if(p.disguise!==null){a.prop=world.prop(p.disguise);a.group.add(a.prop);}}
       a.hunter.visible=p.disguise===null;
       art.equip(a.rig,mode==='lobby'&&i===0?+$("gun0").value:p.gun);
-      if(p.alive&&a.hunter.visible)DeadRingerWorld.animateHunter(a.hunter,{moving:p.moving,time:state.time,fire:Math.min(1,p.fx/.12),melee:p.melee>.5,dash:p.dash>3.8,brace:false});
+      if(!state.tactical)art.resetCombat(a.rig);
+      if(p.alive&&a.hunter.visible){
+        if(state.tactical)art.animateCombat(a.rig,p,state.time,R.guns[p.gun]);
+        else DeadRingerWorld.animateHunter(a.hunter,{moving:p.moving,time:state.time,fire:Math.min(1,p.fx/.12),melee:p.melee>.5,dash:p.dash>3.8,brace:false});
+      }
       a.mark.visible=mode!=='lobby'&&p.alive&&(p.reveal>0||p.surge>0);a.mark.material.color.setHex(p.surge>0?0xfbbf24:0xa855f7);
     });
     for(const d of state.decoys){if(!decoys.has(d.id)){const o=world.prop(d.type);o.position.set(d.x,d.y||0,d.z);decoys.set(d.id,o);decoyGroup.add(o);}}
@@ -277,7 +281,7 @@
     for(const id of ['hud0','hud1']){delete $(id).dataset.wreckPose;if(!state.arena)delete $(id).dataset.wreckCombatPose;}
     const alive=state.players.filter(p=>p.alive).length;$('alive').textContent=String(alive).padStart(2,'0');$('field').textContent=Math.ceil(state.radius)+'m';
     const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-    $('phase').textContent=mode==='lobby'?'DIVE-BELL LOBBY':mode==='result'?'MATCH ENDED':paused?'PRESSURE HOLD':state.beacon.active?'EXTRACTION LIVE':state.arena&&state.time<state.arena.grace?'DEPLOYMENT · '+Math.ceil(state.arena.grace-state.time)+'s':state.time<20?(highActive()?'HIGH GROUND ROYALE':state.arena?'WRECK ROYALE':'BASIN OPEN'):'WALL CONTRACTING';
+    $('phase').textContent=mode==='lobby'?'DIVE-BELL LOBBY':mode==='result'?'MATCH ENDED':paused?'PRESSURE HOLD':state.beacon.active?'EXTRACTION LIVE':state.arena&&state.time<state.arena.grace?'DEPLOYMENT · '+Math.ceil(state.arena.grace-state.time)+'s':state.time<20?(state.tactical?'TACTICAL ROYALE':highActive()?'HIGH GROUND ROYALE':state.arena?'WRECK ROYALE':'BASIN OPEN'):'WALL CONTRACTING';
     for(let i=0;i<state.humans;i++){
       const p=state.players[i],g=R.guns[p.gun],label=!p.alive?'ELIMINATED':p.surge>0?'AMBUSH SURGE '+p.surge.toFixed(1)+'s':p.anchored?'ANCHOR LOCK':p.disguise!==null?R.props[p.disguise].name:'DIVER ACTIVE';
       const meter=(name,value,max,style)=>'<span>'+name+'</span><b>'+Math.ceil(value)+'</b><div class="meter '+style+'"><i style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></i></div>';
@@ -318,7 +322,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.tactical?{tactical:true}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){
