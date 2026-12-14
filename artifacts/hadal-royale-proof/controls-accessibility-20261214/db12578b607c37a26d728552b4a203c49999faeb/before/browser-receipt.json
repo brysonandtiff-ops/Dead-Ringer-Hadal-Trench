@@ -1,0 +1,163 @@
+{
+  "expect": "baseline",
+  "source_head": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+  "css_sha256": "41a81f68ef23b3cbc4f60b0054dbd216b147c1c98d37f904a51e58729be4ff1c",
+  "environment": "Termux Firefox headless, controlled browser viewports and keyboard; not physical-device acceptance",
+  "cases": [
+    {
+      "requested_window": [
+        720,
+        580
+      ],
+      "live_scene_png": "e9630b26b2522d3759e1f3049e180259b3af6d2ea201d18dea5582754431beab",
+      "top": {
+        "closeRect": [
+          595.566650390625,
+          55.01666259765625,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": true,
+        "dialog": [
+          676.7999877929688,
+          424.8333435058594
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          720,
+          494
+        ],
+        "position": "static",
+        "scrollMax": 493,
+        "scrollTop": 0
+      },
+      "top_png": "73b491c136297ee2e4918924c4fd221b70957244121bb7f47d94b33073d67d02",
+      "bottom": {
+        "closeRect": [
+          595.566650390625,
+          -437.98333740234375,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": false,
+        "dialog": [
+          676.7999877929688,
+          424.8333435058594
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          720,
+          494
+        ],
+        "position": "static",
+        "scrollMax": 493,
+        "scrollTop": 493
+      },
+      "bottom_png": "08ad067ad0c5637b9ba1b2e602597543f9b3ab3398130c9ccef0c0beaf6988bf"
+    },
+    {
+      "requested_window": [
+        412,
+        740
+      ],
+      "live_scene_png": "c50cc18991519e5129efe474863c04a2793a4c435d19d65132dc6083b52273d4",
+      "top": {
+        "closeRect": [
+          382.1666870117187,
+          66.21665954589844,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": true,
+        "dialog": [
+          470,
+          562.433349609375
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          654
+        ],
+        "position": "static",
+        "scrollMax": 433,
+        "scrollTop": 0
+      },
+      "top_png": "d4b39c820b369e02ca3323dbe7486bdb4f684fdbcd6a4a951b674d18089fa516",
+      "bottom": {
+        "closeRect": [
+          382.1666870117187,
+          -366.7833251953125,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": false,
+        "dialog": [
+          470,
+          562.433349609375
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          654
+        ],
+        "position": "static",
+        "scrollMax": 433,
+        "scrollTop": 433
+      },
+      "bottom_png": "c13380887bab9568033b4c4ac6f0c286c631336411825cfefc2d43ec257bc4a4"
+    },
+    {
+      "requested_window": [
+        360,
+        640
+      ],
+      "live_scene_png": "393bb14208c03cb4084363a2301730e8be7903aecda98ea16e462673e33ece33",
+      "top": {
+        "closeRect": [
+          382.1666870117187,
+          59.21665954589844,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": true,
+        "dialog": [
+          470,
+          476.4333190917969
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          554
+        ],
+        "position": "static",
+        "scrollMax": 519,
+        "scrollTop": 0
+      },
+      "top_png": "df2d2b94162a55c908c2c7c65a850ee589845db5abc4a46a76d72c6f9284268d",
+      "bottom": {
+        "closeRect": [
+          382.1666870117187,
+          -459.7833251953125,
+          69.83332824707031,
+          41
+        ],
+        "closeVisible": false,
+        "dialog": [
+          470,
+          476.4333190917969
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          554
+        ],
+        "position": "static",
+        "scrollMax": 519,
+        "scrollTop": 519
+      },
+      "bottom_png": "664d4d50fe6ead5cb5d0a8a845d1debb86a4694f737bc0873ae399fefc6824b4"
+    }
+  ],
+  "status": "BASELINE_DEFECT_CONFIRMED",
+  "browser": "152.0.2"
+}

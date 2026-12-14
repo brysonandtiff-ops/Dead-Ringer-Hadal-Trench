@@ -1,0 +1,296 @@
+{
+  "expect": "fixed",
+  "source_head": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+  "css_sha256": "cabebc4cd27ace0b14389c69e55df4540a41e6965e7c26bc55b747f4dbef20e3",
+  "environment": "Termux Firefox headless, controlled browser viewports and keyboard; not physical-device acceptance",
+  "cases": [
+    {
+      "requested_window": [
+        720,
+        580
+      ],
+      "live_scene_png": "ce80de35900f07906f9d824b529644386bc1dfe00f7a805c256f335ed751b2f2",
+      "top": {
+        "closeRect": [
+          571,
+          45.58332824707031,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          640,
+          424.8333435058594
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          720,
+          494
+        ],
+        "position": "sticky",
+        "scrollMax": 451,
+        "scrollTop": 0
+      },
+      "top_png": "2a02eba155b381e5b8f80e381cae1af3910f73c4505a64701350359d9a9c4a59",
+      "bottom": {
+        "closeRect": [
+          571,
+          45.58332824707031,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          640,
+          424.8333435058594
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          720,
+          494
+        ],
+        "position": "sticky",
+        "scrollMax": 451,
+        "scrollTop": 451
+      },
+      "bottom_png": "bba5c7d8076816de187328fd54e0f0b9a22e58de6b65c252ec7a672cb4698f49",
+      "remap": "PASS",
+      "reset": "PASS",
+      "close_from_bottom": "PASS",
+      "paused_png": "818ea770bc6d9d14fadd2d440c382b32d30e50216824cb667026f6f53b35e11f",
+      "resume_movement": {
+        "before": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": false
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 11
+        },
+        "after": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": true
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 7.6250000000000275
+        }
+      },
+      "resume_png": "b4742584c4f55aeeae4ef8e0343a46ef0cb726ccea1e6e59fff41d2d1541f053"
+    },
+    {
+      "requested_window": [
+        412,
+        740
+      ],
+      "live_scene_png": "6bc1a934c448dd54b3017201dccee4c97442ec32f9aede6f1bddb55b80fe9982",
+      "top": {
+        "closeRect": [
+          383,
+          56.78334045410156,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          476,
+          562.433349609375
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          654
+        ],
+        "position": "sticky",
+        "scrollMax": 378,
+        "scrollTop": 0
+      },
+      "top_png": "1174fe9176442e205161b05fab62b0cd31b394b03ad65b6686980d85b6cacfc6",
+      "bottom": {
+        "closeRect": [
+          383,
+          56.78334045410156,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          476,
+          562.433349609375
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          654
+        ],
+        "position": "sticky",
+        "scrollMax": 378,
+        "scrollTop": 378
+      },
+      "bottom_png": "07329275455963da163cf88363fd3ff83d947d8699ca3caf0a29ce41c2d81571",
+      "remap": "PASS",
+      "reset": "PASS",
+      "close_from_bottom": "PASS",
+      "paused_png": "e1d7e5e44b7580704faf819c1bde28fed0b1fd31ef4a7d1e8b2c7ca0f786884a",
+      "resume_movement": {
+        "before": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": false
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 11
+        },
+        "after": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": true
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 7.325000000000027
+        }
+      },
+      "resume_png": "f84b6c3121247b6069b3bb71a31589ac8acbd238779014d146085017a1f71cf6"
+    },
+    {
+      "requested_window": [
+        360,
+        640
+      ],
+      "live_scene_png": "2c523afe98e18be196e2aaa50be509d43817871b52d5308d7292d6c57c959690",
+      "top": {
+        "closeRect": [
+          383,
+          49.78334045410156,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          476,
+          476.4333190917969
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          554
+        ],
+        "position": "sticky",
+        "scrollMax": 464,
+        "scrollTop": 0
+      },
+      "top_png": "743a738719cba76dfdb48ae291bfaf8c714f87e822a542fc57eadde87557fba8",
+      "bottom": {
+        "closeRect": [
+          383,
+          49.78334045410156,
+          76,
+          44
+        ],
+        "closeVisible": true,
+        "dialog": [
+          476,
+          476.4333190917969
+        ],
+        "horizontalOverflow": 0,
+        "inner": [
+          500,
+          554
+        ],
+        "position": "sticky",
+        "scrollMax": 464,
+        "scrollTop": 464
+      },
+      "bottom_png": "481c0d6da914439f4233ac6d67757ecd93d12afbea2da101056846496d22f912",
+      "remap": "PASS",
+      "reset": "PASS",
+      "close_from_bottom": "PASS",
+      "paused_png": "a8d0410cd5a2a69e007caf5210f209b05d7944d111199a56b184b1e85cd4c1dd",
+      "resume_movement": {
+        "before": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": false
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 11
+        },
+        "after": {
+          "splashes": 0,
+          "visits": {
+            "deck": false,
+            "interior": false,
+            "north": false,
+            "returned": false,
+            "south": true
+          },
+          "water": false,
+          "x": -1.1,
+          "y": 0,
+          "z": 7.700000000000028
+        }
+      },
+      "resume_png": "998c18f6d6d090277f392813140ed0ae57657f96ef3dcba2f178fbb7d5347208"
+    }
+  ],
+  "status": "PASS_CONTROLS_BROWSER",
+  "browser": "152.0.2",
+  "runtime_recording": {
+    "status": "PASS",
+    "sha256": "e01008d1945794ac47b28fa3e75b3057e3c7679777e2a99dfa754588c74b835f",
+    "file": "resumed-gameplay.webm",
+    "receipt": {
+      "renderer": "CPU 3D",
+      "acceleration": "CPU_COMPATIBILITY",
+      "hardwareGpuVerified": false,
+      "scene": "wreck-preview",
+      "mode": "match",
+      "players": 1,
+      "quality": "FOLD_SAFE",
+      "simulationTime": 1.866666666666665,
+      "kind": "continuous_canvas_recording",
+      "sourceWidth": 542,
+      "sourceHeight": 334,
+      "width": 542,
+      "height": 334,
+      "frameCopies": 19,
+      "elapsedMs": 1978,
+      "mime": "video/webm;codecs=vp8",
+      "reason": "user",
+      "audio": false,
+      "bytes": 224267,
+      "capturedAt": "2026-12-14T02:47:06.543Z",
+      "engine": "Three.js r128"
+    }
+  }
+}

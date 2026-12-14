@@ -1,0 +1,288 @@
+{
+  "repository": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+  "base_sha": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+  "local_candidate_sha": "db12578b607c37a26d728552b4a203c49999faeb",
+  "candidate_source_published": false,
+  "independent_review": "BLOCKED_CODEX_USAGE_LIMIT",
+  "release": "HOLD",
+  "checks": {
+    "existing_node_regression": "125/125 PASS",
+    "browser_baseline": "3/3 defect reproduced",
+    "browser_fixed": "3/3 PASS",
+    "video_decode": "16 frames decoded; capture receipt recorded 19 submissions"
+  },
+  "scope": "CPU-rendered actual browser runtime; no physical controller, GPU, or installed Android acceptance",
+  "images_and_video": [
+    {
+      "path": "before/720x580-gameplay.png",
+      "sha256": "e9630b26b2522d3759e1f3049e180259b3af6d2ea201d18dea5582754431beab",
+      "bytes": 213319,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/720x580-controls-top.png",
+      "sha256": "73b491c136297ee2e4918924c4fd221b70957244121bb7f47d94b33073d67d02",
+      "bytes": 85375,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/720x580-controls-bottom.png",
+      "sha256": "08ad067ad0c5637b9ba1b2e602597543f9b3ab3398130c9ccef0c0beaf6988bf",
+      "bytes": 120347,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/412x740-gameplay.png",
+      "sha256": "c50cc18991519e5129efe474863c04a2793a4c435d19d65132dc6083b52273d4",
+      "bytes": 187247,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/412x740-controls-top.png",
+      "sha256": "d4b39c820b369e02ca3323dbe7486bdb4f684fdbcd6a4a951b674d18089fa516",
+      "bytes": 95394,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/412x740-controls-bottom.png",
+      "sha256": "c13380887bab9568033b4c4ac6f0c286c631336411825cfefc2d43ec257bc4a4",
+      "bytes": 131403,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/360x640-gameplay.png",
+      "sha256": "393bb14208c03cb4084363a2301730e8be7903aecda98ea16e462673e33ece33",
+      "bytes": 174307,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/360x640-controls-top.png",
+      "sha256": "df2d2b94162a55c908c2c7c65a850ee589845db5abc4a46a76d72c6f9284268d",
+      "bytes": 82415,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "before/360x640-controls-bottom.png",
+      "sha256": "664d4d50fe6ead5cb5d0a8a845d1debb86a4694f737bc0873ae399fefc6824b4",
+      "bytes": 116110,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/720x580-gameplay.png",
+      "sha256": "ce80de35900f07906f9d824b529644386bc1dfe00f7a805c256f335ed751b2f2",
+      "bytes": 212697,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/720x580-controls-top.png",
+      "sha256": "2a02eba155b381e5b8f80e381cae1af3910f73c4505a64701350359d9a9c4a59",
+      "bytes": 90820,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/720x580-controls-bottom.png",
+      "sha256": "bba5c7d8076816de187328fd54e0f0b9a22e58de6b65c252ec7a672cb4698f49",
+      "bytes": 121734,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/720x580-resume.png",
+      "sha256": "818ea770bc6d9d14fadd2d440c382b32d30e50216824cb667026f6f53b35e11f",
+      "bytes": 172612,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/720x580-resumed-gameplay.png",
+      "sha256": "b4742584c4f55aeeae4ef8e0343a46ef0cb726ccea1e6e59fff41d2d1541f053",
+      "bytes": 211234,
+      "dimensions": [
+        720,
+        494
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/412x740-gameplay.png",
+      "sha256": "6bc1a934c448dd54b3017201dccee4c97442ec32f9aede6f1bddb55b80fe9982",
+      "bytes": 187475,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/412x740-controls-top.png",
+      "sha256": "1174fe9176442e205161b05fab62b0cd31b394b03ad65b6686980d85b6cacfc6",
+      "bytes": 98938,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/412x740-controls-bottom.png",
+      "sha256": "07329275455963da163cf88363fd3ff83d947d8699ca3caf0a29ce41c2d81571",
+      "bytes": 124699,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/412x740-resume.png",
+      "sha256": "e1d7e5e44b7580704faf819c1bde28fed0b1fd31ef4a7d1e8b2c7ca0f786884a",
+      "bytes": 150108,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/412x740-resumed-gameplay.png",
+      "sha256": "f84b6c3121247b6069b3bb71a31589ac8acbd238779014d146085017a1f71cf6",
+      "bytes": 189264,
+      "dimensions": [
+        500,
+        654
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/360x640-gameplay.png",
+      "sha256": "2c523afe98e18be196e2aaa50be509d43817871b52d5308d7292d6c57c959690",
+      "bytes": 174378,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/360x640-controls-top.png",
+      "sha256": "743a738719cba76dfdb48ae291bfaf8c714f87e822a542fc57eadde87557fba8",
+      "bytes": 84359,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/360x640-controls-bottom.png",
+      "sha256": "481c0d6da914439f4233ac6d67757ecd93d12afbea2da101056846496d22f912",
+      "bytes": 113553,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/360x640-resume.png",
+      "sha256": "a8d0410cd5a2a69e007caf5210f209b05d7944d111199a56b184b1e85cd4c1dd",
+      "bytes": 134360,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/360x640-resumed-gameplay.png",
+      "sha256": "998c18f6d6d090277f392813140ed0ae57657f96ef3dcba2f178fbb7d5347208",
+      "bytes": 175897,
+      "dimensions": [
+        500,
+        554
+      ],
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb",
+      "kind": "original browser runtime screenshot"
+    },
+    {
+      "path": "after/resumed-gameplay.webm",
+      "sha256": "e01008d1945794ac47b28fa3e75b3057e3c7679777e2a99dfa754588c74b835f",
+      "bytes": 224267,
+      "kind": "original continuous browser canvas recording",
+      "source_commit": "db12578b607c37a26d728552b4a203c49999faeb"
+    }
+  ]
+}
