@@ -29,3 +29,18 @@ test('stopping before first rendered frame and unsupported encoding produce no f
  const f=fixture();try{f.c.start();f.c.stop();a.equal(f.results.length,0);a.equal(f.c.isRecording(),false);}finally{f.c.dispose()}
  const c=C.create({Recorder:null});a.equal(c.start(),false);c.dispose();
 });
+
+test('completed-frame PNG and continuous video preserve separate acceleration and hardware-proof fields',()=>{
+ const f=fixture(),meta={renderer:'WEBGL 2',acceleration:'SOFTWARE_WEBGL_REPORTED',hardwareGpuVerified:false,scene:'wreck-preview'};
+ try{
+  a.ok(f.c.snapshot());f.step(1,meta);
+  a.ok(f.c.start());f.step(1,meta);f.step(80,meta);a.ok(f.c.stop());
+  a.equal(f.results.length,2);
+  for(const result of f.results){
+   a.equal(result.meta.renderer,'WEBGL 2');
+   a.equal(result.meta.acceleration,'SOFTWARE_WEBGL_REPORTED');
+   a.equal(result.meta.hardwareGpuVerified,false);
+   a.equal(Object.hasOwn(result.meta,'rawRenderer'),false);
+  }
+ }finally{f.c.dispose()}
+});

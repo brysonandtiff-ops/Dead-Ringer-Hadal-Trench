@@ -46,6 +46,27 @@
       return {ok:false,reason:'WebGL context unavailable'};
     }
   }
+  // This is a local diagnostic, not hardware attestation. Do not request the
+  // unmasked renderer extension, retain raw driver strings or transmit them.
+  function accelerationStatus(renderer){
+    if(renderer?.isCpuRenderer===true)return 'CPU_COMPATIBILITY';
+    try{
+      const gl=renderer.getContext();
+      if(gl&&!gl.isContextLost()){
+        const name=gl.getParameter(gl.RENDERER);
+        if(typeof name==='string'&&/\b(?:swiftshader|llvmpipe|softpipe|lavapipe|software rasterizer|software renderer|software rendering|microsoft basic render driver|gdi generic|warp)\b/i.test(name))
+          return 'SOFTWARE_WEBGL_REPORTED';
+      }
+    }catch(_){}
+    // A masked/unknown renderer or successful pixel test proves neither
+    // physical hardware acceleration nor device performance.
+    return 'WEBGL_ACCELERATION_UNVERIFIED';
+  }
+  function accelerationLabel(status){
+    if(status==='CPU_COMPATIBILITY')return 'CPU compatibility (not WebGL)';
+    if(status==='SOFTWARE_WEBGL_REPORTED')return 'Software WebGL reported; hardware not verified';
+    return 'WebGL hardware acceleration not verified';
+  }
   function meter(limit=90){
     limit=Math.max(2,Math.min(240,Math.floor(limit)||90));
     const samples=[],intervals=[];let last=null;
@@ -66,5 +87,5 @@
       }
     };
   }
-  root.DeadRingerGraphics=Object.freeze({pixelPass,verify,attemptWebGL,meter});
+  root.DeadRingerGraphics=Object.freeze({pixelPass,verify,attemptWebGL,accelerationStatus,accelerationLabel,meter});
 })(globalThis);

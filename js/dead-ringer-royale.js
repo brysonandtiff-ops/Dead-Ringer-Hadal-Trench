@@ -3,7 +3,7 @@
   'use strict';
   const T=THREE,R=HadalRoyale,W=DeadRingerBasinWorld,K=DeadRingerWreck,G=DeadRingerGraphics,$=id=>document.getElementById(id);
   const stage=$('stage'),dialog=$('controls'),overlay=$('overlay');let canvas=$('game');
-  let renderer,graphicsKind='',graphicsReason='',graphicsFailed=false;
+  let renderer,graphicsKind='',graphicsReason='',graphicsAcceleration='',graphicsFailed=false;
   const timing=G.meter();
   const captureURLs=new Map();
   function captureLink(id,blob,filename){
@@ -40,6 +40,7 @@
     try{const replacement=canvas.cloneNode(false);renderer=DeadRingerCpuRenderer.create(T,replacement);canvas.replaceWith(replacement);canvas=replacement;graphicsKind='CPU 3D';graphicsReason=initial.reason;}
     catch(_){fatalGraphics();return;}
   }
+  graphicsAcceleration=G.accelerationStatus(renderer);
   configureRenderer(renderer);describeGraphics();
   const scene=new T.Scene();scene.background=new T.Color(0x04070d);scene.fog=new T.FogExp2(0x081721,.009);
   scene.add(new T.HemisphereLight(0xa3dfeb,0x35404b,2.0));
@@ -153,7 +154,7 @@
     capture.stop('renderer changed');
     const old=renderer,oldCanvas=canvas;
     renderer=candidate.renderer;canvas=candidate.canvas;
-    graphicsKind=kind;graphicsReason=reason;
+    graphicsKind=kind;graphicsReason=reason;graphicsAcceleration=G.accelerationStatus(renderer);
     configureRenderer(renderer);oldCanvas.replaceWith(canvas);bindCanvas(canvas);
     try{old.dispose();}catch(_){}
     timing.reset();lastCpuDraw=-Infinity;renderW=renderH=0;
@@ -175,7 +176,7 @@
   function updateGraphicsReport(){
     const m=timing.summary(),fmt=x=>x===null?'Not measured':x.toFixed(1);
     const q=DeadRingerEnvironmentQuality.profile(worldTier);
-    $('graphics-report').textContent=graphicsKind+' · '+graphicsReason+'\nBuffer: '+canvas.width+' × '+canvas.height+'\nRecent submissions: '+m.samples+' · median '+fmt(m.medianMs)+' ms · p95 '+fmt(m.p95Ms)+' ms\nSubmission cadence: '+fmt(m.submissionHz)+' Hz (not display FPS)\nTier: '+worldTier+' · shadow atlas '+(renderer.isCpuRenderer||!q.shadowSize?'off':q.shadowSize+' × '+q.shadowSize);
+    $('graphics-report').textContent=graphicsKind+' · '+graphicsReason+'\nAcceleration: '+G.accelerationLabel(graphicsAcceleration)+'\nBuffer: '+canvas.width+' × '+canvas.height+'\nRecent submissions: '+m.samples+' · median '+fmt(m.medianMs)+' ms · p95 '+fmt(m.p95Ms)+' ms\nSubmission cadence: '+fmt(m.submissionHz)+' Hz (not display FPS)\nTier: '+worldTier+' · shadow atlas '+(renderer.isCpuRenderer||!q.shadowSize?'off':q.shadowSize+' × '+q.shadowSize);
   }
   $('retry-webgl').onclick=()=>{
     if(graphicsFailed||mode==='match'&&!paused)return;
@@ -303,7 +304,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,scene:state.training?'wreck-preview':'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?'wreck-preview':'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
     timing.record(started,performance.now());
   }
   function frame(now){

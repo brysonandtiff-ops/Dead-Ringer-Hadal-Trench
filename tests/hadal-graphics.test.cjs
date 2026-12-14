@@ -54,3 +54,17 @@ test('near multi-part batches project separate hulls with finite drawing coordin
  r.render(scene,cam);a.equal(r.getStats().components,2);a.equal(r.getStats().polygons,2);
  r.dispose();left.dispose();right.dispose();geo.dispose();mat.dispose();
 });
+
+test('acceleration status never treats a successful WebGL context as hardware proof',()=>{
+ const renderer=name=>({getContext:()=>({RENDERER:7937,isContextLost:()=>false,getParameter:key=>{a.equal(key,7937);return name;},getExtension(){a.fail('unmasked fingerprint queried');}})});
+ a.equal(G.accelerationStatus({isCpuRenderer:true,getContext(){a.fail('CPU queried as GL');}}),'CPU_COMPATIBILITY');
+ for(const name of ['ANGLE (SwiftShader Device)','llvmpipe (LLVM)','softpipe','lavapipe','Software Rasterizer','Microsoft Basic Render Driver','GDI Generic','ANGLE (WARP)'])
+  a.equal(G.accelerationStatus(renderer(name)),'SOFTWARE_WEBGL_REPORTED',name);
+ for(const name of ['WebKit WebGL','Adreno (TM) 830','ANGLE (vendor)','',null])
+  a.equal(G.accelerationStatus(renderer(name)),'WEBGL_ACCELERATION_UNVERIFIED');
+ a.equal(G.accelerationStatus({getContext(){throw Error('blocked');}}),'WEBGL_ACCELERATION_UNVERIFIED');
+ a.equal(G.accelerationStatus({getContext:()=>({isContextLost:()=>true,getParameter(){a.fail('lost context queried');}})}),'WEBGL_ACCELERATION_UNVERIFIED');
+ a.match(G.accelerationLabel('SOFTWARE_WEBGL_REPORTED'),/hardware not verified/);
+ a.match(G.accelerationLabel('WEBGL_ACCELERATION_UNVERIFIED'),/not verified/);
+ a.match(G.accelerationLabel('CPU_COMPATIBILITY'),/not WebGL/);
+});
