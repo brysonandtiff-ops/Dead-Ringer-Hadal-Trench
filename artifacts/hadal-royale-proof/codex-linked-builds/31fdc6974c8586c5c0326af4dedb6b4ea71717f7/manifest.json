@@ -1,0 +1,165 @@
+{
+  "schema": "sire.codex-linked-build-image-archive.v1",
+  "repository": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+  "tested_source_sha": "31fdc6974c8586c5c0326af4dedb6b4ea71717f7",
+  "source_pull_request": 2,
+  "archive_scope": "Nine original local build-proof images retained alongside Codex-reviewed work; not recovered chat attachments",
+  "capture_dates_utc": {
+    "v11": "2026-12-14T01:50:28.016Z",
+    "v12": "2026-12-14T02:15:32.261359+00:00"
+  },
+  "v11": {
+    "capture_base_sha": "68b1cfbeb53f469456310f802b429f546312c29d",
+    "source_hashes": {
+      "js/dead-ringer-graphics.js": "d001b2c4ac707cb15c96a5da8182ee84919367c0233d8170f37ff825cdec6558",
+      "js/dead-ringer-royale.js": "14249a6b057d373c6c2d88155ff031ed2659e5959a123183d136a3684a4d9482",
+      "tests/hadal-graphics.test.cjs": "0aba97caa317dd6716a8614e93c8e6dcc3916366160e305ab7193cf38014a30d",
+      "tests/hadal-capture.test.cjs": "16d6790b0a6d721a88910eb3ee28b9b16e70e797719933d0aa12291e612f83db"
+    },
+    "renderer": "CPU 3D compatibility",
+    "hardware_gpu_verified": false,
+    "source_review": "APPROVE_SOURCE_ONLY"
+  },
+  "v12": {
+    "source_hashes": {
+      "js/dead-ringer-tidal.js": "bdf14fcb287c165619504760b399d61e9acfb0bc98008ca3e142ff366f74bf3a",
+      "js/dead-ringer-basin-world.js": "0ede52beacfea9cddc694cf2532845edeb562dedf2acc7ad521ac44fdc77f4aa",
+      "js/dead-ringer-graphics.js": "d001b2c4ac707cb15c96a5da8182ee84919367c0233d8170f37ff825cdec6558",
+      "js/dead-ringer-royale.js": "14249a6b057d373c6c2d88155ff031ed2659e5959a123183d136a3684a4d9482",
+      "js/dead-ringer-wreck.js": "e08eb7a408964b61bf97c1649d4ef75f7700b870f92103970ca167523c7b95f8",
+      "artifacts/hadal-royale-proof/water-v8/shaders/check-shaders.cjs": "6e4e7445d72d81e3363166ecd8a21d803878926be22aa9ea734febac963b359b"
+    },
+    "renderer_family": "Adreno",
+    "native_egl": "1.5",
+    "native_gles": "3.2",
+    "gl_errors": 0,
+    "hardware_driver_reported": true,
+    "scope": "Isolated native shader/material test; full browser game WebGL not run"
+  },
+  "original_images": [
+    {
+      "build": "v11",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v11/v11-completed-frame.png",
+      "original_name": "v11-completed-frame.png",
+      "sha256": "d35a5945ce9b9e159348a36b13f299c9a09e31f33aa8d11cf92d2b43d3cec27f",
+      "bytes": 97550,
+      "dimensions": [
+        542,
+        334
+      ],
+      "classification": "CPU 3D completed game canvas; scripted runtime, not hardware WebGL"
+    },
+    {
+      "build": "v11",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v11/v11-graphics-report.png",
+      "original_name": "v11-graphics-report.png",
+      "sha256": "e105d0101adfcc942548bbbbda14f6d3f24757cd41fdb857703326176938753f",
+      "bytes": 85335,
+      "dimensions": [
+        720,
+        494
+      ],
+      "classification": "CPU compatibility runtime input-settings screen"
+    },
+    {
+      "build": "v11",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v11/v11-wreck-runtime.png",
+      "original_name": "v11-wreck-runtime.png",
+      "sha256": "0a4d79f4034a0b17e2225e3a785faeb2fe144edac36b642660f38aba2f33e028",
+      "bytes": 212728,
+      "dimensions": [
+        720,
+        494
+      ],
+      "classification": "CPU 3D wreck scene and HUD; scripted runtime"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/native-shader-1.png",
+      "original_name": "native-shader-1.png",
+      "sha256": "6c17440fa45f68da10074c76ce54818ec6ebb16c14bdcf48774b7c1dda47bb3c",
+      "bytes": 599,
+      "dimensions": [
+        128,
+        128
+      ],
+      "classification": "Generic native EGL/GLES shader fixture; not gameplay"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/native-shader-2.png",
+      "original_name": "native-shader-2.png",
+      "sha256": "d9ea7bdfdf95719174eb0cc44007aadc6d516a0928d9e584eb03787529b1318f",
+      "bytes": 599,
+      "dimensions": [
+        128,
+        128
+      ],
+      "classification": "Generic native EGL/GLES shader fixture; not gameplay"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/ocean-wall-t0.png",
+      "original_name": "ocean-wall-t0.png",
+      "sha256": "215d111268f1afa80f9ac5dfff266f83e3fda0e855ae1a05610a136b42c915e5",
+      "bytes": 84215,
+      "dimensions": [
+        256,
+        256
+      ],
+      "classification": "Native GLES ocean-wall material fixture, time 0; not gameplay"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/ocean-wall-t1.png",
+      "original_name": "ocean-wall-t1.png",
+      "sha256": "1facf1c9f7b5939e93b0bb7773c318cb1dffde02541071975ddcc8b0d189716c",
+      "bytes": 84113,
+      "dimensions": [
+        256,
+        256
+      ],
+      "classification": "Native GLES ocean-wall material fixture, time 1; not gameplay"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/tidepool-t0.png",
+      "original_name": "tidepool-t0.png",
+      "sha256": "7093fd8604564557e3195499fd90d7aa078a9799890356bf3c39f3d612d1ba3f",
+      "bytes": 92988,
+      "dimensions": [
+        256,
+        256
+      ],
+      "classification": "Native GLES tidepool material fixture, time 0; not gameplay"
+    },
+    {
+      "build": "v12",
+      "path": "artifacts/hadal-royale-proof/codex-linked-builds/31fdc6974c8586c5c0326af4dedb6b4ea71717f7/v12/tidepool-t1.png",
+      "original_name": "tidepool-t1.png",
+      "sha256": "df164491f9318671e2e54efc938f86a90fcf126da3c2cc2c78f1169fd7a01e99",
+      "bytes": 92895,
+      "dimensions": [
+        256,
+        256
+      ],
+      "classification": "Native GLES tidepool material fixture, time 1; not gameplay"
+    }
+  ],
+  "existing_concept_references": [
+    {
+      "path": "assets/dead-ringer-abyssal-hunters-concept.png",
+      "sha256": "21d4f032fc2e8e5f7dcec9648af093688131a1dc8fcb1c924797245fca365856",
+      "classification": "Already-tracked approved concept reference, not runtime proof"
+    },
+    {
+      "path": "docs/references/dead-ringer-royale-world-baseline-v1.png",
+      "sha256": "a1f53204d51a8ceff76e08ba59df554fd0fb9ee46c64c1745399a572c468775f",
+      "classification": "Already-tracked approved concept reference, not runtime proof"
+    }
+  ],
+  "image_bytes_total": 751022,
+  "release": "HOLD",
+  "private_transcripts_included": false,
+  "full_codex_cloud_attachment_access": false
+}
