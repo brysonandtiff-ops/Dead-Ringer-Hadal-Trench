@@ -58,29 +58,30 @@
       if(lo<=hi&&hi>=0&&lo<=1)hit=Math.min(hit,Math.max(0,lo));
     }return hit;
   }
-  function create({humans=1,seed=42,loadouts=[0,0]}={}){
+  function create({humans=1,seed=42,loadouts=[0,0],arena=null}={}){
     humans=humans===2?2:1;
     const random=rng(seed),objects=[];
-    for(let j=0;j<6;j++)for(let i=0;i<3;i++){
+    if(arena)arena.props.forEach((p,id)=>objects.push({...p,id,type:id%6}));
+    else for(let j=0;j<6;j++)for(let i=0;i<3;i++){
       const a=(j*3+i)/18*TAU+.17,r=11+i*9;
       let x=Math.sin(a)*r,z=Math.cos(a)*r;
       if(isBlocked(x,z,1.2)){x=Math.sin(a+.28)*r;z=Math.cos(a+.28)*r;}
       if(!isBlocked(x,z,1.2))objects.push({id:objects.length,type:j,x,z});
     }
     const players=Array.from({length:MAX_PLAYERS},(_,id)=>{
-      const a=id/MAX_PLAYERS*TAU;const x=Math.sin(a)*40,z=Math.cos(a)*40;
+      const a=id/MAX_PLAYERS*TAU;const x=arena?arena.spawns[id].x:Math.sin(a)*40,z=arena?arena.spawns[id].z:Math.cos(a)*40;
       const gun=id<humans?clamp(Math.floor(num(loadouts[id])),0,2):Math.floor(random()*3);
-      return {id,human:id<humans,x,z,yaw:targetYaw({x,z},{x:0,z:0}),hp:100,shield:75,pressure:100,armor:0,armorGranted:false,gun,ammo:guns[gun].clip,alive:true,
+      return {id,human:id<humans,x,z,...(arena?{y:arena.spawns[id].y}:{}),yaw:targetYaw({x,z},{x:0,z:0}),hp:100,shield:75,pressure:100,armor:0,armorGranted:false,gun,ammo:guns[gun].clip,alive:true,
         kills:0,disguise:null,anchored:false,anchorTime:0,surge:0,reveal:0,shot:0,reload:0,melee:0,sonar:0,dash:0,clone:0,morph:0,ripple:0,fx:0,moving:false,think:0,goal:null};
     });
-    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random};
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {})};
   }
   function event(s,type,player,other,detail=''){
     s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
   }
   function reveal(p,t){p.reveal=Math.max(p.reveal,t);}
   function damage(s,p,n,source){
-    if(!p.alive||n<=0)return;
+    if(!p.alive||n<=0||s.arena&&s.time<s.arena.grace)return;
     const armor=Math.min(p.armor,n);p.armor-=armor;n-=armor;
     const shield=Math.min(p.shield,n);p.shield-=shield;n-=shield;p.hp=clamp(p.hp-n,0,100);
     if(p.hp<=0){p.alive=false;p.disguise=null;p.anchored=false;if(source&&source!==p){source.kills++;event(s,'ELIMINATED',source.id,p.id);}else event(s,'PRESSURE LOSS',p.id,null);}
@@ -91,55 +92,78 @@
       if(!isBlocked(p.x,p.z+dz/n))p.z+=dz/n;
     }
   }
-  function inPool(p){return pools.some(([x,z,r])=>Math.hypot(p.x-x,p.z-z)<r);}
-  function ripple(s,p,small){s.ripples.push({x:p.x,z:p.z,life:.9,small:!!small});if(s.ripples.length>32)s.ripples.shift();}
+  const distanceBetween=(s,a,b)=>s.arena?s.arena.distance(a,b):distance(a,b);
+  const visibleBetween=(s,a,b)=>s.arena?s.arena.sight(a,b):segment(a,b)===1;
+  function movePlayer(s,p,dx,dz){return s.arena?s.arena.move(p,dx,dz):move(p,dx,dz);}
+  function canStep(s,p,dx,dz,r=.48){
+    if(!s.arena)return !isBlocked(p.x+dx,p.z+dz,r);
+    const next={x:p.x,y:p.y,z:p.z};s.arena.move(next,dx,dz);
+    return Math.hypot(next.x-p.x-dx,next.z-p.z-dz)<.08;
+  }
+  function inPool(s,p){return s.arena?s.arena.inPool(p):pools.some(([x,z,r])=>Math.hypot(p.x-x,p.z-z)<r);}
+  function navTarget(s,p,target){
+    if(!s.arena)return target;
+    const old=p.navigation;
+    if(!old||s.arena.distance(old.goal,target)>1.5||s.time>=old.retryAt){
+      const goal={x:target.x,y:target.y||0,z:target.z};
+      p.navigation={goal,path:s.arena.route(p,goal),index:0,retryAt:s.time+1.5};
+    }
+    const nav=p.navigation;
+    while(nav.index<nav.path.length&&s.arena.distance(p,nav.path[nav.index])<.45)nav.index++;
+    // Fail closed rather than walk at a disconnected target; retry on next plan.
+    return nav.path[nav.index]||p;
+  }
+  function ripple(s,p,small){s.ripples.push({x:p.x,z:p.z,...(s.arena?{y:p.y}:{}),life:.9,small:!!small});if(s.ripples.length>32)s.ripples.shift();}
   function breach(s,p){
     if(p.disguise===null)return;
     const type=p.disguise,armed=p.anchored&&p.anchorTime>=.8;
     p.disguise=null;p.anchored=false;p.anchorTime=0;p.armor=0;p.armorGranted=false;p.morph=1.5;
     if(armed)p.surge=2.2;
     reveal(p,1.5);event(s,'BREACH',p.id,null,props[type].name);
-    if(type===0&&armed){for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=6.5&&segment(p,q)===1)damage(s,q,65,p);s.ripples.push({x:p.x,z:p.z,life:.9,blast:true,small:false});}
-    if(type===2){p.dash*=.5;for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=3.5&&segment(p,q)===1){damage(s,q,16,p);reveal(q,2);}}
-    if(type===4)for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=14)reveal(q,2.5);
+    if(type===0&&armed){for(const q of s.players)if(q!==p&&q.alive&&distanceBetween(s,p,q)<=6.5&&visibleBetween(s,p,q))damage(s,q,65,p);s.ripples.push({x:p.x,z:p.z,...(s.arena?{y:p.y}:{}),life:.9,blast:true,small:false});}
+    if(type===2){p.dash*=.5;for(const q of s.players)if(q!==p&&q.alive&&distanceBetween(s,p,q)<=3.5&&visibleBetween(s,p,q)){damage(s,q,16,p);reveal(q,2);}}
+    if(type===4)for(const q of s.players)if(q!==p&&q.alive&&distanceBetween(s,p,q)<=14)reveal(q,2.5);
   }
   function morph(s,p){
     if(p.morph>0)return;
     if(p.disguise!==null){breach(s,p);return;}
-    const target=s.objects.filter(o=>distance(p,o)<=6.8&&segment(p,o)===1).sort((a,b)=>distance(p,a)-distance(p,b))[0];
+    const target=s.objects.filter(o=>distanceBetween(s,p,o)<=6.8&&visibleBetween(s,p,o)).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b))[0];
     if(!target||p.pressure<12)return;
     p.disguise=target.type;p.armorGranted=false;p.pressure-=12;p.anchored=false;p.anchorTime=0;p.morph=.65;event(s,'MORPH',p.id,null,props[target.type].name);
   }
-  function visibleTarget(p,q){return q.alive&&q!==p&&(q.disguise===null||q.reveal>0||q.moving&&distance(p,q)<10)&&segment(p,q)===1;}
+  function visibleTarget(s,p,q){return q.alive&&q!==p&&(q.disguise===null||q.reveal>0||q.moving&&distanceBetween(s,p,q)<10)&&visibleBetween(s,p,q);}
   function bot(s,p,dt){
     p.think=Math.max(0,p.think-dt);
-    const qs=s.players.filter(q=>visibleTarget(p,q)).sort((a,b)=>distance(p,a)-distance(p,b));
+    const qs=s.arena&&s.time<s.arena.grace?[]:s.players.filter(q=>visibleTarget(s,p,q)).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b));
     const q=qs[0],danger=Math.hypot(p.x,p.z)>s.radius-3;
-    if(!p.goal||p.think<=0){p.think=.7+s.random()*.5;const a=s.random()*TAU,r=Math.max(2,s.radius*.65*s.random());p.goal={x:Math.sin(a)*r,z:Math.cos(a)*r};}
-    let target=danger?{x:0,z:0}:q||p.goal;
+    if(!p.goal||p.think<=0){p.think=s.arena?4+s.random()*2:.7+s.random()*.5;if(s.arena)p.goal=s.arena.goal(s.random,s.radius);else{const a=s.random()*TAU,r=Math.max(2,s.radius*.65*s.random());p.goal={x:Math.sin(a)*r,z:Math.cos(a)*r};}}
+    const near=q&&!danger&&distanceBetween(s,p,q)<guns[p.gun].range&&(!s.arena||s.arena.aimReachable(p,q,guns[p.gun].range));
+    let target=danger?{x:0,y:0,z:0}:q||p.goal;
+    // Close combat aims directly; travelling bots follow the validated multilevel graph.
+    if(s.arena&&(danger||!near||distanceBetween(s,p,q)>=13))target=navTarget(s,p,target);
     const err=angle(p.yaw,targetYaw(p,target));
     const actions=[];
-    const near=q&&!danger&&distance(p,q)<guns[p.gun].range;
     if(p.ammo===0)actions.push('reload');
     // Use the same hit query as combat. A known world prop in the shot path
     // should trigger a reposition, not a repeated self-damaging burst.
     const sight=near&&Math.abs(err)<.08?firstHit(s,p,guns[p.gun].range,.78):null;
     const propObstructs=sight?.best?.kind==='prop';
-    if(near&&Math.abs(err)<.08&&!propObstructs&&!p.reload&&p.pressure>=guns[p.gun].cost)actions.push('fire');
-    if(q&&distance(p,q)<2.5&&Math.abs(err)<.4)actions.push('melee');
+    if(near&&Math.abs(err)<.08&&!propObstructs&&(!s.arena||sight?.best?.kind==='player'||sight?.best?.kind==='clone')&&!p.reload&&p.pressure>=guns[p.gun].cost)actions.push('fire');
+    if(q&&distanceBetween(s,p,q)<2.5&&Math.abs(err)<.4)actions.push('melee');
     if(!near&&!danger&&p.disguise===null&&p.think<.06&&s.random()<.12)actions.push('morph');
     if(p.disguise!==null&&!p.anchored&&!near&&!danger)actions.push('anchor');
     if(p.anchored&&(near||danger||p.think<.06&&s.random()<.2))actions.push('morph');
     if(danger&&p.dash===0&&Math.abs(err)<.2)actions.push('dash');
     if(!q&&!p.sonar&&p.think<.06&&s.random()<.1)actions.push('sonar');
-    const stuck=!p.anchored&&!near&&!danger&&isBlocked(p.x+heading(p).x,zForward(p),.7);
+    const stuck=!p.anchored&&!near&&!danger&&!canStep(s,p,heading(p).x,heading(p).z,.7);
     const f=heading(p),preferred=p.id%2?-1:1;
-    const sidestep=sign=>!isBlocked(p.x-f.z*sign*1.1,p.z+f.x*sign*1.1,.48);
+    const sidestep=sign=>canStep(s,p,-f.z*sign*1.1,f.x*sign*1.1,.48);
     const evade=sidestep(preferred)?preferred:sidestep(-preferred)?-preferred:0;
-    return {forward:p.anchored||propObstructs||near&&distance(p,q)<13?0:Math.abs(err)<.8?1:.15,strafe:stuck||propObstructs?evade*.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+    return {forward:p.anchored||propObstructs||near&&distanceBetween(s,p,q)<13||s.arena&&target===p?0:Math.abs(err)<.8?1:.15,strafe:stuck||propObstructs?evade*.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
   }
   function zForward(p){return p.z+heading(p).z;}
-  function firstHit(s,p,range,halfWidth){
+  function firstHit(s,p,range,halfWidth,melee=false){
+    if(s.arena)return s.arena.firstHit(s,p,range,halfWidth,melee);
     const f=heading(p),end={x:p.x+f.x*range,z:p.z+f.z*range};let t=segment(p,end),best=null;
     const objects=[...s.players.filter(q=>q!==p&&q.alive).map(q=>({entity:q,kind:'player'})),...s.objects.map(q=>({entity:q,kind:'prop'})),...s.decoys.filter(q=>q.owner!==p.id).map(q=>({entity:q,kind:'clone'}))];
     for(const {entity:q,kind} of objects){
@@ -149,6 +173,7 @@
     return {best,ex:p.x+(end.x-p.x)*t,ez:p.z+(end.z-p.z)*t};
   }
   function attack(s,p,melee){
+    if(s.arena&&s.time<s.arena.grace)return;
     const g=guns[p.gun];
     if(melee?p.melee>0:p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
     if(p.disguise!==null)breach(s,p);
@@ -157,16 +182,16 @@
     if(melee){
       if(p.melee>0)return;
       p.melee=.7;p.fx=.2;
-      const {best}=firstHit(s,p,2.6,1.1);
+      const {best}=firstHit(s,p,2.6,1.1,true);
       if(best?.kind==='player')damage(s,best.entity,30*mult*(best.entity.disguise!==null?1.6:1),p);
       if(best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==best.entity);reveal(p,2);}
       event(s,'BLADE',p.id,best?.entity?.id??null);return;
     }
     if(p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
     p.shot=g.interval;p.ammo--;p.pressure-=g.cost;p.fx=.12;reveal(p,g.noise);
-    if(inPool(p))ripple(s,p,false);
+    if(inPool(s,p))ripple(s,p,false);
     const hit=firstHit(s,p,g.range,.78);
-    s.tracers.push({owner:p.id,x:p.x,z:p.z,ex:hit.ex,ez:hit.ez,life:.13});
+    s.tracers.push({owner:p.id,x:p.x,z:p.z,ex:hit.ex,ez:hit.ez,...(s.arena?{y:p.y+1.35,ey:hit.ey}:{}),life:.13});
     if(hit.best?.kind==='player')damage(s,hit.best.entity,g.damage*mult,p);
     else if(hit.best?.kind==='prop'){p.shield=Math.max(0,p.shield-4);event(s,'CAVITATION BACKLASH',p.id,null);}
     else if(hit.best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==hit.best.entity);reveal(p,3);event(s,'DECOY TRIGGER',p.id,hit.best.entity.owner);}
@@ -175,7 +200,7 @@
   function tick(s,inputs=[],dt=.016){
     if(s.phase!=='running')return;
     dt=clamp(num(dt),0,.05);if(!dt)return;s.time+=dt;
-    s.radius=START_RADIUS-40*clamp((s.time-20)/160,0,1);
+    const startRadius=s.arena?s.arena.radius:START_RADIUS;s.radius=startRadius-(startRadius-8)*clamp((s.time-20)/160,0,1);
     s.ripples=s.ripples.map(r=>({...r,life:r.life-dt})).filter(r=>r.life>0);
     s.tracers=s.tracers.map(r=>({...r,life:r.life-dt})).filter(r=>r.life>0).slice(-32);
     s.decoys=s.decoys.filter(d=>d.expire>s.time);
@@ -195,20 +220,20 @@
       if(!p.anchored)p.yaw=(p.yaw+clamp(num(input.turn),-1,1)*2.7*dt+clamp(num(input.look),-.5,.5))%TAU;
       const x=clamp(num(input.strafe),-1,1),z=clamp(num(input.forward),-1,1),f=heading(p),m=Math.max(1,Math.hypot(x,z));
       p.moving=!p.anchored&&Math.hypot(x,z)>.05;
-      if(p.moving){const speed=(p.disguise!==null?4:6)*(p.disguise===5?1.14:1);move(p,(f.x*z-f.z*x)*speed*dt/m,(f.z*z+f.x*x)*speed*dt/m);}
-      if(acts.has('dash')&&!p.dash&&p.pressure>=20){if(p.disguise!==null)breach(s,p);p.pressure-=20;p.dash=4;move(p,f.x*4.5,f.z*4.5);reveal(p,1.8);}
-      if(acts.has('sonar')&&!p.sonar&&p.pressure>=15){p.pressure-=15;p.sonar=9;reveal(p,1.5);for(const q of s.players)if(q!==p&&q.alive&&distance(p,q)<=36)reveal(q,1.2);event(s,'SONAR',p.id,null);}
+      if(p.moving){const speed=(p.disguise!==null?4:6)*(p.disguise===5?1.14:1);movePlayer(s,p,(f.x*z-f.z*x)*speed*dt/m,(f.z*z+f.x*x)*speed*dt/m);}
+      if(acts.has('dash')&&!p.dash&&p.pressure>=20){if(p.disguise!==null)breach(s,p);p.pressure-=20;p.dash=4;movePlayer(s,p,f.x*4.5,f.z*4.5);reveal(p,1.8);}
+      if(acts.has('sonar')&&!p.sonar&&p.pressure>=15){p.pressure-=15;p.sonar=9;reveal(p,1.5);for(const q of s.players)if(q!==p&&q.alive&&distanceBetween(s,p,q)<=36)reveal(q,1.2);event(s,'SONAR',p.id,null);}
       if(acts.has('clone')&&!p.clone&&p.pressure>=18&&p.disguise!==null){
-        const d={id:s.time+':'+p.id,owner:p.id,type:p.disguise,x:p.x+f.x*1.6,z:p.z+f.z*1.6,expire:s.time+12};if(!isBlocked(d.x,d.z,.7)){p.pressure-=18;p.clone=12;s.decoys.push(d);event(s,'INK CLONE',p.id,null);}
+        const d={id:s.time+':'+p.id,owner:p.id,type:p.disguise,x:p.x+f.x*1.6,z:p.z+f.z*1.6,expire:s.time+12};const spot=s.arena?s.arena.stand(p,d.x,d.z,.7):null;if(s.arena?!!spot:!isBlocked(d.x,d.z,.7)){if(spot)d.y=spot.y;p.pressure-=18;p.clone=12;s.decoys.push(d);event(s,'INK CLONE',p.id,null);}
       }
       if(acts.has('reload')&&!p.reload&&p.ammo<guns[p.gun].clip)p.reload=guns[p.gun].reload;
-      if(inPool(p)&&!p.ripple&&(p.moving||p.disguise!==null)){ripple(s,p,!p.moving);p.ripple=p.moving?.4:2.2;}
+      if(inPool(s,p)&&!p.ripple&&(p.moving||p.disguise!==null)){ripple(s,p,!p.moving);p.ripple=p.moving?.4:2.2;}
       if(acts.has('melee'))attack(s,p,true);
       if(acts.has('fire'))attack(s,p,false);
     }
     const alive=s.players.filter(p=>p.alive);
     s.beacon.active=s.radius<=12;
-    const contestants=s.beacon.active?alive.filter(p=>Math.hypot(p.x,p.z)<=3):[];
+    const contestants=s.beacon.active?alive.filter(p=>s.arena?s.arena.extraction(p):Math.hypot(p.x,p.z)<=3):[];
     if(contestants.length===1){const id=contestants[0].id;if(s.beacon.owner!==id){s.beacon.owner=id;s.beacon.hold=0;}s.beacon.hold+=dt;}
     else {s.beacon.owner=null;s.beacon.hold=0;}
     if(s.beacon.hold>=4){s.phase='ended';s.winner=s.beacon.owner;event(s,'EXTRACTION',s.winner,null);return;}
@@ -216,5 +241,5 @@
       s.phase='ended';s.winner=alive.length===1?alive[0].id:s.time>=240&&alive.length?alive.slice().sort((a,b)=>b.hp+b.shield-a.hp-a.shield||b.kills-a.kills||a.id-b.id)[0].id:null;event(s,'MATCH END',s.winner,null);
     }
   }
-  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,firstHit});
+  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,distanceBetween,visibleBetween,firstHit});
 });

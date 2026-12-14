@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const tiers=Object.freeze({FOLD_SAFE:{segments:64,mist:20,detail:0,pixel:1},PC_BALANCED:{segments:96,mist:38,detail:1,pixel:1.4},PC_HIGH:{segments:128,mist:64,detail:2,pixel:1.75},HORIZON_ULTRA:{segments:160,mist:96,detail:3,pixel:2}});
-  function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale}={}){
+  function build(T,scene,{tier='FOLD_SAFE',rules=root.HadalRoyale,propsOnly=false}={}){
     const config=tiers[tier]||tiers.FOLD_SAFE,group=new T.Group(),geo=new Set(),mats=new Set(),textures=new Set();scene.add(group);
     const quality=root.DeadRingerEnvironmentQuality;
     const tidal=root.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);if(!tidal)throw Error('Tidal field unavailable');
@@ -58,6 +58,8 @@
       steel.roughnessMap=patina;rust.roughnessMap=patina;
       if(config.detail>=2){steel.bumpMap=patina;steel.bumpScale=.035;rust.bumpMap=patina;rust.bumpScale=.055;}
     }
+    // Reuse the exact existing prop meshes/materials in Wreck Royale without building a second basin.
+    if(propsOnly)return {group,prop,dispose,config};
     const floorMesh=mesh(group,G(new T.PlaneGeometry(108,108)),floor,0,-.03,0);floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;
     const rocks=new T.InstancedMesh(G(new T.DodecahedronGeometry(1,0)),basalt,config.detail?100:56),tmp=new T.Object3D();
     for(let i=0;i<rocks.count;i++){const a=rand()*Math.PI*2,r=49+rand()*6;tmp.position.set(Math.sin(a)*r,0,Math.cos(a)*r);tmp.rotation.set(rand(),rand()*6,rand());tmp.scale.set(1+rand()*3,.4+rand()*2,1+rand()*3);tmp.updateMatrix();rocks.setMatrixAt(i,tmp.matrix);}

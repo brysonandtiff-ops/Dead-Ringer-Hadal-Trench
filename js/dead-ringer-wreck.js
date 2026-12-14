@@ -1,6 +1,6 @@
 /* P02 / HADAL-ROYALE-WORLD-ART-V1. Reversible traversal prototype.
  * Same coordinates drive solid collision, floor support, camera rays and meshes.
- * No competitive combat, save migration, network or native-engine claims. */
+ * Preview remains non-combat; optional Wreck Royale shares its solids and support geometry. No save migration, network or native-engine claims. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DeadRingerWreck=api;})(globalThis,function(){
  'use strict';
  const RADIUS=24,DECK=4,FOOT=.36,HEIGHT=1.82,STEP=.23,EPS=1e-6;
@@ -138,7 +138,77 @@
    if(v.deck&&p.y<.1&&Math.abs(p.x)>12.9)v.returned=true;
   }
  }
- function build(T,scene,config){
+ // Optional combat arena: reuse the exact preview support/collision geometry.
+ // The ordinary 96m Royale and non-combat traversal are untouched.
+ const point=(x,y,z)=>Object.freeze({x,y,z});
+ const nodes=Object.freeze([point(0,0,10),point(0,0,-10),point(-14,0,10),point(14,0,10),
+  point(-14,0,-10),point(14,0,-10),point(-14,0,0),point(14,0,0),point(0,0,0),
+  point(0,DECK,0),point(0,DECK,-5),point(0,DECK,5)]);
+ const links=Object.freeze([[0,2],[0,3],[1,4],[1,5],[2,6],[6,4],[3,7],[7,5],[0,8],[8,1],[6,9],[7,9],[9,10],[9,11]].map(Object.freeze));
+ const levelDistance=(a,b)=>Math.hypot(a.x-b.x,(a.y||0)-(b.y||0),a.z-b.z);
+ const eye=p=>({x:p.x,y:(p.y||0)+1.35,z:p.z});
+ const clearSight=(a,b)=>segment(eye(a),eye(b))===1;
+ function aimReachable(a,b,range,melee=false){
+  const dy=Math.abs((a.y||0)-(b.y||0)),horizontal=Math.hypot(a.x-b.x,a.z-b.z);
+  return levelDistance(a,b)<=range&&(melee?dy<=.65:dy<=horizontal*.70021)&&clearSight(a,b);
+ }
+ const stand=(p,x,z,r=FOOT)=>{
+  // Clone placement follows continuous walkable support and cannot jump through a hull wall.
+  const probe={x:p.x,y:p.y||0,z:p.z};move(probe,x-p.x,z-p.z);
+  if(Math.hypot(probe.x-x,probe.z-z)>.04)return null;
+  const v=supportAt(probe,x,z);
+  return v&&!occupied(x,v.y,z,v.surface,r)?{x,y:v.y,z}:null;
+ };
+ function canWalk(a,b){
+  const p={x:a.x,y:a.y||0,z:a.z};
+  move(p,b.x-p.x,b.z-p.z);
+  return levelDistance(p,b)<.08;
+ }
+ function route(a,b){
+  if(canWalk(a,b))return [{x:b.x,y:b.y||0,z:b.z}];
+  const near=(p,reverse)=>nodes.map((n,i)=>({n,i,d:levelDistance(p,n)})).sort((x,y)=>x.d-y.d||x.i-y.i)
+   .find(v=>reverse?canWalk(v.n,p):canWalk(p,v.n));
+  const start=near(a,false),end=near(b,true);
+  if(!start||!end)return [];
+  const costs=nodes.map(()=>Infinity),prev=nodes.map(()=>-1),done=new Set();
+  costs[start.i]=0;
+  for(let k=0;k<nodes.length;k++){
+   let i=-1;for(let j=0;j<nodes.length;j++)if(!done.has(j)&&(i<0||costs[j]<costs[i]))i=j;
+   if(i<0||!Number.isFinite(costs[i]))break;
+   done.add(i);if(i===end.i)break;
+   for(const [u,v] of links){const j=u===i?v:v===i?u:-1;if(j<0||done.has(j))continue;
+    const n=costs[i]+levelDistance(nodes[i],nodes[j]);if(n<costs[j]){costs[j]=n;prev[j]=i;}
+   }
+  }
+  if(!Number.isFinite(costs[end.i]))return [];
+  const path=[];for(let i=end.i;i!==-1;i=prev[i]){path.push(nodes[i]);if(i===start.i)break;}
+  return [...path.reverse(),{x:b.x,y:b.y||0,z:b.z}];
+ }
+ const spawnPoints=Object.freeze(Array.from({length:8},(_,i)=>point(Math.sin(i*Math.PI/4)*19,0,Math.cos(i*Math.PI/4)*19)));
+ const propPoints=Object.freeze([point(-8,0,7),point(8,0,-7),point(0,0,-12),point(-16,0,-5),point(16,0,5),point(0,0,12),
+  point(-1.4,DECK,3.5),point(1.4,DECK,-2.4),point(-18,0,-7),point(18,0,7),point(-10,0,-12),point(10,0,12)]);
+ function combatHit(s,p,range,width,melee=false){
+  const f={x:-Math.sin(p.yaw),z:-Math.cos(p.yaw)},a=eye(p);
+  const end={x:a.x+f.x*range,y:a.y,z:a.z+f.z*range},wall=segment(a,end);
+  let best=null,nearest=Infinity,impact={x:a.x+(end.x-a.x)*wall,y:a.y,z:a.z+(end.z-a.z)*wall};
+  const candidates=[...s.players.filter(q=>q!==p&&q.alive).map(q=>({entity:q,kind:'player'})),
+   ...s.objects.map(q=>({entity:q,kind:'prop'})),...s.decoys.filter(q=>q.owner!==p.id).map(q=>({entity:q,kind:'clone'}))];
+  for(const item of candidates){
+   const q=item.entity,b=eye(q),dx=q.x-p.x,dz=q.z-p.z,dy=b.y-a.y,along=dx*f.x+dz*f.z,side=Math.abs(dx*f.z-dz*f.x);
+   // Horizontal aim stays player-controlled; vertical assist is bounded to 35 degrees.
+   // A direct 3D sightline is mandatory, so neither bullets nor blades cross floors.
+   if(along<=.18||along>=nearest||side>width||!aimReachable(p,q,range,melee))continue;
+   nearest=along;best=item;impact=b;
+  }
+  return {best,ex:impact.x,ey:impact.y,ez:impact.z};
+ }
+ const combatArena=Object.freeze({id:'wreck-royale',radius:RADIUS,grace:4,spawns:spawnPoints,props:propPoints,nodes,links,move,stand,canWalk,route,
+  distance:levelDistance,sight:clearSight,aimReachable,firstHit:combatHit,
+  inPool:p=>(p.y||0)<.15&&!!poolAt(p.x,p.z),
+  extraction:p=>(p.y||0)<.15&&Math.hypot(p.x,p.z)<=3,
+  goal(random,radius){const safe=nodes.filter(n=>Math.hypot(n.x,n.z)<radius-2&&(radius>12||n.y===0));return safe[Math.floor(random()*safe.length)]||nodes[8];}
+ });
+ function build(T,scene,config,{competitive=false}={}){
   const group=new T.Group();group.name='Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
@@ -252,6 +322,14 @@
   const wallMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},radius:{value:29}},vertexShader:tidal.wallVertex,fragmentShader:tidal.wallFragment});materials.add(wallMat);
   const wallGeo=new T.CylinderGeometry(1,1,200,config.segments||64,[8,16,24,32][detail],true);geometries.add(wallGeo);
   const wall=mesh(wallGeo,wallMat,0,100,0,29,1,29);wall.renderOrder=4;wall.userData.wreckScenicWall=true;
+  // Effect marker only, not a new collision volume. Extraction is at seabed level.
+  let extraction=null;
+  if(competitive){
+   wall.scale.set(RADIUS,1,RADIUS);wallMat.uniforms.radius.value=RADIUS;
+   const g=new T.TorusGeometry(2.7,.035,6,48);geometries.add(g);
+   const m=new T.MeshBasicMaterial({color:0x00efc7,transparent:true,opacity:.9});materials.add(m);
+   extraction=mesh(g,m,0,.085,0);extraction.rotation.x=-Math.PI/2;extraction.visible=false;extraction.userData.wreckExtraction=true;
+  }
   // Reusable bounded splash lines; their state is visual-only and comes from actual movement.
   const splashes=[];
   for(let i=0;i<12;i++){
@@ -284,6 +362,7 @@
   }
   function update(time,radius,beacon,training){
    poolMat.uniforms.time.value=time;wallMat.uniforms.time.value=time;
+   if(competitive){wallMat.uniforms.radius.value=radius;wall.scale.set(radius,1,radius);extraction.visible=!!beacon;}
    const events=training?.wreckSplashes||[];
    for(let i=0;i<splashes.length;i++){
     const o=splashes[i],e=events[i];o.visible=!!e;if(!e)continue;
@@ -299,5 +378,5 @@
   return {group,config,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
- return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build});
+ return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena});
 });
