@@ -1,0 +1,107 @@
+{
+  "published_game_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+  "original_evidence_commit": "f855654cd4ea00173de7e40e208386a5a68e2c5f",
+  "classification": "presentation-only previews derived from verified published CPU game evidence and separate controlled animation fixture; no game code changed",
+  "previews": [
+    {
+      "preview": "01-standard-gameplay.gif",
+      "label": "Standard combat - current published game",
+      "source_media": "V15-balance/standard-gameplay.mp4",
+      "source_sha256": "d1156261c58615ca53b3f5e98c5cfacb576fc71dc88020416421ff4fcd24c5de",
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "source_classification": "actual_cpu_browser_gameplay_or_ui",
+      "original": {
+        "seconds": 13.033333,
+        "frames": 99,
+        "width": 542,
+        "height": 334,
+        "codec": "h264"
+      },
+      "preview_decoded": {
+        "seconds": 13.17,
+        "frames": 79,
+        "width": 320,
+        "height": 197,
+        "codec": "gif"
+      },
+      "preview_sha256": "7cfab855a072107cb55512a1e00e76721e8f6a2a48c6c46a15854ae225806e2c",
+      "bytes": 728994,
+      "classification": "derived full-duration reduced-resolution animated preview, not new runtime or full-fidelity video"
+    },
+    {
+      "preview": "02-high-ground.gif",
+      "label": "V14 - 12m bridge gameplay",
+      "source_media": "V14-high-ground/v14-high-bridge.mp4",
+      "source_sha256": "a0372dec3b6a186df7011236df7266e50007a4c0b38935c906509ba259fe8321",
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "source_classification": "actual_cpu_browser_gameplay_or_ui",
+      "original": {
+        "seconds": 11.533333,
+        "frames": 95,
+        "width": 542,
+        "height": 334,
+        "codec": "h264"
+      },
+      "preview_decoded": {
+        "seconds": 11.6,
+        "frames": 58,
+        "width": 320,
+        "height": 197,
+        "codec": "gif"
+      },
+      "preview_sha256": "392832ef333897b77f95ca9d489cf809a58d351a01071a787007ac49b7e3aacb",
+      "bytes": 1247550,
+      "classification": "derived full-duration reduced-resolution animated preview, not new runtime or full-fidelity video"
+    },
+    {
+      "preview": "03-tactical-combat.gif",
+      "label": "V15 - original tactical gameplay",
+      "source_media": "V15-tactical/v15-tactical-gameplay.mp4",
+      "source_sha256": "907545d0c7c2976140b3566141fe766d4c0f9f1918aac6433ac211d28e140f44",
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "source_classification": "actual_cpu_browser_gameplay_or_ui",
+      "original": {
+        "seconds": 9.6,
+        "frames": 67,
+        "width": 542,
+        "height": 334,
+        "codec": "h264"
+      },
+      "preview_decoded": {
+        "seconds": 9.8,
+        "frames": 49,
+        "width": 320,
+        "height": 197,
+        "codec": "gif"
+      },
+      "preview_sha256": "2b18a6a48c2a4db214b830139357f861bd70a68a9fd247e401e84efe594bd664",
+      "bytes": 544258,
+      "classification": "derived full-duration reduced-resolution animated preview, not new runtime or full-fidelity video"
+    },
+    {
+      "preview": "04-animation-fixture.gif",
+      "label": "V15 - controlled source animation demonstration (not gameplay)",
+      "source_media": "V15-tactical/v15-source-animation-cycles.mp4",
+      "source_sha256": "4aaa03825fbdba71d871a5cfa5a42ae3ffcc330a711d80660b8fab30416f9a92",
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "source_classification": "controlled_procedural_source_animation",
+      "original": {
+        "seconds": 33.183333,
+        "frames": 230,
+        "width": 620,
+        "height": 350,
+        "codec": "h264"
+      },
+      "preview_decoded": {
+        "seconds": 33.2,
+        "frames": 166,
+        "width": 320,
+        "height": 181,
+        "codec": "gif"
+      },
+      "preview_sha256": "c0ccaf4f0f6441db5c2b1dc0c14959c98e0742f0372449507e2069aaa80bcbda",
+      "bytes": 467311,
+      "classification": "derived full-duration reduced-resolution animated preview, not new runtime or full-fidelity video"
+    }
+  ]
+}

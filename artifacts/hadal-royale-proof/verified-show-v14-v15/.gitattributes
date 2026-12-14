@@ -1,0 +1,8 @@
+# Media files are binary, not text diffs. Does not override GitHub mobile preview behavior.
+*.mp4 binary
+*.webm binary
+*.png binary
+*.gif binary
+*.blend binary
+*.glb binary
+*.fbx binary
