@@ -104,7 +104,14 @@
   function navTarget(s,p,target){
     if(!s.arena)return target;
     const old=p.navigation;
-    if(!old||s.arena.distance(old.goal,target)>1.5||s.time>=old.retryAt){
+    if(s.arena.highGround&&old?.path[old.index]){
+      const remaining=s.arena.distance(p,old.path[old.index]);
+      if(old.progressIndex!==old.index||!Number.isFinite(old.progressAt)||remaining<old.progressDistance-.15){
+        old.progressIndex=old.index;old.progressDistance=remaining;old.progressAt=s.time;
+      }
+    }
+    const stalled=s.arena.highGround&&old&&s.time-old.progressAt>3;
+    if(!old||s.arena.distance(old.goal,target)>1.5||s.time>=old.retryAt&&(!s.arena.highGround||!old.path.length||old.index>=old.path.length||stalled)){
       const goal={x:target.x,y:target.y||0,z:target.z};
       p.navigation={goal,path:s.arena.route(p,goal),index:0,retryAt:s.time+1.5};
     }
@@ -135,12 +142,15 @@
   function bot(s,p,dt){
     p.think=Math.max(0,p.think-dt);
     const qs=s.arena&&s.time<s.arena.grace?[]:s.players.filter(q=>visibleTarget(s,p,q)).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b));
-    const q=qs[0],danger=Math.hypot(p.x,p.z)>s.radius-3;
-    if(!p.goal||p.think<=0){p.think=s.arena?4+s.random()*2:.7+s.random()*.5;if(s.arena)p.goal=s.arena.goal(s.random,s.radius);else{const a=s.random()*TAU,r=Math.max(2,s.radius*.65*s.random());p.goal={x:Math.sin(a)*r,z:Math.cos(a)*r};}}
+    const q=qs[0],evacuating=!!s.arena?.evacuate?.(p,s.radius),danger=Math.hypot(p.x,p.z)>s.radius-3||evacuating;
+    if(!p.goal||p.think<=0){p.think=s.arena?(s.arena.highGround?12:4)+s.random()*2:.7+s.random()*.5;if(s.arena)p.goal=s.arena.goal(s.random,s.radius);else{const a=s.random()*TAU,r=Math.max(2,s.radius*.65*s.random());p.goal={x:Math.sin(a)*r,z:Math.cos(a)*r};}}
+    if(evacuating)p.goal={x:0,y:0,z:0};
     const near=q&&!danger&&distanceBetween(s,p,q)<guns[p.gun].range&&(!s.arena||s.arena.aimReachable(p,q,guns[p.gun].range));
     let target=danger?{x:0,y:0,z:0}:q||p.goal;
     // Close combat aims directly; travelling bots follow the validated multilevel graph.
-    if(s.arena&&(danger||!near||distanceBetween(s,p,q)>=13))target=navTarget(s,p,target);
+    const routing=!!s.arena&&(danger||!near||distanceBetween(s,p,q)>=13);
+    if(routing)target=navTarget(s,p,target);
+    const preciseRoute=routing&&s.arena.highGround;
     const err=angle(p.yaw,targetYaw(p,target));
     const actions=[];
     if(p.ammo===0)actions.push('reload');
@@ -153,12 +163,18 @@
     if(!near&&!danger&&p.disguise===null&&p.think<.06&&s.random()<.12)actions.push('morph');
     if(p.disguise!==null&&!p.anchored&&!near&&!danger)actions.push('anchor');
     if(p.anchored&&(near||danger||p.think<.06&&s.random()<.2))actions.push('morph');
-    if(danger&&p.dash===0&&Math.abs(err)<.2)actions.push('dash');
+    if(danger&&!preciseRoute&&p.dash===0&&Math.abs(err)<.2)actions.push('dash');
     if(!q&&!p.sonar&&p.think<.06&&s.random()<.1)actions.push('sonar');
     const stuck=!p.anchored&&!near&&!danger&&!canStep(s,p,heading(p).x,heading(p).z,.7);
     const f=heading(p),preferred=p.id%2?-1:1;
     const sidestep=sign=>canStep(s,p,-f.z*sign*1.1,f.x*sign*1.1,.48);
     const evade=sidestep(preferred)?preferred:sidestep(-preferred)?-preferred:0;
+    if(preciseRoute){
+      // Follow the validated route instead of strafing, dashing or orbiting
+      // a junction. A slow final step avoids crossing a narrow ramp portal.
+      const distanceToNode=Math.hypot(target.x-p.x,target.z-p.z);
+      return {forward:p.anchored||target===p||Math.abs(err)>.10?0:Math.min(1,distanceToNode/(6*Math.max(dt,.001))),strafe:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
+    }
     return {forward:p.anchored||propObstructs||near&&distanceBetween(s,p,q)<13||s.arena&&target===p?0:Math.abs(err)<.8?1:.15,strafe:stuck||propObstructs?evade*.8:near?Math.sin(s.time*1.7+p.id)*.5:0,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
   }
   function zForward(p){return p.z+heading(p).z;}

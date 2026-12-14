@@ -47,11 +47,42 @@
  }
  Object.freeze(solids);Object.freeze(ramps);
  const supports=Object.freeze([deck,...ramps]);
+ // V14 is a separate layout. V10/V13 solids, supports and routes remain immutable.
+ const HIGH=12,HIGH_END=17.6,HIGH_OUTER=20.6,HIGH_SOUTH=3.2,HIGH_NORTH=6.2,BRIDGE_SOUTH=8,BRIDGE_NORTH=11;
+ const added=[],highRamps=[],landings=[];
+ const add=(...args)=>{const b=box(...args);added.push(b);return b;};
+ for(const sign of [-1,1]){
+  const name=sign<0?'west':'east';
+  const a=sign<0?-HIGH_END:4.6,b=sign<0?-4.6:HIGH_END;
+  const slope=sign*(HIGH-DECK)/(HIGH_END-4.6),rise=DECK-Math.abs(slope)*4.6;
+  const ramp=add('high-'+name+'-ramp',a,b,HIGH_SOUTH,HIGH_NORTH,-.25,0,'deck',slope,rise,true);
+  highRamps.push(ramp);
+  // Retain the original deck rail except for the two real upper-ramp portals.
+  const x=sign*4.46;
+  add('high-'+name+'-deck-rail-before',x-.10,x+.10,1.8,HIGH_SOUTH,DECK,DECK+1,'rail');
+  add('high-'+name+'-deck-rail-after',x-.10,x+.10,HIGH_NORTH,7,DECK,DECK+1,'rail');
+  for(const z of [HIGH_SOUTH+.08,HIGH_NORTH-.08])add('high-'+name+'-ramp-rail-'+z,a,b,z-.08,z+.08,0,.95,'rail',slope,rise);
+  const lo=sign<0?-HIGH_OUTER:HIGH_END,hi=sign<0?-HIGH_END:HIGH_OUTER;
+  landings.push(add('high-'+name+'-platform',lo,hi,HIGH_SOUTH,BRIDGE_NORTH,-.35,0,'deck',0,HIGH,true));
+  const outer=sign*(HIGH_OUTER-.10),inner=sign*(HIGH_END+.10);
+  add('high-'+name+'-outer-rail',outer-.10,outer+.10,HIGH_SOUTH,BRIDGE_NORTH,HIGH,HIGH+1,'rail');
+  add('high-'+name+'-inner-rail',inner-.10,inner+.10,HIGH_NORTH,BRIDGE_SOUTH,HIGH,HIGH+1,'rail');
+  for(const z of [HIGH_SOUTH+.08,BRIDGE_NORTH-.08])add('high-'+name+'-platform-end-'+z,lo,hi,z-.08,z+.08,HIGH,HIGH+1,'rail');
+  // Structural pylons are real cover and remain outside the central aisle.
+  const px=sign*19.4;
+  add('high-'+name+'-pylon',px-.25,px+.25,9.1,9.7,0,HIGH-.35,'machine');
+ }
+ const bridge=add('high-bridge',-HIGH_END,HIGH_END,BRIDGE_SOUTH,BRIDGE_NORTH,-.35,0,'deck',0,HIGH,true);
+ for(const z of [BRIDGE_SOUTH+.08,BRIDGE_NORTH-.08])add('high-bridge-rail-'+z,-HIGH_END,HIGH_END,z-.08,z+.08,HIGH,HIGH+1,'rail');
+ for(const x of [-7,7])add('high-bridge-pylon-'+x,x-.22,x+.22,10.55,10.99,0,HIGH-.35,'machine');
+ const highSupports=Object.freeze([...supports,...highRamps,...landings,bridge]);
+ const highSolids=Object.freeze([...solids.filter(o=>!o.id.startsWith('side-rail-')||o.z0!==1.8),...added]);
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
  const finite=v=>Number.isFinite(v)?v:0;
  const within=(o,x,z,r=0)=>x>o.x0-r-EPS&&x<o.x1+r+EPS&&z>o.z0-r-EPS&&z<o.z1+r+EPS;
  const offset=(o,x)=>o.offset+o.slope*x;
  const top=(o,x)=>o.y1+offset(o,x);
+ function makeSpace(solids,supports){
  function occupied(x,y,z,standingOn=null,r=FOOT,height=HEIGHT){
   if(![x,y,z].every(Number.isFinite)||Math.hypot(x,z)>RADIUS-r||y< -EPS)return true;
   for(const o of solids){
@@ -97,23 +128,31 @@
   }
   return hit;
  }
+ return Object.freeze({occupied,supportAt,move,segment});
+ }
+ const baseSpace=makeSpace(solids,supports),highSpace=makeSpace(highSolids,highSupports);
+ const {occupied,supportAt,move,segment}=baseSpace;
  function roomAt(p){
   if(p.y>.15||Math.abs(p.x)>=4.1||Math.abs(p.z)>=7)return null;
   return rooms.find(r=>p.z>=r.z0&&p.z<=r.z1)||null;
  }
  function poolAt(x,z){return pools.find(([a,b,r])=>Math.hypot(x-a,z-b)<r)||null;}
- function location(p){
-  if(p.y>=DECK-.15)return 'UPPER DECK';
+ function location(p,highGround=false){
+  if(highGround&&p.y>=HIGH-.15)return 'HIGH CATWALK';
+  if(highGround&&p.y>DECK+.15)return 'HIGH ACCESS RAMP';
+  if(p.y>=DECK-.15)return highGround?'MID DECK':'UPPER DECK';
   if(p.y>.18)return 'ACCESS RAMP';
   if(Math.abs(p.x)<4.1&&Math.abs(p.z)<7)return 'LOWER WRECK INTERIOR';
   return 'SEABED APPROACH';
  }
- function init(s){
+ function init(s,{highGround=false}={}){
+  if(highGround)s.highGroundTraining=true;
   s.training=true;s.objects=[];s.events=[];s.tracers=[];s.ripples=[];s.decoys=[];s.radius=RADIUS;s.time=0;s.wreckSplashes=[];
   s.players.forEach((p,i)=>{
    p.alive=i<s.humans;p.x=i===0?-1.1:1.1;p.y=0;p.z=11;p.yaw=0;p.moving=false;
    p.disguise=null;p.anchored=false;p.fx=0;p.reveal=0;p.surge=0;
-   p.visits={south:false,interior:false,north:false,deck:false,returned:false};p.nextSplash=0;
+   p.visits={south:false,interior:false,north:false,deck:false,returned:false,...(highGround?{upper:false,bridge:false,returnedHigh:false}:{})};p.nextSplash=0;
+   if(highGround)p.highEntrySide=0;
   });
   return s;
  }
@@ -126,7 +165,7 @@
    const input=inputs[p.id]||{},v=p.visits;
    p.yaw=(p.yaw+clamp(finite(input.turn),-1,1)*2.7*dt+clamp(finite(input.look),-.5,.5))%(Math.PI*2);
    const f={x:-Math.sin(p.yaw),z:-Math.cos(p.yaw)},a=clamp(finite(input.strafe),-1,1),b=clamp(finite(input.forward),-1,1),m=Math.max(1,Math.hypot(a,b));
-   p.moving=move(p,(f.x*b-f.z*a)*4.5*dt/m,(f.z*b+f.x*a)*4.5*dt/m);
+   p.moving=(s.highGroundTraining?highSpace.move:move)(p,(f.x*b-f.z*a)*4.5*dt/m,(f.z*b+f.x*a)*4.5*dt/m);
    if(p.y<.15&&Math.abs(p.x)<3.8&&p.z>=6.5&&p.z<=8.5)v.south=true;
    if(p.moving&&p.y<.15&&poolAt(p.x,p.z)&&s.time>=p.nextSplash){
     s.wreckSplashes.push({x:p.x,z:p.z,start:s.time,id:p.id});p.nextSplash=s.time+.28;
@@ -136,6 +175,11 @@
    if(v.interior&&p.y<.15&&Math.abs(p.x)<3.8&&p.z<-7.5)v.north=true;
    if(v.north&&p.y>=3.85&&Math.abs(p.x)<4.2&&Math.abs(p.z)<6.5)v.deck=true;
    if(v.deck&&p.y<.1&&Math.abs(p.x)>12.9)v.returned=true;
+   if(s.highGroundTraining){
+    if(!v.upper&&p.y>=HIGH-.15&&Math.abs(p.x)>HIGH_END+.4){v.upper=true;p.highEntrySide=Math.sign(p.x);}
+    if(v.upper&&p.y>=HIGH-.15&&Math.abs(p.x)>HIGH_END+.4&&Math.sign(p.x)!==p.highEntrySide)v.bridge=true;
+    if(v.bridge&&p.y<.1&&Math.abs(p.x)>12.9)v.returnedHigh=true;
+   }
   }
  }
  // Optional combat arena: reuse the exact preview support/collision geometry.
@@ -147,6 +191,11 @@
  const links=Object.freeze([[0,2],[0,3],[1,4],[1,5],[2,6],[6,4],[3,7],[7,5],[0,8],[8,1],[6,9],[7,9],[9,10],[9,11]].map(Object.freeze));
  const levelDistance=(a,b)=>Math.hypot(a.x-b.x,(a.y||0)-(b.y||0),a.z-b.z);
  const eye=p=>({x:p.x,y:(p.y||0)+1.35,z:p.z});
+ const spawnPoints=Object.freeze(Array.from({length:8},(_,i)=>point(Math.sin(i*Math.PI/4)*19,0,Math.cos(i*Math.PI/4)*19)));
+ const propPoints=Object.freeze([point(-8,0,7),point(8,0,-7),point(0,0,-12),point(-16,0,-5),point(16,0,5),point(0,0,12),
+  point(-1.4,DECK,3.5),point(1.4,DECK,-2.4),point(-18,0,-7),point(18,0,7),point(-10,0,-12),point(10,0,12)]);
+ function makeArena(space,nodes,links,propPoints,highGround=false){
+ const {occupied,supportAt,move,segment}=space;
  const clearSight=(a,b)=>segment(eye(a),eye(b))===1;
  function aimReachable(a,b,range,melee=false){
   const dy=Math.abs((a.y||0)-(b.y||0)),horizontal=Math.hypot(a.x-b.x,a.z-b.z);
@@ -184,9 +233,6 @@
   const path=[];for(let i=end.i;i!==-1;i=prev[i]){path.push(nodes[i]);if(i===start.i)break;}
   return [...path.reverse(),{x:b.x,y:b.y||0,z:b.z}];
  }
- const spawnPoints=Object.freeze(Array.from({length:8},(_,i)=>point(Math.sin(i*Math.PI/4)*19,0,Math.cos(i*Math.PI/4)*19)));
- const propPoints=Object.freeze([point(-8,0,7),point(8,0,-7),point(0,0,-12),point(-16,0,-5),point(16,0,5),point(0,0,12),
-  point(-1.4,DECK,3.5),point(1.4,DECK,-2.4),point(-18,0,-7),point(18,0,7),point(-10,0,-12),point(10,0,12)]);
  function combatHit(s,p,range,width,melee=false){
   const f={x:-Math.sin(p.yaw),z:-Math.cos(p.yaw)},a=eye(p);
   const end={x:a.x+f.x*range,y:a.y,z:a.z+f.z*range},wall=segment(a,end);
@@ -202,14 +248,23 @@
   }
   return {best,ex:impact.x,ey:impact.y,ez:impact.z};
  }
- const combatArena=Object.freeze({id:'wreck-royale',radius:RADIUS,grace:4,spawns:spawnPoints,props:propPoints,nodes,links,move,stand,canWalk,route,
+ return Object.freeze({id:highGround?'wreck-high-royale':'wreck-royale',radius:RADIUS,grace:4,spawns:spawnPoints,props:propPoints,nodes,links,move,stand,canWalk,route,segment,occupied,supportAt,highGround,
   distance:levelDistance,sight:clearSight,aimReachable,firstHit:combatHit,
   inPool:p=>(p.y||0)<.15&&!!poolAt(p.x,p.z),
   extraction:p=>(p.y||0)<.15&&Math.hypot(p.x,p.z)<=3,
-  goal(random,radius){const safe=nodes.filter(n=>Math.hypot(n.x,n.z)<radius-2&&(radius>12||n.y===0));return safe[Math.floor(random()*safe.length)]||nodes[8];}
+  goal(random,radius){const safe=nodes.filter(n=>Math.hypot(n.x,n.z)<radius-2&&(radius>12||n.y===0)&&(!highGround||radius>20||n.y===0));return safe[Math.floor(random()*safe.length)]||nodes[8];},
+  evacuate(p,radius){return highGround&&p.y>.15&&radius<=20;}
  });
- function build(T,scene,config,{competitive=false}={}){
-  const group=new T.Group();group.name='Hadal Wreck V10 / compartment and coast preview';scene.add(group);
+ }
+ const combatArena=makeArena(baseSpace,nodes,links,propPoints);
+ const highNodes=Object.freeze([...nodes,point(3.3,DECK,4.7),point(-3.3,DECK,4.7),
+  point(19.1,HIGH,4.7),point(-19.1,HIGH,4.7),point(19.1,HIGH,9.5),point(-19.1,HIGH,9.5),
+  point(16.8,HIGH,9.5),point(-16.8,HIGH,9.5),point(0,HIGH,9.5)]);
+ const highLinks=Object.freeze([...links,...[[9,12],[9,13],[11,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,20]].map(Object.freeze)]);
+ const highProps=Object.freeze([...propPoints,point(19.1,HIGH,7.1),point(-19.1,HIGH,7.1),point(-9,HIGH,9.5),point(9,HIGH,9.5)]);
+ const highGroundArena=makeArena(highSpace,highNodes,highLinks,highProps,true);
+ function build(T,scene,config,{competitive=false,highGround=false}={}){
+  const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -254,7 +309,7 @@
    if(['bulkhead','hull','machine','cargo'].includes(o.style))m.userData.surface='industrial-cover';
    m.castShadow=true;m.receiveShadow=true;return m;
   }
-  solids.forEach(solidMesh);
+  (highGround?highSolids:solids).forEach(solidMesh);
   const floor=new T.PlaneGeometry(108,108);geometries.add(floor);const f=mesh(floor,rock,0,-.025,0);f.rotation.x=-Math.PI/2;f.receiveShadow=true;
   // Flush strips, ribs and amber beacons. They are visual surface details, not fake collision obstacles.
   for(const sign of [-1,1]){
@@ -268,6 +323,10 @@
    for(let x=5;x<13;x+=1.1){const r=sign>0?ramps[0]:ramps[1],X=x*sign;mesh(unit,cyan,X,top(r,X)+.008,0,.16,.016,.90);}
   }
   for(let z=-6;z<=6;z+=1.4){mesh(unit,dark,0,DECK+.007,z,7.9,.014,.055);mesh(unit,amber,0,.009,z,.10,.018,.42);}
+  if(highGround){
+   for(const r of highRamps)for(let x=r.x0+.7;x<r.x1-.3;x+=1.4)mesh(unit,amber,x,top(r,x)+.015,4.7,.18,.014,1.4);
+   for(let x=-HIGH_END+.7;x<HIGH_END;x+=2.2)mesh(unit,cyan,x,HIGH+.014,9.5,.16,.014,1.2);
+  }
   // Interior plating, door frame trims and equipment screens. Surface relief
   // is kept within 3cm of the authoritative solid faces.
   const cylinder=new T.CylinderGeometry(1,1,1,10);geometries.add(cylinder);
@@ -378,5 +437,5 @@
   return {group,config,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
- return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena});
+ return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena});
 });

@@ -64,15 +64,17 @@
   router.assignKeyboard(0);
   function clearLocal(){pending.forEach(a=>a.clear());look.fill(0);stick.x=stick.y=0;stick.id=null;firePointers.clear();$('stick-knob').style.transform='none';drag=null;}
   function clear(){router.clear();clearLocal();}
-  const choice=()=>[2,4,6].includes(+$('mode').value)?2:1;
-  const wreckChoice=()=>[3,4].includes(+$('mode').value);
-  const wreckCombatChoice=()=>[5,6].includes(+$('mode').value);
-  const worldType=()=>state.training?'wreck':state.arena?'wreck-combat':'royale';
+  const choice=()=>[2,4,6,8,10].includes(+$('mode').value)?2:1;
+  const wreckChoice=()=>[3,4,9,10].includes(+$('mode').value);
+  const wreckCombatChoice=()=>[5,6,7,8].includes(+$('mode').value);
+  const highChoice=()=>[7,8,9,10].includes(+$('mode').value);
+  const highActive=()=>!!(state.highGroundTraining||state.arena?.highGround);
+  const worldType=()=>state.training?(highActive()?'wreck-high-preview':'wreck'):state.arena?.id||'royale';
   function ready(count){return router.snapshot().slots.slice(0,count).every(s=>s.kind==='keyboard'||s.kind==='gamepad'&&s.connected&&!s.needsConfirmation&&s.neutralReady);}
   function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();worldKind=worldType();
-    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena});
+    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive()});
     if(state.arena){const kit=W.build(T,scene,{tier,rules:R,propsOnly:true}),dispose=world.dispose;world.prop=kit.prop;world.dispose=()=>{dispose();kit.dispose();};}
     worldTier=tier;
     DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
@@ -84,7 +86,7 @@
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -93,7 +95,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
-      $('panel-text').textContent=wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
+      $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
     }else if(mode==='result'){
       const winner=state.players.find(p=>p.id===state.winner);
       $('panel-kicker').textContent='CONTAINMENT CLOSED';$('panel-title').textContent=winner?winner.human?'HUNTER '+(winner.id+1)+' SURVIVES':'AI RIVAL SURVIVES':'SIGNAL LOST';
@@ -119,7 +121,7 @@
     if(mode==='match'){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});panel();return;}
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
-    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?K.combatArena:null});if(wreckChoice())K.init(state);lastEvent=null;clearWorldObjects();
+    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
     if(worldTier!==$('quality').value||worldKind!==worldType())createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
@@ -237,11 +239,12 @@
     ripples.forEach((o,i)=>{const a=state.ripples[i];o.visible=!!a;if(a){const r=(.9-a.life)/.9*(a.blast?6.5:a.small?1.7:3.4)+.15;o.position.set(a.x,(a.y||0)+.08,a.z);o.scale.set(r,r,1);o.material.color.setHex(a.blast?0xfbbf24:0x00d6ff);o.material.opacity=a.life/.9*(a.small?.42:.82);}});
   }
   function radar(i){
-    if(state.training||state.arena){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);for(const z of [-2.6,2.6]){x.beginPath();x.moveTo(-4.4*scale,z*scale);x.lineTo(-1.8*scale,z*scale);x.moveTo(1.8*scale,z*scale);x.lineTo(4.4*scale,z*scale);x.stroke();}x.fillStyle='#165465';for(const [a,b,r] of K.pools){x.beginPath();x.arc(a*scale,b*scale,r*scale,0,Math.PI*2);x.fill();}x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);if(state.arena){
+    if(state.training||state.arena){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);for(const z of [-2.6,2.6]){x.beginPath();x.moveTo(-4.4*scale,z*scale);x.lineTo(-1.8*scale,z*scale);x.moveTo(1.8*scale,z*scale);x.lineTo(4.4*scale,z*scale);x.stroke();}x.fillStyle='#165465';for(const [a,b,r] of K.pools){x.beginPath();x.arc(a*scale,b*scale,r*scale,0,Math.PI*2);x.fill();}x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);if(highActive()){x.strokeStyle='#fbbf24';for(const o of K.highSupports.slice(K.supports.length))x.strokeRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);}
+    if(state.arena){
       x.strokeStyle='#00efc7';x.beginPath();x.arc(0,0,state.radius*scale,0,Math.PI*2);x.stroke();
       if(state.beacon.active){x.strokeStyle='#fbbf24';x.beginPath();x.arc(0,0,3*scale,0,Math.PI*2);x.stroke();}
-      for(const q of state.players){if(q===p||!q.alive||q.reveal<=0)continue;x.fillStyle=q.y>1?'#fbbf24':'#a855f7';x.fillRect(q.x*scale-2,q.z*scale-2,4,4);}
-    }x.fillStyle='#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
+      for(const q of state.players){if(q===p||!q.alive||q.reveal<=0)continue;x.fillStyle=highActive()?(q.y>K.DECK+.15?'#fbbf24':q.y>1?'#67e6f0':'#a855f7'):(q.y>1?'#fbbf24':'#a855f7');x.fillRect(q.x*scale-2,q.z*scale-2,4,4);}
+    }x.fillStyle=highActive()&&p.y>K.DECK+.15?'#fbbf24':'#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
     const p=state.players[i],c=$('radar'+i),x=c.getContext('2d'),w=c.width,h=c.height,scale=65/R.START_RADIUS;
     x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.strokeStyle='#36545b';x.lineWidth=1;
     for(const r of [24,48,65]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();}
@@ -259,30 +262,30 @@
     $('alive').previousElementSibling.textContent=state.training?'DIVERS':'ALIVE';$('field').previousElementSibling.textContent=state.training?'HEIGHT TARGET':'WALL RADIUS';
     if(state.training){
       for(const id of ['hud0','hud1'])delete $(id).dataset.wreckCombatPose;
-      $('alive').textContent=String(state.humans).padStart(2,'0');$('field').textContent='4m deck';
-      $('phase').textContent=paused?'PREVIEW PAUSED':'WRECK TRAVERSAL';const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+      $('alive').textContent=String(state.humans).padStart(2,'0');$('field').textContent=highActive()?'12m catwalk':'4m deck';
+      $('phase').textContent=paused?'PREVIEW PAUSED':highActive()?'HIGH GROUND TRAVERSAL':'WRECK TRAVERSAL';const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
       for(let i=0;i<state.humans;i++){
         const p=state.players[i],v=p.visits,steps=Object.values(v).filter(Boolean).length,el=$('hud'+i);
-        const html='<div class="name">HUNTER 0'+(i+1)+' · TRAVERSAL</div><div>'+(K.roomAt(p)?.name||K.location(p))+' · '+p.y.toFixed(2)+' m'+(p.y<.15&&K.poolAt(p.x,p.z)?' · SHORE WATER':'')+'</div><div>X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1)+'</div><div class="weapon">ROUTE CHECKPOINTS '+steps+'/5</div>';
+        const html='<div class="name">HUNTER 0'+(i+1)+' · TRAVERSAL</div><div>'+(K.roomAt(p)?.name||K.location(p,highActive()))+' · '+p.y.toFixed(2)+' m'+(p.y<.15&&K.poolAt(p.x,p.z)?' · SHORE WATER':'')+'</div><div>X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1)+'</div><div class="weapon">ROUTE CHECKPOINTS '+steps+'/'+(highActive()?8:5)+'</div>';
         if(hudCache[i]!==html){el.innerHTML=html;hudCache[i]=html;}
         el.dataset.wreckPose=JSON.stringify({x:p.x,y:p.y,z:p.z,visits:v,water:p.y<.15&&!!K.poolAt(p.x,p.z),splashes:state.wreckSplashes.filter(e=>e.id===i).length});
-        $('hint'+i).textContent=v.returned?'ROUTE COMPLETE · EXPLORE OR RETURN TO LOBBY':!v.south?'ENTER SOUTH HULL OPENING':!v.interior?'CROSS LOWER INTERIOR':!v.north?'EXIT NORTH OPENING':!v.deck?'CIRCLE OUTSIDE TO A SIDE RAMP · CLIMB TO 4m DECK':'DESCEND EITHER RAMP TO SEABED';
+        $('hint'+i).textContent=(highActive()?Object.values(v).every(Boolean):v.returned)?'ROUTE COMPLETE · EXPLORE OR RETURN TO LOBBY':!v.south?'ENTER SOUTH HULL OPENING':!v.interior?'CROSS LOWER INTERIOR':!v.north?'EXIT NORTH OPENING':!v.deck?'CIRCLE OUTSIDE TO A SIDE RAMP · CLIMB TO 4m DECK':highActive()&&!v.upper?'TAKE AMBER RAMP TO 12m':highActive()&&!v.bridge?'CROSS HIGH CATWALK TO OTHER PLATFORM':highActive()&&!v.returnedHigh?'DESCEND OPPOSITE HIGH RAMP AND RETURN TO SEABED':'DESCEND EITHER RAMP TO SEABED';
         radar(i);
       }
-      $('feed').textContent='WRECK V10 · Cargo / engineering / control rooms · Coastal water and footsteps · Non-combat traversal preview.';return;
+      $('feed').textContent=highActive()?'V14 HIGH GROUND · 0m / 4m / 12m · two upper access ramps and connecting catwalk · non-combat practice.':'WRECK V10 · Cargo / engineering / control rooms · Coastal water and footsteps · Non-combat traversal preview.';return;
     }
     for(const id of ['hud0','hud1']){delete $(id).dataset.wreckPose;if(!state.arena)delete $(id).dataset.wreckCombatPose;}
     const alive=state.players.filter(p=>p.alive).length;$('alive').textContent=String(alive).padStart(2,'0');$('field').textContent=Math.ceil(state.radius)+'m';
     const n=Math.floor(state.time);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-    $('phase').textContent=mode==='lobby'?'DIVE-BELL LOBBY':mode==='result'?'MATCH ENDED':paused?'PRESSURE HOLD':state.beacon.active?'EXTRACTION LIVE':state.arena&&state.time<state.arena.grace?'DEPLOYMENT · '+Math.ceil(state.arena.grace-state.time)+'s':state.time<20?(state.arena?'WRECK ROYALE':'BASIN OPEN'):'WALL CONTRACTING';
+    $('phase').textContent=mode==='lobby'?'DIVE-BELL LOBBY':mode==='result'?'MATCH ENDED':paused?'PRESSURE HOLD':state.beacon.active?'EXTRACTION LIVE':state.arena&&state.time<state.arena.grace?'DEPLOYMENT · '+Math.ceil(state.arena.grace-state.time)+'s':state.time<20?(highActive()?'HIGH GROUND ROYALE':state.arena?'WRECK ROYALE':'BASIN OPEN'):'WALL CONTRACTING';
     for(let i=0;i<state.humans;i++){
       const p=state.players[i],g=R.guns[p.gun],label=!p.alive?'ELIMINATED':p.surge>0?'AMBUSH SURGE '+p.surge.toFixed(1)+'s':p.anchored?'ANCHOR LOCK':p.disguise!==null?R.props[p.disguise].name:'DIVER ACTIVE';
       const meter=(name,value,max,style)=>'<span>'+name+'</span><b>'+Math.ceil(value)+'</b><div class="meter '+style+'"><i style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></i></div>';
-      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="sector-label">'+(state.arena?(K.roomAt(p)?.name||K.location(p))+' · '+p.y.toFixed(2)+' m':R.sectorAt(p.x,p.z))+'</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div><div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
+      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="sector-label">'+(state.arena?(K.roomAt(p)?.name||K.location(p,highActive()))+' · '+p.y.toFixed(2)+' m':R.sectorAt(p.x,p.z))+'</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div><div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
       if(html!==hudCache[i]){$('hud'+i).innerHTML=html;hudCache[i]=html;}
       if(state.arena)$('hud'+i).dataset.wreckCombatPose=JSON.stringify({x:p.x,y:p.y,z:p.z,ammo:p.ammo,hp:p.hp,shield:p.shield,alive:p.alive});
       const near=state.objects.filter(o=>R.distanceBetween(state,p,o)<=6.8&&R.visibleBetween(state,p,o)).sort((a,b)=>R.distanceBetween(state,p,a)-R.distanceBetween(state,p,b))[0];
-      $('hint'+i).textContent=!p.alive?'SPECTATING':state.arena&&state.time<state.arena.grace?'MOVE TO COVER · COMBAT OPENS IN '+Math.ceil(state.arena.grace-state.time)+'s':Math.hypot(p.x,p.z)>state.radius?'DANGER · RETURN INSIDE OCEAN WALL':state.beacon.active?(state.arena?'EXTRACTION · LOWER DECK CENTRE 4s':'EXTRACTION · HOLD CENTRE 4s')+(state.beacon.owner===i?' · '+state.beacon.hold.toFixed(1)+'s':''):p.disguise!==null?R.props[p.disguise].anchor+' · '+R.props[p.disguise].breach:near?'MORPH: '+R.props[near.type].name+' · '+R.distanceBetween(state,p,near).toFixed(1)+'m':state.arena?'HEIGHT ASSIST · AIM LEFT / RIGHT':'';
+      $('hint'+i).textContent=!p.alive?'SPECTATING':state.arena&&state.time<state.arena.grace?'MOVE TO COVER · COMBAT OPENS IN '+Math.ceil(state.arena.grace-state.time)+'s':Math.hypot(p.x,p.z)>state.radius?'DANGER · RETURN INSIDE OCEAN WALL':state.arena?.evacuate?.(p,state.radius)?'HIGH ROUTES CLOSING · DESCEND TO SEABED':state.beacon.active?(state.arena?'EXTRACTION · LOWER DECK CENTRE 4s':'EXTRACTION · HOLD CENTRE 4s')+(state.beacon.owner===i?' · '+state.beacon.hold.toFixed(1)+'s':''):p.disguise!==null?R.props[p.disguise].anchor+' · '+R.props[p.disguise].breach:near?'MORPH: '+R.props[near.type].name+' · '+R.distanceBetween(state,p,near).toFixed(1)+'m':state.arena?'HEIGHT ASSIST · AIM LEFT / RIGHT':'';
       radar(i);
     }
     $('feed').textContent=state.events.filter(e=>!['FIRE','BLADE'].includes(e.type)).slice(-4).map(e=>(e.player===null?'MATCH':'H'+(e.player+1))+' '+e.type+(e.detail?' · '+e.detail:'')+(e.other!==null?' H'+(e.other+1):'')).join('  /  ')||'Awaiting contact.';
@@ -308,14 +311,14 @@
       }
       else if(state.training||state.arena){
         const eye={x:p.x,y:p.y+1.55,z:p.z},desired={x:p.x-f.x*4.5,y:p.y+2.7,z:p.z-f.z*4.5};
-        const t=Math.max(0,K.segment(eye,desired)-.045);cam.position.set(eye.x+(desired.x-eye.x)*t,eye.y+(desired.y-eye.y)*t,eye.z+(desired.z-eye.z)*t);cam.lookAt(p.x+f.x*7,p.y+1.2,p.z+f.z*7);
+        const t=Math.max(0,(highActive()?K.highGroundArena.segment:K.segment)(eye,desired)-.045);cam.position.set(eye.x+(desired.x-eye.x)*t,eye.y+(desired.y-eye.y)*t,eye.z+(desired.z-eye.z)*t);cam.lookAt(p.x+f.x*7,p.y+1.2,p.z+f.z*7);
       }else{
         let back=5.3;while(back>1.1&&(R.isBlocked(p.x-f.x*back,p.z-f.z*back,.12)||R.segment(p,{x:p.x-f.x*back,z:p.z-f.z*back})<1))back-=.3;
         cam.position.set(p.x-f.x*back,3.3,p.z-f.z*back);cam.lookAt(p.x+f.x*8,1.3,p.z+f.z*8);
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?'wreck-preview':state.arena?'wreck-royale':'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time});
     timing.record(started,performance.now());
   }
   function frame(now){
