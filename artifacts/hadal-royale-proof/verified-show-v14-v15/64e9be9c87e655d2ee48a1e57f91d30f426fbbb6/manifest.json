@@ -1,0 +1,457 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "repo": "brysonandtiff-ops/Dead-Ringer-Hadal-Trench",
+  "archive_date_awst": "2026-12-14",
+  "published_source_head": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+  "protected_main_sha": "fbe4d4c4de88e26e49066e4aabe797ac1c71637c",
+  "source_pr": 2,
+  "source_pr_state": "OPEN_DRAFT",
+  "publication_gate": "GO_AND_REMOTE_SHA_VERIFIED",
+  "source_workflow_runs_observed": 0,
+  "source_commit_statuses_observed": 0,
+  "art_baseline": "HADAL-ROYALE-WORLD-ART-V1",
+  "versions": [
+    {
+      "version": "V14-high-ground",
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "parent_sha": "edf2a821e959783f324a8c200c4df4a97b22f449",
+      "tests_passed": 153,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "independent_review": "APPROVE_SOURCE_ONLY",
+      "reviewed_files": 10,
+      "reviewed_patch_sha256": "52a65e705b24205c9c80c73f267ab8fdd879dccd5f3ef043d67715f26f687c36",
+      "runtime": "PASS_CPU_BROWSER_HIGH_GROUND_CIRCUIT_COMBAT_TOGETHER_AND_SOURCE_VIEWS",
+      "tested_file_sha256": {
+        "js/dead-ringer-royale-rules.js": "a1fb97dac7f999c001883b2dac69fedddb93deecf82be726d613d72b6bf65746",
+        "js/dead-ringer-royale.js": "e6fb9b34227b15b8c690d5186c793661a768eefea06d6de66b5599870f6bdedd",
+        "js/dead-ringer-wreck.js": "6b2d4a7c789416bc57169a5148443ee09e1837bb060bc224fb591aa2ce7d1329",
+        "royale.html": "04b6d6f52fab607e3b1edff6dcccffb48d0237fd3cda5ce1a365f12ccef0d674",
+        "tests/hadal-high-ground.test.cjs": "24d67bb6c5a3d76e7dd4ee762e053c384a040dabeefd6d611347df2bb7d76da6",
+        "package.json": "bb34bcddef617810f440c8cec11a1d5ae6d01ebd749cf9245877156b8d27f662",
+        "test_suite.js": "47b45bd80ab548418a7ae4a1d481a1b5e1d79175d5197dece5e1efc41209d181",
+        "scripts/verify-dead-ringer.cjs": "892722ecec2534835c7bd33c2952be8e132c03dc8d42e381cea17ccaa090d035"
+      },
+      "environment": "Termux Firefox headless, Three.js r128, CPU compatibility; automated keyboard, simulated controller",
+      "game_hardware_webgl": "NOT_VERIFIED",
+      "physical_controller": "NOT_VERIFIED",
+      "verified_details": {
+        "heights_m": [
+          0,
+          4,
+          12
+        ],
+        "practice_checkpoints": 8,
+        "navigation": {
+          "nodes": 21,
+          "links": 26,
+          "solids": 62
+        },
+        "video_seconds": 11.533333,
+        "distinct_decoded_frames": 95,
+        "orthographic_cpu_assembly_views": 4
+      }
+    },
+    {
+      "version": "V15-tactical",
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "parent_sha": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "tests_passed": 167,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "independent_review": "APPROVE_SOURCE_ONLY",
+      "reviewed_files": 10,
+      "reviewed_patch_sha256": "aa988ea23c801314f911f6a78a53bebd0362e01a69bdc71a3dceaa3329f17ead",
+      "runtime": "PASS_CPU_BROWSER_TACTICAL_COMBAT_TOGETHER_AND_SOURCE_ANIMATION_CYCLES",
+      "tested_file_sha256": {
+        "js/dead-ringer-royale-rules.js": "e971b0ccdc803e0e5ae12cc3a0f08b44b9c5198d7bb14ba7905d15aa6232c91e",
+        "js/dead-ringer-royale-art.js": "f3cd6ab4c37a095b416366980841c805b4cca9e717929a321ed4274872174ecc",
+        "js/dead-ringer-royale.js": "0956d969f4b336ab372244e5dae9506d035e6ba28fcedc87218137adf6590218",
+        "royale.html": "11591178663cf7fc8e39bd350de203686b962ad1369449f0e6cc6c41f8c51915",
+        "tests/hadal-tactical-v15.test.cjs": "95c806f607ecd5c509f73e346a8284799a87cfb73dbd29bd4e2abff7e29bbc9e",
+        "package.json": "eb7567e49d0ffcc9069f89f7d6fe5c6e65cf20ce85d1d17b569fcadd00d7b509",
+        "test_suite.js": "d4eaf8d09cd48f83be88cbb348f2a849599bc728b5af73d7a76ec9e3f6ed88f2",
+        "scripts/verify-dead-ringer.cjs": "41af3706ed91573b9382888d12800a75f964cf9757f33c50a37bc0f487c1bc9e"
+      },
+      "environment": "Termux Firefox headless, Three.js r128, CPU compatibility; automated keyboard, simulated controller",
+      "game_hardware_webgl": "NOT_VERIFIED",
+      "physical_controller": "NOT_VERIFIED",
+      "verified_details": {
+        "video": {
+          "v15-tactical-gameplay": {
+            "original_frames": 67,
+            "distinct_frames": 67,
+            "mp4_seconds": 9.6
+          },
+          "v15-source-animation-cycles": {
+            "original_frames": 230,
+            "distinct_frames": 230,
+            "mp4_seconds": 33.183333
+          }
+        },
+        "animation": {
+          "rigs": 2,
+          "complete_normalized_segments": 17,
+          "heights_m": [
+            0,
+            4,
+            12
+          ],
+          "scope": "controlled procedural source playback, not native animation clips or gameplay"
+        },
+        "balance_limit": "Solo player was eliminated quickly; subsequently addressed by the balance commit."
+      }
+    },
+    {
+      "version": "V15-balance",
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "parent_sha": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "tests_passed": 173,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "independent_review": "APPROVE_SOURCE_ONLY",
+      "reviewed_files": 9,
+      "reviewed_patch_sha256": "3c356527bf56f25c5319f7a1681e8d236d3a9640e374025b082e69bc263f9a2d",
+      "runtime": "PASS_CPU_BROWSER_DIFFICULTY_STANDARD_VETERAN_TOGETHER_LEGACY",
+      "tested_file_sha256": {
+        "js/dead-ringer-royale-rules.js": "1c13244334d380f8f8120b9ea9baf2f62d13a48fb507a24357e7d866d86abf53",
+        "js/dead-ringer-royale.js": "95c0e9f6d858551e027d1ee9052da9dcc439c38f8a5e3f336c005e69829ff401",
+        "royale.html": "5196cccbae9388923811feee31041f970d38af8b106f8980061e436aafa8d70c",
+        "tests/hadal-tactical-balance.test.cjs": "71a235038ae771b2b83684af174d148280cb292dfeec7dffab525985755db29f",
+        "package.json": "7b3fdd96403364ec370ae2604e9f9f6d8808e607e8b6f4585e9bc0fcc4921c81",
+        "test_suite.js": "dc82f18020b27920415e5da6fd2e70cc540f1cb11cc533771b7a11721461814b",
+        "scripts/verify-dead-ringer.cjs": "e91ddecca3614b377beabd0269cf13ea35f9f68d1b08e9219c9edc9887ad975b"
+      },
+      "environment": "Termux Firefox headless, Three.js r128, CPU compatibility; automated keyboard, simulated controller",
+      "game_hardware_webgl": "NOT_VERIFIED",
+      "physical_controller": "NOT_VERIFIED",
+      "verified_details": {
+        "matched_scripted_benchmark": {
+          "seeds": [
+            1,
+            42,
+            77,
+            123,
+            2026
+          ],
+          "baseline_median_survival_s": 7.2,
+          "standard_median_survival_s": 18.8,
+          "veteran_matches": 5,
+          "scope": "fixed-timestep scripted fixture; not human playtest"
+        },
+        "actual_standard_at_10s": {
+          "alive": true,
+          "ammo": 11,
+          "hp": 100,
+          "shield": 31,
+          "x": 0,
+          "y": 0,
+          "z": 10.09999999999998
+        },
+        "video_seconds": 13.033333,
+        "distinct_decoded_frames": 99
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "V14-high-ground/01-high-ground-lobby.png",
+      "sha256": "279621b74b9689d42f5d81ac0f05feb1ae73aec82a7c8a782802d1cb447fb5c0",
+      "git_blob": "ca3f852d2d27ba435c874858d22e368df41b9afa",
+      "bytes": 212430,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/02-mid-deck-4m.png",
+      "sha256": "dc303f4d54404e1faefd79d18cc7b6e2f6c571cfa564ed520aec8943d65ce3e6",
+      "git_blob": "a4182ec5cd91751e2d2cf0c9e1b34e257d1cfbdc",
+      "bytes": 180299,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/03-high-platform-12m.png",
+      "sha256": "1c65f998627a7eed0286af8a045693018bf88c5f7f358c8207729d3b89af4289",
+      "git_blob": "433f7f3901e30d5de052db104303c5430d1f187c",
+      "bytes": 173339,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/04-upper-bridge.png",
+      "sha256": "3559e18c01e1aa32b12d928825a3c0de654d5bba36fd243958291c94a656e52f",
+      "git_blob": "451be6d6dfc81f9eee9f2f6f7e7e8e3e61607d62",
+      "bytes": 172549,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/05-eight-checkpoint-return.png",
+      "sha256": "71d20fe12334cf9703bcc2da8b81e6efcbe98cfbf3c0d11705343d570168cea7",
+      "git_blob": "1e429ea36670e41cd2147dd24d2b32bde11b0519",
+      "bytes": 195236,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/06-high-ground-royale-combat.png",
+      "sha256": "23b045800284b98bfaaef9936f10e6644e6663a686eb6127dea6ad93b480759a",
+      "git_blob": "38d79de1286f5496932bbe44b5d553b14f5ee955",
+      "bytes": 210977,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/07-high-ground-together.png",
+      "sha256": "9b5c52f0a6c9eebf9537f2e0275749c7b99e9f286de391bbb54d60e7d928befc",
+      "git_blob": "fcff2a4c73aa5a40272da09fba805af0fbc45949",
+      "bytes": 240698,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/assembly-orthographic-front.png",
+      "sha256": "00292379fbe351c56de3434fa1f7a82ab0548928482614ef4cd7d1927d1d4082",
+      "git_blob": "0512ef4af84e1ac717ac0235d8ef17bc5e7b2ed6",
+      "bytes": 29145,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "controlled_source_assembly_orthographic_cpu",
+      "caption": "Actual orthographic source assembly render; not gameplay or native Blender."
+    },
+    {
+      "path": "V14-high-ground/assembly-orthographic-rear.png",
+      "sha256": "5fb6391f05c0f6b6014125e5f00716a572306238098004f2086c6c875a156279",
+      "git_blob": "6070cd10e392b7bfbeeced477c62d949336429fd",
+      "bytes": 29657,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "controlled_source_assembly_orthographic_cpu",
+      "caption": "Actual orthographic source assembly render; not gameplay or native Blender."
+    },
+    {
+      "path": "V14-high-ground/assembly-orthographic-side.png",
+      "sha256": "d21a55df070dfe6e8366dbcb57ff3ad1acb2e0488532d39eeb1befd0cf5f1e27",
+      "git_blob": "faaa9c40d82543f7d471c2348aeb64ab73a1fd68",
+      "bytes": 16071,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "controlled_source_assembly_orthographic_cpu",
+      "caption": "Actual orthographic source assembly render; not gameplay or native Blender."
+    },
+    {
+      "path": "V14-high-ground/assembly-orthographic-top.png",
+      "sha256": "31ab3c91f0e988728a792a8aad07bccffc21d0a43e2bef62af30f7ce2c8ac4a1",
+      "git_blob": "6941132bfa31fc2961c351980a2fee60561539f9",
+      "bytes": 37259,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "controlled_source_assembly_orthographic_cpu",
+      "caption": "Actual orthographic source assembly render; not gameplay or native Blender."
+    },
+    {
+      "path": "V14-high-ground/v14-high-bridge.mp4",
+      "sha256": "a0372dec3b6a186df7011236df7266e50007a4c0b38935c906509ba259fe8321",
+      "git_blob": "d1de4f6d6e71096babfeb3ff62c72d0c1f0f9725",
+      "bytes": 289213,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable. H.264 playback copy of original recording."
+    },
+    {
+      "path": "V14-high-ground/v14-high-bridge.png",
+      "sha256": "7aaefab2cdef452be63317534df2d4e2d0e7d8f10814c95dcdba260da3da15dc",
+      "git_blob": "67a1185a8e309e1f86dfbd02ec6cdc1ea4ea169e",
+      "bytes": 68550,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V14-high-ground/v14-high-bridge.webm",
+      "sha256": "d8853135d9bc87e7c84802cecfc3470994e54d1b2ce72f0cad1a31076b7a2e54",
+      "git_blob": "10efb9c59f9cd6a2a06431b2f2a1b64c575306d3",
+      "bytes": 940719,
+      "tested_commit": "b80796a5d21d71fa55f7c29318b79255d9d8b636",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/01-tactical-lobby.png",
+      "sha256": "38088870826874e3fb56b62bcf56c0a62b640c9a2b9441af21fcbf4e3f57521b",
+      "git_blob": "95948728330efded6d7685ff4854a51e7bc182aa",
+      "bytes": 217822,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/02-tactical-combat.png",
+      "sha256": "49ff7b828736b35180c3b863a2f3294f3f7a38c35cd8b8e13d53a8fd51a775fb",
+      "git_blob": "fc1bf923bbc0075147b5cfb8f1c70a0aba4046ed",
+      "bytes": 224603,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/03-tactical-reload.png",
+      "sha256": "9728d8b1982e4ada4da75dca627529400278a649569c16435e2b0b94cc980b1d",
+      "git_blob": "261d88f0c057cb8808e8dc6410e45a9d691796cf",
+      "bytes": 226270,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/04-tactical-together.png",
+      "sha256": "9eabecbb30aa6bb79959fcb8f28e6e98beeee986546023826434300c180bf353",
+      "git_blob": "d70056cb01936f126ff8889e43479c0324f3a06b",
+      "bytes": 239942,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/animation-fixture-0m-walk.png",
+      "sha256": "7d3f1eb822dd67f7d1400aaaf3437b874060b1eac6700380e8b23e94e626c930",
+      "git_blob": "ba1a536cd5bbfc2d8b30808f181eed4b54fecb9f",
+      "bytes": 72762,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "controlled_procedural_source_animation",
+      "caption": "Complete normalized procedural source-rig playback or sampled fixture frame; not live gameplay or native Blender animation."
+    },
+    {
+      "path": "V15-tactical/animation-fixture-12m-ambush.png",
+      "sha256": "f88d0c86d90cc6b2dc301dc66f94a85480ee428359abe87b97e0e1a8ef9d3c2e",
+      "git_blob": "87cb9c08f805a1a0cdc9c865965a682e803a2296",
+      "bytes": 69891,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "controlled_procedural_source_animation",
+      "caption": "Complete normalized procedural source-rig playback or sampled fixture frame; not live gameplay or native Blender animation."
+    },
+    {
+      "path": "V15-tactical/animation-fixture-4m-uphill.png",
+      "sha256": "10ea883030311abf31f9aed34910ab161e13c3cae5ec009791412e8cb07f41e1",
+      "git_blob": "dc81b74a543c2647104fd8d0175e3bf81bff3138",
+      "bytes": 71786,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "controlled_procedural_source_animation",
+      "caption": "Complete normalized procedural source-rig playback or sampled fixture frame; not live gameplay or native Blender animation."
+    },
+    {
+      "path": "V15-tactical/v15-source-animation-cycles.mp4",
+      "sha256": "4aaa03825fbdba71d871a5cfa5a42ae3ffcc330a711d80660b8fab30416f9a92",
+      "git_blob": "b07f864cf52cb3259c1103010166d897a9d0aee9",
+      "bytes": 278558,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "controlled_procedural_source_animation",
+      "caption": "Complete normalized procedural source-rig playback or sampled fixture frame; not live gameplay or native Blender animation. H.264 playback copy of original recording."
+    },
+    {
+      "path": "V15-tactical/v15-source-animation-cycles.webm",
+      "sha256": "ca0675808e93aecfd2f7725c16a20a00d9876213e33cb8b69135ccfda4b56e6d",
+      "git_blob": "907c455726e8ba5c890e3f91b95334418f327ed0",
+      "bytes": 1069998,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "controlled_procedural_source_animation",
+      "caption": "Complete normalized procedural source-rig playback or sampled fixture frame; not live gameplay or native Blender animation."
+    },
+    {
+      "path": "V15-tactical/v15-tactical-gameplay.mp4",
+      "sha256": "907545d0c7c2976140b3566141fe766d4c0f9f1918aac6433ac211d28e140f44",
+      "git_blob": "22e41f0604c434d2f53002f809827950f220a7c7",
+      "bytes": 184977,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable. H.264 playback copy of original recording."
+    },
+    {
+      "path": "V15-tactical/v15-tactical-gameplay.png",
+      "sha256": "fac544eb0684c8e2d17542b92011fa2c61b1510e230991c359a52c771a7020fe",
+      "git_blob": "65bb7493ef4403cc7ce5beb481b27a4bacebcf78",
+      "bytes": 87935,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-tactical/v15-tactical-gameplay.webm",
+      "sha256": "bce843d22952affc2007a8dda98f7997463a0a177dd28a0148433f7a2c69c737",
+      "git_blob": "45dffcfb05cf8c3c78939aa7b0808a04e226cc1d",
+      "bytes": 567613,
+      "tested_commit": "be20c034c17d798e83a20d65d0a4bbea3d194487",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/01-difficulty-lobby.png",
+      "sha256": "479cc05d065599cf49ab5369ddbf7c58d550ce11ce6247d8fc5c7ca295f53ae9",
+      "git_blob": "71b130cd065602bad0610037f6c335811e6eae64",
+      "bytes": 217033,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/02-standard-gameplay-10s.png",
+      "sha256": "c1d823e2153353aec3ee5c3fa616c0ffbcce41ece1e79e8153f98c12504929ab",
+      "git_blob": "ad906b7870d125510cd278537c3558ae1fe1ae4d",
+      "bytes": 219663,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/03-veteran-selection.png",
+      "sha256": "5fbc7793ff1957e7d71560364ee749e0cce25a3229f0dd08c38af1f74c7e28e8",
+      "git_blob": "e0a71c25570c8e806217365b1f1756e2b17b3200",
+      "bytes": 212257,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/04-standard-together.png",
+      "sha256": "770fc766d62d8317df91fdd30e785f4c22fa0d9ee75cc409617f04aca0c0e765",
+      "git_blob": "af6d1e6b57a060b20e8a2441258efdd4c36dfee9",
+      "bytes": 240767,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/standard-gameplay.mp4",
+      "sha256": "d1156261c58615ca53b3f5e98c5cfacb576fc71dc88020416421ff4fcd24c5de",
+      "git_blob": "90c992da7e3e78b3c3e3f864e0ee94c5fdd80ecf",
+      "bytes": 199330,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable. H.264 playback copy of original recording."
+    },
+    {
+      "path": "V15-balance/standard-gameplay.png",
+      "sha256": "5e245119a48be1ebffd39bac9351e448b68c5b70532a7c0d51bb0d9fe3c620af",
+      "git_blob": "e569c7353103239f4514a17e43e2c136d7a9f300",
+      "bytes": 101814,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    },
+    {
+      "path": "V15-balance/standard-gameplay.webm",
+      "sha256": "50af3e709d0c597a622a297ecb86a395c4d21de2f2a4ad1dfde3ef74faa73c7d",
+      "git_blob": "408d003f2583ce4db0eb3cb367e45a9fa7758a47",
+      "bytes": 655846,
+      "tested_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "caption": "Actual browser game UI, canvas capture or continuous recording; CPU compatibility, simulated controller where applicable."
+    }
+  ],
+  "scope": "Media-only SHOW archive on existing evidence branch. No gameplay source, original artwork, saves or settings modified. V14 and original V15 are historical recordings of their published commits; balance is current source. Actual browser runtime uses CPU compatibility. Source model views and animation fixture are not gameplay. No hardware WebGL, real Fold/Xbox, native Blender, measured device performance, cloud Proof Vault or release certification.",
+  "additional_spend": 0
+}
