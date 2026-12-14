@@ -58,8 +58,9 @@
       if(lo<=hi&&hi>=0&&lo<=1)hit=Math.min(hit,Math.max(0,lo));
     }return hit;
   }
-  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false}={}){
+  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false,tacticalProfile='veteran'}={}){
     tactical=tactical===true&&arena?.highGround===true;
+    tacticalProfile=tacticalProfile==='standard'?'standard':'veteran';
     humans=humans===2?2:1;
     const random=rng(seed),objects=[];
     if(arena)arena.props.forEach((p,id)=>objects.push({...p,id,type:id%6}));
@@ -77,9 +78,9 @@
     });
     if(tactical)for(const p of players){
       p.combatMotion={phase:0,speed:0,slope:0,strafe:0,fire:0,hurt:0,aimPitch:0,dash:0};
-      if(!p.human)p.tactics={intent:'deploy',goal:null,planAt:0,memory:null,reactAt:0,retreatUntil:0,retreatReady:0};
+      if(!p.human)p.tactics={intent:'deploy',goal:null,planAt:0,memory:null,reactAt:0,retreatUntil:0,retreatReady:0,attackReady:0};
     }
-    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true}: {})};
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true,tacticalProfile}: {})};
   }
   function event(s,type,player,other,detail=''){
     s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
@@ -157,7 +158,10 @@
     }).sort((a,b)=>distanceBetween(s,p,a)-distanceBetween(s,p,b)||a.id-b.id);
     const q=visible[0];
     if(q){
-      if(t.memory?.id!==q.id||s.time-t.memory.seenAt>.8)t.reactAt=s.time+.24+(p.id%3)*.09;
+      if(t.memory?.id!==q.id||s.time-t.memory.seenAt>.8){
+        const standard=s.tacticalProfile==='standard';
+        t.reactAt=s.time+(standard?.85+(p.id%7)*.11:.24+(p.id%3)*.09);
+      }
       t.memory={id:q.id,x:q.x,y:q.y,z:q.z,seenAt:s.time};
     }else if(t.memory&&s.time-t.memory.seenAt>4)t.memory=null;
     return q||null;
@@ -271,8 +275,10 @@
       t.goal=null;p.navigation=null;
       const err=angle(p.yaw,targetYaw(p,q)),range=a.distance(p,q);
       const hit=Math.abs(err)<.08?firstHit(s,p,gun.range,.78):null;
-      if(s.time>=t.reactAt&&hit?.best?.kind==='player'&&hit.best.entity===q&&!p.reload&&p.ammo>0&&p.pressure>=gun.cost)actions.push('fire');
-      if(s.time>=t.reactAt&&range<2.5&&Math.abs(err)<.3&&a.aimReachable(p,q,2.6,true))actions.push('melee');
+      const standard=s.tacticalProfile==='standard',canAttack=s.time>=t.reactAt&&(!standard||s.time>=t.attackReady);
+      const blade=canAttack&&range<2.5&&Math.abs(err)<.3&&a.aimReachable(p,q,2.6,true)&&(!standard||!p.melee);
+      if(canAttack&&(!standard||!blade)&&hit?.best?.kind==='player'&&hit.best.entity===q&&!p.reload&&p.ammo>0&&p.pressure>=gun.cost)actions.push('fire');
+      if(blade)actions.push('melee');
       const f=heading(p),sign=p.id%2?1:-1;
       const side=range<5&&canStep(s,p,-f.z*sign*.7,f.x*sign*.7)?sign*.35:0;
       return {forward:0,strafe:p.anchored?0:side,turn:clamp(err/(Math.max(dt,.001)*2.7),-1,1),actions};
@@ -355,6 +361,8 @@
   }
   function attack(s,p,melee){
     if(s.arena&&s.time<s.arena.grace)return;
+    const paced=s.tacticalProfile==='standard'&&!p.human&&p.tactics;
+    if(paced&&s.time<p.tactics.attackReady)return;
     const g=guns[p.gun];
     if(melee?p.melee>0:p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
     if(p.disguise!==null)breach(s,p);
@@ -362,14 +370,14 @@
     const mult=p.surge>0?1.45:1;
     if(melee){
       if(p.melee>0)return;
-      p.melee=.7;p.fx=.2;
+      p.melee=.7;p.fx=.2;if(paced)p.tactics.attackReady=s.time+1.35+(p.id%3)*.12;
       const {best}=firstHit(s,p,2.6,1.1,true);
       if(best?.kind==='player')damage(s,best.entity,30*mult*(best.entity.disguise!==null?1.6:1),p);
       if(best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==best.entity);reveal(p,2);}
       event(s,'BLADE',p.id,best?.entity?.id??null);return;
     }
     if(p.shot>0||p.reload>0||p.ammo<=0||p.pressure<g.cost)return;
-    p.shot=g.interval;p.ammo--;p.pressure-=g.cost;p.fx=.12;reveal(p,g.noise);
+    p.shot=g.interval;if(paced)p.tactics.attackReady=s.time+Math.max(g.interval,1.35)+(p.id%3)*.12;p.ammo--;p.pressure-=g.cost;p.fx=.12;reveal(p,g.noise);
     if(inPool(s,p))ripple(s,p,false);
     const hit=firstHit(s,p,g.range,.78);
     if(p.combatMotion){p.combatMotion.fire=.12;p.combatMotion.aimPitch=clamp(Math.atan2((hit.ey??p.y+1.35)-(p.y+1.35),Math.hypot(hit.ex-p.x,hit.ez-p.z)),-.611,.611);}
