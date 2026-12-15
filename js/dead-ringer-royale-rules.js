@@ -58,7 +58,61 @@
       if(lo<=hi&&hi>=0&&lo<=1)hit=Math.min(hit,Math.max(0,lo));
     }return hit;
   }
-  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false,tacticalProfile='veteran'}={}){
+  // Optional finite match salvage on validated, existing navigation points.
+  // No loot is a disguise object, bullet target, collision solid or saved item.
+  const salvageKinds=Object.freeze({
+    repair:Object.freeze({label:'HULL KIT',color:0xe5f1f2,amount:25,max:100,field:'hp'}),
+    shield:Object.freeze({label:'SHIELD CELL',color:0x00d6ff,amount:25,max:75,field:'shield'}),
+    pressure:Object.freeze({label:'PRESSURE REFILL',color:0x00efc7,amount:30,max:100,field:'pressure'}),
+    regulator:Object.freeze({label:'REGULATOR',color:0xfbbf24,amount:1,max:2,field:'regulator'})
+  });
+  const salvageSites=Object.freeze([[0,'regulator'],[1,'regulator'],[2,'repair'],[5,'repair'],[3,'pressure'],[4,'pressure'],
+    [6,'shield'],[7,'shield'],[9,'pressure'],[10,'shield'],[11,'shield'],[14,'regulator'],[15,'regulator'],[20,'repair']].map(Object.freeze));
+  function createSalvage(arena){
+    const items=salvageSites.map(([node,type],id)=>{
+      const p=arena.nodes?.[node];
+      if(!p||![p.x,p.y,p.z].every(Number.isFinite)||Math.hypot(p.x,p.z)>=arena.radius-1||
+         arena.occupied(p.x,p.y,p.z)||!arena.canWalk(p,p)||
+         arena.props.some(q=>Math.hypot(q.x-p.x,(q.y||0)-p.y,q.z-p.z)<1.25))throw Error('Invalid salvage site '+node);
+      return {id,type,x:p.x,y:p.y,z:p.z,claimedBy:null,expired:false};
+    });
+    return items;
+  }
+  function salvageAvailable(s,item){
+    return item.claimedBy===null&&!item.expired&&Math.hypot(item.x,item.z)<=s.radius&&!s.arena.evacuate(item,s.radius);
+  }
+  function salvageEligible(p,item){
+    if(!p.alive||p.disguise!==null||p.anchored||!p.salvage)return false;
+    const k=salvageKinds[item.type];
+    return (k.field==='regulator'?p.salvage.regulator:p[k.field])<k.max-1e-6;
+  }
+  function reachableSalvage(s,p,item,range){
+    return salvageAvailable(s,item)&&Math.abs(p.y-item.y)<=.25&&s.arena.distance(p,item)<=range&&s.arena.sight(p,item);
+  }
+  function nearbySalvage(s,p,range=6){
+    if(!s.salvage||!p.alive||p.disguise!==null||p.anchored)return null;
+    return s.salvage.filter(o=>salvageEligible(p,o)&&reachableSalvage(s,p,o,range))
+      .sort((a,b)=>s.arena.distance(p,a)-s.arena.distance(p,b)||a.id-b.id)[0]||null;
+  }
+  function collectSalvage(s){
+    if(!s.salvage)return;
+    for(const item of s.salvage){
+      if(item.claimedBy!==null||item.expired)continue;
+      if(!salvageAvailable(s,item)){item.expired=true;continue;}
+      if(s.time<s.arena.grace)continue;
+      const winner=s.players.filter(p=>salvageEligible(p,item)&&Math.hypot(p.x,p.z)<=s.radius&&
+        reachableSalvage(s,p,item,1.15)&&s.arena.canWalk(p,item))
+        .sort((a,b)=>s.arena.distance(a,item)-s.arena.distance(b,item)||a.id-b.id)[0];
+      if(!winner)continue;
+      const k=salvageKinds[item.type],owner=k.field==='regulator'?winner.salvage:winner;
+      owner[k.field]=clamp(owner[k.field]+k.amount,0,k.max);
+      item.claimedBy=winner.id;winner.salvage.collected++;
+      winner.salvage.last=k.label+(item.type==='regulator'?' L'+winner.salvage.regulator:'');
+      winner.salvage.until=s.time+3;
+      event(s,'SALVAGE',winner.id,null,winner.salvage.last);
+    }
+  }
+  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false,tacticalProfile='veteran',salvage=false}={}){
     tactical=tactical===true&&arena?.highGround===true;
     tacticalProfile=tacticalProfile==='standard'?'standard':'veteran';
     humans=humans===2?2:1;
@@ -80,7 +134,9 @@
       p.combatMotion={phase:0,speed:0,slope:0,strafe:0,fire:0,hurt:0,aimPitch:0,dash:0};
       if(!p.human)p.tactics={intent:'deploy',goal:null,planAt:0,memory:null,reactAt:0,retreatUntil:0,retreatReady:0,attackReady:0};
     }
-    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true,tacticalProfile}: {})};
+    const loot=salvage===true&&tactical?createSalvage(arena):null;
+    if(loot)for(const p of players)p.salvage={collected:0,regulator:0,last:'',until:0};
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true,tacticalProfile}: {}),...(loot?{salvage:loot}:{})};
   }
   function event(s,type,player,other,detail=''){
     s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
@@ -399,7 +455,7 @@
       if(!p.alive)continue;
       for(const k of ['surge','reveal','shot','melee','sonar','dash','clone','morph','ripple','fx'])p[k]=Math.max(0,p[k]-dt);
       if(p.reload>0){p.reload=Math.max(0,p.reload-dt);if(!p.reload)p.ammo=guns[p.gun].clip;}
-      p.pressure=clamp(p.pressure+dt*(p.anchored?10:5),0,100);
+      p.pressure=clamp(p.pressure+dt*(p.anchored?10:5+(s.salvage?p.salvage.regulator*.75:0)),0,100);
       if(Math.hypot(p.x,p.z)>s.radius){damage(s,p,dt*(s.time>160?30:12),null);if(!p.alive)continue;}
       const input=frames[p.id],acts=new Set(Array.isArray(input.actions)?input.actions:[]);
       const motion=p.combatMotion,before=motion?{x:p.x,y:p.y,z:p.z}:null;
@@ -432,6 +488,8 @@
         p.moving=d>1e-5;
       }
     }
+    // Resolve after all movement/combat, so array order is not a first-claim advantage.
+    collectSalvage(s);
     const alive=s.players.filter(p=>p.alive);
     s.beacon.active=s.radius<=12;
     const contestants=s.beacon.active?alive.filter(p=>s.arena?s.arena.extraction(p):Math.hypot(p.x,p.z)<=3):[];
@@ -442,5 +500,5 @@
       s.phase='ended';s.winner=alive.length===1?alive[0].id:s.time>=240&&alive.length?alive.slice().sort((a,b)=>b.hp+b.shield-a.hp-a.shield||b.kills-a.kills||a.id-b.id)[0].id:null;event(s,'MATCH END',s.winner,null);
     }
   }
-  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,distanceBetween,visibleBetween,firstHit});
+  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,distanceBetween,visibleBetween,firstHit,salvageKinds,salvageAvailable,nearbySalvage});
 });

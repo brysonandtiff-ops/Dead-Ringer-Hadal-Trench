@@ -112,3 +112,5 @@ body[data-training="true"] .playerhud{border-left-color:#e2ad62}
 #capture-results a{color:#9ee8e3;text-decoration:underline;font-size:12px}
 #capture-preview{width:min(100%,480px);max-height:240px;background:#04070d}
 #capture-results:has(a:not([hidden]),video:not([hidden])){padding-top:4px}
+/* V18: compact, text-labelled match-only equipment state. */
+.playerhud .salvage-status{color:var(--text);font-weight:700;overflow-wrap:anywhere;}

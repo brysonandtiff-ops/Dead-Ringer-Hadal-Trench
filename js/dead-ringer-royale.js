@@ -54,7 +54,28 @@
     const mark=new T.Mesh(new T.TorusGeometry(.8,.025,6,24),new T.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.85,depthWrite:false}));mark.rotation.x=-Math.PI/2;mark.position.y=.08;group.add(mark);
     return {group,hunter,rig:art.dress(hunter,i),mark,prop:null,type:null};
   });
-  const objects=new T.Group(),decoyGroup=new T.Group();scene.add(objects,decoyGroup);const decoys=new Map();
+  const objects=new T.Group(),decoyGroup=new T.Group(),salvageGroup=new T.Group();scene.add(objects,decoyGroup,salvageGroup);const decoys=new Map();
+  // Static flat glyphs reuse one geometry/material per kind. They are UI
+  // markers in world space, not new 3D assets, props, hitboxes or animations.
+  const salvageGlyphs=new Map();
+  const glyphLines={
+    repair:[[-.36,0,.36,0],[0,-.36,0,.36]],
+    shield:[[-.36,.29,0,.4],[0,.4,.36,.29],[.36,.29,.28,-.13],[.28,-.13,0,-.4],[0,-.4,-.28,-.13],[-.28,-.13,-.36,.29]],
+    pressure:[[-.32,-.3,0,.38],[0,.38,.32,-.3],[.32,-.3,-.32,-.3]],
+    regulator:[[-.32,-.17,0,.08],[0,.08,.32,-.17],[-.32,.10,0,.35],[0,.35,.32,.10]]
+  };
+  function makeSalvageMarker(item){
+    if(!salvageGlyphs.has(item.type)){
+      const vertices=glyphLines[item.type].flatMap(([x,y,u,v])=>[x,y,0,u,v,0]);
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+      g.computeBoundingSphere();
+      const m=new T.LineBasicMaterial({color:R.salvageKinds[item.type].color,transparent:true,opacity:.96,depthWrite:false});
+      salvageGlyphs.set(item.type,{g,m});
+    }
+    const {g,m}=salvageGlyphs.get(item.type),o=new T.LineSegments(g,m);
+    o.position.set(item.x,item.y+.72,item.z);o.userData.salvageId=item.id;o.userData.strokeWidth=2.3;
+    return o;
+  }
   const tracers=Array.from({length:32},()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3));const l=new T.Line(g,new T.LineBasicMaterial({color:0x9ef6ff,transparent:true,opacity:.9,depthWrite:false}));l.userData.strokeWidth=1.4;l.frustumCulled=false;l.visible=false;scene.add(l);return l;});
   const rippleGeo=new T.TorusGeometry(1,.018,6,40);
   const ripples=Array.from({length:32},()=>{const o=new T.Mesh(rippleGeo,new T.MeshBasicMaterial({color:0x00d6ff,transparent:true,opacity:0,depthWrite:false}));o.rotation.x=-Math.PI/2;o.visible=false;scene.add(o);return o;});
@@ -71,7 +92,7 @@
   const highActive=()=>!!(state.highGroundTraining||state.arena?.highGround);
   const worldType=()=>state.training?(highActive()?'wreck-high-preview':'wreck'):state.arena?.id||'royale';
   function ready(count){return router.snapshot().slots.slice(0,count).every(s=>s.kind==='keyboard'||s.kind==='gamepad'&&s.connected&&!s.needsConfirmation&&s.neutralReady);}
-  function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
+  function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();salvageGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();worldKind=worldType();
     world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive()});
@@ -81,13 +102,14 @@
     DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
     renderer.setPixelRatio(renderer.isCpuRenderer?Math.min(devicePixelRatio||1,.8):Math.min(devicePixelRatio||1,world.config.pixel));renderW=renderH=0;buildObjects();
   }
-  function buildObjects(){objects.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,q.y||0,q.z);objects.add(o);}}
+  function buildObjects(){objects.clear();salvageGroup.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,q.y||0,q.z);objects.add(o);}
+    for(const item of state.salvage||[])salvageGroup.add(makeSalvageMarker(item));}
   function viewMode(){stage.classList.toggle('split',state.humans===2&&mode==='match');$('view1').hidden=state.humans!==2||mode!=='match';}
   function panel(){
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';document.body.dataset.salvage=String(!!state.salvage);
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -96,6 +118,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('difficulty-label').hidden=!(highChoice()&&wreckCombatChoice());
+      $('salvage-label').hidden=$('difficulty-label').hidden;
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
       $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover. Tactical rivals spread out, seek high ground, take cover and retreat.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
     }else if(mode==='result'){
@@ -123,7 +146,7 @@
     if(mode==='match'){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});panel();return;}
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
-    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice(),tacticalProfile:$('difficulty').value});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
+    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice(),tacticalProfile:$('difficulty').value,salvage:$('salvage').value==='on'});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
     if(worldTier!==$('quality').value||worldKind!==worldType())createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
@@ -227,6 +250,7 @@
     $('touch').hidden=s.keyboardOwner===null||s.keyboardOwner>=(mode==='lobby'?choice():state.humans);
   }
   function updateActors(){
+    for(const o of salvageGroup.children){const item=state.salvage?.[o.userData.salvageId];o.visible=!!item&&R.salvageAvailable(state,item);}
     state.players.forEach((p,i)=>{
       const a=actors[i];a.group.visible=p.alive;a.group.position.set(p.x,p.y||0,p.z);a.group.rotation.y=p.yaw;
       if(a.type!==p.disguise){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=p.disguise;if(p.disguise!==null){a.prop=world.prop(p.disguise);a.group.add(a.prop);}}
@@ -249,6 +273,11 @@
     if(state.arena){
       x.strokeStyle='#00efc7';x.beginPath();x.arc(0,0,state.radius*scale,0,Math.PI*2);x.stroke();
       if(state.beacon.active){x.strokeStyle='#fbbf24';x.beginPath();x.arc(0,0,3*scale,0,Math.PI*2);x.stroke();}
+      // Known static supply sites, same tier only; never reveal another hunter.
+      for(const o of state.salvage||[]){if(!R.salvageAvailable(state,o)||Math.abs(p.y-o.y)>.25)continue;
+        x.strokeStyle='#'+R.salvageKinds[o.type].color.toString(16).padStart(6,'0');x.beginPath();
+        for(const [a,b,c,d] of glyphLines[o.type]){x.moveTo(o.x*scale+a*6,o.z*scale-b*6);x.lineTo(o.x*scale+c*6,o.z*scale-d*6);}x.stroke();
+      }
       for(const q of state.players){if(q===p||!q.alive||q.reveal<=0)continue;x.fillStyle=highActive()?(q.y>K.DECK+.15?'#fbbf24':q.y>1?'#67e6f0':'#a855f7'):(q.y>1?'#fbbf24':'#a855f7');x.fillRect(q.x*scale-2,q.z*scale-2,4,4);}
     }x.fillStyle=highActive()&&p.y>K.DECK+.15?'#fbbf24':'#9ef6ff';x.beginPath();x.arc(p.x*scale,p.z*scale,3,0,Math.PI*2);x.fill();x.restore();return;}
     const p=state.players[i],c=$('radar'+i),x=c.getContext('2d'),w=c.width,h=c.height,scale=65/R.START_RADIUS;
@@ -287,11 +316,13 @@
     for(let i=0;i<state.humans;i++){
       const p=state.players[i],g=R.guns[p.gun],label=!p.alive?'ELIMINATED':p.surge>0?'AMBUSH SURGE '+p.surge.toFixed(1)+'s':p.anchored?'ANCHOR LOCK':p.disguise!==null?R.props[p.disguise].name:'DIVER ACTIVE';
       const meter=(name,value,max,style)=>'<span>'+name+'</span><b>'+Math.ceil(value)+'</b><div class="meter '+style+'"><i style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></i></div>';
-      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="sector-label">'+(state.arena?(K.roomAt(p)?.name||K.location(p,highActive()))+' · '+p.y.toFixed(2)+' m':R.sectorAt(p.x,p.z))+'</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div><div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
+      const equipment=state.salvage?'<div class="salvage-status">SALVAGE '+p.salvage.collected+' · REGULATOR '+p.salvage.regulator+'/2</div>':'';
+      const html='<div class="name">HUNTER 0'+(i+1)+' · '+p.kills+' KILLS</div><div class="sector-label">'+(state.arena?(K.roomAt(p)?.name||K.location(p,highActive()))+' · '+p.y.toFixed(2)+' m':R.sectorAt(p.x,p.z))+'</div><div class="weapon">'+g.name+' · '+p.ammo+'/'+g.clip+(p.reload>0?' RELOADING':'')+'</div>'+equipment+'<div class="vitals">'+meter('HULL',p.hp,100,'hull')+meter('SHIELD',p.shield,75,'shield')+meter('PRESSURE',p.pressure,100,'pressure')+'</div><div class="badge">'+label+(p.armor>0?' · +'+Math.ceil(p.armor)+' ARMOUR':'')+'</div><span>'+(p.reveal>0?'SIGNAL EXPOSED · ':'')+'SONAR '+(p.sonar>0?Math.ceil(p.sonar)+'s':'READY')+' · DASH '+(p.dash>0?Math.ceil(p.dash)+'s':'READY')+'</span>';
       if(html!==hudCache[i]){$('hud'+i).innerHTML=html;hudCache[i]=html;}
-      if(state.arena)$('hud'+i).dataset.wreckCombatPose=JSON.stringify({x:p.x,y:p.y,z:p.z,ammo:p.ammo,hp:p.hp,shield:p.shield,alive:p.alive});
+      if(state.arena)$('hud'+i).dataset.wreckCombatPose=JSON.stringify({x:p.x,y:p.y,z:p.z,ammo:p.ammo,hp:p.hp,shield:p.shield,alive:p.alive,...(state.salvage?{salvage:p.salvage.collected,regulator:p.salvage.regulator}: {})});
+      const supply=R.nearbySalvage(state,p);
       const near=state.objects.filter(o=>R.distanceBetween(state,p,o)<=6.8&&R.visibleBetween(state,p,o)).sort((a,b)=>R.distanceBetween(state,p,a)-R.distanceBetween(state,p,b))[0];
-      $('hint'+i).textContent=!p.alive?'SPECTATING':state.arena&&state.time<state.arena.grace?'MOVE TO COVER · COMBAT OPENS IN '+Math.ceil(state.arena.grace-state.time)+'s':Math.hypot(p.x,p.z)>state.radius?'DANGER · RETURN INSIDE OCEAN WALL':state.arena?.evacuate?.(p,state.radius)?'HIGH ROUTES CLOSING · DESCEND TO SEABED':state.beacon.active?(state.arena?'EXTRACTION · LOWER DECK CENTRE 4s':'EXTRACTION · HOLD CENTRE 4s')+(state.beacon.owner===i?' · '+state.beacon.hold.toFixed(1)+'s':''):p.disguise!==null?R.props[p.disguise].anchor+' · '+R.props[p.disguise].breach:near?'MORPH: '+R.props[near.type].name+' · '+R.distanceBetween(state,p,near).toFixed(1)+'m':state.arena?'HEIGHT ASSIST · AIM LEFT / RIGHT':'';
+      $('hint'+i).textContent=!p.alive?'SPECTATING':state.arena&&state.time<state.arena.grace?'MOVE TO COVER · COMBAT OPENS IN '+Math.ceil(state.arena.grace-state.time)+'s':Math.hypot(p.x,p.z)>state.radius?'DANGER · RETURN INSIDE OCEAN WALL':state.arena?.evacuate?.(p,state.radius)?'HIGH ROUTES CLOSING · DESCEND TO SEABED':state.beacon.active?(state.arena?'EXTRACTION · LOWER DECK CENTRE 4s':'EXTRACTION · HOLD CENTRE 4s')+(state.beacon.owner===i?' · '+state.beacon.hold.toFixed(1)+'s':''):p.disguise!==null?R.props[p.disguise].anchor+' · '+R.props[p.disguise].breach:state.salvage&&p.salvage.until>state.time?'RECOVERED '+p.salvage.last:supply?'AUTO SALVAGE · '+R.salvageKinds[supply.type].label+' · '+R.distanceBetween(state,p,supply).toFixed(1)+'m':near?'MORPH: '+R.props[near.type].name+' · '+R.distanceBetween(state,p,near).toFixed(1)+'m':state.arena?'HEIGHT ASSIST · AIM LEFT / RIGHT':'';
       radar(i);
     }
     $('feed').textContent=state.events.filter(e=>!['FIRE','BLADE'].includes(e.type)).slice(-4).map(e=>(e.player===null?'MATCH':'H'+(e.player+1))+' '+e.type+(e.detail?' · '+e.detail:'')+(e.other!==null?' H'+(e.other+1):'')).join('  /  ')||'Awaiting contact.';
@@ -322,9 +353,9 @@
         let back=5.3;while(back>1.1&&(R.isBlocked(p.x-f.x*back,p.z-f.z*back,.12)||R.segment(p,{x:p.x-f.x*back,z:p.z-f.z*back})<1))back-=.3;
         cam.position.set(p.x-f.x*back,3.3,p.z-f.z*back);cam.lookAt(p.x+f.x*8,1.3,p.z+f.z*8);
       }
-      cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
+      cam.aspect=sw/sh;cam.updateProjectionMatrix();for(const o of salvageGroup.children)if(o.visible)o.quaternion.copy(cam.quaternion);renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){
@@ -350,5 +381,5 @@
     if(!graphicsFailed)raf=requestAnimationFrame(frame);
   }
   createWorld('FOLD_SAFE');refreshControls(true);viewMode();panel();raf=requestAnimationFrame(frame);
-  window.addEventListener('pagehide',()=>{capture.dispose();for(const url of captureURLs.values())URL.revokeObjectURL(url);captureURLs.clear();cancelAnimationFrame(raf);router.destroy();world.dispose();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
+  window.addEventListener('pagehide',()=>{capture.dispose();for(const url of captureURLs.values())URL.revokeObjectURL(url);captureURLs.clear();cancelAnimationFrame(raf);router.destroy();world.dispose();salvageGroup.clear();for(const {g,m} of salvageGlyphs.values()){g.dispose();m.dispose();}salvageGlyphs.clear();art.dispose();renderer.dispose();if(audio)audio.close().catch(()=>{});},{once:true});
 })();
