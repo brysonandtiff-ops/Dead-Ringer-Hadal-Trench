@@ -1,0 +1,200 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "published_source": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+  "source_pr": 2,
+  "source_pr_state": "OPEN_DRAFT",
+  "original_source_parent": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+  "tested_file_sha256": {
+    "js/dead-ringer-wreck.js": "552e15f876f40d3f8b92b7cd0e6894b7cf6e16a9c79bf92b3977a336ef679906",
+    "js/dead-ringer-cpu-renderer.js": "b44f34a9cfc0e32b3fe750f57b678a0845234c4101549012c88cb3a44aab19b4",
+    "js/dead-ringer-royale.js": "9cc7e076ec45ac57b10174c11422ab9b069e64cd39d00bfcf9a618be52a4a723",
+    "tests/hadal-visual-v16.test.cjs": "be260d29290266aa1460284a3ee62b30acb2a4eeb603d39eb6def13d792586d0",
+    "package.json": "8ec498ffd09fc7197f6c2121ec28a62043d4c2e40ef974914af6eaa5c6cae467",
+    "test_suite.js": "2c21fe4d9ac3046a377ef132a88e5979502e55e15900a9e0b0e7ef701f0537e1",
+    "scripts/verify-dead-ringer.cjs": "3680e540e6fc23a849d1ae5a67aa63b982bd0a881fc6dc493402d2edcdce40f5"
+  },
+  "art_baseline": "HADAL-ROYALE-WORLD-ART-V1",
+  "source_review": "APPROVE_SOURCE_ONLY",
+  "tests": {
+    "passed": 178,
+    "failed": 0,
+    "skipped": 0
+  },
+  "runtime": "PASS_CPU_BROWSER_V16_GAMEPLAY_MATCHED_SOURCE_VIEWS_AND_FOAM_LOOP",
+  "geometry_scope": "unchanged 62 authoritative solids and gameplay pool footprints; two thin irregular shore bands and one foam line mesh per existing pool; no new standalone 3D model",
+  "videos": {
+    "v16-gameplay": {
+      "distinct_decoded_frames": 101,
+      "mp4_seconds": 15.25,
+      "original_decoded_frames": 101
+    },
+    "v16-shore-foam-loop": {
+      "distinct_decoded_frames": 61,
+      "mp4_seconds": 7.65,
+      "original_decoded_frames": 61
+    }
+  },
+  "shore_foam": {
+    "source_period_s": 8,
+    "recorded_complete_loop": true,
+    "samples": 135,
+    "max_sample_gap_s": 0.07600000000000007
+  },
+  "optimization_trials": "Both trials rejected and reverted. Corrected separate-renderer benchmark showed 61.43% fewer wall samples but slower high-ground rendering. Earlier unisolated timings are not definitive.",
+  "limitations": "CPU browser only, simulated controller; no GPU/physical device, native clip, art or release certification; cloud vault authentication not verified. Original comparison fixtures are not live gameplay and baseline module isolation was not independently established.",
+  "files": [
+    {
+      "path": "01-v16-actual-gameplay.png",
+      "sha256": "d03c7a2d31673892145fe070dec0afa9212565387697c6ed5a6c5a55e825e7b7",
+      "bytes": 221162,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "02-v16-together.png",
+      "sha256": "d3460f61b473316a068ae271928897d69438ac46cec3f41d628aa9cf7ebd3a0b",
+      "bytes": 241556,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "after-coast.png",
+      "sha256": "5178a6aadb32ae8bc44b1de4a7b6815e5321f333f5074309840405d27135d0eb",
+      "bytes": 185339,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "after-high-ground.png",
+      "sha256": "b50017802860a4296f9e9a174db22bb52e5c67bd4fdb24f5af4097841bb5e7f5",
+      "bytes": 178208,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "after-wreck.png",
+      "sha256": "a39f7c62c307aff103afddc6a9b4de2c533672014baea6105ab80aeaeec432dc",
+      "bytes": 136296,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "before-coast.png",
+      "sha256": "c813da23ae75a6b83f7e6cef843a63204f0b8199ed9bf6f2093eefb8d1481ff4",
+      "bytes": 166957,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "source_note": "Earlier comparison baseline module isolation not independently validated; before image is an engineering comparison fixture."
+    },
+    {
+      "path": "before-high-ground.png",
+      "sha256": "b6f36544dfcf84a307358517218bf7dc26ed0df60333ce547fb119a6baa4fec3",
+      "bytes": 161159,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "source_note": "Earlier comparison baseline module isolation not independently validated; before image is an engineering comparison fixture."
+    },
+    {
+      "path": "before-wreck.png",
+      "sha256": "8da425c39d40f9ed5b320ca4505e8869b1be508379d3cee2ef6e2b7f1492ce1e",
+      "bytes": 114569,
+      "classification": "matched_camera_controlled_source_fixture_not_live_gameplay",
+      "source_commit": "64e9be9c87e655d2ee48a1e57f91d30f426fbbb6",
+      "source_note": "Earlier comparison baseline module isolation not independently validated; before image is an engineering comparison fixture."
+    },
+    {
+      "path": "v16-gameplay.mp4",
+      "sha256": "c770bdc707abb96d794bca1fc785a709ce7554c6e196ca780b6a90d6fac45f5c",
+      "bytes": 209658,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "v16-gameplay.png",
+      "sha256": "6f80130a570f28d6c8a37c6b7dc4850043f1268cdd6e2c8b36d039ccc240cb73",
+      "bytes": 103456,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "v16-gameplay.webm",
+      "sha256": "d8b01d055bf2e58f21e7345f00e69e0e34dd3222f737df375e6396f7e071a4f4",
+      "bytes": 710742,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "v16-shore-foam-loop.mp4",
+      "sha256": "6ad540ab798b3a855a8677429eafc12607f2ae62b1af46b6a5e631436eb65342",
+      "bytes": 93615,
+      "classification": "controlled_cpu_shore_motion_not_live_gameplay",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "v16-shore-foam-loop.webm",
+      "sha256": "278fa39bcb57252e07e50b1116a8609b5d32a896eda8ebf2a903ce26e31565b8",
+      "bytes": 284032,
+      "classification": "controlled_cpu_shore_motion_not_live_gameplay",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "source_note": "Original verified local capture or its playback copy."
+    },
+    {
+      "path": "gameplay-preview.gif",
+      "sha256": "66db1fe856a46d6dfd4f5209857a113c80829e4789ce0bc83c62a177e213e1ed",
+      "bytes": 769739,
+      "classification": "silent_reduced_resolution_preview_derived_from_verified_recording",
+      "source_media": "v16-gameplay.mp4",
+      "source_sha256": "c770bdc707abb96d794bca1fc785a709ce7554c6e196ca780b6a90d6fac45f5c",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "decode": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 320,
+            "height": 197,
+            "nb_read_frames": "77"
+          }
+        ],
+        "format": {
+          "duration": "15.400000"
+        }
+      }
+    },
+    {
+      "path": "shore-foam-preview.gif",
+      "sha256": "230b9cb1cd10fad6cbc00a7d4792a4b3f9dbcf0169679488615cd9fc97b5a077",
+      "bytes": 194662,
+      "classification": "silent_reduced_resolution_preview_derived_from_verified_recording",
+      "source_media": "v16-shore-foam-loop.mp4",
+      "source_sha256": "6ad540ab798b3a855a8677429eafc12607f2ae62b1af46b6a5e631436eb65342",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+      "decode": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 320,
+            "height": 210,
+            "nb_read_frames": "39"
+          }
+        ],
+        "format": {
+          "duration": "7.800000"
+        }
+      }
+    }
+  ],
+  "additional_spend": 0
+}
