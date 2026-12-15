@@ -7,6 +7,12 @@
     Object.freeze({name:'CAVITATION SMG',damage:10,interval:.105,clip:25,range:24,noise:1.1,reload:1.35,cost:2}),
     Object.freeze({name:'RAIL-SPEARGUN',damage:42,interval:.85,clip:4,range:60,noise:3,reload:1.65,cost:12})
   ]);
+  // V19 presentation only: profiles never participate in hit queries or input.
+  const weaponFeedbackProfiles=Object.freeze([
+    Object.freeze({recovery:.25,travel:.16,pitch:.17,flash:.09,drop:.14,twist:.34,soundStart:510,soundEnd:105,soundTime:.16,soundGain:.030}),
+    Object.freeze({recovery:.13,travel:.09,pitch:.10,flash:.06,drop:.12,twist:.23,soundStart:780,soundEnd:260,soundTime:.085,soundGain:.020}),
+    Object.freeze({recovery:.42,travel:.25,pitch:.27,flash:.14,drop:.20,twist:.46,soundStart:185,soundEnd:48,soundTime:.22,soundGain:.035})
+  ]);
   const props=Object.freeze([
     Object.freeze({name:'NAVAL MINE',kind:'mine',color:0x535c59,anchor:'Armed disguise',breach:'65 damage / 6.5m'}),
     Object.freeze({name:'CORAL POD',kind:'coral',color:0x00efc7,anchor:'+6 shield/s',breach:'Ambush surge'}),
@@ -112,7 +118,30 @@
       event(s,'SALVAGE',winner.id,null,winner.salvage.last);
     }
   }
-  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false,tacticalProfile='veteran',salvage=false}={}){
+  // Derived, finite presentation state. All motion returns to the existing rest pose.
+  function weaponFeedbackPose(p){
+    if(!p.weaponFeedback)return null;
+    const g=guns[p.gun],f=weaponFeedbackProfiles[p.gun];
+    const remaining=clamp(num(p.weaponFeedback.shot),0,f.recovery);
+    const kick=(remaining/f.recovery)**2;
+    const progress=p.reload>0?clamp(1-p.reload/g.reload,0,1):0;
+    const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+    const reload=p.reload>0?ease(progress/.26)*ease((1-progress)/.30):0;
+    const seat=reload*Math.sin(Math.PI*clamp((progress-.30)/.45,0,1));
+    return {kick,travel:f.travel*kick,pitch:f.pitch*kick,
+      flash:remaining>0&&f.recovery-remaining<f.flash&&p.reload<=0,
+      reload,drop:f.drop*reload,twist:f.twist*reload+seat*.06};
+  }
+  function weaponCue(p){
+    if(!p.weaponFeedback||!p.alive||p.disguise!==null)return {kind:'',text:''};
+    const f=p.weaponFeedback,g=guns[p.gun];
+    if(p.reload>0)return {kind:'reload',text:'RELOAD '+Math.floor(100*clamp(1-p.reload/g.reload,0,1))+'%'};
+    if(f.impactLeft>0&&f.impact)return {kind:f.impact==='BACKLASH'||f.impact==='DECOY'?'warn':'confirm',text:f.impact};
+    if(p.ammo<=0)return {kind:'warn',text:'EMPTY - RELOAD'};
+    if(p.pressure<g.cost)return {kind:'warn',text:'LOW PRESSURE'};
+    return {kind:'',text:''};
+  }
+  function create({humans=1,seed=42,loadouts=[0,0],arena=null,tactical=false,tacticalProfile='veteran',salvage=false,weaponFeedback=false}={}){
     tactical=tactical===true&&arena?.highGround===true;
     tacticalProfile=tacticalProfile==='standard'?'standard':'veteran';
     humans=humans===2?2:1;
@@ -134,9 +163,11 @@
       p.combatMotion={phase:0,speed:0,slope:0,strafe:0,fire:0,hurt:0,aimPitch:0,dash:0};
       if(!p.human)p.tactics={intent:'deploy',goal:null,planAt:0,memory:null,reactAt:0,retreatUntil:0,retreatReady:0,attackReady:0};
     }
+    weaponFeedback=weaponFeedback===true&&tactical;
+    if(weaponFeedback)for(const p of players)p.weaponFeedback={shot:0,impact:'',impactLeft:0};
     const loot=salvage===true&&tactical?createSalvage(arena):null;
     if(loot)for(const p of players)p.salvage={collected:0,regulator:0,last:'',until:0};
-    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true,tacticalProfile}: {}),...(loot?{salvage:loot}:{})};
+    return {players,objects,decoys:[],events:[],tracers:[],ripples:[],humans,time:0,radius:arena?arena.radius:START_RADIUS,phase:'running',winner:null,beacon:{active:false,owner:null,hold:0},random,...(arena?{arena}: {}),...(tactical?{tactical:true,tacticalProfile}: {}),...(loot?{salvage:loot}:{}),...(weaponFeedback?{weaponFeedback:true}:{})};
   }
   function event(s,type,player,other,detail=''){
     s.events.push({type,player,other,detail,time:s.time});if(s.events.length>24)s.events.shift();
@@ -438,9 +469,19 @@
     const hit=firstHit(s,p,g.range,.78);
     if(p.combatMotion){p.combatMotion.fire=.12;p.combatMotion.aimPitch=clamp(Math.atan2((hit.ey??p.y+1.35)-(p.y+1.35),Math.hypot(hit.ex-p.x,hit.ez-p.z)),-.611,.611);}
     s.tracers.push({owner:p.id,x:p.x,z:p.z,ex:hit.ex,ez:hit.ez,...(s.arena?{y:p.y+1.35,ey:hit.ey}:{}),life:.13});
-    if(hit.best?.kind==='player')damage(s,hit.best.entity,g.damage*mult,p);
-    else if(hit.best?.kind==='prop'){p.shield=Math.max(0,p.shield-4);event(s,'CAVITATION BACKLASH',p.id,null);}
-    else if(hit.best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==hit.best.entity);reveal(p,3);event(s,'DECOY TRIGGER',p.id,hit.best.entity.owner);}
+    const feedback=p.weaponFeedback;
+    if(feedback){feedback.shot=weaponFeedbackProfiles[p.gun].recovery;feedback.impact='';feedback.impactLeft=0;}
+    if(hit.best?.kind==='player'){
+      const q=hit.best.entity,before=feedback?{hp:q.hp,shield:q.shield,armor:q.armor}:null;
+      damage(s,q,g.damage*mult,p);
+      // Confirm only resource loss from the authoritative damage path, never predicted aim.
+      if(before&&feedback){
+        feedback.impact=!q.alive&&q.hp<before.hp?'ELIMINATED':q.hp<before.hp?'HULL HIT':q.shield<before.shield?'SHIELD HIT':q.armor<before.armor?'ARMOUR HIT':'';
+      }
+    }
+    else if(hit.best?.kind==='prop'){p.shield=Math.max(0,p.shield-4);event(s,'CAVITATION BACKLASH',p.id,null);if(feedback)feedback.impact='BACKLASH';}
+    else if(hit.best?.kind==='clone'){s.decoys=s.decoys.filter(d=>d!==hit.best.entity);reveal(p,3);event(s,'DECOY TRIGGER',p.id,hit.best.entity.owner);if(feedback)feedback.impact='DECOY';}
+    if(feedback&&feedback.impact)feedback.impactLeft=.38;
     event(s,'FIRE',p.id,null);
   }
   function tick(s,inputs=[],dt=.016){
@@ -454,6 +495,11 @@
     for(const p of s.players){
       if(!p.alive)continue;
       for(const k of ['surge','reveal','shot','melee','sonar','dash','clone','morph','ripple','fx'])p[k]=Math.max(0,p[k]-dt);
+      if(p.weaponFeedback){
+        const v=p.weaponFeedback;
+        v.shot=Math.max(0,v.shot-dt);v.impactLeft=Math.max(0,v.impactLeft-dt);
+        if(!v.impactLeft)v.impact='';
+      }
       if(p.reload>0){p.reload=Math.max(0,p.reload-dt);if(!p.reload)p.ammo=guns[p.gun].clip;}
       p.pressure=clamp(p.pressure+dt*(p.anchored?10:5+(s.salvage?p.salvage.regulator*.75:0)),0,100);
       if(Math.hypot(p.x,p.z)>s.radius){damage(s,p,dt*(s.time>160?30:12),null);if(!p.alive)continue;}
@@ -500,5 +546,5 @@
       s.phase='ended';s.winner=alive.length===1?alive[0].id:s.time>=240&&alive.length?alive.slice().sort((a,b)=>b.hp+b.shield-a.hp-a.shield||b.kills-a.kills||a.id-b.id)[0].id:null;event(s,'MATCH END',s.winner,null);
     }
   }
-  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,distanceBetween,visibleBetween,firstHit,salvageKinds,salvageAvailable,nearbySalvage});
+  return Object.freeze({guns,props,cover,pools,sectors,routes,sectorAt,START_RADIUS,MAX_PLAYERS,create,tick,isBlocked,segment,heading,distance,distanceBetween,visibleBetween,firstHit,salvageKinds,salvageAvailable,nearbySalvage,weaponFeedbackProfiles,weaponFeedbackPose,weaponCue});
 });

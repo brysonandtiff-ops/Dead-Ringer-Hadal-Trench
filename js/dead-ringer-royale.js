@@ -104,12 +104,18 @@
   }
   function buildObjects(){objects.clear();salvageGroup.clear();for(const q of state.objects){const o=world.prop(q.type);o.position.set(q.x,q.y||0,q.z);objects.add(o);}
     for(const item of state.salvage||[])salvageGroup.add(makeSalvageMarker(item));}
-  function viewMode(){stage.classList.toggle('split',state.humans===2&&mode==='match');$('view1').hidden=state.humans!==2||mode!=='match';}
+  // The actual canvas width is the shared breakpoint for view overlays,
+  // render viewports and the existing pointer ownership calculation.
+  function viewMode(){
+    const split=state.humans===2&&mode==='match';
+    stage.classList.toggle('split',split);stage.classList.toggle('split-stacked',split&&stage.clientWidth<=700);
+    $('view1').hidden=!split;
+  }
   function panel(){
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';document.body.dataset.salvage=String(!!state.salvage);
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';document.body.dataset.salvage=String(!!state.salvage);document.body.dataset.weaponFeedback=String(!!state.weaponFeedback);
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -118,7 +124,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('difficulty-label').hidden=!(highChoice()&&wreckCombatChoice());
-      $('salvage-label').hidden=$('difficulty-label').hidden;
+      $('salvage-label').hidden=$('difficulty-label').hidden;$('weapon-feedback-label').hidden=$('difficulty-label').hidden;
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
       $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover. Tactical rivals spread out, seek high ground, take cover and retreat.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
     }else if(mode==='result'){
@@ -136,8 +142,12 @@
     if(!audio||audio.state!=='running')return;
     try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
       const f=type==='FIRE'?[520,720,145][gun]:type==='SONAR'?1350:type==='BLADE'?450:type==='BREACH'?220:380;
-      o.type=type==='FIRE'?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(type==='SONAR'?520:75,t+.15);
-      g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2);
+      const profile=type==='FIRE'&&state.weaponFeedback?R.weaponFeedbackProfiles[gun]:null;
+      o.type=type==='FIRE'?'triangle':'sine';
+      o.frequency.setValueAtTime(profile?profile.soundStart:f,t);
+      o.frequency.exponentialRampToValueAtTime(profile?profile.soundEnd:type==='SONAR'?520:75,t+(profile?profile.soundTime*.8:.15));
+      g.gain.setValueAtTime(profile?profile.soundGain:.035,t);g.gain.exponentialRampToValueAtTime(.001,t+(profile?profile.soundTime:.19));
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+(profile?profile.soundTime+.01:.2));
     }catch(_){}
   }
   function playEvents(){const i=lastEvent?state.events.indexOf(lastEvent):-1;const next=state.events.slice(i+1).filter(e=>e.player!==null&&e.player<state.humans&&['FIRE','BLADE','SONAR','BREACH','MORPH'].includes(e.type));for(const e of next.slice(-4))cue(e.type,state.players[e.player].gun);lastEvent=state.events[state.events.length-1]||null;}
@@ -146,7 +156,7 @@
     if(mode==='match'){if(!ready(state.humans))return;paused=false;clearLocal();canvas.focus({preventScroll:true});panel();return;}
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
-    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice(),tacticalProfile:$('difficulty').value,salvage:$('salvage').value==='on'});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
+    state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice(),tacticalProfile:$('difficulty').value,salvage:$('salvage').value==='on',weaponFeedback:$('weapon-feedback').value==='on'});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
     if(worldTier!==$('quality').value||worldKind!==worldType())createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
@@ -258,7 +268,7 @@
       art.equip(a.rig,mode==='lobby'&&i===0?+$("gun0").value:p.gun);
       if(!state.tactical)art.resetCombat(a.rig);
       if(p.alive&&a.hunter.visible){
-        if(state.tactical)art.animateCombat(a.rig,p,state.time,R.guns[p.gun]);
+        if(state.tactical)art.animateCombat(a.rig,p,state.time,R.guns[p.gun],R.weaponFeedbackPose(p));
         else DeadRingerWorld.animateHunter(a.hunter,{moving:p.moving,time:state.time,fire:Math.min(1,p.fx/.12),melee:p.melee>.5,dash:p.dash>3.8,brace:false});
       }
       a.mark.visible=mode!=='lobby'&&p.alive&&(p.reveal>0||p.surge>0);a.mark.material.color.setHex(p.surge>0?0xfbbf24:0xa855f7);
@@ -267,6 +277,17 @@
     for(const [id,o] of decoys)if(!state.decoys.some(d=>d.id===id)){decoyGroup.remove(o);decoys.delete(id);}
     tracers.forEach((o,i)=>{const a=state.tracers[i];o.visible=!!a;if(a){const p=o.geometry.attributes.position;p.setXYZ(0,a.x,a.y??1.35,a.z);p.setXYZ(1,a.ex,a.ey??1.35,a.ez);p.needsUpdate=true;o.material.opacity=Math.min(1,a.life/.13);}});
     ripples.forEach((o,i)=>{const a=state.ripples[i];o.visible=!!a;if(a){const r=(.9-a.life)/.9*(a.blast?6.5:a.small?1.7:3.4)+.15;o.position.set(a.x,(a.y||0)+.08,a.z);o.scale.set(r,r,1);o.material.color.setHex(a.blast?0xfbbf24:0x00d6ff);o.material.opacity=a.life/.9*(a.small?.42:.82);}});
+  }
+  function updateWeaponCues(){
+    for(let i=0;i<2;i++){
+      const view=$('view'+i),label=$('weapon-cue'+i);
+      const enabled=state.weaponFeedback&&mode==='match'&&!paused&&!dialog.open&&i<state.humans&&state.time>=state.arena.grace;
+      const cue=enabled?R.weaponCue(state.players[i]):{kind:'',text:''};
+      if(cue.kind){if(view.dataset.weaponCue!==cue.kind)view.dataset.weaponCue=cue.kind;}
+      else if(view.dataset.weaponCue!==undefined)delete view.dataset.weaponCue;
+      if(label.textContent!==cue.text)label.textContent=cue.text;
+      const hidden=!cue.text;if(label.hidden!==hidden)label.hidden=hidden;
+    }
   }
   function radar(i){
     if(state.training||state.arena){const c=$('radar'+i),x=c.getContext('2d'),scale=2.7,p=state.players[i];x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);x.strokeStyle='#6d8589';x.strokeRect(-4.6*scale,-7*scale,9.2*scale,14*scale);for(const z of [-2.6,2.6]){x.beginPath();x.moveTo(-4.4*scale,z*scale);x.lineTo(-1.8*scale,z*scale);x.moveTo(1.8*scale,z*scale);x.lineTo(4.4*scale,z*scale);x.stroke();}x.fillStyle='#165465';for(const [a,b,r] of K.pools){x.beginPath();x.arc(a*scale,b*scale,r*scale,0,Math.PI*2);x.fill();}x.fillStyle='#8a694b';for(const o of K.supports.slice(1))x.fillRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);if(highActive()){x.strokeStyle='#fbbf24';for(const o of K.highSupports.slice(K.supports.length))x.strokeRect(o.x0*scale,o.z0*scale,(o.x1-o.x0)*scale,(o.z1-o.z0)*scale);}
@@ -335,6 +356,7 @@
     if(renderW!==w||renderH!==h){renderW=w;renderH=h;renderer.setSize(w,h,false);}
     world.update(mode==='lobby'?now/1000:state.time,state.radius,state.beacon.active,state.training?state:null);updateActors();
     const count=mode==='match'?state.humans:1,portrait=w<=700,hw=Math.floor(w/2),hh=Math.floor(h/2);
+    stage.classList.toggle('split-stacked',count===2&&portrait);
     // Update shared light shadow atlas only once per frame, even with two local views.
     if(renderer.shadowMap?.enabled)renderer.shadowMap.needsUpdate=true;
     for(let i=0;i<count;i++){
@@ -355,7 +377,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();for(const o of salvageGroup.children)if(o.visible)o.quaternion.copy(cam.quaternion);renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.weaponFeedback?{weaponFeedbackPass:'V19-weapon-feel'}:{}),...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){
@@ -376,6 +398,7 @@
       playEvents();
       if(state.phase==='ended'){mode='result';paused=true;clear();viewMode();panel();hudAt=-1;}
     }else{pending.forEach(a=>a.clear());look.fill(0);accumulator=0;}
+    updateWeaponCues();
     if(now-hudAt>=100||hudAt<0){hud();panel();if(dialog.open)updateGraphicsReport();hudAt=now;}
     try{render(now);}catch(_){if(renderer.isCpuRenderer)fatalGraphics();else recoverGraphics('WebGL render failed');}
     if(!graphicsFailed)raf=requestAnimationFrame(frame);
