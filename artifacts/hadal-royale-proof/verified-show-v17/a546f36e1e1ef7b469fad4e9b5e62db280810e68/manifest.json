@@ -1,0 +1,222 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "published_source": "a546f36e1e1ef7b469fad4e9b5e62db280810e68",
+  "source_pr": 2,
+  "source_pr_state": "OPEN_DRAFT",
+  "baseline_source": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d",
+  "tested_file_sha256": {
+    "js/dead-ringer-wreck.js": "ba876f5d8b6fc3a39a7225309e9f9246485e0b4841e709519adeaae50c129267",
+    "js/dead-ringer-cpu-renderer.js": "e6a6a46f481474dfee08a3559420276c4db619bfdd893760db1f0d81cb36b331",
+    "js/dead-ringer-royale.js": "2c63be819af2d4fed6c4de8b77bf26b4eb43c88412a527fba4b78d1b51f6d239",
+    "tests/hadal-lighting-v17.test.cjs": "f34b49dd4413efeeb31b394a7636d1a5c87c8edb8787dbaa53e7be6a15f4b45f",
+    "package.json": "e01f3b08a6fa5fb6dcd0f9c04fc4bd13e68b075b075f4a928efdd92bcbe14ed5",
+    "test_suite.js": "6fee1b194194f9438922166038f3a04be8fbb57214afe84ea29963f7c4b4095c",
+    "scripts/verify-dead-ringer.cjs": "ee4e7390b27969e3716493d2906001fdd362e51497945a510e06fa77c425069f"
+  },
+  "art_baseline": "HADAL-ROYALE-WORLD-ART-V1",
+  "source_review": "APPROVE_SOURCE_ONLY",
+  "tests": {
+    "passed": 183,
+    "failed": 0,
+    "skipped": 0,
+    "new": 5
+  },
+  "runtime": "PASS_CPU_BROWSER_V17_GAMEPLAY_MATCHED_LIGHTING_AND_LIGHT_CYCLE",
+  "matched_source_scope": "Actual Firefox CPU controlled scene. Exact published V16 and HTTP-verified candidate bytes bound to separate lexical roots; identical geometry, camera and simulation time; 16 interleaved timings per view/version, moving camera. Render-call timing, not hardware FPS.",
+  "controlled_cpu_timing": [
+    {
+      "view": "coast",
+      "baseline_median_ms": 107,
+      "candidate_median_ms": 109.5,
+      "paired_median_delta_ms": 1.5,
+      "samples_per_version": 16
+    },
+    {
+      "view": "wreck",
+      "baseline_median_ms": 88,
+      "candidate_median_ms": 87.5,
+      "paired_median_delta_ms": 0.5,
+      "samples_per_version": 16
+    },
+    {
+      "view": "high-ground",
+      "baseline_median_ms": 114,
+      "candidate_median_ms": 113,
+      "paired_median_delta_ms": -2.5,
+      "samples_per_version": 16
+    }
+  ],
+  "geometry_scope": "All 62 solid meshes unchanged, existing three point lights reused; no new geometries or textures, CPU-only bounce on tagged environment surfaces",
+  "videos": {
+    "v17-gameplay": {
+      "distinct_decoded_frames": 101,
+      "original_decoded_frames": 101,
+      "mp4_seconds": 15.4
+    },
+    "v17-light-cycle": {
+      "distinct_decoded_frames": 123,
+      "original_decoded_frames": 123,
+      "mp4_seconds": 11.9
+    }
+  },
+  "light_cycle": {
+    "source_period_s": 12,
+    "complete_source_interval": true,
+    "source_samples": 275,
+    "frame_copies": 129,
+    "max_sample_gap_s": 0.07099999999999973,
+    "first_intensities": [
+      1.22,
+      1.3585640646055102,
+      1.0814359353944898
+    ],
+    "last_intensities": [
+      1.22,
+      1.3585640646055102,
+      1.0814359353944898
+    ]
+  },
+  "limitations": "Actual Firefox CPU compatibility gameplay; simulated gamepad. Comparison views and light cycle are controlled source fixtures, not gameplay. No hardware WebGL, physical input, native animation, zero-dropped-frame, final art or release certification. Cloud Proof Vault not verified. Render-call timing is not device FPS.",
+  "files": [
+    {
+      "path": "01-v17-actual-gameplay.png",
+      "sha256": "ffca427d872c0e7f33a2d323f524a23d9e53fc15103e6af74a295a32d22ac436",
+      "bytes": 221679,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "02-v17-together.png",
+      "sha256": "ea9a9b0940f74feffe161dc2501661f1e894577631e0e97e34a97478b9490ad2",
+      "bytes": 240676,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "after-coast.png",
+      "sha256": "0aa3b2ab914bda747212dc584943381cfd2c5d65bbc168dce96e58c8343f4e74",
+      "bytes": 186186,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "after-high-ground.png",
+      "sha256": "21f5f39311a9f0006d1b890c550665cd3f1f7d6d44808488abac33316ce9e2ca",
+      "bytes": 178500,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "after-wreck.png",
+      "sha256": "b7680e71605c1fa6cb974bd24be0056bb6f9c5aca38e14df16534326c63b2564",
+      "bytes": 137454,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "before-coast.png",
+      "sha256": "d4f7c9e094631da18fd955dce58997a3dd6dd0d68394abd6747862abcb3f73ce",
+      "bytes": 185339,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d"
+    },
+    {
+      "path": "before-high-ground.png",
+      "sha256": "617aa3830f3009d81aca50c81ad6ae16ff2a1b77c4da8362becee22a1067f046",
+      "bytes": 178208,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d"
+    },
+    {
+      "path": "before-wreck.png",
+      "sha256": "99a10332b60f07189bf339627cc2bbf8a4f4f353e8881767bc2d4dc589c35f69",
+      "bytes": 136296,
+      "classification": "independently_bound_matched_camera_controlled_source_fixture",
+      "source_commit": "7871a3e6e30b9c3ecb05bd42fb1782ebcf1e194d"
+    },
+    {
+      "path": "v17-gameplay.mp4",
+      "sha256": "9043f51186562a712027640f62d004ff761193675f2bdb1cb8f22830c6fd98af",
+      "bytes": 219211,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "v17-gameplay.png",
+      "sha256": "59bf024e1f9c4000dde75c53164a9b5c6c0dfab7d15a70f8cbe73660f8faeac1",
+      "bytes": 103895,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "v17-gameplay.webm",
+      "sha256": "7dbf500d0325ea268ede074b5dd28835e7efdb099e4b22ea1f5a66fc4df358b7",
+      "bytes": 727447,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "v17-light-cycle.mp4",
+      "sha256": "3ee622c3dffda302869d07780f4733d39d7cfb92d1cfe67c447be1c419d918fc",
+      "bytes": 49056,
+      "classification": "controlled_cpu_light_cycle_not_live_gameplay",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "v17-light-cycle.webm",
+      "sha256": "4357b2317a67566ba8838aaec0b3c4c4f2971b4f761aff6fcd7874bbf7b9bd24",
+      "bytes": 224390,
+      "classification": "controlled_cpu_light_cycle_not_live_gameplay",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68"
+    },
+    {
+      "path": "gameplay-preview.gif",
+      "sha256": "159a20c8554b070ff8cc20f45cade4fc7e6e770c44b97a7cb42fc7bc95d30ab2",
+      "bytes": 799471,
+      "classification": "silent_reduced_resolution_preview_derived_from_verified_recording",
+      "source_media": "v17-gameplay.mp4",
+      "source_sha256": "9043f51186562a712027640f62d004ff761193675f2bdb1cb8f22830c6fd98af",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68",
+      "decode": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 320,
+            "height": 197,
+            "nb_read_frames": "78"
+          }
+        ],
+        "format": {
+          "duration": "15.600000"
+        }
+      }
+    },
+    {
+      "path": "lighting-preview.gif",
+      "sha256": "bc1febe3eb99a52a5616bbdfe3b20c98340dc82c85ad5adb5380486706460847",
+      "bytes": 134369,
+      "classification": "silent_reduced_resolution_preview_derived_from_verified_recording",
+      "source_media": "v17-light-cycle.mp4",
+      "source_sha256": "3ee622c3dffda302869d07780f4733d39d7cfb92d1cfe67c447be1c419d918fc",
+      "source_commit": "a546f36e1e1ef7b469fad4e9b5e62db280810e68",
+      "decode": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 320,
+            "height": 210,
+            "nb_read_frames": "60"
+          }
+        ],
+        "format": {
+          "duration": "12.000000"
+        }
+      }
+    }
+  ],
+  "additional_spend": 0
+}
