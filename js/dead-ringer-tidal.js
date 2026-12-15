@@ -115,7 +115,7 @@ void main(){
  gl_FragColor=vec4(clamp(col/255.,0.,1.),1.-smoothstep(.97,1.,r));
 }`;
   const wallVertex='varying vec2 vUv;varying vec3 vWorld;uniform float time;void main(){vUv=uv;vec3 p=position;float a=uv.x*6.2831853,y=p.y+100.;float n=.005*sin(a*13.+y*.065-time*.8)+.0025*sin(a*29.-y*.12+time*.7)+.0015*sin(a*53.+y*.2-time*1.2);p.xz*=1.+n;vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}';
-  const wallFragment=`
+  const wallSource=extra=>`
 varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;
 void main(){
  float a=vUv.x*6.2831853,y=vWorld.y;
@@ -136,8 +136,16 @@ void main(){
  water+=streak*vec3(.015,.14,.17)*(.36+.64*sheet)+shortFlow*vec3(.008,.015,.019);
  water=mix(water,vec3(.10,.24,.31),f*.64);
  water+=wash*vec3(.008,.062,.071)+foam*vec3(.28,.47,.45)+crest*vec3(.035,.15,.18);
- float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));
+${extra} float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));
  gl_FragColor=vec4(max(water,vec3(0.)),.89-nearEdge*.32);
 }`;
-  return Object.freeze({sample,optics,texture,wallOffset,disk,poolVertex,poolFragment,wallVertex,wallFragment});
+  const wallFragment=wallSource('');
+  // Existing moving folds supply a broader, cold luminous curtain. No
+  // displacement, extra sampling, new transparency or gameplay changes.
+  const depthWallFragment=wallSource(`
+ float depthGlow=(.28+.72*folds)*(.40+.60*sheet);
+ water=water*vec3(.82,1.02,1.10)+depthGlow*vec3(.012,.047,.058);
+ water+=foam*vec3(.025,.035,.035);
+`);
+  return Object.freeze({sample,optics,texture,wallOffset,disk,poolVertex,poolFragment,wallVertex,wallFragment,depthWallFragment});
 });

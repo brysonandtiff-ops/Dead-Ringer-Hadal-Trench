@@ -95,8 +95,8 @@
   function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();salvageGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();worldKind=worldType();
-    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive()});
-    K.applyCinematicAtmosphere(scene,world.cinematicPass===true);
+    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive(),depthPass:highActive()&&$('world-visuals').value==='depth'});
+    K.applyCinematicAtmosphere(scene,world.cinematicPass===true,world.depthPass===true);
     if(state.arena){const kit=W.build(T,scene,{tier,rules:R,propsOnly:true}),dispose=world.dispose;world.prop=kit.prop;world.dispose=()=>{dispose();kit.dispose();};}
     worldTier=tier;
     DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
@@ -115,7 +115,7 @@
     if(graphicsFailed)return;
     overlay.hidden=mode==='match'&&!paused&&!dialog.open;
     document.body.dataset.playState=overlay.hidden?'active':'overlay';
-    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';document.body.dataset.salvage=String(!!state.salvage);document.body.dataset.weaponFeedback=String(!!state.weaponFeedback);
+    document.body.dataset.screen=mode;document.body.dataset.training=String(!!state.training);document.body.dataset.arena=state.arena?.id||'';document.body.dataset.highGround=String(highActive());document.body.dataset.tactical=String(!!state.tactical);document.body.dataset.tacticalProfile=state.tacticalProfile||'';document.body.dataset.salvage=String(!!state.salvage);document.body.dataset.weaponFeedback=String(!!state.weaponFeedback);document.body.dataset.depthPass=String(world?.depthPass===true);
     if(overlay.hidden)return;
     $('lobby').hidden=mode!=='lobby';$('back-lobby').hidden=mode==='lobby';$('overlay-settings').hidden=false;
     const count=mode==='lobby'?choice():state.humans;
@@ -124,7 +124,7 @@
     $('start').disabled=mode==='result'?false:!ok;
     if(mode==='lobby'){
       $('difficulty-label').hidden=!(highChoice()&&wreckCombatChoice());
-      $('salvage-label').hidden=$('difficulty-label').hidden;$('weapon-feedback-label').hidden=$('difficulty-label').hidden;
+      $('salvage-label').hidden=$('difficulty-label').hidden;$('weapon-feedback-label').hidden=$('difficulty-label').hidden;$('world-visuals-label').hidden=!highChoice();
       $('panel-kicker').textContent='MARIANA CONTAINMENT BASIN';$('panel-title').textContent='LAST SIGNAL STANDING';
       $('panel-text').textContent=highChoice()?(wreckChoice()?'Practice the three height tiers: seabed, 4m mid deck and 12m catwalk. Cross the upper bridge and descend the opposite ramp. No combat.':'Fight across three height tiers: seabed, 4m mid deck and 12m catwalk. Two upper ramps, connected bridge, height-aware fire and lower-level extraction. Four seconds to reach cover. Tactical rivals spread out, seek high ground, take cover and retreat.'):wreckChoice()?'Explore three connected wreck compartments, two ramps and a four-metre deck. Animated coastal water. No combat or storm damage.':wreckCombatChoice()?'Eight divers fight across three rooms, two ramps and the upper deck. Four seconds to reach cover before combat. Horizontal aim with bounded elevation assist. Hold the lower-level extraction ring or survive.':'Eight divers. A collapsing 200-metre ocean wall. Scan, morph, ambush, survive.';$('start').textContent=highChoice()?(wreckChoice()?'EXPLORE HIGH GROUND':'ENTER HIGH GROUND ROYALE'):wreckChoice()?'ENTER WRECK PREVIEW':wreckCombatChoice()?'ENTER WRECK ROYALE':'DROP INTO THE BASIN';
     }else if(mode==='result'){
@@ -157,7 +157,7 @@
     const count=mode==='lobby'?choice():state.humans;if(!ready(count))return;
     unlock();const loadouts=[+$('gun0').value,+$('gun1').value];
     state=R.create({humans:count,seed:lobbySeed++,loadouts,arena:wreckCombatChoice()?(highChoice()?K.highGroundArena:K.combatArena):null,tactical:highChoice()&&wreckCombatChoice(),tacticalProfile:$('difficulty').value,salvage:$('salvage').value==='on',weaponFeedback:$('weapon-feedback').value==='on'});if(wreckChoice())K.init(state,{highGround:highChoice()});lastEvent=null;clearWorldObjects();
-    if(worldTier!==$('quality').value||worldKind!==worldType())createWorld($('quality').value);else buildObjects();
+    if(worldTier!==$('quality').value||worldKind!==worldType()||!!world?.depthPass!==(highActive()&&$('world-visuals').value==='depth'))createWorld($('quality').value);else buildObjects();
     mode='match';paused=false;accumulator=0;hudAt=-1;clearLocal();viewMode();canvas.focus({preventScroll:true});panel();
   }
   function toLobby(){mode='lobby';paused=false;clear();state=R.create({humans:choice(),seed:lobbySeed});clearWorldObjects();if(worldKind!=='royale')createWorld($('quality').value);else buildObjects();viewMode();hudAt=-1;panel();}
@@ -377,7 +377,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();for(const o of salvageGroup.children)if(o.visible)o.quaternion.copy(cam.quaternion);renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.weaponFeedback?{weaponFeedbackPass:'V19-weapon-feel'}:{}),...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.weaponFeedback?{weaponFeedbackPass:'V19-weapon-feel'}:{}),...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(world?.depthPass?{depthPass:'V19.1-abyssal-depth'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){

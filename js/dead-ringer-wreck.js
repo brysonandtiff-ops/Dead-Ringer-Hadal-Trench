@@ -290,15 +290,17 @@
  }
  // This is the game's scene-owned background/fog setting, not a postprocess.
  // The caller resets the original palette whenever it leaves the high-ground mode.
- function applyCinematicAtmosphere(scene,enabled){
-  if(scene.background?.isColor)scene.background.setHex(enabled?0x07121e:0x04070d);
+ function applyCinematicAtmosphere(scene,enabled,depthPass=false){
+  if(scene.background?.isColor)scene.background.setHex(enabled?(depthPass===true?0x061827:0x07121e):0x04070d);
   if(scene.fog?.isFogExp2){scene.fog.color.setHex(enabled?0x102a38:0x081721);scene.fog.density=enabled?.008:.009;}
  }
- function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false}={}){
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false}={}){
   visualPass=visualPass===true&&highGround===true;
   cinematicPass=cinematicPass===true&&visualPass;
+  depthPass=depthPass===true&&cinematicPass;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   if(cinematicPass)group.userData.v17Atmosphere=true;
+  if(depthPass)group.userData.v191Atmosphere=true;
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -318,6 +320,20 @@
    }
    rock.color.setHex(0x34454c).convertSRGBToLinear();rock.metalness=.02;rock.roughness=.58;
   }
+  if(depthPass){
+   // Distinguish cold structural steel, copper hull/cargo and darker wet seabed.
+   // Leave emissive route lamps, actors, water footprints and light positions alone.
+   const colors={deck:0x5b7980,hull:0x996347,rib:0x35515d,rail:0x8d754f,bulkhead:0x496b76,cargo:0x95664c,machine:0x345c65};
+   for(const [key,value] of Object.entries(colors)){
+    const m=style[key];
+    if(key!=='rail'){m.color.setHex(value).convertSRGBToLinear();m.userData.v191Environment=true;}
+    if(key==='deck'||key==='machine')m.roughness=.29;
+    if(key==='hull'||key==='cargo')m.roughness=.68;
+   }
+   for(const [m,c,r] of [[rock,0x293c44,.48],[wet,0x345c62,.26],[dark,0x192b37,.72],[oxidized,0x9a6746,.68]]){
+    m.color.setHex(c).convertSRGBToLinear();m.roughness=r;m.userData.v191Environment=true;
+   }
+  }
   // Small deterministic material maps: baked-like panel seams, oxidation and mineral grain.
   function surfaceMap(kind,size=128){
    const data=new Uint8Array(size*size*4);
@@ -327,9 +343,10 @@
     const seam=x<2||y<2||x===size-1||y===size-1,edge=x<5||y<5||x>size-6||y>size-6;
     let value=kind==='rock'?112+fold*42+n*28:162+fold*36+n*25;
     if(seam&&kind!=='rock')value*=.50;else if(edge&&kind!=='rock')value*=1.07;
+    let patina=0;
     if(visualPass){
      // Layered periodic pits, vertical water streaks, fractured grain and fastener heads.
-     const patch=.5+.5*Math.sin(u*3+Math.sin(v*2)*1.9)*Math.cos(v*5+Math.sin(u*7));
+     const patch=.5+.5*Math.sin(u*3+Math.sin(v*2)*1.9)*Math.cos(v*5+Math.sin(u*7));patina=patch;
      const streak=Math.pow(.5+.5*Math.sin(u*13+Math.sin(v*2)*.45),8);
      const scratch=Math.pow(.5+.5*Math.sin(u*37+v*2.0),18);
      const pit=Math.pow(.5+.5*Math.sin(u*11+v*17+Math.sin(v*3)*2),7);
@@ -341,9 +358,17 @@
      value=Math.max(18,Math.min(240,value));
     }
     const k=(y*size+x)*4;
-    data[k]=Math.min(255,value*(kind==='rust'?1.08:1));
-    data[k+1]=Math.min(255,value*(kind==='rust'?.81:1));
-    data[k+2]=Math.min(255,value*(kind==='rust'?.69:1.04));data[k+3]=255;
+    // Bounded chromatic patina in the existing texture allocation; periodic
+    // material variation, not new geometry or a screen-space noise overlay.
+    if(depthPass){
+     const channels=kind==='rust'?[1.13,.66+.23*patina,.51+.27*patina]:kind==='rock'?[.83+.13*patina,.96+.10*patina,1.04+.13*patina]:[.85+.15*patina,.96+.08*patina,1.02+.10*patina];
+     for(let c=0;c<3;c++)data[k+c]=Math.min(255,Math.max(0,value*channels[c]));
+    }else{
+     data[k]=Math.min(255,value*(kind==='rust'?1.08:1));
+     data[k+1]=Math.min(255,value*(kind==='rust'?.81:1));
+     data[k+2]=Math.min(255,value*(kind==='rust'?.69:1.04));
+    }
+    data[k+3]=255;
    }
    const tex=new T.DataTexture(data,size,size,T.RGBAFormat);tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.needsUpdate=true;textures.add(tex);return tex;
   }
@@ -474,6 +499,7 @@
   if(visualPass){
    const edgeMat=mat(0x3d5a5a,.30),bankMat=mat(0x293e45,.64);
    edgeMat.metalness=bankMat.metalness=0;
+   if(depthPass){edgeMat.userData.v191Environment=true;bankMat.userData.v191Environment=true;}
    edgeMat.map=bankMat.map=rockMap;edgeMat.roughnessMap=bankMat.roughnessMap=rock.roughnessMap;
    for(const [x,z,r] of pools){
     const n=32;
@@ -499,7 +525,7 @@
    }
   }
   // Scenic ocean wall is not a competitive shrinking storm in this training mode.
-  const wallMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},radius:{value:29}},vertexShader:tidal.wallVertex,fragmentShader:tidal.wallFragment});materials.add(wallMat);
+  const wallMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},radius:{value:29}},vertexShader:tidal.wallVertex,fragmentShader:depthPass?tidal.depthWallFragment:tidal.wallFragment});materials.add(wallMat);
   const wallGeo=new T.CylinderGeometry(1,1,200,config.segments||64,[8,16,24,32][detail],true);geometries.add(wallGeo);
   const wall=mesh(wallGeo,wallMat,0,100,0,29,1,29);wall.renderOrder=4;wall.userData.wreckScenicWall=true;
   // Effect marker only, not a new collision volume. Extraction is at seabed level.
@@ -570,7 +596,7 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,visualPass,cinematicPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,cinematicPass,depthPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
  return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS,cinematicLight,LIGHT_PERIOD,applyCinematicAtmosphere});

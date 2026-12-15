@@ -34,7 +34,7 @@
     const v3=new T.Vector3(),light=new T.Vector3(-.4,.8,.35).normalize(),color=new T.Color(),emissive=new T.Color();
     const cache=new WeakMap();
     const waterCache=new WeakMap();
-    let shadeCache=new WeakMap();
+    let shadeCache=new WeakMap(),depthAtmosphere=false;
     const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
     const near=.16,MAX_POLYGONS=12000,MAX_LINES=2400;
     let stats={polygons:0,lines:0,ground:0,wall:0,shadow:0,pools:0};
@@ -72,8 +72,12 @@
       }
       // The existing hunter material colors are linear; convert once to display RGB.
       if(m?.map&&m?.color&&m.color.r>.5&&m.color.g>.5&&m.color.b>.5)color.multiplyScalar(.56);
-      color.multiplyScalar(shade);color.convertLinearToSRGB();const fog=clamp(d/155,0,.7);
-      const rgb=[color.r,color.g,color.b].map((x,i)=>Math.round(clamp(x*(1-fog)+[.035,.095,.13][i]*fog,0,1)*255));
+      color.multiplyScalar(shade);color.convertLinearToSRGB();
+      // Environment-only depth separation. No actor, projectile, supply or
+      // hazard recolour, and no full-screen haze masking combat cues.
+      const environment=depthAtmosphere&&override===null&&m?.userData?.v191Environment===true;
+      const fog=environment?clamp(1-Math.exp(-.00032*d*d),0,.48):clamp(d/155,0,.7);
+      const rgb=[color.r,color.g,color.b].map((x,i)=>Math.round(clamp(x*(1-fog)+(environment?[.075,.16,.20]:[.035,.095,.13])[i]*fog,0,1)*255));
       const out='rgb('+rgb.join(',')+')';if(bucket)bucket.set(key,out);return out;
     }
     function render(scene,camera){
@@ -82,6 +86,7 @@
       const px=camera.projectionMatrix.elements[0]*w/2,py=camera.projectionMatrix.elements[5]*h/2;
       const ortho=camera.isOrthographicCamera===true,inspection=scene.userData.inspection===true;
       const cinematic=!inspection&&scene.children.some(o=>o.visible&&o.userData.v17Atmosphere===true);
+      depthAtmosphere=cinematic&&scene.children.some(o=>o.visible&&o.userData.v191Atmosphere===true);
       const project=p=>ortho
         ?[w/2+p[0]*px+camera.projectionMatrix.elements[12]*w/2,h/2-p[1]*py-camera.projectionMatrix.elements[13]*h/2]
         :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
@@ -116,7 +121,10 @@
           const n=Math.max(48,Math.min(80,params.radialSegments||64)),time=mat.uniforms?.time?.value||0;
           const heights=[0,3,8,17,32,58,95,145,200];
           const surface=(a,y)=>{const r=1+(tides?tides.wallOffset(a,y,time):.003*Math.sin(a*8.43+time*.55+y*.105));return cameraPoint(Math.sin(a)*r,y-100,Math.cos(a)*r,modelView);};
-          const tone=(a,y)=>{const wash=Math.exp(-Math.max(0,y)*.16),deep=Math.exp(-Math.max(0,y)*.018),roll=.5+.5*Math.sin(a*13+y*.065-time*.8+.7*Math.sin(a*29-y*.12+time*.7));const foam=wash*Math.pow(Math.max(0,Math.sin(a*31+y*.94-time*2.7)*Math.sin(a*47-y*1.7+time*2.2)),3);return 'rgb('+[Math.round(7+11*deep+10*wash+7*roll+30*foam),Math.round(19+27*deep+29*wash+17*roll+57*foam),Math.round(34+28*deep+22*wash+16*roll+58*foam)].join(',')+')';};
+          const tone=(a,y)=>{const wash=Math.exp(-Math.max(0,y)*.16),deep=Math.exp(-Math.max(0,y)*.018),roll=.5+.5*Math.sin(a*13+y*.065-time*.8+.7*Math.sin(a*29-y*.12+time*.7));const foam=wash*Math.pow(Math.max(0,Math.sin(a*31+y*.94-time*2.7)*Math.sin(a*47-y*1.7+time*2.2)),3);
+            // Broader cool/cyan folds and brighter natural wash on the existing wall.
+            const rgb=depthAtmosphere?[5+9*deep+8*wash+12*roll+35*foam,15+29*deep+31*wash+29*roll+63*foam,32+35*deep+24*wash+30*roll+65*foam]:[7+11*deep+10*wash+7*roll+30*foam,19+27*deep+29*wash+17*roll+57*foam,34+28*deep+22*wash+16*roll+58*foam];
+            return 'rgb('+rgb.map(Math.round).join(',')+')';};
           // Graduated turbulent curtains with a dense, luminous base, not a flat teal fence.
           for(let k=0;k<n;k++){
             const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;
@@ -336,7 +344,7 @@
         }
         if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,o.userData.v16Foam?shoreLines:lines,o.userData.strokeWidth||1.5);}}});
       ctx.save();ctx.translate(ox,oy);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
-      const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,cinematic?'#06121f':'#07131e');sky.addColorStop(.56,cinematic?'#193b4e':'#102d3b');sky.addColorStop(1,cinematic?'#254c55':'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+      const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,depthAtmosphere?'#04101d':cinematic?'#06121f':'#07131e');sky.addColorStop(.56,depthAtmosphere?'#173d50':cinematic?'#193b4e':'#102d3b');sky.addColorStop(1,depthAtmosphere?'#335b62':cinematic?'#254c55':'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
       function fill(q,fill,alpha=1,edge=false){if(q.length<3)return;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(edge){ctx.lineWidth=.6;ctx.strokeStyle='#8fb8bd50';ctx.stroke();}}
       wall.sort((a,b)=>b.d-a.d).forEach(p=>{
         let paint=p.fill;if(p.gradient){const lo=Math.min(...p.q.map(v=>v[1])),hi=Math.max(...p.q.map(v=>v[1]));if(hi-lo>.1){paint=ctx.createLinearGradient(0,lo,0,hi);paint.addColorStop(0,p.gradient[0]);paint.addColorStop(1,p.gradient[1]);}}
@@ -351,7 +359,7 @@
       if(!inspection){
       // World-space floor, material breakup, and contact shadows are composited before actors.
       const floor=[[-54,0,-54],[54,0,-54],[54,0,54],[-54,0,54]].map(p=>cameraPoint(...p,camera.matrixWorldInverse));const clipped=clipNear(floor);
-      const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,cinematic?'#2b424d':'#20343d');ground.addColorStop(.42,cinematic?'#1d333c':'#182930');ground.addColorStop(1,'#101c25');
+      const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,depthAtmosphere?'#35535e':cinematic?'#2b424d':'#20343d');ground.addColorStop(.42,depthAtmosphere?'#1b323a':cinematic?'#1d333c':'#182930');ground.addColorStop(1,depthAtmosphere?'#0d1823':'#101c25');
       if(clipped.length>2)fill(clipped.map(project),ground,1);
       for(const tile of terrain){
         const center=cameraPoint(...tile.center,camera.matrixWorldInverse);
@@ -360,10 +368,10 @@
         if(poly.length<3)continue;
         const q=poly.map(project);
         if(Math.max(...q.map(p=>p[0]))<0||Math.min(...q.map(p=>p[0]))>w||Math.max(...q.map(p=>p[1]))<0||Math.min(...q.map(p=>p[1]))>h)continue;
-        const fog=clamp(center[2]/95,0,.85),r=tile.r;
+        const fog=depthAtmosphere?clamp(1-Math.exp(-.00032*Math.max(0,center[2])**2),0,.78):clamp(center[2]/95,0,.85),r=tile.r;
         const shore=poolSites.reduce((n,[x,z,rr])=>Math.min(n,Math.abs(Math.hypot(tile.center[0]-x,tile.center[2]-z)-rr)),100);
         const damp=clamp(1-shore/4.5,0,1);
-        const base=[18+r*14-3*damp,28+r*15+4*damp,36+r*17+5*damp],target=cinematic?[45,70,82]:[35,54,62];
+        const base=depthAtmosphere?[13+r*20-3*damp,23+r*22+7*damp,32+r*23+9*damp]:[18+r*14-3*damp,28+r*15+4*damp,36+r*17+5*damp],target=depthAtmosphere?[45,77,89]:cinematic?[45,70,82]:[35,54,62];
         const tint=base.map((v,i)=>Math.round(v*(1-fog)+target[i]*fog));
         fill(q,'rgb('+tint.join(',')+')',.86);groundCount++;
         if(center[2]<38&&r>.18){
