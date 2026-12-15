@@ -263,7 +263,27 @@
  const highLinks=Object.freeze([...links,...[[9,12],[9,13],[11,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,20]].map(Object.freeze)]);
  const highProps=Object.freeze([...propPoints,point(19.1,HIGH,7.1),point(-19.1,HIGH,7.1),point(-9,HIGH,9.5),point(9,HIGH,9.5)]);
  const highGroundArena=makeArena(highSpace,highNodes,highLinks,highProps,true);
- function build(T,scene,config,{competitive=false,highGround=false}={}){
+ // Visual-only shore cross-section. The water footprint and collision stay fixed.
+ // Both the native Three.js path and CPU compatibility use these same vertices.
+ function shoreRadius(r,a,band){
+  const noise=.5+.5*Math.sin(a*5+.8*Math.sin(a*9));
+  return band===0?r*.985:band===1?r+.26+.23*noise:r+.68+.43*noise+.10*Math.sin(a*13);
+ }
+ const FOAM_PERIOD=8,FOAM_SEGMENTS=24;
+ function shoreFoam(x,z,r,time,out){
+  const phase=(time%FOAM_PERIOD)/FOAM_PERIOD*Math.PI*2;
+  for(let i=0;i<FOAM_SEGMENTS;i++){
+   const a=i/FOAM_SEGMENTS*Math.PI*2,b=a+.13+.035*Math.sin(i*2.1);
+   const radial=t=>r*(.91+.035*Math.sin(t*7-phase*2)+.018*Math.sin(t*13+phase));
+   for(const [k,angle] of [[0,a],[1,b]]){
+    const rr=radial(angle),n=(i*2+k)*3;
+    out[n]=x+Math.cos(angle)*rr;out[n+1]=.061+.012*Math.sin(angle*5-phase);out[n+2]=z+Math.sin(angle)*rr;
+   }
+  }
+  return out;
+ }
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false}={}){
+  visualPass=visualPass===true&&highGround===true;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
@@ -274,6 +294,16 @@
     bulkhead:mat(0x475e66,.48),cargo:mat(0x725441,.63),machine:mat(0x36545a,.44)};
   const dark=mat(0x1c303b,.75),amber=mat(0xc38a41,.4,0xe9a842),cyan=mat(0x388b96,.4,0x21a9b5),rock=mat(0x293943,.77);
   const brass=mat(0xb4925d,.45),oxidized=mat(0x815143,.72),wet=mat(0x324951,.30);
+  if(visualPass){
+   // Restrained copper corrosion, cool painted steel and nonmetallic wet basalt.
+   const colors={deck:0x627780,hull:0x885a46,rib:0x415964,rail:0x8d754f,bulkhead:0x57747e,cargo:0x85604a,machine:0x416970};
+   for(const [key,value] of Object.entries(colors)){
+    style[key].color.setHex(value).convertSRGBToLinear();
+    style[key].metalness=['deck','rib','bulkhead','machine'].includes(key)?.68:.32;
+    style[key].roughness=['deck','machine'].includes(key)?.35:.59;
+   }
+   rock.color.setHex(0x34454c).convertSRGBToLinear();rock.metalness=.02;rock.roughness=.58;
+  }
   // Small deterministic material maps: baked-like panel seams, oxidation and mineral grain.
   function surfaceMap(kind,size=128){
    const data=new Uint8Array(size*size*4);
@@ -283,6 +313,19 @@
     const seam=x<2||y<2||x===size-1||y===size-1,edge=x<5||y<5||x>size-6||y>size-6;
     let value=kind==='rock'?112+fold*42+n*28:162+fold*36+n*25;
     if(seam&&kind!=='rock')value*=.50;else if(edge&&kind!=='rock')value*=1.07;
+    if(visualPass){
+     // Layered periodic pits, vertical water streaks, fractured grain and fastener heads.
+     const patch=.5+.5*Math.sin(u*3+Math.sin(v*2)*1.9)*Math.cos(v*5+Math.sin(u*7));
+     const streak=Math.pow(.5+.5*Math.sin(u*13+Math.sin(v*2)*.45),8);
+     const scratch=Math.pow(.5+.5*Math.sin(u*37+v*2.0),18);
+     const pit=Math.pow(.5+.5*Math.sin(u*11+v*17+Math.sin(v*3)*2),7);
+     value+=kind==='rock'?patch*32-pit*25+n*13:patch*28-streak*29-pit*16+scratch*18;
+     if(kind!=='rock'){
+      const inset=Math.min(Math.abs(x-size*.08),Math.abs(x-size*.92)),end=Math.min(Math.abs(y-size*.08),Math.abs(y-size*.92));
+      if(Math.hypot(inset,end)<size*.019)value=210+n*24;
+     }
+     value=Math.max(18,Math.min(240,value));
+    }
     const k=(y*size+x)*4;
     data[k]=Math.min(255,value*(kind==='rust'?1.08:1));
     data[k+1]=Math.min(255,value*(kind==='rust'?.81:1));
@@ -293,6 +336,25 @@
   const steelMap=surfaceMap('steel',detail>1?256:128),rustMap=surfaceMap('rust'),rockMap=surfaceMap('rock');
   for(const [key,m] of Object.entries(style)){m.map=['hull','cargo','rail'].includes(key)?rustMap:steelMap;if(detail>=2){m.bumpMap=m.map;m.bumpScale=.035;}}
   rock.map=rockMap;rockMap.repeat.set(26,26);
+  if(visualPass){
+   // Linear roughness/relief data; never use an sRGB map as physical roughness.
+   function relief(tex,rockSurface){
+    const input=tex.image.data,data=new Uint8Array(input.length);
+    for(let i=0;i<input.length;i+=4){
+     const q=Math.max(45,Math.min(225,rockSurface?242-input[i]*.65:220-input[i]*.60));
+     data[i]=data[i+1]=data[i+2]=Math.round(q);data[i+3]=255;
+    }
+    const t=new T.DataTexture(data,tex.image.width,tex.image.height,T.RGBAFormat);
+    t.encoding=T.LinearEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.copy(tex.repeat);
+    t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;textures.add(t);return t;
+   }
+   const steelRelief=relief(steelMap,false),rustRelief=relief(rustMap,false),rockRelief=relief(rockMap,true);
+   for(const m of Object.values(style)){
+    m.roughnessMap=m.map===rustMap?rustRelief:steelRelief;
+    if(detail>=2){m.bumpMap=m.roughnessMap;m.bumpScale=.025;}
+   }
+   rock.roughnessMap=rockRelief;if(detail>=2){rock.bumpMap=rockRelief;rock.bumpScale=.045;}
+  }
 
   const unit=new T.BoxGeometry(1,1,1);geometries.add(unit);
   function mesh(g,m,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);group.add(o);return o;}
@@ -306,6 +368,7 @@
     g.computeVertexNormals();g.computeBoundingSphere();g.type='BufferGeometry';geometries.add(g);m=mesh(g,style[o.style],0,0,0);
    }
    m.name=o.id;m.userData.wreckSolid=o.id;
+   if(visualPass)m.userData.v16Surface=o.style;
    if(['bulkhead','hull','machine','cargo'].includes(o.style))m.userData.surface='industrial-cover';
    m.castShadow=true;m.receiveShadow=true;return m;
   }
@@ -377,6 +440,36 @@
    const g=tidal.disk(T,r,[48,64,80,96][detail],[6,10,14,18][detail]);geometries.add(g);
    const o=mesh(g,poolMat,x,.033,z);o.rotation.x=-Math.PI/2;o.userData.wreckWater=true;
   }
+  // Thin wet shoreline bands, entirely on the existing seabed and outside
+  // the authoritative water footprint. They are surface dressing, not new terrain.
+  const shoreFoams=[];
+  if(visualPass){
+   const edgeMat=mat(0x3d5a5a,.30),bankMat=mat(0x293e45,.64);
+   edgeMat.metalness=bankMat.metalness=0;
+   edgeMat.map=bankMat.map=rockMap;edgeMat.roughnessMap=bankMat.roughnessMap=rock.roughnessMap;
+   for(const [x,z,r] of pools){
+    const n=32;
+    for(let band=0;band<2;band++){
+     const vertices=[],uv=[],indices=[];
+     for(let i=0;i<=n;i++){
+      const a=i/n*Math.PI*2;
+      for(const ring of [band,band+1]){
+       const rr=shoreRadius(r,a,ring),xx=Math.cos(a)*rr,zz=Math.sin(a)*rr;
+       vertices.push(xx,0,zz);uv.push(xx*.12,zz*.12);
+      }
+     }
+     for(let i=0;i<n;i++){const a=i*2,b=a+1,c=a+2,d=a+3;indices.push(a,c,b,b,c,d);}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();geometries.add(g);
+     const o=mesh(g,band===0?edgeMat:bankMat,x,-.012+band*.001,z);
+     o.userData.v16Shore=true;o.userData.shoreBand=band;o.receiveShadow=true;
+    }
+    const g=new T.BufferGeometry(),data=new Float32Array(FOAM_SEGMENTS*6);
+    shoreFoam(x,z,r,0,data);g.setAttribute('position',new T.BufferAttribute(data,3));geometries.add(g);
+    const m=new T.LineBasicMaterial({color:0x92cbc5,transparent:true,opacity:.52,depthWrite:false});materials.add(m);
+    const o=new T.LineSegments(g,m);o.frustumCulled=false;o.userData.v16Foam=true;o.userData.strokeWidth=1.1;group.add(o);shoreFoams.push({o,x,z,r});
+   }
+  }
   // Scenic ocean wall is not a competitive shrinking storm in this training mode.
   const wallMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},radius:{value:29}},vertexShader:tidal.wallVertex,fragmentShader:tidal.wallFragment});materials.add(wallMat);
   const wallGeo=new T.CylinderGeometry(1,1,200,config.segments||64,[8,16,24,32][detail],true);geometries.add(wallGeo);
@@ -421,6 +514,9 @@
   }
   function update(time,radius,beacon,training){
    poolMat.uniforms.time.value=time;wallMat.uniforms.time.value=time;
+   for(const {o,x,z,r} of shoreFoams){
+    const a=o.geometry.attributes.position;shoreFoam(x,z,r,time,a.array);a.needsUpdate=true;
+   }
    if(competitive){wallMat.uniforms.radius.value=radius;wall.scale.set(radius,1,radius);extraction.visible=!!beacon;}
    const events=training?.wreckSplashes||[];
    for(let i=0;i<splashes.length;i++){
@@ -434,8 +530,8 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
- return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena});
+ return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS});
 });

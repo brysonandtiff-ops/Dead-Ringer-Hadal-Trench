@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs tests/pressure-war.test.cjs tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs tests/hadal-graphics.test.cjs tests/hadal-environment-v5.test.cjs tests/hadal-gameplay-team.test.cjs tests/hadal-static-model-export.test.cjs tests/hadal-tides-v7.test.cjs tests/hadal-water-v8.test.cjs tests/hadal-wreck-v9.test.cjs tests/hadal-capture.test.cjs tests/hadal-wreck-v10.test.cjs tests/hadal-wreck-royale.test.cjs tests/hadal-high-ground.test.cjs tests/hadal-tactical-v15.test.cjs tests/hadal-tactical-balance.test.cjs",
+    "test": "node --test tests/server.test.cjs tests/input-router.test.cjs tests/hunters-state.test.cjs tests/pressure-war.test.cjs tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs tests/hadal-graphics.test.cjs tests/hadal-environment-v5.test.cjs tests/hadal-gameplay-team.test.cjs tests/hadal-static-model-export.test.cjs tests/hadal-tides-v7.test.cjs tests/hadal-water-v8.test.cjs tests/hadal-wreck-v9.test.cjs tests/hadal-capture.test.cjs tests/hadal-wreck-v10.test.cjs tests/hadal-wreck-royale.test.cjs tests/hadal-high-ground.test.cjs tests/hadal-tactical-v15.test.cjs tests/hadal-tactical-balance.test.cjs tests/hadal-visual-v16.test.cjs",
     "check": "node scripts/verify-dead-ringer.cjs",
     "verify": "node test_suite.js",
     "test:browser": "node scripts/browser-hunters.cjs",
@@ -18,7 +18,7 @@
     "test:legacy:extended": "node -e \"process.env.TEST_PHASE ||= 'current'; require('./scripts/browser-extended.cjs')\"",
     "test:legacy:mechanics": "node scripts/browser-mechanics.cjs",
     "test:arena": "node --test tests/pressure-war.test.cjs",
-    "test:royale": "node --test tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs tests/hadal-graphics.test.cjs tests/hadal-environment-v5.test.cjs tests/hadal-gameplay-team.test.cjs tests/hadal-static-model-export.test.cjs tests/hadal-tides-v7.test.cjs tests/hadal-water-v8.test.cjs tests/hadal-wreck-v9.test.cjs tests/hadal-capture.test.cjs tests/hadal-wreck-v10.test.cjs tests/hadal-wreck-royale.test.cjs tests/hadal-high-ground.test.cjs tests/hadal-tactical-v15.test.cjs tests/hadal-tactical-balance.test.cjs",
+    "test:royale": "node --test tests/hadal-royale.test.cjs tests/hadal-basin-world.test.cjs tests/hadal-visual-v2.test.cjs tests/hadal-visual-v3.test.cjs tests/hadal-graphics.test.cjs tests/hadal-environment-v5.test.cjs tests/hadal-gameplay-team.test.cjs tests/hadal-static-model-export.test.cjs tests/hadal-tides-v7.test.cjs tests/hadal-water-v8.test.cjs tests/hadal-wreck-v9.test.cjs tests/hadal-capture.test.cjs tests/hadal-wreck-v10.test.cjs tests/hadal-wreck-royale.test.cjs tests/hadal-high-ground.test.cjs tests/hadal-tactical-v15.test.cjs tests/hadal-tactical-balance.test.cjs tests/hadal-visual-v16.test.cjs",
     "export:static-models": "node scripts/export-hadal-static-models.cjs"
   },
   "repository": {
