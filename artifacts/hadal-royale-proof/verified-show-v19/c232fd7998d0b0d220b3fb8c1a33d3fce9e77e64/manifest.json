@@ -1,0 +1,127 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "published_source": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64",
+  "source_pr": 2,
+  "source_pr_state": "OPEN_DRAFT",
+  "baseline_source": "b0723f3bae71a2d2834561e40860885fb0b8dfb8",
+  "art_baseline": "HADAL-ROYALE-WORLD-ART-V1",
+  "tested_file_sha256": {
+    "js/dead-ringer-royale-rules.js": "690655251ab24ad4a8a72b99b8dbb1e914b4aacc53642512de7d57d4f8fc5283",
+    "js/dead-ringer-royale-art.js": "44ee6b8d04136378d22793f55768a7fc9a5a48bba6870d58cb5fc858da059a54",
+    "js/dead-ringer-royale.js": "97ff6e9eff390e9da2b9d765990a9c933834cc950bd6389346ae952a69c4fc0b",
+    "css/dead-ringer-royale.css": "a8e3d78d9dd6d6d66596806f4f64c493aa81727071a0c1f99e8a4f61985284a5",
+    "royale.html": "02bbea40cab04ffb60f5a30c33e73c085c07c9ff9ea87fcbbe00102e7b1506eb",
+    "tests/hadal-weapon-feel-v19.test.cjs": "f022b600af02e52c6af65d1eafb46a4a94c6b10211bbac3db9c225f2ff505187",
+    "package.json": "ced3da4062d6c18560719530abfc88f111ad368e6734685f06575e1d70bdaf2e",
+    "test_suite.js": "8a6d09d64d55a6fc298bfd27ed5ab67fee0c73e6f8c6c3fdaf2e1ce1a306fe54",
+    "scripts/verify-dead-ringer.cjs": "6000f80cf7a77669a4f8cb67d4632c74d2221766ed3d09e2ff819a10aef800c1"
+  },
+  "source_review": "APPROVE_SOURCE_ONLY",
+  "source_review_patch_sha256": "71c1f3a994bc817fe1e7cde4e7d45bf7359843ebfab205b6dbddc56885a435f1",
+  "source_review_conversation": "efa762d7-aae1-46e8-ac3c-e2349a91e803",
+  "tests": {
+    "passed": 199,
+    "failed": 0,
+    "skipped": 0,
+    "new": 8
+  },
+  "runtime": "PASS_CPU_BROWSER_V19_LAYOUT_FIRE_RELOAD_TOGETHER_SOLO_CLASSIC_LEGACY",
+  "final_runtime_receipt_sha256": "9cefa3af7f30f4719bf0bfd7ca45a16f2522664dd26b89b48f0d0f2635b92d2d",
+  "prior_runtime_receipt_sha256": "14e93eee7ce2d5e649ed8cd4171230b1c71c0487a71fb7a35529c9ba5c9435b7",
+  "actual_hit_confirmed": true,
+  "split_layouts_passed": 3,
+  "video": {
+    "original_distinct_decoded_frames": 65,
+    "original_decoded_frames": 65,
+    "mp4_seconds": 19.566667,
+    "gif_seconds": 20.0,
+    "gif_frames": 80
+  },
+  "limitations": "Actual Firefox CPU compatibility; simulated controller and layouts. Initial layout flaw and different-source evidence preserved separately. Silent canvas video; DOM cues verified separately. No audible, GPU, physical device, native clip, final art or release certification. Cloud Proof Vault not verified.",
+  "files": [
+    {
+      "path": "01-v19-lobby.png",
+      "sha256": "117d9b30a2e6509a6a4d382c27c2987e3fee1bbd51fbdc7fa655a868fb8a4d79",
+      "bytes": 221235,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "02-v19-after-fire.png",
+      "sha256": "507711ce3f31e9db4f2083d7d50f68ac85362e7acea6a1f8f24dd6d3339e2aa8",
+      "bytes": 237296,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "03-v19-p1-reload.png",
+      "sha256": "f8a43a08d811c3667a1d5dbb334e14a4cc14957cd926ac620bf01f8e5c0b09d4",
+      "bytes": 237067,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "04-v19-p2-reload.png",
+      "sha256": "fcf197261bf4164ea59999e8ec40bc4c1e8e2e9017620e7d9e20cd85a2bf535d",
+      "bytes": 233592,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "05-v19-solo-reload.png",
+      "sha256": "7d32361edfb8e9b8d05e72d1bfa83fd68d057f834117f36e0f88b67bca133611",
+      "bytes": 231820,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "06-v19-compact-lobby.png",
+      "sha256": "c0f7329387028fdb5670afb8a6ee66f2c211b857f8f9692b0c04a5e39d723ab7",
+      "bytes": 154041,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "07-v19-wide-together.png",
+      "sha256": "398361b714401bd97f3adfa13b1115c1d36c954814fdfbafe9eb74de40d8e6f1",
+      "bytes": 360687,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "08-v19-compact-together.png",
+      "sha256": "8db93fb8100b69a4924fb46beca31b5235912cebcdfce0e5618b5e3b77797b9b",
+      "bytes": 262423,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "gameplay-preview.gif",
+      "sha256": "b94967d372ca945a097c830207fafc6b5e770d80a4f98eef6090efc435b06982",
+      "bytes": 753772,
+      "classification": "derived_reduced_resolution_silent_preview",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "v19-gameplay.mp4",
+      "sha256": "75e09ea2afc4566d3db362225988aa95f436123491fbf4bbaa796044432a5dc6",
+      "bytes": 232248,
+      "classification": "derived_h264_playback_copy",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "v19-gameplay.png",
+      "sha256": "2187c8b0645317a85cadd66fa94d7ae30eb756895b51b32e2a93f6f1f9e894aa",
+      "bytes": 152986,
+      "classification": "actual_final_cpu_browser_gameplay_or_ui",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "v19-gameplay.webm",
+      "sha256": "b8321fc4919a92c3b9d3be67b63f57c9d8e46cd22edc92594b09c7cf5bb1ffb4",
+      "bytes": 547947,
+      "classification": "original_actual_final_cpu_browser_recording",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    }
+  ]
+}
