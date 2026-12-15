@@ -34,6 +34,7 @@
     const v3=new T.Vector3(),light=new T.Vector3(-.4,.8,.35).normalize(),color=new T.Color(),emissive=new T.Color();
     const cache=new WeakMap();
     const waterCache=new WeakMap();
+    const surfaceCache=new WeakMap();
     let shadeCache=new WeakMap(),depthAtmosphere=false;
     const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
     const near=.16,MAX_POLYGONS=12000,MAX_LINES=2400;
@@ -92,6 +93,7 @@
         :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
       const polygons=[],lines=[],wall=[],wallLines=[],pools=[],shadows=[],mist=[],poolSites=[],shoreFaces=[],shoreLines=[];
       let surfaceDetailLines=0;
+      let surfaceTextureFaces=0;
       let componentsDrawn=0;
       let texturedWater=0,waterTriangles=0,waterPixels=0;
       const add=(poly,m,shade=1,override=null,pass=polygons)=>{if(pass.length>=MAX_POLYGONS)return;poly=clipNear(poly);if(poly.length<3)return;const q=poly.map(project);const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]);if(Math.max(...xs)<0||Math.min(...xs)>w||Math.max(...ys)<0||Math.min(...ys)>h)return;const d=poly.reduce((s,p)=>s+p[2],0)/poly.length;const item={q,d,fill:css(m,d,shade,override),alpha:m?.transparent?clamp(m.opacity??.8,.05,1):1};pass.push(item);return item;};
@@ -249,7 +251,19 @@
             const face=add(q,mat,shades[i]);if(!face)continue;
             if(o.userData.v16Surface){
               // Local face shading, no geometry, new hitbox or postprocess.
-              face.gradient=[css(mat,face.d,Math.min(1.25,shades[i]*1.15)),css(mat,face.d,shades[i]*.66)];
+              const relief=depthAtmosphere&&mat?.userData?.v191Environment===true;
+              face.gradient=[css(mat,face.d,Math.min(1.25,shades[i]*(relief?1.38:1.15))),css(mat,face.d,shades[i]*(relief?.43:.66))];
+            }
+            // Bounded affine texture overlay on existing visible, unclipped faces.
+            // Reuse the original material map; no geometry or simulation changes.
+            if(depthAtmosphere&&mat?.userData?.v191Environment===true&&o.userData.v16Surface&&mat.map?.image?.data&&surfaceTextureFaces<24&&q.every(p=>p[2]>=near)&&ctr[2]<20){
+              const dst=q.map(project),xs=dst.map(p=>p[0]),ys=dst.map(p=>p[1]);
+              if(Math.max(...xs)-Math.min(...xs)>48&&Math.max(...ys)-Math.min(...ys)>48){
+                const image=mat.map.image;
+                const src=[[0,image.height],[0,0],[image.width,0],[image.width,image.height]];
+                const triangles=[[0,1,2],[0,2,3]].map(ids=>({dst:ids.map(k=>dst[k]),affine:textureAffine(ids.map(k=>src[k]),ids.map(k=>dst[k]))}));
+                if(triangles.every(t=>t.affine)){face.surfaceTexture={map:mat.map,triangles};surfaceTextureFaces++;}
+              }
             }
             if(o.userData.surface==='industrial-cover'&&!o.userData.naturalRock&&ctr[2]<45){
               face.edge=true;face.detail=[];
@@ -432,7 +446,21 @@
           const top=Math.min(...p.q.map(v=>v[1])),bottom=Math.max(...p.q.map(v=>v[1]));
           if(bottom-top>.1){paint=ctx.createLinearGradient(0,top,0,bottom);paint.addColorStop(0,p.gradient[0]);paint.addColorStop(.5,p.fill);paint.addColorStop(1,p.gradient[1]);}
         }
-        fill(p.q,paint,p.alpha,p.edge);if(p.detail&&p.detail.length){ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.detail.forEach(stroke);ctx.restore();}}else stroke(p);}
+        fill(p.q,paint,p.alpha,p.edge);
+        if(p.surfaceTexture&&typeof document!=='undefined'&&typeof ctx.transform==='function'&&typeof ctx.drawImage==='function'){
+          const {map,triangles}=p.surfaceTexture;let tile=surfaceCache.get(map);
+          if(!tile){
+            const im=map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+            const t=c.getContext('2d');
+            if(t&&typeof t.createImageData==='function'&&typeof t.putImageData==='function'){
+              const data=t.createImageData(im.width,im.height);data.data.set(im.data);t.putImageData(data,0,0);tile=c;surfaceCache.set(map,tile);
+            }
+          }
+          if(tile)for(const tri of triangles){
+            ctx.save();ctx.globalAlpha=.22;ctx.beginPath();ctx.moveTo(...tri.dst[0]);ctx.lineTo(...tri.dst[1]);ctx.lineTo(...tri.dst[2]);ctx.closePath();ctx.clip();ctx.transform(...tri.affine);ctx.drawImage(tile,0,0);ctx.restore();
+          }
+        }
+        if(p.detail&&p.detail.length){ctx.save();ctx.beginPath();ctx.moveTo(...p.q[0]);for(let i=1;i<p.q.length;i++)ctx.lineTo(...p.q[i]);ctx.closePath();ctx.clip();p.detail.forEach(stroke);ctx.restore();}}else stroke(p);}
       stats={polygons:polygons.length,lines:lines.length,ground:groundCount,wall:wall.length,shadow:shadows.length,pools:pools.length,mist:mist.length,components:componentsDrawn,waveSegments:pools.reduce((n,p)=>n+p.stripes.length+(p.foam?.length||0),0),texturedWater,waterTriangles,waterPixels,shoreFaces:shoreFaces.length,shoreLines:shoreLines.length,surfaceDetailLines};
       ctx.restore();ctx.globalAlpha=1;
     }
