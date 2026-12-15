@@ -74,7 +74,8 @@
   function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();worldKind=worldType();
-    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive()});
+    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive()});
+    K.applyCinematicAtmosphere(scene,world.cinematicPass===true);
     if(state.arena){const kit=W.build(T,scene,{tier,rules:R,propsOnly:true}),dispose=world.dispose;world.prop=kit.prop;world.dispose=()=>{dispose();kit.dispose();};}
     worldTier=tier;
     DeadRingerEnvironmentQuality.apply(T,renderer,sun,tier,fill);
@@ -323,7 +324,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){

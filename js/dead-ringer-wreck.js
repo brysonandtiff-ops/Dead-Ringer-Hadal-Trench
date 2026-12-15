@@ -282,9 +282,23 @@
   }
   return out;
  }
- function build(T,scene,config,{competitive=false,highGround=false,visualPass=false}={}){
+ // Existing fixtures only: slow illumination, not flashing hazard signals.
+ const LIGHT_PERIOD=12;
+ function cinematicLight(time,index=0){
+  const t=Number.isFinite(time)?time:0,phase=((t%LIGHT_PERIOD+LIGHT_PERIOD)%LIGHT_PERIOD)/LIGHT_PERIOD*Math.PI*2;
+  return 1.22+.16*Math.sin(phase+index*Math.PI*2/3);
+ }
+ // This is the game's scene-owned background/fog setting, not a postprocess.
+ // The caller resets the original palette whenever it leaves the high-ground mode.
+ function applyCinematicAtmosphere(scene,enabled){
+  if(scene.background?.isColor)scene.background.setHex(enabled?0x07121e:0x04070d);
+  if(scene.fog?.isFogExp2){scene.fog.color.setHex(enabled?0x102a38:0x081721);scene.fog.density=enabled?.008:.009;}
+ }
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false}={}){
   visualPass=visualPass===true&&highGround===true;
+  cinematicPass=cinematicPass===true&&visualPass;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
+  if(cinematicPass)group.userData.v17Atmosphere=true;
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -356,16 +370,30 @@
    rock.roughnessMap=rockRelief;if(detail>=2){rock.bumpMap=rockRelief;rock.bumpScale=.045;}
   }
 
+  // CPU-only baked-style bounce on the existing lower-room surfaces. Share
+  // texture data with V16; the WebGL path uses the original PBR surfaces and
+  // its existing point lights. No new geometry or texture allocation.
+  const warmStyles=new Map();
+  function surfaceMaterial(o){
+   if(!cinematicPass||o.support||o.slope||o.y1+o.offset>3.75||o.x0<-4.61||o.x1>4.61||
+      !['bulkhead','cargo','machine','rib'].includes(o.style))return style[o.style];
+   if(!warmStyles.has(o.style)){
+    const m=style[o.style].clone();m.userData.v17WarmBounce=.062;materials.add(m);warmStyles.set(o.style,m);
+   }
+   return warmStyles.get(o.style);
+  }
+  const lamp=cinematicPass?amber.clone():amber;
+  if(cinematicPass){lamp.userData.v17Lamp=true;materials.add(lamp);}
   const unit=new T.BoxGeometry(1,1,1);geometries.add(unit);
   function mesh(g,m,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);group.add(o);return o;}
   function solidMesh(o){
-   let m;
-   if(!o.slope)m=mesh(unit,style[o.style],(o.x0+o.x1)/2,(o.y0+o.y1)/2+o.offset,(o.z0+o.z1)/2,o.x1-o.x0,o.y1-o.y0,o.z1-o.z0);
+   const material=surfaceMaterial(o);let m;
+   if(!o.slope)m=mesh(unit,material,(o.x0+o.x1)/2,(o.y0+o.y1)/2+o.offset,(o.z0+o.z1)/2,o.x1-o.x0,o.y1-o.y0,o.z1-o.z0);
    else{
     const g=new T.BoxGeometry(o.x1-o.x0,o.y1-o.y0,o.z1-o.z0);
     const x=(o.x0+o.x1)/2,y=(o.y0+o.y1)/2,z=(o.z0+o.z1)/2,p=g.attributes.position;
     for(let i=0;i<p.count;i++){const X=p.getX(i)+x;p.setXYZ(i,X,p.getY(i)+y+offset(o,X),p.getZ(i)+z);}
-    g.computeVertexNormals();g.computeBoundingSphere();g.type='BufferGeometry';geometries.add(g);m=mesh(g,style[o.style],0,0,0);
+    g.computeVertexNormals();g.computeBoundingSphere();g.type='BufferGeometry';geometries.add(g);m=mesh(g,material,0,0,0);
    }
    m.name=o.id;m.userData.wreckSolid=o.id;
    if(visualPass)m.userData.v16Surface=o.style;
@@ -495,10 +523,21 @@
   for(let i=0;i<24;i++){const a=i/24*Math.PI*2,rr=26.8+.45*Math.sin(i*2.3),size=1.2+.32*(i%3);
    const o=mesh(stone,rock,Math.sin(a)*rr,.62,Math.cos(a)*rr,size,1.1+(i%3)*.4,size);o.rotation.set(i*.12,i*.8,i*.07);o.userData.wreckScenicRock=true;
   }
+  const roomLights=[];
   for(const z of [-4.9,0,4.9]){
    const l=new T.PointLight(0xffb458,.9,7.5,2);l.position.set(0,3.25,z);group.add(l);
-   plate(amber,0,3.71,z,1.4,.08,.26);
+   if(cinematicPass){l.userData.v17RoomLight=true;roomLights.push(l);}
+   plate(lamp,0,3.71,z,1.4,.08,.26);
   }
+  function updateLighting(time){
+   if(!cinematicPass)return;
+   for(let i=0;i<roomLights.length;i++)roomLights[i].intensity=cinematicLight(time,i);
+   // Route/hazard lamps still use the original constant amber material.
+   const energy=(cinematicLight(time)-1.06)/.32;
+   lamp.emissiveIntensity=.77+.07*energy;
+   for(const m of warmStyles.values())m.userData.v17WarmBounce=.054+.014*energy;
+  }
+  updateLighting(0);
   // Batch only static decorative fittings. Authoritative collision prisms retain
   // their own identities and exact geometry; CPU projection still visits each instance.
   const batches=new Map();
@@ -513,6 +552,7 @@
    inst.instanceMatrix.needsUpdate=true;group.add(inst);
   }
   function update(time,radius,beacon,training){
+   updateLighting(time);
    poolMat.uniforms.time.value=time;wallMat.uniforms.time.value=time;
    for(const {o,x,z,r} of shoreFoams){
     const a=o.geometry.attributes.position;shoreFoam(x,z,r,time,a.array);a.needsUpdate=true;
@@ -530,8 +570,8 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,visualPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,cinematicPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
- return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS});
+ return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS,cinematicLight,LIGHT_PERIOD,applyCinematicAtmosphere});
 });

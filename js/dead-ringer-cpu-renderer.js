@@ -64,6 +64,12 @@
       }
       if(override)color.setHex(override);else if(m?.color)color.copy(m.color);else color.setHex(0x1a4c59);
       if(m?.emissive){emissive.copy(m.emissive).multiplyScalar(Math.min(1.5,m.emissiveIntensity||0));color.add(emissive);}
+      // Approximate the restrained amber room bounce only on tagged V17
+      // environment materials, never on actors, props or gameplay effects.
+      if(override===null&&m?.userData?.v17WarmBounce){
+        const b=clamp(m.userData.v17WarmBounce,0,.07);
+        color.r+=b;color.g+=b*.39;color.b+=b*.065;
+      }
       // The existing hunter material colors are linear; convert once to display RGB.
       if(m?.map&&m?.color&&m.color.r>.5&&m.color.g>.5&&m.color.b>.5)color.multiplyScalar(.56);
       color.multiplyScalar(shade);color.convertLinearToSRGB();const fog=clamp(d/155,0,.7);
@@ -75,6 +81,7 @@
       const [vx,vy,vw,vh]=view,ox=vx*pixel,oy=(size.h-vy-vh)*pixel,w=vw*pixel,h=vh*pixel;if(w<=0||h<=0)return;
       const px=camera.projectionMatrix.elements[0]*w/2,py=camera.projectionMatrix.elements[5]*h/2;
       const ortho=camera.isOrthographicCamera===true,inspection=scene.userData.inspection===true;
+      const cinematic=!inspection&&scene.children.some(o=>o.visible&&o.userData.v17Atmosphere===true);
       const project=p=>ortho
         ?[w/2+p[0]*px+camera.projectionMatrix.elements[12]*w/2,h/2-p[1]*py-camera.projectionMatrix.elements[13]*h/2]
         :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
@@ -329,7 +336,7 @@
         }
         if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);world.multiplyMatrices(o.matrixWorld,instance);drawMesh(o,world);}}else if(o.isMesh)drawMesh(o,o.matrixWorld);else if(o.isLine){const p=points(o.geometry);if(!p)return;modelView.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);for(let i=0;i+1<p.count;i+=2){const a=cameraPoint(p.arr[i*3],p.arr[i*3+1],p.arr[i*3+2],modelView),j=(i+1)*3,b=cameraPoint(p.arr[j],p.arr[j+1],p.arr[j+2],modelView);if(a[2]<near&&b[2]<near)continue;line3(a,b,o.material,o.userData.v16Foam?shoreLines:lines,o.userData.strokeWidth||1.5);}}});
       ctx.save();ctx.translate(ox,oy);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
-      const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#07131e');sky.addColorStop(.56,'#102d3b');sky.addColorStop(1,'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+      const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,cinematic?'#06121f':'#07131e');sky.addColorStop(.56,cinematic?'#193b4e':'#102d3b');sky.addColorStop(1,cinematic?'#254c55':'#18353c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
       function fill(q,fill,alpha=1,edge=false){if(q.length<3)return;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(edge){ctx.lineWidth=.6;ctx.strokeStyle='#8fb8bd50';ctx.stroke();}}
       wall.sort((a,b)=>b.d-a.d).forEach(p=>{
         let paint=p.fill;if(p.gradient){const lo=Math.min(...p.q.map(v=>v[1])),hi=Math.max(...p.q.map(v=>v[1]));if(hi-lo>.1){paint=ctx.createLinearGradient(0,lo,0,hi);paint.addColorStop(0,p.gradient[0]);paint.addColorStop(1,p.gradient[1]);}}
@@ -344,7 +351,7 @@
       if(!inspection){
       // World-space floor, material breakup, and contact shadows are composited before actors.
       const floor=[[-54,0,-54],[54,0,-54],[54,0,54],[-54,0,54]].map(p=>cameraPoint(...p,camera.matrixWorldInverse));const clipped=clipNear(floor);
-      const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,'#20343d');ground.addColorStop(.42,'#182930');ground.addColorStop(1,'#101c25');
+      const ground=ctx.createLinearGradient(0,h*.34,0,h);ground.addColorStop(0,cinematic?'#2b424d':'#20343d');ground.addColorStop(.42,cinematic?'#1d333c':'#182930');ground.addColorStop(1,'#101c25');
       if(clipped.length>2)fill(clipped.map(project),ground,1);
       for(const tile of terrain){
         const center=cameraPoint(...tile.center,camera.matrixWorldInverse);
@@ -356,7 +363,7 @@
         const fog=clamp(center[2]/95,0,.85),r=tile.r;
         const shore=poolSites.reduce((n,[x,z,rr])=>Math.min(n,Math.abs(Math.hypot(tile.center[0]-x,tile.center[2]-z)-rr)),100);
         const damp=clamp(1-shore/4.5,0,1);
-        const base=[18+r*14-3*damp,28+r*15+4*damp,36+r*17+5*damp],target=[35,54,62];
+        const base=[18+r*14-3*damp,28+r*15+4*damp,36+r*17+5*damp],target=cinematic?[45,70,82]:[35,54,62];
         const tint=base.map((v,i)=>Math.round(v*(1-fog)+target[i]*fog));
         fill(q,'rgb('+tint.join(',')+')',.86);groundCount++;
         if(center[2]<38&&r>.18){
