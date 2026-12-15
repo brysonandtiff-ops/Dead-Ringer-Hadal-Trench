@@ -1,0 +1,365 @@
+{
+  "project": "DEAD RINGER: HADAL // TRENCH",
+  "published_source": "46ceeeffdafd462ea14fed665a01ce787a6f20b5",
+  "source_pr": 2,
+  "source_pr_state": "OPEN_DRAFT",
+  "baseline_source": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64",
+  "art_baseline": "HADAL-ROYALE-WORLD-ART-V1",
+  "tested_file_sha256": {
+    "js/dead-ringer-tidal.js": "b7df052b59769f91fa5368e108807de7205b450b0b4df8e55f480de562a90b03",
+    "js/dead-ringer-wreck.js": "88785ad587beb150a2b3e4afe8f9b6c03e45668bdb86207832de99090f2a8db4",
+    "js/dead-ringer-cpu-renderer.js": "c1f5884d6b1c705cec24e4401a3012a7c85e805f061ac076013d2a9022c666da",
+    "js/dead-ringer-royale.js": "138d4b77466ffc01712fc1d62d8e91510a11ea7ae6fd80cb0bdc244a89df1991",
+    "royale.html": "d3f0f3f5c5d25450f5e295accff3074ffdcdb6847b74b6ec387cd8fc4946e863",
+    "tests/hadal-abyssal-depth-v191.test.cjs": "7febb00444d96609effcb02649e07366985859824a0add339bd336229221ba22",
+    "package.json": "1651963ed37d30150f1bead24f1c69ea0d2672e9ceb430f671c69688fce23b3a",
+    "test_suite.js": "701210fe2c8f5998b467c9e9c6b0d071a5fcfec87563726432add32d46eb1eda",
+    "scripts/verify-dead-ringer.cjs": "03d05e3fd86f47240b0a1f48b8ee6e994af14bbd1cd539194679977fc5f7d5d6"
+  },
+  "source_review": "APPROVE_SOURCE_ONLY",
+  "source_review_patch_sha256": "455785fe377c5b1c397ba996ae9a823c3c2c20d7227f8f3c804b75f6255297e6",
+  "source_review_conversation": "c93db78b-5be9-4fcd-8383-a5dff760a969",
+  "tests": {
+    "passed": 204,
+    "failed": 0,
+    "skipped": 0,
+    "new": 5
+  },
+  "runtime": "PASS_CPU_BROWSER_V191_DEPTH_MATCHED_AND_LEGACY",
+  "live_receipt_sha256": "773d27e87e4551f5ecda8296d5f333112e6e6b9730000c8a1da7ead6e957258d",
+  "matched_views": [
+    {
+      "after": {
+        "median_ms": 117.5,
+        "stats": {
+          "components": 0,
+          "ground": 148,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 964,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 256,
+          "shoreLines": 48,
+          "surfaceDetailLines": 420,
+          "texturedWater": 2,
+          "wall": 71,
+          "waterPixels": 5120,
+          "waterTriangles": 68,
+          "waveSegments": 104
+        },
+        "times_ms": [
+          120,
+          118,
+          118,
+          114,
+          116,
+          118,
+          117,
+          113
+        ],
+        "filename": "after-coast.png",
+        "sha256": "c18b93b8ec4e1cc9e45cba85cdac873105ac7eb0f68cb7b96ea61f6efc260259"
+      },
+      "before": {
+        "median_ms": 115.5,
+        "stats": {
+          "components": 0,
+          "ground": 148,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 964,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 256,
+          "shoreLines": 48,
+          "surfaceDetailLines": 420,
+          "texturedWater": 2,
+          "wall": 71,
+          "waterPixels": 5120,
+          "waterTriangles": 68,
+          "waveSegments": 104
+        },
+        "times_ms": [
+          124,
+          120,
+          121,
+          65,
+          66,
+          118,
+          113,
+          104
+        ],
+        "filename": "before-coast.png",
+        "sha256": "bf28111f0a57cdeaaafff17a7f5c0b85b7eec9f58812acffe58ca464085a42f1"
+      },
+      "classic_exact_png": true,
+      "eye": [
+        20,
+        6.4,
+        12.5
+      ],
+      "paired_median_delta_ms": 2,
+      "target": [
+        15.3,
+        0,
+        4.5
+      ],
+      "view": "coast"
+    },
+    {
+      "after": {
+        "median_ms": 88,
+        "stats": {
+          "components": 0,
+          "ground": 125,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 705,
+          "pools": 1,
+          "shadow": 0,
+          "shoreFaces": 56,
+          "shoreLines": 10,
+          "surfaceDetailLines": 288,
+          "texturedWater": 1,
+          "wall": 82,
+          "waterPixels": 1024,
+          "waterTriangles": 9,
+          "waveSegments": 24
+        },
+        "times_ms": [
+          89,
+          88,
+          49,
+          71,
+          85,
+          88,
+          88,
+          98
+        ],
+        "filename": "after-wreck.png",
+        "sha256": "49cb079601b95bc1a49500ec8e249ce70867de28ffe6f921a73ac35de1f0f4b5"
+      },
+      "before": {
+        "median_ms": 83.5,
+        "stats": {
+          "components": 0,
+          "ground": 125,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 705,
+          "pools": 1,
+          "shadow": 0,
+          "shoreFaces": 56,
+          "shoreLines": 10,
+          "surfaceDetailLines": 288,
+          "texturedWater": 1,
+          "wall": 82,
+          "waterPixels": 1024,
+          "waterTriangles": 9,
+          "waveSegments": 24
+        },
+        "times_ms": [
+          82,
+          85,
+          70,
+          88,
+          87,
+          55,
+          56,
+          87
+        ],
+        "filename": "before-wreck.png",
+        "sha256": "57450988faafe7c5225543e36ddb34012fb0b193a2dc2f03a2647fc5d1324fa0"
+      },
+      "classic_exact_png": true,
+      "eye": [
+        0,
+        2.4,
+        8.9
+      ],
+      "paired_median_delta_ms": 5,
+      "target": [
+        0,
+        1.55,
+        -1
+      ],
+      "view": "wreck"
+    },
+    {
+      "after": {
+        "median_ms": 112.5,
+        "stats": {
+          "components": 0,
+          "ground": 150,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 1126,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 154,
+          "shoreLines": 24,
+          "surfaceDetailLines": 374,
+          "texturedWater": 2,
+          "wall": 122,
+          "waterPixels": 5120,
+          "waterTriangles": 24,
+          "waveSegments": 55
+        },
+        "times_ms": [
+          118,
+          113,
+          113,
+          115,
+          111,
+          102,
+          112,
+          59
+        ],
+        "filename": "after-high-ground.png",
+        "sha256": "1555626728d476c9a37aa3329e299278140f107c1739fedf0f3c2f2722e0e8b3"
+      },
+      "before": {
+        "median_ms": 107.5,
+        "stats": {
+          "components": 0,
+          "ground": 150,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 1126,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 154,
+          "shoreLines": 24,
+          "surfaceDetailLines": 374,
+          "texturedWater": 2,
+          "wall": 122,
+          "waterPixels": 5120,
+          "waterTriangles": 24,
+          "waveSegments": 55
+        },
+        "times_ms": [
+          114,
+          107,
+          108,
+          108,
+          116,
+          104,
+          94,
+          104
+        ],
+        "filename": "before-high-ground.png",
+        "sha256": "e1d9ca7cf1cfc5654837f3a6381df0fb271f5589b7475d4d67b84570d3fc2e1f"
+      },
+      "classic_exact_png": true,
+      "eye": [
+        12,
+        15,
+        15
+      ],
+      "paired_median_delta_ms": 4.5,
+      "target": [
+        0,
+        5.5,
+        3
+      ],
+      "view": "high-ground"
+    }
+  ],
+  "classic_exact_matched_views": 3,
+  "offline_shader_link": "PASS",
+  "video": {
+    "original_decoded_frames": 44,
+    "original_distinct_frames": 44,
+    "mp4_seconds": 6.2,
+    "gif_seconds": 6.2,
+    "gif_frames": 31
+  },
+  "limitations": "Actual Firefox CPU compatibility; simulated controller. Matched comparison is controlled source rendering, not gameplay. No hardware WebGL, physical device, final art, measured device FPS or release certification. Slight extra CPU render-call cost. Cloud vault not verified.",
+  "files": [
+    {
+      "path": "01-v191-actual-gameplay.png",
+      "sha256": "fd689d57aa48b1661cb1dccdf8a955b2073b3f01950f3038389b36ccf1c95108",
+      "bytes": 230036,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "02-v191-together.png",
+      "sha256": "096a6862a53fe11951eeada1ad65b6a877daa2c464625c24d40c54730574b86e",
+      "bytes": 250927,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "after-coast.png",
+      "sha256": "c18b93b8ec4e1cc9e45cba85cdac873105ac7eb0f68cb7b96ea61f6efc260259",
+      "bytes": 188057,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "after-high-ground.png",
+      "sha256": "1555626728d476c9a37aa3329e299278140f107c1739fedf0f3c2f2722e0e8b3",
+      "bytes": 181096,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "after-wreck.png",
+      "sha256": "49cb079601b95bc1a49500ec8e249ce70867de28ffe6f921a73ac35de1f0f4b5",
+      "bytes": 137634,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "before-coast.png",
+      "sha256": "bf28111f0a57cdeaaafff17a7f5c0b85b7eec9f58812acffe58ca464085a42f1",
+      "bytes": 186186,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "before-high-ground.png",
+      "sha256": "e1d9ca7cf1cfc5654837f3a6381df0fb271f5589b7475d4d67b84570d3fc2e1f",
+      "bytes": 178500,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "before-wreck.png",
+      "sha256": "57450988faafe7c5225543e36ddb34012fb0b193a2dc2f03a2647fc5d1324fa0",
+      "bytes": 137454,
+      "classification": "matched_controlled_cpu_source_view",
+      "source_commit": "c232fd7998d0b0d220b3fb8c1a33d3fce9e77e64"
+    },
+    {
+      "path": "gameplay-preview.gif",
+      "sha256": "0f499649d1942c61692a020754cfa28e6566fa7f7229ea5bfde7e7d465238f1a",
+      "bytes": 416201,
+      "classification": "derived_reduced_silent_preview",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "v191-gameplay.mp4",
+      "sha256": "2ce8486489ca8f9f692b8ddfecf5d7fb785f108b1fb330dc8a3097849e00ab62",
+      "bytes": 131951,
+      "classification": "derived_h264_playback",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "v191-gameplay.png",
+      "sha256": "6ae39c462270246a267936c86dc5a988937524af2d83b492d39eff3fc5acc690",
+      "bytes": 107154,
+      "classification": "actual_cpu_browser_gameplay_or_ui",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    },
+    {
+      "path": "v191-gameplay.webm",
+      "sha256": "d30cc190b96fbf50b5fc777cc8d8d74900c2933a65ff18c247c87b5f024bd65e",
+      "bytes": 391647,
+      "classification": "original_actual_cpu_browser_recording",
+      "source_commit": "46ceeeffdafd462ea14fed665a01ce787a6f20b5"
+    }
+  ]
+}
