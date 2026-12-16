@@ -294,17 +294,19 @@
   if(scene.background?.isColor)scene.background.setHex(enabled?(depthPass===true?0x061827:0x07121e):0x04070d);
   if(scene.fog?.isFogExp2){scene.fog.color.setHex(enabled?0x102a38:0x081721);scene.fog.density=enabled?.008:.009;}
  }
- function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false,architecturePass=false,basaltPass=false}={}){
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false,architecturePass=false,basaltPass=false,wetLightPass=false}={}){
   visualPass=visualPass===true&&highGround===true;
   cinematicPass=cinematicPass===true&&visualPass;
   depthPass=depthPass===true&&cinematicPass;
   architecturePass=architecturePass===true&&depthPass;
   basaltPass=basaltPass===true&&architecturePass;
+  wetLightPass=wetLightPass===true&&basaltPass;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   if(cinematicPass)group.userData.v17Atmosphere=true;
   if(depthPass)group.userData.v191Atmosphere=true;
   if(architecturePass)group.userData.v193Architecture=true;
   if(basaltPass)group.userData.v194Basalt=true;
+  if(wetLightPass)group.userData.v195WetLight=true;
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -603,6 +605,7 @@
     const fit=Math.min(1,Math.min(radius-RADIUS-.10,28.95-radius)/Math.max(.001,horizontal));
     o.scale.multiplyScalar(fit);o.position.y=-lowest*fit-.025;
     o.userData.v194Basalt=true;
+    if(wetLightPass)o.userData.v195WetRock=true;
    }
   }
   const roomLights=[];
@@ -658,7 +661,7 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,visualPass,cinematicPass,depthPass,architecturePass,basaltPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,cinematicPass,depthPass,architecturePass,basaltPass,wetLightPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
  return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS,cinematicLight,LIGHT_PERIOD,applyCinematicAtmosphere});

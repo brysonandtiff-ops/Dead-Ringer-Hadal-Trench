@@ -32,6 +32,8 @@
     let size={w:1,h:1},pixel=1,view=[0,0,1,1],disposed=false;
     const transform=new T.Matrix4(),modelView=new T.Matrix4(),normalMatrix=new T.Matrix3(),instance=new T.Matrix4(),world=new T.Matrix4();
     const v3=new T.Vector3(),light=new T.Vector3(-.4,.8,.35).normalize(),color=new T.Color(),emissive=new T.Color();
+    // Match the existing scene's fixed key/fill directions; CPU approximation only.
+    const wetKey=new T.Vector3(-24,35,18).normalize(),wetFill=new T.Vector3(35,14,-15).normalize();
     const cache=new WeakMap();
     const waterCache=new WeakMap();
     const surfaceCache=new WeakMap();
@@ -88,6 +90,7 @@
       const ortho=camera.isOrthographicCamera===true,inspection=scene.userData.inspection===true;
       const cinematic=!inspection&&scene.children.some(o=>o.visible&&o.userData.v17Atmosphere===true);
       depthAtmosphere=cinematic&&scene.children.some(o=>o.visible&&o.userData.v191Atmosphere===true);
+      const wetLight=depthAtmosphere&&scene.children.some(o=>o.visible&&o.userData.v195WetLight===true);
       const project=p=>ortho
         ?[w/2+p[0]*px+camera.projectionMatrix.elements[12]*w/2,h/2-p[1]*py-camera.projectionMatrix.elements[13]*h/2]
         :[w/2+p[0]*px/p[2],h/2-p[1]*py/p[2]];
@@ -333,8 +336,20 @@
           return;
         }
         if(useHull){const arr=p.arr,step=Math.max(1,Math.ceil(p.count/180));const projected=[];for(let i=0;i<p.count;i+=step){const k=i*3,a=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);if(a[2]>=near)projected.push(project(a));}if(projected.length>=3){const q=hull(projected);if(q.length>=3&&q.some(a=>a[0]>=-w&&a[0]<=w*2&&a[1]>=-h&&a[1]<=h*2))polygons.push({q,d:Math.max(near,ctr[2]),fill:css(mat,ctr[2],.82),alpha:mat.transparent?clamp(mat.opacity??.8,.05,1):1,edge:true});}return;}
+        const wetRock=wetLight&&o.userData.v195WetRock===true&&mat.userData?.v191Environment===true&&g.attributes.normal;
+        if(wetRock)normalMatrix.getNormalMatrix(matrix);
         const arr=p.arr,idx=p.index;const points3=new Array(p.count);for(let i=0;i<p.count;i++){const k=i*3;points3[i]=cameraPoint(arr[k],arr[k+1],arr[k+2],modelView);}
-        for(let i=0;i+2<p.n;i+=3){const a=points3[idx?idx[i]:i],b=points3[idx?idx[i+1]:i+1],c=points3[idx?idx[i+2]:i+2];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1;const facing=nx*a[0]+ny*a[1]+nz*a[2];if(!mat.transparent&&mat.side!==T.DoubleSide&&(ortho?(ux*vy-uy*vx)<0:facing<0))continue;const shade=clamp(.55+.45*Math.abs((nx*light.x+ny*light.y+nz*light.z)/len),.45,1);const face=add([a,b,c],mat,shade);if(face&&o.userData.v16Surface)face.gradient=[css(mat,face.d,shade*1.08),css(mat,face.d,shade*.78)];}
+        for(let i=0;i+2<p.n;i+=3){const a=points3[idx?idx[i]:i],b=points3[idx?idx[i+1]:i+1],c=points3[idx?idx[i+2]:i+2];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1;const facing=nx*a[0]+ny*a[1]+nz*a[2];if(!mat.transparent&&mat.side!==T.DoubleSide&&(ortho?(ux*vy-uy*vx)<0:facing<0))continue;let shade=clamp(.55+.45*Math.abs((nx*light.x+ny*light.y+nz*light.z)/len),.45,1);
+          if(wetRock){
+            // Signed world-space normals avoid the old camera-relative light
+            // rotating around stationary rocks. Upward wet faces receive a
+            // restrained highlight, not a real reflection or shadow map.
+            v3.fromBufferAttribute(wetRock,idx?idx[i]:i).applyNormalMatrix(normalMatrix);
+            shade=clamp(.23+.88*Math.max(0,v3.dot(wetKey))+.23*Math.max(0,v3.dot(wetFill))+.12*Math.max(0,v3.y),.23,1.35);
+          }
+          const face=add([a,b,c],mat,shade);
+          if(face&&wetRock)face.gradient=[css(mat,face.d,Math.min(1.45,shade*1.22)),css(mat,face.d,shade*.72)];
+          else if(face&&o.userData.v16Surface)face.gradient=[css(mat,face.d,shade*1.08),css(mat,face.d,shade*.78)];}
       }
       scene.traverseVisible(o=>{
         const shadow=o.userData.groundShadow;

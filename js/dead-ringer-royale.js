@@ -95,7 +95,7 @@
   function clearWorldObjects(){hudCache.fill('');objects.clear();decoyGroup.clear();salvageGroup.clear();decoys.clear();for(const a of actors){if(a.prop)a.group.remove(a.prop);a.prop=null;a.type=null;}}
   function createWorld(tier){
     clearWorldObjects();if(world)world.dispose();worldKind=worldType();
-    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive(),depthPass:highActive()&&$('world-visuals').value==='depth',architecturePass:highActive()&&$('world-visuals').value==='depth',basaltPass:highActive()&&$('world-visuals').value==='depth'});
+    world=worldKind==='royale'?W.build(T,scene,{tier,rules:R}):K.build(T,scene,W.tiers[tier]||W.tiers.FOLD_SAFE,{competitive:!!state.arena,highGround:highActive(),visualPass:highActive(),cinematicPass:highActive(),depthPass:highActive()&&$('world-visuals').value==='depth',architecturePass:highActive()&&$('world-visuals').value==='depth',basaltPass:highActive()&&$('world-visuals').value==='depth',wetLightPass:highActive()&&$('world-visuals').value==='depth'});
     K.applyCinematicAtmosphere(scene,world.cinematicPass===true,world.depthPass===true);
     if(state.arena){const kit=W.build(T,scene,{tier,rules:R,propsOnly:true}),dispose=world.dispose;world.prop=kit.prop;world.dispose=()=>{dispose();kit.dispose();};}
     worldTier=tier;
@@ -377,7 +377,7 @@
       }
       cam.aspect=sw/sh;cam.updateProjectionMatrix();for(const o of salvageGroup.children)if(o.visible)o.quaternion.copy(cam.quaternion);renderer.setViewport(x,y,sw,sh);renderer.setScissor(x,y,sw,sh);renderer.render(scene,cam);
     }
-    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.weaponFeedback?{weaponFeedbackPass:'V19-weapon-feel'}:{}),...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(world?.depthPass?{depthPass:'V19.1-abyssal-depth'}:{}),...(world?.architecturePass?{architecturePass:'V19.3-portal-casing'}:{}),...(world?.basaltPass?{basaltPass:'V19.4-fractured-basalt'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
+    capture.afterFrame(canvas,{renderer:graphicsKind,acceleration:graphicsAcceleration,hardwareGpuVerified:false,scene:state.training?(highActive()?'wreck-high-preview':'wreck-preview'):state.arena?.id||'royale',mode,players:state.humans,quality:worldTier,simulationTime:state.time,...(state.weaponFeedback?{weaponFeedbackPass:'V19-weapon-feel'}:{}),...(world?.visualPass?{visualPass:'V16-coastal-materials'}:{}),...(world?.cinematicPass?{lightingPass:'V17-cinematic-lighting'}:{}),...(world?.depthPass?{depthPass:'V19.1-abyssal-depth'}:{}),...(world?.architecturePass?{architecturePass:'V19.3-portal-casing'}:{}),...(world?.basaltPass?{basaltPass:'V19.4-fractured-basalt'}:{}),...(world?.wetLightPass?{wetLightPass:'V19.5-directional-basalt'}:{}),...(state.salvage?{salvagePass:'V18-match-salvage'}:{}),...(state.tactical?{tactical:true,tacticalProfile:state.tacticalProfile}: {})});
     timing.record(started,performance.now());
   }
   function frame(now){
