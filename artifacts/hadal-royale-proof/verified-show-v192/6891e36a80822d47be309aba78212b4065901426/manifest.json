@@ -1,0 +1,113 @@
+{
+  "source_binding": {
+    "published_sha": "6891e36a80822d47be309aba78212b4065901426",
+    "baseline": "46ceeeffdafd462ea14fed665a01ce787a6f20b5",
+    "files": {
+      "js/dead-ringer-tidal.js": {
+        "status": "EXACT",
+        "sha256": "b7df052b59769f91fa5368e108807de7205b450b0b4df8e55f480de562a90b03"
+      },
+      "js/dead-ringer-wreck.js": {
+        "status": "EXACT",
+        "sha256": "88785ad587beb150a2b3e4afe8f9b6c03e45668bdb86207832de99090f2a8db4"
+      },
+      "js/dead-ringer-cpu-renderer.js": {
+        "status": "EXACT",
+        "sha256": "d9a93316aa54b5942851385367b9c314ddd26cc710e2057956b78f33ab2bf920"
+      },
+      "js/dead-ringer-royale.js": {
+        "status": "EXACT",
+        "sha256": "138d4b77466ffc01712fc1d62d8e91510a11ea7ae6fd80cb0bdc244a89df1991"
+      },
+      "royale.html": {
+        "status": "EXACT",
+        "sha256": "d3f0f3f5c5d25450f5e295accff3074ffdcdb6847b74b6ec387cd8fc4946e863"
+      },
+      "tests/hadal-abyssal-depth-v191.test.cjs": {
+        "status": "EXACT",
+        "sha256": "7febb00444d96609effcb02649e07366985859824a0add339bd336229221ba22"
+      },
+      "package.json": {
+        "status": "TEST_REGISTRATION_ONLY",
+        "capture_sha256": "1651963ed37d30150f1bead24f1c69ea0d2672e9ceb430f671c69688fce23b3a",
+        "published_sha256": "65ec360650b982b18c8a623097096e1ead3c5c1f1d9a0aebb240dd6d57db6e69"
+      },
+      "test_suite.js": {
+        "status": "TEST_REGISTRATION_ONLY",
+        "capture_sha256": "701210fe2c8f5998b467c9e9c6b0d071a5fcfec87563726432add32d46eb1eda",
+        "published_sha256": "25a1ff856a8af8c921a17b3226868fc885f5a80c8d915d2391550c7a66394e27"
+      },
+      "scripts/verify-dead-ringer.cjs": {
+        "status": "TEST_REGISTRATION_ONLY",
+        "capture_sha256": "03d05e3fd86f47240b0a1f48b8ee6e994af14bbd1cd539194679977fc5f7d5d6",
+        "published_sha256": "6b84eaad9347a67f96a3a2cd4260b5049a97d56a7a7ae7f04ebf12293320e761"
+      }
+    }
+  },
+  "scope": "Actual Firefox CPU compatibility gameplay; simulated Together controller; matched source camera comparisons, not final art or release",
+  "runtime_status": "PASS_CPU_BROWSER_V192_DETAIL_MATCHED_AND_LEGACY",
+  "committed_tests": 205,
+  "independent_source_review": "fc345816-14c0-4d5b-b042-4abd4c9a7b56",
+  "original_distinct_decoded_frames": 46,
+  "original_capture_metadata": {
+    "renderer": "CPU 3D",
+    "acceleration": "CPU_COMPATIBILITY",
+    "hardwareGpuVerified": false,
+    "scene": "wreck-high-royale",
+    "mode": "match",
+    "players": 1,
+    "quality": "FOLD_SAFE",
+    "simulationTime": 0.7833333333333341,
+    "weaponFeedbackPass": "V19-weapon-feel",
+    "visualPass": "V16-coastal-materials",
+    "lightingPass": "V17-cinematic-lighting",
+    "depthPass": "V19.1-abyssal-depth",
+    "salvagePass": "V18-match-salvage",
+    "tactical": true,
+    "tacticalProfile": "standard",
+    "kind": "continuous_canvas_recording",
+    "sourceWidth": 542,
+    "sourceHeight": 334,
+    "width": 542,
+    "height": 334,
+    "frameCopies": 47,
+    "elapsedMs": 6826,
+    "mime": "video/webm;codecs=vp8",
+    "reason": "user",
+    "audio": false,
+    "bytes": 404653,
+    "capturedAt": "2026-12-15T20:10:22.381Z",
+    "engine": "Three.js r128"
+  },
+  "cpu_median_ms": {
+    "coast": [
+      116,
+      118
+    ],
+    "wreck": [
+      88,
+      93
+    ],
+    "high_ground": [
+      113,
+      117
+    ]
+  },
+  "original_files": {
+    "01-v191-actual-gameplay.png": "aedab32dd9c4ddc7032798feb9a6370a00088abe763f5a10aac8be3cfec53fc4",
+    "02-v191-together.png": "460864e435d0f2b44a5e1f32d09bf953dd571735f901020e11321bc3f18bb67a",
+    "before-coast.png": "ba5b41a11befd0993858cffcc8984f90b8d4ed55adb283a88bebdb83c7e7c39b",
+    "after-coast.png": "4406892fed747fb14f44d4ea523d1433d04caba1e153be80655a4baa95cc1d1c",
+    "before-wreck.png": "56bad141491b15f7c45af034c0307e082c8ec71cae01cc21a55672912f549b97",
+    "after-wreck.png": "9eb381353b901e161675bb7184450f7bdfb4a62848015ec83783b29cafe089e2",
+    "before-high-ground.png": "0b302df693b56b0181a674e4870d54af1a7a3f11ace2918c7487e01a97d95dcf",
+    "after-high-ground.png": "4ac0e6bd45037406c7cbfabb5401d27cbb03a543ff7d402c13596b7e6feccecb",
+    "v191-gameplay.webm": "7a31e499d0b136357dd02062d579533d105b6144a5f26d6061f8e1cb7c85f4a2",
+    "v191-gameplay.png": "95c778e346f2295777de1508bc38096e864b6ec054567160fa330786bf99d162"
+  },
+  "limitations": [
+    "Capture names and depth flag are inherited from V19.1 harness; renderer source is exact V19.2",
+    "Three test-registration files changed after capture and were verified against the parent",
+    "No physical controller, hardware WebGL, exact Classic pixels, device FPS, native model acceptance or final release"
+  ]
+}
