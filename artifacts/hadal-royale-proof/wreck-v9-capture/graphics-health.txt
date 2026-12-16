@@ -1,0 +1,5 @@
+CPU 3D · WebGL context unavailable
+Buffer: 883 × 453
+Recent submissions: 90 · median 44.0 ms · p95 76.0 ms
+Submission cadence: 14.7 Hz (not display FPS)
+Tier: FOLD_SAFE · shadow atlas off

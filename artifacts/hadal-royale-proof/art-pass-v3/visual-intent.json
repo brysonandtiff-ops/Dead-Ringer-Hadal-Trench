@@ -1,0 +1,16 @@
+{
+  "raw_prompt": "Hadal Royale art pass 3: enhance existing industrial dive rigs with dark pressure armor, copper fittings and ivory highlights; distinguish three fictional weapons; scenic wreck and rig silhouettes; ocean HUD hierarchy; preserve gameplay, collision, approved original art, input and saves. Browser engineering preview only.",
+  "theme": "SCI_FI_INDUSTRIAL",
+  "weather": "HEAVY_STORM",
+  "lighting_mood": "EERIE_BIOLUMINESCENCE",
+  "target_quality": "AAA-quality",
+  "target_fps": 60.0,
+  "target_scene": "royale.html",
+  "enable_pbr_materials": true,
+  "enable_wetness_shaders": true,
+  "enable_volumetric_fog": false,
+  "enable_ssr": false,
+  "enable_ssao": false,
+  "enable_mesh_lods": true,
+  "budget_max_draw_calls": 150
+}

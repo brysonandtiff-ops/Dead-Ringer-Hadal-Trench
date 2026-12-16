@@ -1,0 +1,113 @@
+{
+  "status": "PASS_CONTROLLED_SIMULATION_NOT_DEVICE",
+  "matches": [
+    {
+      "humans": 1,
+      "seed": 1,
+      "ticks": 98,
+      "seconds": 4.899999999999991,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 4
+    },
+    {
+      "humans": 1,
+      "seed": 7,
+      "ticks": 324,
+      "seconds": 16.200000000000095,
+      "phase": "ended",
+      "winner": 1,
+      "remaining": 1
+    },
+    {
+      "humans": 1,
+      "seed": 13,
+      "ticks": 98,
+      "seconds": 4.899999999999991,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 4
+    },
+    {
+      "humans": 1,
+      "seed": 42,
+      "ticks": 290,
+      "seconds": 14.500000000000071,
+      "phase": "ended",
+      "winner": 5,
+      "remaining": 1
+    },
+    {
+      "humans": 1,
+      "seed": 77,
+      "ticks": 257,
+      "seconds": 12.850000000000048,
+      "phase": "ended",
+      "winner": 1,
+      "remaining": 1
+    },
+    {
+      "humans": 1,
+      "seed": 99,
+      "ticks": 72,
+      "seconds": 3.599999999999995,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 4
+    },
+    {
+      "humans": 2,
+      "seed": 1,
+      "ticks": 356,
+      "seconds": 17.800000000000118,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 2
+    },
+    {
+      "humans": 2,
+      "seed": 7,
+      "ticks": 139,
+      "seconds": 6.949999999999983,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 4
+    },
+    {
+      "humans": 2,
+      "seed": 13,
+      "ticks": 416,
+      "seconds": 20.80000000000016,
+      "phase": "ended",
+      "winner": 5,
+      "remaining": 1
+    },
+    {
+      "humans": 2,
+      "seed": 42,
+      "ticks": 133,
+      "seconds": 6.649999999999984,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 4
+    },
+    {
+      "humans": 2,
+      "seed": 77,
+      "ticks": 160,
+      "seconds": 7.99999999999998,
+      "phase": "ended",
+      "winner": null,
+      "remaining": 2
+    },
+    {
+      "humans": 2,
+      "seed": 99,
+      "ticks": 352,
+      "seconds": 17.600000000000115,
+      "phase": "ended",
+      "winner": 2,
+      "remaining": 1
+    }
+  ]
+}

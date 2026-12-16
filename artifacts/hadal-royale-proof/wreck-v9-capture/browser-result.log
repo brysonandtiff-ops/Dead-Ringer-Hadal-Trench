@@ -1,0 +1,25 @@
+SESSION 152.0.2
+ACTUAL_GPU_PIXEL_PROBE {"active": "CPU 3D COMPATIBILITY MODE \u00b7 WebGL context unavailable \u00b7 reduced material detail and effects", "kind": null, "ok": false, "reason": "WebGL context unavailable"}
+CAPTURE 01-preview-lobby.png
+PREVIEW_START {'visits': {'deck': False, 'interior': False, 'north': False, 'returned': False, 'south': False}, 'x': -1.1, 'y': 0, 'z': 11}
+CAPTURE 02-south-entrance.png
+CAPTURE 03-south-approach.png
+CAPTURE 04-lower-interior.png
+CONTINUOUS_CANVAS_VIDEO_PASS {"renderer": "CPU 3D", "scene": "wreck-preview", "mode": "match", "players": 1, "quality": "FOLD_SAFE", "simulationTime": 1.0500000000000012, "kind": "continuous_canvas_recording", "sourceWidth": 883, "sourceHeight": 453, "width": 882, "height": 452, "frameCopies": 45, "elapsedMs": 4374, "mime": "video/webm;codecs=vp8", "reason": "user", "audio": false, "bytes": 445562, "capturedAt": "2026-12-13T22:41:52.769Z", "engine": "Three.js r128"} {"error": null, "height": 452, "width": 882}
+CAPTURE 05-north-exit.png
+CAPTURE 06-ramp-ascent.png
+CAPTURE 07-upper-deck.png
+COMPLETED_FRAME_PNG_PASS {"renderer": "CPU 3D", "scene": "wreck-preview", "mode": "match", "players": 1, "quality": "FOLD_SAFE", "simulationTime": 19.733333333333494, "kind": "completed_canvas_frame", "sourceWidth": 883, "sourceHeight": 453, "width": 882, "height": 452, "mime": "image/png", "audio": false, "bytes": 95799, "capturedAt": "2026-12-13T22:42:07.070Z", "engine": "Three.js r128"}
+CAPTURE 08-ramp-descent.png
+CAPTURE 09-route-complete.png
+LIVE_ROUTE_PASS {"visits": {"deck": true, "interior": true, "north": true, "returned": true, "south": true}, "x": -13.924999999999956, "y": 0, "z": -0.024999999999983785}
+GRAPHICS_HEALTH CPU 3D · WebGL context unavailable
+Buffer: 883 × 453
+Recent submissions: 90 · median 44.0 ms · p95 76.0 ms
+Submission cadence: 14.7 Hz (not display FPS)
+Tier: FOLD_SAFE · shadow atlas off
+CAPTURE 10-together-preview.png
+SIMULATED_TOGETHER_INDEPENDENCE_PASS {"before": [{"visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "x": -1.1, "y": 0, "z": 11}, {"visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "x": 1.1, "y": 0, "z": 11}], "after": [{"visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "x": -1.1, "y": 0, "z": 11}, {"visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": true}, "x": 1.1, "y": 0, "z": 8.300000000000026}]}
+CAPTURE 11-royale-return.png
+NORMAL_ROYALE_RETURN_PASS
+PASS actual live wreck route, PNG, continuous video, simulated Together, normal Royale return, four orthographic assembly views

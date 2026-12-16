@@ -1,0 +1,13 @@
+✔ four connected encounter sectors preserve original ten cover footprints, four pools and legal spawns (20.083958ms)
+✔ all eight authored routes are traversable with player clearance and connect ring sectors to heart (24.18ms)
+✔ shared water field moves over time, stays within wave bounds and never expands the gameplay pool (152.631146ms)
+✔ subdivided tidal disks retain radius, UV/normal counts, winding and bounded geometry budgets (27.817292ms)
+✔ actual CPU renderer projects visible, changing tidal crests and bounded foam on the real basin scene (180.913802ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 954.551406

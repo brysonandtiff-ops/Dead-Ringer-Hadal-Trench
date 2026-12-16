@@ -1,0 +1,26 @@
+SESSION 152.0.2
+CAPTURE 01-lobby.png
+QUALITY_SOURCE_PROFILES [{"detailCount": 80, "exposure": 1.3, "lightFill": 0.62, "pixel": 1, "shadowSize": 0, "texSize": 128, "tier": "FOLD_SAFE"}, {"detailCount": 160, "exposure": 1.35, "lightFill": 0.7, "pixel": 1.4, "shadowSize": 1024, "texSize": 256, "tier": "PC_BALANCED"}, {"detailCount": 240, "exposure": 1.4, "lightFill": 0.78, "pixel": 1.75, "shadowSize": 1536, "texSize": 256, "tier": "PC_HIGH"}, {"detailCount": 320, "exposure": 1.45, "lightFill": 0.85, "pixel": 2, "shadowSize": 2048, "texSize": 512, "tier": "HORIZON_ULTRA"}]
+LAYOUT desktop {"clientWidth": 1152, "coarse": false, "height": 836, "scrollWidth": 1152, "stageWidth": 1104, "width": 1152}
+DESKTOP_START_FULLY_VISIBLE {'buttonBottom': 660.9500122070312, 'buttonTop': 625.9500122070312, 'panelBottom': 743.3500061035156, 'panelTop': 249.3500061035156}
+CAPTURE 02-solo.png
+COMBAT HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY -> HUNTER 01 · 0 KILLS / KESTREL-H9 · 10/12 / HULL / 100 / SHIELD / 55 / PRESSURE / 96 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+CAPTURE 03-combat.png
+SAMPLED_CAPTURE 4 2.735
+CAPTURE 04-paused.png
+GRAPHICS_RETRY_PRESERVES_MATCH {"before": {"hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 9/12\nHULL\n85\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY", "timer": "00:04"}, "after": {"hud": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 9/12\nHULL\n85\nSHIELD\n0\nPRESSURE\n100\nDIVER ACTIVE\nSONAR READY \u00b7 DASH READY", "quality": "FOLD_SAFE", "sameCanvas": true, "timer": "00:04"}, "health": "CPU 3D \u00b7 WebGL context unavailable\nBuffer: 883 \u00d7 453\nRecent submissions: 77 \u00b7 median 90.0 ms \u00b7 p95 260.0 ms\nSubmission cadence: 9.6 Hz (not display FPS)\nTier: FOLD_SAFE \u00b7 shadow atlas off", "retry": "CPU 3D \u00b7 WebGL context unavailable on retry\nBuffer: 883 \u00d7 453\nRecent submissions: 81 \u00b7 median 90.0 ms \u00b7 p95 254.0 ms\nSubmission cadence: 10.0 Hz (not display FPS)\nTier: FOLD_SAFE \u00b7 shadow atlas off"}
+CAPTURE 05-controls.png
+RESUME_AFTER_RETRY_PASS
+CAPTURE 06-together.png
+TOGETHER_SIMULATED_PAD_PASS HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY HUNTER 02 · 0 KILLS / RAIL-SPEARGUN · 3/4 / HULL / 100 / SHIELD / 75 / PRESSURE / 92 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+LAYOUT compact {"clientWidth": 500, "coarse": false, "height": 715, "scrollWidth": 500, "stageWidth": 484, "width": 500}
+CAPTURE 07-compact-together.png
+CAPTURE 08-compact-lobby.png
+MATCH_FLOW_PASS
+ORTHO_CAPTURE prop 0 NAVAL MINE
+ORTHO_CAPTURE prop 1 CORAL POD
+ORTHO_CAPTURE prop 2 SMOKER SPIRE
+ORTHO_CAPTURE prop 3 DIVING BELL
+ORTHO_CAPTURE prop 4 SHIP BELL
+ORTHO_CAPTURE prop 5 TELEMETRY BUOY
+PASS actual browser match, graphics retry, simulated Together and six static prop model sheets

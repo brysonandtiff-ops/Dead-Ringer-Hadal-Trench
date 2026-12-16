@@ -6,6 +6,38 @@ Enter the abandoned R-7 station, face the creatures of the trench, recover its r
 
 **Current verification:** all **81 functional checks pass**: 35 Node, 22 Solo browser and 24 Together browser. Genuine screenshots and an 82-second video show the current game, complete Solo/Together missions and a phone touch demonstration. The reports distinguish controlled fixtures, simulated controllers and browser touch emulation from physical-device acceptance; see [verification](docs/VERIFICATION.md).
 
+## Hadal Royale — Last Signal Standing (development vertical slice)
+
+Select **HADAL ROYALE** from the mission or duel. This is a new local Three.js battle royale candidate: eight contestants (Solo vs seven AI rivals or two local competitive players vs six AI rivals), a 200 m animated ocean-wall mesh, six functional morph families, tidepool tells, three weapons, separate local input bindings and a final extraction beacon. The current playable circle starts at 48 m radius; scenery landmarks beyond it are not walkable vertical tiers. Original mission and duel remain available.
+
+The [Hadal Royale direction and acceptance record](docs/HADAL_ROYALE.md) documents the labelled CPU 3D compatibility fallback for unavailable WebGL and the responsive touch layout. Full Node verification passed 75/75 on the repaired checkout; [fresh Firefox browser evidence](artifacts/hadal-royale-proof/cpu-compatibility-recheck/README.md) confirms compatibility-mode solo startup, firing, pause/resume and controls on the Termux executor. Native WebGL, real Android touch/Xbox and multiplayer networking remain separate gates. Historical 81-check mission and 51-check duel evidence does not certify the new battle royale. Use FOLD_SAFE as the default quality target; no FPS claim.
+
+**Visual Pass V2:** fractured seabed, wet industrial panels, reflective pools, moving ocean-wall currents and compatibility-mode contact shadows. [Fresh evidence](artifacts/hadal-royale-proof/visual-pass-v2/README.md) records 78/78 Node tests, two offline GLSL shader pairs and genuine Firefox CPU-mode match captures. No GPU/60 FPS or physical-input certification is claimed.
+
+**Art Pass V3:** existing diver armor fittings, three equipped fictional weapon models, skyline detail, live loadout lobby and refined HUD. [82/82 tests and visual proof](artifacts/hadal-royale-proof/art-pass-v3/README.md), including nine four-angle model sheets and actual CPU-mode solo/simulated Together captures. Original gameplay and art reference preserved; no native GPU or hardware certification.
+
+**Graphics V4:** improved close-range armour projection, measured graphics diagnostics and safe WebGL retry. [88/88 tests and runtime proof](artifacts/hadal-royale-proof/graphics-v4/README.md). The failed WebGL retry preserved the existing match; CPU compatibility remains active on the test executor. Real GPU/physical-device acceptance remains outstanding.
+
+**Environment V5:** detailed industrial surface fittings and seabed, enhanced scenic landmarks, procedural material maps and tier-controlled GPU shadows. [93/93 tests and actual compatibility-mode proof](artifacts/hadal-royale-proof/environment-v5/README.md). Native GPU rendering, physical devices and independent review remain unverified.
+
+**Tides V7:** four playable sector encounters, eight connected routes, tessellated animated shallow water, shoreline foam and storm-wall motion, improved texture layers. [103/103 checks and actual CPU-mode proof](artifacts/hadal-royale-proof/tides-v7/README.md). The basin remains a 96 m development slice; full GPU and physical hardware acceptance are not verified.
+
+**Water Optics V8:** five directional waves, micro-ripples, depth tint, Fresnel, procedural seabed distortion and moving foam; adaptive optical texture projection in CPU mode. [107/107 tests and current water proof](artifacts/hadal-royale-proof/water-v8/README.md). Actual GPU and full fluid simulation remain unverified/not implemented, respectively.
+
+**World Art Baseline V1:** [owner-approved Hadal Royale visual target](docs/HADAL_ROYALE_ART_BASELINE.md) with exact concept PNG, world/model/material/animation/VFX acceptance criteria and proof rules. The current game is not yet at that visual quality; original mission art remains locked separately.
+
+**Studio ownership:** [15 project areas and all existing S.I.R.E. game-role assignments](docs/WORK_ORDER.md#current-studio-ownership--world-art-baseline-v1). [Complete machine-readable register](docs/HADAL_ROYALE_TEAM_ASSIGNMENTS.json): 82 production seats and 214 overlapping catalogue definitions, not active staffing. Existing executor, art, GPU, hardware and independent release gates remain binding.
+
+**Wreck V9:** enterable lower hull, 4m deck and two ramps in a separate Solo/Together traversal preview; completed-frame PNG and continuous browser video controls. [119/119 tests and live capture evidence](artifacts/hadal-royale-proof/wreck-v9-capture/README.md) · [capture contract](docs/HADAL_BROWSER_CAPTURE.md). CPU compatibility proof only, not native GPU or finished art.
+
+**Wreck V10:** connected cargo, engineering and control compartments, detailed industrial fittings, weathered material maps, coastal pools and preview-only footsteps/splashes. [123/123 tests and actual browser/capture proof](artifacts/hadal-royale-proof/wreck-v10/README.md). This remains a non-combat 48m traversal preview with a 4m deck, not full competitive world or GPU certification.
+
+## Pressure War — local competitive arena (development preview)
+
+Select **PRESSURE WAR PvP** in the mission header. The new third-person split-screen duel uses the existing hunter art and input router, three pressure-powered weapons, contested recharge vents, directional guard and a contracting pressure field. First to three round wins; simultaneous knockouts are draws. Two local players are required. The original mission and save slots are unchanged, and arena remaps use a separate storage namespace.
+
+The arena is a development preview; the recorded 81 mission checks and existing video do **not** certify this new mode. See [Pressure War design and acceptance](docs/PRESSURE_WAR.md). Online matchmaking, physical controllers, native Godot and new arena runtime capture remain separate gates.
+
 ## Play locally
 
 Use Node.js 20 or later. The game has no third-party runtime package installation or build step.

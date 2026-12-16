@@ -1,0 +1,28 @@
+SESSION 152.0.2
+LOBBY_PASS {'canvas': [883, 453], 'heading': 'LAST SIGNAL STANDING', 'renderer': 'CPU 3D COMPATIBILITY MODE · WebGL unavailable · reduced material detail and effects'}
+CAPTURE visual-v2-lobby.png
+CAPTURE visual-v2-solo.png
+HUD_BEFORE HUNTER 01 · 0 KILLS
+KESTREL-H9 · 12/12
+HULL
+100
+SHIELD
+75
+PRESSURE
+100
+DIVER ACTIVE
+SONAR READY · DASH READY HUD_AFTER HUNTER 01 · 0 KILLS
+KESTREL-H9 · 8/12
+HULL
+100
+SHIELD
+45
+PRESSURE
+91
+DIVER ACTIVE
+SIGNAL EXPOSED · SONAR READY · DASH READY
+CAPTURE visual-v2-combat.png
+SAMPLED_CAPTURE 12 frames 6.505 seconds
+CAPTURE visual-v2-paused.png
+CAPTURE visual-v2-controls.png
+PASS startup, actual browser match, keyboard action state change, pause/resume and settings

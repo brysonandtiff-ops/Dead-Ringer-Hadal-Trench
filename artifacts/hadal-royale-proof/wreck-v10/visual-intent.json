@@ -1,0 +1,16 @@
+{
+  "raw_prompt": "HADAL-ROYALE-WORLD-ART-V1 V10 P02/P03/P04/P07/P08 reversible wreck preview: three connected compartments with solid portal bulkheads, machinery and deck crates, detailed weathered modular steel, cool exterior amber interior, reuse actual V8 optical tide surfaces and 200m scenic wall, bounded visual-only footstep splash effects. Preserve V9 traversal routes, competitive Royale, source artwork and media adapter. No GPU/Blender certification.",
+  "theme": "SCI_FI_INDUSTRIAL",
+  "weather": "HEAVY_STORM",
+  "lighting_mood": "EERIE_BIOLUMINESCENCE",
+  "target_quality": "AAA-quality",
+  "target_fps": 60.0,
+  "target_scene": "royale.html",
+  "enable_pbr_materials": true,
+  "enable_wetness_shaders": true,
+  "enable_volumetric_fog": false,
+  "enable_ssr": false,
+  "enable_ssao": false,
+  "enable_mesh_lods": true,
+  "budget_max_draw_calls": 150
+}

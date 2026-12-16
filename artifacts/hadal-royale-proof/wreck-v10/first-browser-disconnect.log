@@ -1,0 +1,46 @@
+SESSION 152.0.2
+ACTUAL_GPU_PIXEL_PROBE {"active": "CPU 3D COMPATIBILITY MODE \u00b7 WebGL context unavailable \u00b7 reduced material detail and effects", "kind": null, "ok": false, "reason": "WebGL context unavailable"}
+CAPTURE 01-preview-lobby.png
+PREVIEW_START {'splashes': 0, 'visits': {'deck': False, 'interior': False, 'north': False, 'returned': False, 'south': False}, 'water': False, 'x': -1.1, 'y': 0, 'z': 11}
+CAPTURE 02-south-entrance.png
+CAPTURE 03-south-approach.png
+CAPTURE 04a-cargo-hold.png
+FAIL RemoteDisconnected('Remote end closed connection without response')
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/tmp/hadal-wreck-v10.JU0DNZ/final/browser-probe.py", line 63, in <module>
+    travel("z",0,"s","w");p=pose();assert p["visits"]["south"] and p["visits"]["interior"] and p["y"]==0,p
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/tmp/hadal-wreck-v10.JU0DNZ/final/browser-probe.py", line 33, in travel
+    key(positive if d>0 else negative,int(max(100,min(1450,abs(d)/4.5*1000*.8))))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/tmp/hadal-wreck-v10.JU0DNZ/final/browser-probe.py", line 21, in key
+    req("POST","/session/"+sid+"/actions",{"actions":[{"type":"key","id":"keyboard","actions":[{"type":"keyDown","value":k},{"type":"pause","duration":ms},{"type":"keyUp","value":k}]}]})
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/tmp/hadal-wreck-v10.JU0DNZ/final/browser-probe.py", line 6, in req
+    with urllib.request.urlopen(r,timeout=timeout) as f:return json.load(f).get("value")
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/data/data/com.termux/files/usr/lib/python3.13/http/client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/data/data/com.termux/files/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/data/data/com.termux/files/usr/lib/python3.13/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

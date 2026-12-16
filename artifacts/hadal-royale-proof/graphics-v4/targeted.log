@@ -1,0 +1,14 @@
+✔ pixel verification rejects blank, wrong, incomplete and nonfinite readbacks (2.831979ms)
+✔ actual graphics smoke renders into a target, reads it and disposes it on both results (4.708907ms)
+✔ failed WebGL candidates are disposed; successful candidates retain the supplied canvas (0.494896ms)
+✔ render meter is bounded, distinguishes missing data and resets cadence after long interruption (0.535365ms)
+✔ baked geometry components join shared vertices but never bridge disconnected armor (0.585104ms)
+✔ near multi-part batches project separate hulls with finite drawing coordinates (24.235834ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 465.4175

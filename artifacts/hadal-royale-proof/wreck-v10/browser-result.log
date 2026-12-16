@@ -1,0 +1,29 @@
+SESSION 152.0.2
+ACTUAL_GPU_PIXEL_PROBE {"active": "CPU 3D COMPATIBILITY MODE \u00b7 WebGL context unavailable \u00b7 reduced material detail and effects", "kind": null, "ok": false, "reason": "WebGL context unavailable"}
+CAPTURE 01-preview-lobby.png
+PREVIEW_START {'splashes': 0, 'visits': {'deck': False, 'interior': False, 'north': False, 'returned': False, 'south': False}, 'water': False, 'x': -1.1, 'y': 0, 'z': 11}
+CAPTURE 02-south-entrance.png
+CAPTURE 03-south-approach.png
+CAPTURE 04a-cargo-hold.png
+CONTINUOUS_CANVAS_VIDEO_PASS {"renderer": "CPU 3D", "scene": "wreck-preview", "mode": "match", "players": 1, "quality": "FOLD_SAFE", "simulationTime": 0.7500000000000007, "kind": "continuous_canvas_recording", "sourceWidth": 613, "sourceHeight": 334, "width": 612, "height": 334, "frameCopies": 33, "elapsedMs": 3298, "mime": "video/webm;codecs=vp8", "reason": "user", "audio": false, "bytes": 332155, "capturedAt": "2026-12-13T22:52:21.453Z", "engine": "Three.js r128"} {"error": null, "height": 334, "width": 612}
+CAPTURE 04-lower-interior.png
+CAPTURE 04b-control-room.png
+CAPTURE 05-north-exit.png
+CAPTURE 06-ramp-ascent.png
+CAPTURE 07-upper-deck.png
+COMPLETED_FRAME_PNG_PASS {"renderer": "CPU 3D", "scene": "wreck-preview", "mode": "match", "players": 1, "quality": "FOLD_SAFE", "simulationTime": 20.666666666666774, "kind": "completed_canvas_frame", "sourceWidth": 613, "sourceHeight": 334, "width": 612, "height": 334, "mime": "image/png", "audio": false, "bytes": 108142, "capturedAt": "2026-12-13T22:52:38.008Z", "engine": "Three.js r128"}
+CAPTURE 08-ramp-descent.png
+CAPTURE 09-route-complete.png
+LIVE_ROUTE_PASS {"splashes": 0, "visits": {"deck": true, "interior": true, "north": true, "returned": true, "south": true}, "water": false, "x": -13.924999999999956, "y": 0, "z": -0.024999999999983785}
+CAPTURE 09b-water-interaction.png
+LIVE_WATER_FOOTSTEPS_PASS {"splashes": 2, "visits": {"deck": true, "interior": true, "north": true, "returned": true, "south": true}, "water": true, "x": -15.949999999999935, "y": 0, "z": -7.074999999999995}
+GRAPHICS_HEALTH CPU 3D · WebGL context unavailable
+Buffer: 613 × 334
+Recent submissions: 90 · median 59.0 ms · p95 132.0 ms
+Submission cadence: 13.5 Hz (not display FPS)
+Tier: FOLD_SAFE · shadow atlas off
+CAPTURE 10-together-preview.png
+SIMULATED_TOGETHER_INDEPENDENCE_PASS {"before": [{"splashes": 0, "visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "water": false, "x": -1.1, "y": 0, "z": 11}, {"splashes": 0, "visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "water": false, "x": 1.1, "y": 0, "z": 11}], "after": [{"splashes": 0, "visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": false}, "water": false, "x": -1.1, "y": 0, "z": 11}, {"splashes": 0, "visits": {"deck": false, "interior": false, "north": false, "returned": false, "south": true}, "water": false, "x": 1.1, "y": 0, "z": 6.950000000000026}]}
+CAPTURE 11-royale-return.png
+NORMAL_ROYALE_RETURN_PASS
+PASS V10 live rooms, route, water, PNG, continuous video, simulated Together, normal Royale return, four orthographic assembly views

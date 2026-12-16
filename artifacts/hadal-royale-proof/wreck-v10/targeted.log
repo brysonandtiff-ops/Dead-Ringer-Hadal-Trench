@@ -1,0 +1,12 @@
+✔ three named compartments are connected by clear full-height portals; solid bulkheads block side rays (28.380365ms)
+✔ new machinery and deck cargo are solid and remain clear of the two access ramp routes (7.511146ms)
+✔ coastal pool footsteps spawn bounded preview-only splashes; idle and dry travel do not (12.729114ms)
+✔ actual wreck scene uses bounded optical water, weathered materials and source-aligned collision; releases resources (63.970833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 621.217291

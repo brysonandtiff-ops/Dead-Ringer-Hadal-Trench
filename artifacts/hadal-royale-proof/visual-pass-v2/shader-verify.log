@@ -1,0 +1,7 @@
+Linking actual GLSL ES100 material 1
+/data/data/com.termux/files/usr/tmp/hadal-visual-v2.oXdBhq/material-1.vert
+/data/data/com.termux/files/usr/tmp/hadal-visual-v2.oXdBhq/material-1.frag
+Linking actual GLSL ES100 material 2
+/data/data/com.termux/files/usr/tmp/hadal-visual-v2.oXdBhq/material-2.vert
+/data/data/com.termux/files/usr/tmp/hadal-visual-v2.oXdBhq/material-2.frag
+PASS standalone GLSL ES100 compile and link; not GPU runtime

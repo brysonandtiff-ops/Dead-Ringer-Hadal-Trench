@@ -1,0 +1,13 @@
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+* tryNativeGL (FEATURE_FAILURE_NO_DISPLAY)
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
+JavaScript error: resource://gre/modules/PrivateBrowsingUtils.sys.mjs, line 50: TypeError: can't access property "QueryInterface", aWindow.docShell is null

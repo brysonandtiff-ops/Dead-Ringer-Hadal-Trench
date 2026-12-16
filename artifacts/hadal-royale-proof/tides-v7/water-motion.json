@@ -1,0 +1,271 @@
+{
+  "kind": "actual source scene, controlled sample clock, CPU renderer",
+  "frameCount": 24,
+  "sampleHz": 8,
+  "stats": [
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 152
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 154
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 154
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 152
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 110
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 112
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 108
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 108
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 108
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 110
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 110
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 166
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 162
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 154
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 152
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 152
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 146
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 148
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    },
+    {
+      "components": 0,
+      "ground": 116,
+      "lines": 19,
+      "mist": 6,
+      "polygons": 777,
+      "pools": 2,
+      "shadow": 4,
+      "wall": 72,
+      "waveSegments": 150
+    }
+  ]
+}

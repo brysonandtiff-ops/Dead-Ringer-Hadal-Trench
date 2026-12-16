@@ -1,0 +1,9 @@
+{
+  "pause": "PASS \u2014 actual match suspended; timer stable",
+  "resume": "PASS",
+  "hud_after_fire": "HUNTER 01 \u00b7 0 KILLS\nKESTREL-H9 \u00b7 0/12\nHULL\n100\nSHIELD\n5\nPRESSURE\n68\nDIVER ACTIVE\nSIGNAL EXPOSED \u00b7 SONAR READY \u00b7 DASH READY",
+  "result": "PASS \u2014 actual match end",
+  "page_errors": [],
+  "samples": 16,
+  "capture": "Actual sampled normal-clock UI/game frames; CPU compatibility renderer; silent recording; no inserted/interpolated gameplay."
+}

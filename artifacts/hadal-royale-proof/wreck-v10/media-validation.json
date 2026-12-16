@@ -1,0 +1,14 @@
+{
+  "decoded_frames": 32,
+  "distinct_decoded_frame_hashes": 32,
+  "duration_seconds": 3.169492,
+  "original_encoder": "VP8/WebM",
+  "playback_copy": "H264/MP4",
+  "png_dimensions": [
+    612,
+    334
+  ],
+  "renderer": "CPU 3D",
+  "audio": false,
+  "status": "PASS"
+}

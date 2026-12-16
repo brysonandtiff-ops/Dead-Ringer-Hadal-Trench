@@ -1,0 +1,124 @@
+{
+  "source": "Existing static game constructors",
+  "textureImagesEmbedded": false,
+  "rigsExported": false,
+  "models": [
+    {
+      "id": "prop-0-mine",
+      "name": "NAVAL MINE",
+      "file": "prop-0-mine.glb",
+      "triangles": 462,
+      "primitives": 9,
+      "materials": 3,
+      "sha256": "8502a15867fcf5bbce516ca61baecc3ce1cdadef2ab6f747f5743fc1562964e5"
+    },
+    {
+      "id": "prop-1-coral",
+      "name": "CORAL POD",
+      "file": "prop-1-coral.glb",
+      "triangles": 1008,
+      "primitives": 6,
+      "materials": 2,
+      "sha256": "c79a60272e128e6e6faace8192287e99472f82d99f817cc4b4d665cca229daa8"
+    },
+    {
+      "id": "prop-2-vent",
+      "name": "SMOKER SPIRE",
+      "file": "prop-2-vent.glb",
+      "triangles": 264,
+      "primitives": 3,
+      "materials": 3,
+      "sha256": "e7e01555a3ab99bbe1718f67ada442bbed10a8f888542c0b3130f479f2776d1d"
+    },
+    {
+      "id": "prop-3-bell",
+      "name": "DIVING BELL",
+      "file": "prop-3-bell.glb",
+      "triangles": 384,
+      "primitives": 3,
+      "materials": 3,
+      "sha256": "7f82debef7041d4ead943d01ce8ba9f290d659fd564333cea7972f14951a059d"
+    },
+    {
+      "id": "prop-4-chime",
+      "name": "SHIP BELL",
+      "file": "prop-4-chime.glb",
+      "triangles": 234,
+      "primitives": 3,
+      "materials": 2,
+      "sha256": "d8035241f2270ceb498ef93b54ea252a896a646cc401a16e55de1bf5f302c3b2"
+    },
+    {
+      "id": "prop-5-buoy",
+      "name": "TELEMETRY BUOY",
+      "file": "prop-5-buoy.glb",
+      "triangles": 432,
+      "primitives": 4,
+      "materials": 4,
+      "sha256": "5c406d6bdf67bbb51721c88e5d9f903df0b201174ac5ec4ea397229d0a1abce9"
+    },
+    {
+      "id": "weapon-0",
+      "name": "KESTREL-H9",
+      "file": "weapon-0.glb",
+      "triangles": 240,
+      "primitives": 13,
+      "materials": 7,
+      "sha256": "dc19d04f13f38d24bc6a5dedeb4cd90c3f0a2212e4682592427a20c3af4f09c9"
+    },
+    {
+      "id": "weapon-1",
+      "name": "CAVITATION SMG",
+      "file": "weapon-1.glb",
+      "triangles": 200,
+      "primitives": 12,
+      "materials": 7,
+      "sha256": "b1e179c736049318e1fbc1dc327bf3aebe1bcf9fa9ce01a695ae6a8a7316efb5"
+    },
+    {
+      "id": "weapon-2",
+      "name": "RAIL-SPEARGUN",
+      "file": "weapon-2.glb",
+      "triangles": 252,
+      "primitives": 14,
+      "materials": 7,
+      "sha256": "bd7f3ee304685f275b1e37b79ea4d1b902ecc025dc7224034a3e94ca7ddac1dc"
+    },
+    {
+      "id": "landmark-0",
+      "name": "Shipwreck Graveyard / non-playable skyline",
+      "file": "landmark-0.glb",
+      "triangles": 552,
+      "primitives": 43,
+      "materials": 5,
+      "sha256": "fc7bf26573efc2c21858f32608b74ff0cca6433cf4532e19d0800d41a1708285"
+    },
+    {
+      "id": "landmark-1",
+      "name": "Sunken Oil Derrick / non-playable skyline",
+      "file": "landmark-1.glb",
+      "triangles": 468,
+      "primitives": 39,
+      "materials": 6,
+      "sha256": "f14988f1d5e84fc5c1a7f89ff71857a20107357d88fdc91c2e460bc63240583d"
+    },
+    {
+      "id": "landmark-2",
+      "name": "Abyssal Kelp Laboratory / non-playable skyline",
+      "file": "landmark-2.glb",
+      "triangles": 420,
+      "primitives": 22,
+      "materials": 6,
+      "sha256": "5ca05513da3aa6ccb01d8ba2e5b16ddd291303fd7e26e7d32033d193250a7d43"
+    },
+    {
+      "id": "landmark-3",
+      "name": "Hydrothermal Caldera / non-playable skyline",
+      "file": "landmark-3.glb",
+      "triangles": 1056,
+      "primitives": 22,
+      "materials": 3,
+      "sha256": "7834474ee879b1a01185abc9e751dedea58c2180441b7b7d2333addce576626c"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 882,
+            "height": 452,
+            "pix_fmt": "yuv420p",
+            "nb_read_frames": "45"
+        }
+    ],
+    "format": {
+        "duration": "4.271186",
+        "size": "476802"
+    }
+}

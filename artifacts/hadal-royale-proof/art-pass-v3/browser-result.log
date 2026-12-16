@@ -1,0 +1,29 @@
+SESSION 152.0.2
+CAPTURE 01-lobby.png
+LAYOUT desktop {"clientWidth": 1152, "coarse": false, "height": 836, "scrollWidth": 1152, "stageWidth": 1104, "width": 1152}
+DESKTOP_START_FULLY_VISIBLE {'buttonBottom': 660.9500122070312, 'buttonTop': 625.9500122070312, 'panelBottom': 743.3500061035156, 'panelTop': 249.3500061035156}
+CAPTURE loadout-0.png
+CAPTURE loadout-1.png
+CAPTURE loadout-2.png
+CAPTURE 02-solo.png
+COMBAT HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY -> HUNTER 01 · 0 KILLS / KESTREL-H9 · 8/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 91 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+CAPTURE 03-combat.png
+SAMPLED_CAPTURE 12 6.582
+CAPTURE 04-paused.png
+CAPTURE 05-controls.png
+CAPTURE 06-together.png
+TOGETHER_SIMULATED_PAD_PASS HUNTER 01 · 0 KILLS / KESTREL-H9 · 12/12 / HULL / 100 / SHIELD / 75 / PRESSURE / 100 / DIVER ACTIVE / SONAR READY · DASH READY HUNTER 02 · 0 KILLS / RAIL-SPEARGUN · 3/4 / HULL / 100 / SHIELD / 75 / PRESSURE / 93 / DIVER ACTIVE / SIGNAL EXPOSED · SONAR READY · DASH READY
+LAYOUT compact {"clientWidth": 500, "coarse": false, "height": 715, "scrollWidth": 500, "stageWidth": 484, "width": 500}
+CAPTURE 07-compact-together.png
+CAPTURE 08-compact-lobby.png
+MATCH_FLOW_PASS
+ORTHO_CAPTURE weapon 0 KESTREL-H9
+ORTHO_CAPTURE weapon 1 CAVITATION SMG
+ORTHO_CAPTURE weapon 2 RAIL-SPEARGUN
+ORTHO_CAPTURE hunter 0 Ivory deep diver / hunter 01
+ORTHO_CAPTURE hunter 1 Teal scout / hunter 02
+ORTHO_CAPTURE landmark 0 Shipwreck Graveyard / non-playable skyline
+ORTHO_CAPTURE landmark 1 Sunken Oil Derrick / non-playable skyline
+ORTHO_CAPTURE landmark 2 Abyssal Kelp Laboratory / non-playable skyline
+ORTHO_CAPTURE landmark 3 Hydrothermal Caldera / non-playable skyline
+PASS actual browser match, simulated Together and nine four-view model sheets

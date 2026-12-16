@@ -1,0 +1,94 @@
+[
+  {
+    "file": "ortho-hunter-0.png",
+    "model": "Ivory deep diver / hunter 01",
+    "views": [
+      {
+        "components": 29,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2455,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 29,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2366,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 29,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2463,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 29,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2370,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  },
+  {
+    "file": "ortho-hunter-1.png",
+    "model": "Teal scout / hunter 02",
+    "views": [
+      {
+        "components": 19,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2839,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 19,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2756,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 19,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2845,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      },
+      {
+        "components": 19,
+        "ground": 0,
+        "lines": 0,
+        "mist": 0,
+        "polygons": 2753,
+        "pools": 0,
+        "shadow": 0,
+        "wall": 0
+      }
+    ]
+  }
+]

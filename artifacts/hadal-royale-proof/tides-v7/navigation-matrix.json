@@ -1,0 +1,125 @@
+{
+  "status": "PASS_CONTROLLED_MOVEMENT_NOT_DEVICE",
+  "routes": [
+    {
+      "route": 0,
+      "from": [
+        -28,
+        -30
+      ],
+      "to": [
+        28,
+        -30
+      ],
+      "ticks": 190,
+      "seconds": 9.5,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 1,
+      "from": [
+        28,
+        -30
+      ],
+      "to": [
+        28,
+        30
+      ],
+      "ticks": 249,
+      "seconds": 12.450000000000042,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 2,
+      "from": [
+        28,
+        30
+      ],
+      "to": [
+        -28,
+        30
+      ],
+      "ticks": 196,
+      "seconds": 9.800000000000004,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 3,
+      "from": [
+        -28,
+        30
+      ],
+      "to": [
+        -28,
+        -30
+      ],
+      "ticks": 256,
+      "seconds": 12.800000000000047,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 4,
+      "from": [
+        -28,
+        -30
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "ticks": 156,
+      "seconds": 7.79999999999998,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 5,
+      "from": [
+        28,
+        -30
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "ticks": 163,
+      "seconds": 8.14999999999998,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 6,
+      "from": [
+        28,
+        30
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "ticks": 169,
+      "seconds": 8.449999999999985,
+      "health": 100,
+      "passed": true
+    },
+    {
+      "route": 7,
+      "from": [
+        -28,
+        30
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "ticks": 195,
+      "seconds": 9.750000000000004,
+      "health": 100,
+      "passed": true
+    }
+  ]
+}

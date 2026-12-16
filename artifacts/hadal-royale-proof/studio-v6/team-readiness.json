@@ -1,0 +1,774 @@
+{
+  "schema": "dead-ringer-studio-readiness/v1",
+  "source_sire_sha": "e56ae0abb60217440b590a2b8d67f8a9a3766621",
+  "base_game_sha": "899c4f8f9af7b8c57f3f17ccb7b718b1122b1d23",
+  "roster_seats": 82,
+  "seat_status_counts": {
+    "PLANNED_NOT_CONNECTED": 32,
+    "NOT_CONNECTED": 50
+  },
+  "canonical_seats": [
+    {
+      "role_id": "studio.executive_producer",
+      "title": "Executive Producer",
+      "department": "leadership",
+      "authority": "direction",
+      "mission": "Own scope, funding assumptions, priority and final business acceptance.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.game_director",
+      "title": "Game Director",
+      "department": "leadership",
+      "authority": "direction",
+      "mission": "Own player experience, creative intent and game-wide coherence.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.production_director",
+      "title": "Production Director",
+      "department": "production",
+      "authority": "production",
+      "mission": "Own milestones, WIP, dependencies, risks and delivery flow.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.feature_producer",
+      "title": "Feature Producer",
+      "department": "production",
+      "authority": "production",
+      "mission": "Run the single active vertical slice and daily handoffs.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.design_director",
+      "title": "Design Director",
+      "department": "design",
+      "authority": "direction",
+      "mission": "Own mechanics, levels, pacing, goals and encounter language.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.narrative_director",
+      "title": "Narrative Director",
+      "department": "design",
+      "authority": "direction",
+      "mission": "Own story, characters, dialogue, world logic and narrative continuity.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.art_director",
+      "title": "Art Director",
+      "department": "art",
+      "authority": "direction",
+      "mission": "Own visual language, silhouettes, materials, lighting and art consistency.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.character_art_lead",
+      "title": "Character & Creature Art Lead",
+      "department": "art",
+      "authority": "build",
+      "mission": "Own character/creature source quality, topology and model readiness.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.world_art_lead",
+      "title": "World Art Lead",
+      "department": "art",
+      "authority": "build",
+      "mission": "Own environments, props, terrain, dressing and world readability.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.animation_director",
+      "title": "Animation Director",
+      "department": "animation",
+      "authority": "direction",
+      "mission": "Own rig, motion language, deformation, state transitions and animation quality.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.technical_art_director",
+      "title": "Technical Art & VFX Director",
+      "department": "technical_art",
+      "authority": "direction",
+      "mission": "Own shaders, VFX, art tools, import budgets and visual performance.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.vfx_lead",
+      "title": "VFX Lead",
+      "department": "technical_art",
+      "authority": "build",
+      "mission": "Own gameplay VFX readability, lifecycle, cleanup and fallbacks.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.audio_director",
+      "title": "Audio Director",
+      "department": "audio",
+      "authority": "direction",
+      "mission": "Own music, SFX, Foley, spatial mix, events and audio accessibility.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.technical_director",
+      "title": "Technical Director",
+      "department": "engineering",
+      "authority": "direction",
+      "mission": "Own architecture, engine constraints, integration and technical risk.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.gameplay_engineering_lead",
+      "title": "Gameplay Engineering Lead",
+      "department": "engineering",
+      "authority": "build",
+      "mission": "Own gameplay code, state, AI and mechanics implementation.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.engine_tools_lead",
+      "title": "Engine, Tools & Pipeline Lead",
+      "department": "engineering",
+      "authority": "build",
+      "mission": "Own build tools, import/export automation, reproducibility and developer tooling.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.build_release_engineer",
+      "title": "Build & Release Engineer",
+      "department": "engineering",
+      "authority": "build",
+      "mission": "Own deterministic builds, packaging, artifact hashes and release candidates.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.ux_accessibility_lead",
+      "title": "UX, HUD & Accessibility Lead",
+      "department": "ux_accessibility",
+      "authority": "direction",
+      "mission": "Own HUD, menus, readability, scaling, reduced motion and inclusive interaction.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.mobile_platform_lead",
+      "title": "Mobile Platform Lead",
+      "department": "platform",
+      "authority": "build",
+      "mission": "Own Android phone constraints, lifecycle, storage, thermals and device compatibility.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.input_controller_lead",
+      "title": "Input & Controller Lead",
+      "department": "platform",
+      "authority": "build",
+      "mission": "Own touch, Xbox/PS controller mapping, focus, haptics and input parity.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.qa_director",
+      "title": "QA Director",
+      "department": "quality",
+      "authority": "qa",
+      "mission": "Own test strategy, defect triage, acceptance matrix and regression discipline.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.visual_qa_lead",
+      "title": "Visual QA Lead",
+      "department": "quality",
+      "authority": "qa",
+      "mission": "Own model views, materials, animation presentation, lighting and visual regression.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.runtime_qa_lead",
+      "title": "Runtime QA Lead",
+      "department": "quality",
+      "authority": "qa",
+      "mission": "Own launch, gameplay, input, save/load, restart and end-to-end runtime tests.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.performance_lead",
+      "title": "Performance Lead",
+      "department": "quality",
+      "authority": "qa",
+      "mission": "Own measured frame time, FPS, memory, GPU/CPU cost, startup and thermal budgets.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.security_lead",
+      "title": "Game Security Lead",
+      "department": "assurance",
+      "authority": "qa",
+      "mission": "Own provenance, permissions, unsafe input, auth boundaries and tamper checks.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.recovery_lead",
+      "title": "Recovery & Persistence Lead",
+      "department": "assurance",
+      "authority": "qa",
+      "mission": "Own save integrity, LKG, rollback, crash recovery and interrupted-update behavior.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.evidence_custodian",
+      "title": "Evidence Custodian",
+      "department": "assurance",
+      "authority": "qa",
+      "mission": "Own hashes, receipts, screenshots, videos, manifests and evidence completeness.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.independent_art_reviewer",
+      "title": "Independent Art Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "mission": "Review visual/art evidence independently of the producing team.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.independent_technical_reviewer",
+      "title": "Independent Technical Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "mission": "Review source, integration, performance and technical evidence independently.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.independent_runtime_reviewer",
+      "title": "Independent Runtime Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "mission": "Review real-device gameplay and runtime evidence independently.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.independent_release_reviewer",
+      "title": "Independent Release Reviewer",
+      "department": "review",
+      "authority": "independent_review",
+      "mission": "Review final evidence chain and release equality independently.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "studio.release_custodian",
+      "title": "Release Custodian",
+      "department": "release",
+      "authority": "release",
+      "mission": "Only role allowed to recommend promotion after every required gate is proven.",
+      "required": true,
+      "status": "PLANNED_NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.concept_art.art_director",
+      "title": "Art Director",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "mission": "Visual identity and art bible",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.concept_art.character_concept",
+      "title": "Character Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "mission": "Anatomy, silhouettes, costume and expression",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.concept_art.environment_concept",
+      "title": "Environment Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "mission": "Biomes, landmarks, palette and mood",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.concept_art.narrative_concept",
+      "title": "Narrative Concept",
+      "department": "law108.concept_art",
+      "authority": "build",
+      "mission": "Visual storytelling and player-readable intent",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.level_blueprint.world_architect",
+      "title": "World Architect",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "mission": "World topology, scale and traversal routes",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.level_blueprint.level_designer",
+      "title": "Level Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "mission": "Level flow, pacing and greybox specifications",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.level_blueprint.encounter_designer",
+      "title": "Encounter Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "mission": "Threat placement, challenge and interaction beats",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.level_blueprint.mission_designer",
+      "title": "Mission Designer",
+      "department": "law108.level_blueprint",
+      "authority": "build",
+      "mission": "Quests, goals, difficulty and completion criteria",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.kernel_rules.systems_architect",
+      "title": "Systems Architect",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "mission": "Gameplay contracts and state transitions",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.kernel_rules.engine_architect",
+      "title": "Engine Architect",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "mission": "Engine version, platform constraints and dependency locks",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.kernel_rules.safety_engineer",
+      "title": "Safety Engineer",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "mission": "Command permissions, provenance and threat boundaries",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.kernel_rules.performance_planner",
+      "title": "Performance Planner",
+      "department": "law108.kernel_rules",
+      "authority": "build",
+      "mission": "Target-device frame, memory and quality budgets",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.modeling.sculptor",
+      "title": "Sculptor",
+      "department": "law108.modeling",
+      "authority": "build",
+      "mission": "Blender sculpt anatomy, volume and primary forms",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.modeling.retopology_td",
+      "title": "Retopology Td",
+      "department": "law108.modeling",
+      "authority": "build",
+      "mission": "Production mesh topology, normals and LODs",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.modeling.procedural_modeler",
+      "title": "Procedural Modeler",
+      "department": "law108.modeling",
+      "authority": "build",
+      "mission": "Geometry Nodes, modular components and scale",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.modeling.turnaround_reviewer",
+      "title": "Turnaround Reviewer",
+      "department": "law108.modeling",
+      "authority": "build",
+      "mission": "Real 0/90/180/270 source-render proof and hashes",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.uv_pbr.uv_specialist",
+      "title": "Uv Specialist",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "mission": "Unwrap, seams, texel density and atlasing",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.uv_pbr.material_artist",
+      "title": "Material Artist",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "mission": "Physically based surfaces, roughness and normal response",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.uv_pbr.texture_baker",
+      "title": "Texture Baker",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "mission": "Baked AO, normal, maps and provenance",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.uv_pbr.material_qa",
+      "title": "Material Qa",
+      "department": "law108.uv_pbr",
+      "authority": "build",
+      "mission": "Native material import, UV integrity and texture budgets",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.rig_glb.character_rigger",
+      "title": "Character Rigger",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "mission": "Skeleton hierarchy, skin weights and sockets",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.rig_glb.animation_td",
+      "title": "Animation Td",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "mission": "Locomotion, states, blend trees and deformation",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.rig_glb.retargeting_td",
+      "title": "Retargeting Td",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "mission": "Morphs, IK and animation retargeting",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.rig_glb.glb_export_validator",
+      "title": "Glb Export Validator",
+      "department": "law108.rig_glb",
+      "authority": "build",
+      "mission": "Independent GLB parse, animation and import proof",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.greybox.world_blockout",
+      "title": "World Blockout",
+      "department": "law108.greybox",
+      "authority": "build",
+      "mission": "Player-scale geometry, routes and landmarks",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.greybox.collision_architect",
+      "title": "Collision Architect",
+      "department": "law108.greybox",
+      "authority": "build",
+      "mission": "Physics shapes, boundaries and traversal",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.greybox.navigation_specialist",
+      "title": "Navigation Specialist",
+      "department": "law108.greybox",
+      "authority": "build",
+      "mission": "Navmesh and dynamic obstacle planning",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.greybox.greybox_playtester",
+      "title": "Greybox Playtester",
+      "department": "law108.greybox",
+      "authority": "build",
+      "mission": "Route, accessibility and interaction smoke test",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.mechanics.gameplay_programmer",
+      "title": "Gameplay Programmer",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "mission": "Godot GDScript behavior and compilation",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.mechanics.input_specialist",
+      "title": "Input Specialist",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "mission": "Touch, controller and keyboard bindings",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.mechanics.ai_behaviour_designer",
+      "title": "Ai Behaviour Designer",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "mission": "Agents, combat reactions and enemy behaviour",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.mechanics.gameplay_state_tester",
+      "title": "Gameplay State Tester",
+      "department": "law108.mechanics",
+      "authority": "build",
+      "mission": "Real input, gameplay state change and persistence",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.integration.scene_integrator",
+      "title": "Scene Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "mission": "Import and scene tree binding",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.integration.rig_animation_integrator",
+      "title": "Rig Animation Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "mission": "Animation clips, sockets, events and blending",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.integration.physics_integrator",
+      "title": "Physics Integrator",
+      "department": "law108.integration",
+      "authority": "build",
+      "mission": "Collision, transforms, interaction bounds",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.integration.resource_integrity_tester",
+      "title": "Resource Integrity Tester",
+      "department": "law108.integration",
+      "authority": "build",
+      "mission": "Resource hashes, paths and actual engine reload",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.lighting_director",
+      "title": "Lighting Director",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "mission": "World light, tone and atmosphere",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.vfx_supervisor",
+      "title": "Vfx Supervisor",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "mission": "Combat, weather, destruction and particle event direction",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.shader_engineer",
+      "title": "Shader Engineer",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "mission": "Shader graphs, compilation and quality fallback",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.effects_integrator",
+      "title": "Effects Integrator",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "mission": "Effect triggers, lifetime and sound synchronisation",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.lighting_vfx.vfx_performance_qa",
+      "title": "Vfx Performance Qa",
+      "department": "law108.lighting_vfx",
+      "authority": "build",
+      "mission": "Frame time, GPU overdraw and accessibility measurements",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.ux_hud_designer",
+      "title": "Ux Hud Designer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "mission": "HUD hierarchy, legible prompts and visual feedback",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.telemetry_engineer",
+      "title": "Telemetry Engineer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "mission": "Real state to UI and S.I.R.E. overlays",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.mobile_controller_qa",
+      "title": "Mobile Controller Qa",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "mission": "Touch/gamepad focus, mapping and usability",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.hud_telemetry.accessibility_reviewer",
+      "title": "Accessibility Reviewer",
+      "department": "law108.hud_telemetry",
+      "authority": "build",
+      "mission": "Contrast, reduced motion, scaling and colour-independent cues",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.gold_seal.playthrough_qa",
+      "title": "Playthrough Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "mission": "End-to-end real game run and acceptance",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.gold_seal.security_qa",
+      "title": "Security Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "mission": "Authorization, input safety and artifact trust",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.gold_seal.recovery_qa",
+      "title": "Recovery Qa",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "mission": "Save/load, crash recovery and regression replay",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.gold_seal.independent_reviewer",
+      "title": "Independent Reviewer",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "mission": "Separate evidence review and signed approval",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    },
+    {
+      "role_id": "law108.gold_seal.release_custodian",
+      "title": "Release Custodian",
+      "department": "law108.gold_seal",
+      "authority": "build",
+      "mission": "Exact SHA, deployment equality and blocked-state governance",
+      "required": true,
+      "status": "NOT_CONNECTED"
+    }
+  ],
+  "actual_execution": {
+    "asset_forge": "13 existing static GLB exports structurally inspected by the existing S.I.R.E. inspector",
+    "gameplay": "Direct authorized Node/Termux execution; 98 regression tests and 12 controlled simulation matches",
+    "blender": {
+      "state": "UNKNOWN",
+      "executor": "blender",
+      "command": [],
+      "exit_code": null,
+      "duration_ms": 0,
+      "stdout": "",
+      "stderr": "Blender executable not found"
+    },
+    "native_pipeline": {
+      "registered_runners": 0,
+      "status": "NOT_CONNECTED"
+    },
+    "codex_independent_review": {
+      "status": "BLOCKED_USAGE_LIMIT"
+    },
+    "professional_board": "Godot-only native production planner not invoked for browser Three.js; canonical seats used as work ownership, not running agents",
+    "legacy_dispatcher": "NOT_USED_SIMULATED_LIFECYCLE"
+  },
+  "release_authorized": false,
+  "independent_certification": "NOT_RUN"
+}

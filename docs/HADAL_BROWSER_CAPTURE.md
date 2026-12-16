@@ -1,0 +1,13 @@
+# Browser capture contract — S.I.R.E. / Three.js
+Implemented in this Royale project, not a claim of global installation.
+
+1. Host performs its real scene render for every active viewport, then invokes DeadRingerCapture.afterFrame(canvas, metadata) synchronously in the same render callback. Capture after both split-screen views, not between them. Metadata must identify engine/renderer, scene, mode, quality and simulation time.
+2. For WebGL keep normal drawing-buffer lifetime; copy the finished frame immediately to a separate Canvas2D capture surface. For Canvas2D use the same adapter. Never substitute a blank frame, concept, screenshot sequence or old renderer evidence.
+3. Explicit user screenshot/record controls; 30s bounded continuous recording, no audio/microphone or automatic upload. Stop and finalize on renderer/scene changes. Preserve the original recorded file, capture receipt and separate full UI screenshot.
+4. Where an encoder produces WebM, keep original bytes and produce H.264/yuv420p MP4 with fast-start for playback. Verify real decode, duration, frame count, image dimensions, non-identical decoded frames for motion proof, and hashes. Browser playback must load without error. Archive exact source SHA and receipts; attach native playable media to GitHub review and provide direct media in agent chat where supported.
+5. Native Godot/Blender/other engines keep their existing capture routes. Apply the same evidence contract only through their authorized actual rendered output; do not claim this browser adapter certifies them. Per-project integration and GPU/hardware tests are required before rolling out. See existing S.I.R.E. LAW-105 and Proof Vault rather than creating another scheduler or release system.
+
+Verified CPU compatibility and browser encoder in Wreck V9; fresh WebGL probe failed in current runner. WebGL-labelled unit fixtures are not GPU proof. Full UI captures use authorized browser screenshot tools, separately labelled from continuous canvas-only clips. A receipt is provenance metadata, not independent certification.
+
+### V11 acceleration provenance (local review candidate)
+A completed-frame receipt includes a separate acceleration classification and hardwareGpuVerified=false. CPU_COMPATIBILITY means Canvas2D projection, SOFTWARE_WEBGL_REPORTED means the standard browser renderer string indicated a known software renderer, and WEBGL_ACCELERATION_UNVERIFIED means no hardware proof. No unmasked renderer extension or raw identifier is retained. A working shader/pixel test and an encoded WebGL frame are not hardware attestation. Confirm the actual device and hardware execution separately. Existing V10 receipts remain historical and unchanged.

@@ -1,0 +1,5 @@
+#version 100
+precision highp float;
+precision highp int;
+uniform vec3 cameraPosition;
+varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float a=vUv.x*6.2831853,y=vWorld.y;float roll=sin(a*13.+y*.065-time*.8)+.5*sin(a*29.-y*.12+time*.7)+.3*sin(a*53.+y*.2-time*1.2);float shear=.5+.5*sin(a*21.+y*.12+roll*1.8-time*1.5);float veins=pow(max(0.,sin(a*11.+y*.16+roll*2.-time*1.9)),17.);float folds=.5+.5*sin(a*7.+roll*1.6-y*.04);vec3 N=normalize(vec3(-vWorld.x,0.,-vWorld.z)),V=normalize(cameraPosition-vWorld);float f=pow(1.-clamp(abs(dot(N,V)),0.,1.),3.);vec3 c=mix(vec3(.012,.029,.060),vec3(.032,.116,.16),folds*.64+shear*.23);c+=vec3(.015,.20,.24)*veins*(.35+.65*shear);float wash=exp(-max(0.,y)*.19);float foam=pow(max(0.,sin(a*31.+y*.9-roll*1.8-time*2.7)),6.);c+=wash*(vec3(.02,.16,.18)+foam*vec3(.14,.38,.37));c+=vec3(.015,.065,.09)*f+vec3(.06,.19,.21)*smoothstep(175.,200.,y);float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(c,.87-nearEdge*.33);}

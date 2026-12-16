@@ -1,0 +1,5 @@
+#version 100
+precision highp float;
+precision highp int;
+uniform vec3 cameraPosition;
+varying vec2 vUv;varying vec3 vWorld;uniform float time;uniform float radius;void main(){float x=vUv.x*6.2831853,y=vWorld.y;float sw=sin(x*13.+y*.061-time*.83)+.55*sin(x*31.-y*.105+time*.62)+.27*sin(x*67.+y*.24-time*1.3);float fold=.5+.5*sin(x*11.+sw*1.7-y*.036);float flow=.5+.5*sin(x*23.+y*.16+sw*1.9-time*1.6);float veins=pow(max(0.,sin(sw*2.4+x*7.-y*.071+time*.44)),16.);float curtains=pow(max(0.,sin(x*19.+sin(y*.09-time*.28)+time*.19)),5.);float pulse=.62+.25*sin(time*.75+x*3.+y*.033);vec3 base=mix(vec3(.018,.045,.078),vec3(.032,.13,.18),fold*.52+flow*.28);base+=veins*vec3(.015,.38,.46)*pulse;float fringe=exp(-max(0.,y)*.19);base+=vec3(.005,.34,.30)*fringe*(.55+.45*flow);base+=curtains*vec3(.006,.045,.065)*exp(-max(0.,y)*.012);float crest=smoothstep(180.,200.,y);base+=vec3(.02,.17,.22)*crest;float nearEdge=1.-smoothstep(0.,10.,abs(length(cameraPosition.xz)-radius));gl_FragColor=vec4(base,.76-nearEdge*.29);}

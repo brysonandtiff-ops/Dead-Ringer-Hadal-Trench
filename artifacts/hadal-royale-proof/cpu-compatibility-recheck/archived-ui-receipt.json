@@ -1,0 +1,113 @@
+{
+  "base_commit": "682be9b587e6576318fc225958400fd3f8e8143c",
+  "scope": "local patch; exact source snapshot from GitHub, no remote publication; in-memory browser artifact preview, CPU flat-shaded compatibility render from real Three.js scene; WebGL and physical hardware not verified",
+  "changed_source_sha256": {
+    "royale.html": "d6513aaff5ad2b7cac87aca3321dc75304dbb186ec7128a73a24bc20d98b132d",
+    "css/dead-ringer-royale.css": "e28fcc1d165c65237a0a116b8683e705ac1f3d2c8e3acbd22ce098f7ed83e1e7",
+    "js/dead-ringer-royale.js": "7aa3b94db9b1db0026ebe585b344e7e0991766ed6e91484f0b2736c4b1248de8",
+    "js/dead-ringer-cpu-renderer.js": "02e588ca17e12123e62aeec21374ec4d362c0dcee490c014b58e70d3299a2a88"
+  },
+  "preserved_git_blobs": {
+    "js/dead-ringer-world.js": "7ba1aa718215532ab6051701552adf51bdd53b33",
+    "js/dead-ringer-input.js": "208ade488d3250a75391ea4a7793bbe388ba7776",
+    "js/dead-ringer-royale-rules.js": "89b2fa9dafa9f7584b896774891ae870e66a113b",
+    "js/dead-ringer-basin-world.js": "08c1809d40c1d0503baaaf74ba44917f51c9876c",
+    "server.js": "f1b3d8b157c4379db8488a1f64c7f6329f90385a",
+    "index.html": "a38391a216e5de2f7dbac4e36cf5dbf9b23fd835",
+    "arena.html": "21d9c7a4dbda97a0b1474c7614cd197ae0d536d1",
+    "css/dead-ringer-arena.css": "0cdd0e6c7042136fd167c6331bda25a761345a44",
+    "js/dead-ringer-arena.js": "f354f80d9b86988f9820ac6d450f099249f617ca",
+    "js/dead-ringer-arena-rules.js": "431ac7d50cd01a06173eb0f695708765f2403356",
+    "vendor/three-r128.min.js": "87374c5be11f0a9a9cee2d7ad2905d4c3c47f336"
+  },
+  "patch_apply_check": "PASS",
+  "js_syntax_check": "PASS",
+  "media_sha256": {
+    "01-lobby.png": "bd2702ed229a5e1f564b255680d47641605fdd733a229cdeb93a2c3deb4e4ce2",
+    "02-solo.png": "7030922cff737549aedcae375690fba064f8517aa7001d8bd098c4212ac8a141",
+    "03-combat-final.png": "ba43065f3e972b5955821cc03bdb5187b71da1bb7dc923b0beac0ccd2888b1bc",
+    "04-pause-verified.png": "1c55f87f04457a0311b93384ccbc5452a30666fed1cbaa23b29bbddf3a96c9d0",
+    "05-controls-final.png": "1adb55adef3263f500e03e037480451a5600ffff43f1e0ec4437be0959091733",
+    "06-match-result-final.png": "c61c1cf68e366d9d410da4de77adc9d707016765b58d6ad92c502612b473d121",
+    "07-together-lobby.png": "02e2f30327bb52eabbbceb835f169c9a3432d7259f35880bd2bd90c56f5a5a72",
+    "08-together.png": "60d703707b9ccf6d2fc6476eb6fe1ccb7872ce83684e4c38671a769f7203cb56",
+    "09-together-combat.png": "5c005f0b86f4bcdf7b91a0f1fb944f980146b3222c9b8a394f87728b3c7adc32",
+    "10-input-lost.png": "95cb58f8cc3c9cef454c6a53fcb13171e19e015f7c72f4b7a50572e4353d8126",
+    "11-mobile-lobby.png": "add69b963797b7b4686483ec936a74435526bb6599399a5207cd1888f4721e87",
+    "12-mobile-solo.png": "65efbdca8cf370a93cd1204302524bda733fb36401255e9ecc9332832acb0bb4",
+    "13-mobile-combat.png": "a6d7530fcfa0f638239d6c1117cf327b3e6eb65cc894958a05da400c16d4327a",
+    "14-mobile-controls.png": "5cfd0592074df45be7eff8345b4a983b75bf518e25ef8ff9affe1867a2116fea",
+    "15-mobile-together.png": "d1158c343bf17efe3a8db2c889219ceaae8d09ae50956bd37fe4666903cc7e80",
+    "Hadal-Royale-CPU-UI-Proof.mp4": "88f373de392d75adae5b1a28dd9731397edec79e40cc93db6047b31e9356add1"
+  },
+  "screenshots": [
+    [
+      "01-lobby.png",
+      "01 \u00b7 Main lobby"
+    ],
+    [
+      "02-solo.png",
+      "02 \u00b7 Solo battle royale"
+    ],
+    [
+      "03-combat-final.png",
+      "03 \u00b7 Live gunfight"
+    ],
+    [
+      "04-pause-verified.png",
+      "04 \u00b7 Match paused"
+    ],
+    [
+      "05-controls-final.png",
+      "05 \u00b7 Control mapping"
+    ],
+    [
+      "06-match-result-final.png",
+      "06 \u00b7 Match result"
+    ],
+    [
+      "07-together-lobby.png",
+      "07 \u00b7 Together setup"
+    ],
+    [
+      "08-together.png",
+      "08 \u00b7 Together gameplay"
+    ],
+    [
+      "09-together-combat.png",
+      "09 \u00b7 Together combat"
+    ],
+    [
+      "10-input-lost.png",
+      "10 \u00b7 Controller disconnected"
+    ],
+    [
+      "11-mobile-lobby.png",
+      "11 \u00b7 Mobile lobby"
+    ],
+    [
+      "12-mobile-solo.png",
+      "12 \u00b7 Mobile battle royale"
+    ],
+    [
+      "13-mobile-combat.png",
+      "13 \u00b7 Mobile touch fire"
+    ],
+    [
+      "14-mobile-controls.png",
+      "14 \u00b7 Mobile controls"
+    ],
+    [
+      "15-mobile-together.png",
+      "15 \u00b7 Mobile Together"
+    ]
+  ],
+  "notes": [
+    "Screenshots 01\u201302 and 07\u201310 from earlier CPU-repair iteration (before mobile-only responsive and overlay state update); final desktop pause/combat/controls/result and mobile 11\u201315 from final local patch.",
+    "Full combined desktop/mobile script timed out after desktop checks and mobile lobby; final focused runs confirmed mobile, portrait split, actual pause/resume and natural match result.",
+    "Original 75/75 regression was verified on published base; full suite not rerun in partial local source checkout.",
+    "The renderer is a bounded compatibility fallback with simplified geometric silhouettes, approximate lighting and no WebGL shader certification.",
+    "Two-player input was simulated; mobile input was emulated; video is silent sampled normal-clock screen captures with real time intervals, not smooth FPS proof.",
+    "Existing phone remote tool timed out; no Git Stop publication or merge performed."
+  ]
+}
