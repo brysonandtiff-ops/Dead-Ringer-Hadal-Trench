@@ -294,13 +294,15 @@
   if(scene.background?.isColor)scene.background.setHex(enabled?(depthPass===true?0x061827:0x07121e):0x04070d);
   if(scene.fog?.isFogExp2){scene.fog.color.setHex(enabled?0x102a38:0x081721);scene.fog.density=enabled?.008:.009;}
  }
- function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false}={}){
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false,architecturePass=false}={}){
   visualPass=visualPass===true&&highGround===true;
   cinematicPass=cinematicPass===true&&visualPass;
   depthPass=depthPass===true&&cinematicPass;
+  architecturePass=architecturePass===true&&depthPass;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   if(cinematicPass)group.userData.v17Atmosphere=true;
   if(depthPass)group.userData.v191Atmosphere=true;
+  if(architecturePass)group.userData.v193Architecture=true;
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -460,6 +462,30 @@
    plate(brass,0,2.85,z+face*.171,3.6,.10,.022);
    plate(amber,0,3.12,z+face*.172,.72,.10,.024);
   }
+  // Layered portal casing uses the existing unit box and material palette.
+  // Every piece is attached to one authoritative bulkhead face, with <=24mm
+  // visual relief; it cannot change the door opening or collision space.
+  if(architecturePass){
+   // Reuse the active interior materials (including the existing warm bounce).
+   const steelTrim=group.children.find(o=>o.userData.wreckSolid==='rib--1--5').material;
+   const headerTrim=group.children.find(o=>o.userData.wreckSolid==='engine-bank--1').material;
+   for(const solid of highSolids.filter(o=>o.id.startsWith('bulkhead-')||o.id.startsWith('portal-header-'))){
+    const header=solid.id.startsWith('portal-header-');
+    const left=solid.x0<0;
+    const x=header?0:left?solid.x1-.94:solid.x0+.94;
+    for(const side of [-1,1]){
+     const z=side<0?solid.z0-.012:solid.z1+.012;
+     // Broad angled braces read as load-bearing framing rather than thin
+     // surface lines. Centre the side braces on the parent face to avoid
+     // painter-order hiding at the principal approach camera.
+     const o=plate(header?headerTrim:steelTrim,x,header?3.46:1.875,z,header?3.38:1.0,header?.54:3.15,.024);
+     if(!header)o.rotation.z=left?-.18:.18;
+     o.name='v193-casing-'+solid.id+'-'+side;
+     o.userData.v193TrimSolid=solid.id;
+     o.userData.v16Surface=header?'machine':'rib';
+    }
+   }
+  }
   for(const sign of [-1,1]){
    const x=sign*3.18,face=x-sign*.68;
    // Cargo steel straps and machinery gauges face the navigable central aisle.
@@ -568,12 +594,18 @@
   // their own identities and exact geometry; CPU projection still visits each instance.
   const batches=new Map();
   for(const o of group.children.filter(x=>x.userData.wreckDressing)){
-   const key=o.geometry.uuid+':'+o.material.uuid;
+   const key=o.geometry.uuid+':'+o.material.uuid+(o.userData.v193TrimSolid?':portal-casing':'');
    if(!batches.has(key))batches.set(key,[]);batches.get(key).push(o);
   }
   for(const items of batches.values()){
    const first=items[0],inst=new T.InstancedMesh(first.geometry,first.material,items.length);
    inst.name='Wreck static fittings';inst.userData.wreckDressing=true;inst.frustumCulled=false;
+   if(first.userData.v193TrimSolid){
+    inst.name='V19.3 portal casing';
+    inst.userData.v193TrimSolids=items.map(o=>o.userData.v193TrimSolid);
+    inst.userData.v193TrimNames=items.map(o=>o.name);
+    inst.userData.v16Surface=first.userData.v16Surface;
+   }
    items.forEach((o,i)=>{o.updateMatrix();inst.setMatrixAt(i,o.matrix);group.remove(o);});
    inst.instanceMatrix.needsUpdate=true;group.add(inst);
   }
@@ -596,7 +628,7 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,visualPass,cinematicPass,depthPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,cinematicPass,depthPass,architecturePass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
  return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS,cinematicLight,LIGHT_PERIOD,applyCinematicAtmosphere});
