@@ -1,0 +1,307 @@
+{
+  "published_sha": "40db5e175cc7669a93076711197bd9209cf6426d",
+  "baseline_sha": "6891e36a80822d47be309aba78212b4065901426",
+  "source_binding": {
+    "js/dead-ringer-tidal.js": {
+      "status": "EXACT",
+      "sha256": "b7df052b59769f91fa5368e108807de7205b450b0b4df8e55f480de562a90b03"
+    },
+    "js/dead-ringer-wreck.js": {
+      "status": "EXACT",
+      "sha256": "9b79d8cf7f69fd917638321c0760ed67d0f05ce8049b7a11acf4bbbb21616134"
+    },
+    "js/dead-ringer-cpu-renderer.js": {
+      "status": "EXACT",
+      "sha256": "d9a93316aa54b5942851385367b9c314ddd26cc710e2057956b78f33ab2bf920"
+    },
+    "js/dead-ringer-royale.js": {
+      "status": "EXACT",
+      "sha256": "e85e7c05bf2cac35244cacd085ec9c1c426c1c1cfcc3a3e4b447cc3ecfd803dd"
+    },
+    "royale.html": {
+      "status": "EXACT",
+      "sha256": "d3f0f3f5c5d25450f5e295accff3074ffdcdb6847b74b6ec387cd8fc4946e863"
+    },
+    "tests/hadal-abyssal-depth-v191.test.cjs": {
+      "status": "EXACT",
+      "sha256": "7febb00444d96609effcb02649e07366985859824a0add339bd336229221ba22"
+    },
+    "package.json": {
+      "status": "EXACT",
+      "sha256": "1115dc6375cf749ba3897087dccb4914627c3986c0a2d4b7e81bb0ded62fa4e9"
+    },
+    "test_suite.js": {
+      "status": "EXACT",
+      "sha256": "aa50ba18a77fd409f5ad279d26897521d1a1ea2f489a87359d51d8f438a76ab7"
+    },
+    "scripts/verify-dead-ringer.cjs": {
+      "status": "EXACT",
+      "sha256": "d8a4ceb6bcc11a5b1f706e0f6d6f44a29fa79c5522d3c1727c56ad008f504d4f"
+    },
+    "tests/hadal-architecture-v193.test.cjs": {
+      "status": "EXACT",
+      "sha256": "8d1c849ff2a15a6575b74d349c3941e8aeda014404e14a747df38c4f83cabcc7"
+    }
+  },
+  "scope": "Actual Firefox CPU compatibility gameplay; simulated Together controller; matched controlled camera views, not final art or release",
+  "runtime_status": "PASS_CPU_BROWSER_V193_ARCHITECTURE_AND_LEGACY",
+  "committed_tests": 207,
+  "independent_source_review": "8761014c-2cb1-43b0-892b-d54c0bc6be4c",
+  "original_distinct_decoded_frames": 46,
+  "original_capture_metadata": {
+    "renderer": "CPU 3D",
+    "acceleration": "CPU_COMPATIBILITY",
+    "hardwareGpuVerified": false,
+    "scene": "wreck-high-royale",
+    "mode": "match",
+    "players": 1,
+    "quality": "FOLD_SAFE",
+    "simulationTime": 0.6500000000000004,
+    "weaponFeedbackPass": "V19-weapon-feel",
+    "visualPass": "V16-coastal-materials",
+    "lightingPass": "V17-cinematic-lighting",
+    "depthPass": "V19.1-abyssal-depth",
+    "architecturePass": "V19.3-portal-casing",
+    "salvagePass": "V18-match-salvage",
+    "tactical": true,
+    "tacticalProfile": "standard",
+    "kind": "continuous_canvas_recording",
+    "sourceWidth": 542,
+    "sourceHeight": 334,
+    "width": 542,
+    "height": 334,
+    "frameCopies": 47,
+    "elapsedMs": 7072,
+    "mime": "video/webm;codecs=vp8",
+    "reason": "user",
+    "audio": false,
+    "bytes": 411374,
+    "capturedAt": "2026-12-16T01:31:41.258Z",
+    "engine": "Three.js r128"
+  },
+  "matched_views": [
+    {
+      "view": "coast",
+      "classic_exact_png": true,
+      "visible_change": true,
+      "before": {
+        "median_ms": 113,
+        "stats": {
+          "components": 0,
+          "ground": 148,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 964,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 256,
+          "shoreLines": 48,
+          "surfaceDetailLines": 420,
+          "texturedWater": 2,
+          "wall": 71,
+          "waterPixels": 5120,
+          "waterTriangles": 68,
+          "waveSegments": 104
+        },
+        "times_ms": [
+          114,
+          93,
+          110,
+          117,
+          117,
+          112,
+          117,
+          67
+        ],
+        "filename": "before-coast.png",
+        "sha256": "ec1ecf20ed7efb8f5c0f095eff35096e80352838019794921eec07faea849355"
+      },
+      "after": {
+        "median_ms": 114.5,
+        "stats": {
+          "components": 0,
+          "ground": 148,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 996,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 256,
+          "shoreLines": 48,
+          "surfaceDetailLines": 420,
+          "texturedWater": 2,
+          "wall": 71,
+          "waterPixels": 5120,
+          "waterTriangles": 68,
+          "waveSegments": 104
+        },
+        "times_ms": [
+          88,
+          103,
+          98,
+          126,
+          122,
+          120,
+          120,
+          109
+        ],
+        "filename": "after-coast.png",
+        "sha256": "9f146e4acc3ad1fb91c6f5094c686c131398716f68dadcccad63796ec272a360"
+      }
+    },
+    {
+      "view": "wreck",
+      "classic_exact_png": true,
+      "visible_change": true,
+      "before": {
+        "median_ms": 96.5,
+        "stats": {
+          "components": 0,
+          "ground": 125,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 705,
+          "pools": 1,
+          "shadow": 0,
+          "shoreFaces": 56,
+          "shoreLines": 10,
+          "surfaceDetailLines": 288,
+          "texturedWater": 1,
+          "wall": 82,
+          "waterPixels": 1024,
+          "waterTriangles": 9,
+          "waveSegments": 24
+        },
+        "times_ms": [
+          88,
+          104,
+          89,
+          103,
+          98,
+          100,
+          87,
+          95
+        ],
+        "filename": "before-wreck.png",
+        "sha256": "e699b546ea70c086313e97cab5511eee9d73c8569acca514010f6dfc332a1886"
+      },
+      "after": {
+        "median_ms": 99.5,
+        "stats": {
+          "components": 0,
+          "ground": 125,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 729,
+          "pools": 1,
+          "shadow": 0,
+          "shoreFaces": 56,
+          "shoreLines": 10,
+          "surfaceDetailLines": 420,
+          "texturedWater": 1,
+          "wall": 82,
+          "waterPixels": 1024,
+          "waterTriangles": 9,
+          "waveSegments": 24
+        },
+        "times_ms": [
+          91,
+          86,
+          109,
+          78,
+          108,
+          111,
+          116,
+          84
+        ],
+        "filename": "after-wreck.png",
+        "sha256": "3d42ff780e2a8bf2ce517f89cfd413e77fd051e73458a33029869e41f0d55a45"
+      }
+    },
+    {
+      "view": "high-ground",
+      "classic_exact_png": true,
+      "visible_change": true,
+      "before": {
+        "median_ms": 106.5,
+        "stats": {
+          "components": 0,
+          "ground": 150,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 1126,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 154,
+          "shoreLines": 24,
+          "surfaceDetailLines": 374,
+          "texturedWater": 2,
+          "wall": 122,
+          "waterPixels": 5120,
+          "waterTriangles": 24,
+          "waveSegments": 55
+        },
+        "times_ms": [
+          118,
+          90,
+          111,
+          100,
+          115,
+          109,
+          95,
+          104
+        ],
+        "filename": "before-high-ground.png",
+        "sha256": "3b6c2fe7167b7285dc0732a27bbc800dd07c91483a782c7e25fce0fa6bb348c4"
+      },
+      "after": {
+        "median_ms": 104.5,
+        "stats": {
+          "components": 0,
+          "ground": 150,
+          "lines": 0,
+          "mist": 0,
+          "polygons": 1162,
+          "pools": 2,
+          "shadow": 0,
+          "shoreFaces": 154,
+          "shoreLines": 24,
+          "surfaceDetailLines": 420,
+          "texturedWater": 2,
+          "wall": 122,
+          "waterPixels": 5120,
+          "waterTriangles": 24,
+          "waveSegments": 55
+        },
+        "times_ms": [
+          87,
+          104,
+          111,
+          71,
+          115,
+          90,
+          113,
+          105
+        ],
+        "filename": "after-high-ground.png",
+        "sha256": "4508e024d69bead668ed7f8f6e720b73f22e55d902176de374d4a73b51131a9d"
+      }
+    }
+  ],
+  "original_files": {
+    "01-v193-actual-gameplay.png": "2fa087101087c4b5d767a54f5f52243eb108aef34a0b21b1d5b70b2379caae10",
+    "02-v193-together.png": "9437b80cebbc68172691abfa4c88696cf95fae54977d8076495910a73b3984b5",
+    "before-coast.png": "ec1ecf20ed7efb8f5c0f095eff35096e80352838019794921eec07faea849355",
+    "after-coast.png": "9f146e4acc3ad1fb91c6f5094c686c131398716f68dadcccad63796ec272a360",
+    "before-wreck.png": "e699b546ea70c086313e97cab5511eee9d73c8569acca514010f6dfc332a1886",
+    "after-wreck.png": "3d42ff780e2a8bf2ce517f89cfd413e77fd051e73458a33029869e41f0d55a45",
+    "before-high-ground.png": "3b6c2fe7167b7285dc0732a27bbc800dd07c91483a782c7e25fce0fa6bb348c4",
+    "after-high-ground.png": "4508e024d69bead668ed7f8f6e720b73f22e55d902176de374d4a73b51131a9d",
+    "v193-gameplay.webm": "90750e9325ba20c909fa7b55881f8cfb70f8da858abcf55693605ff643848065",
+    "v193-gameplay.png": "69477244cceb483d36e8b4b8b7d762473eb980c88bed079372eabb75e6766ec1"
+  },
+  "limitations": [
+    "Incremental architectural visual improvement only",
+    "No new standalone native models, native GPU, physical controller, device FPS or final release acceptance"
+  ]
+}
