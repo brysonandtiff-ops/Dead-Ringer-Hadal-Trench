@@ -294,15 +294,17 @@
   if(scene.background?.isColor)scene.background.setHex(enabled?(depthPass===true?0x061827:0x07121e):0x04070d);
   if(scene.fog?.isFogExp2){scene.fog.color.setHex(enabled?0x102a38:0x081721);scene.fog.density=enabled?.008:.009;}
  }
- function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false,architecturePass=false}={}){
+ function build(T,scene,config,{competitive=false,highGround=false,visualPass=false,cinematicPass=false,depthPass=false,architecturePass=false,basaltPass=false}={}){
   visualPass=visualPass===true&&highGround===true;
   cinematicPass=cinematicPass===true&&visualPass;
   depthPass=depthPass===true&&cinematicPass;
   architecturePass=architecturePass===true&&depthPass;
+  basaltPass=basaltPass===true&&architecturePass;
   const group=new T.Group();group.name=highGround?'Hadal V14 / 12m high ground':'Hadal Wreck V10 / compartment and coast preview';scene.add(group);
   if(cinematicPass)group.userData.v17Atmosphere=true;
   if(depthPass)group.userData.v191Atmosphere=true;
   if(architecturePass)group.userData.v193Architecture=true;
+  if(basaltPass)group.userData.v194Basalt=true;
   const tidal=globalThis.DeadRingerTidal||(typeof module==='object'&&module.exports?require('./dead-ringer-tidal.js'):null);
   if(!tidal)throw Error('Existing tidal source missing');
   const detail=Math.max(0,Math.min(3,config.detail||0));
@@ -571,9 +573,37 @@
   }
   // Bounded distant silhouette dressing outside the playable circle.
   const stone=new T.DodecahedronGeometry(1,0);geometries.add(stone);
-  // Irregular low rock banks outside the navigable 24m circle, within the visual wall.
+  // Reshape the existing scenic bank, never the authoritative playable floor.
+  // Same 24 rocks, shared geometry, triangle count and wet basalt material.
+  if(basaltPass){
+   const p=stone.attributes.position;
+   for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const r=1+.12*Math.sin(7*x+4*z)+.08*Math.cos(5*z-3*y);
+    // Asymmetric fractured shoulders, slightly flattened cap.
+    p.setXYZ(i,x*r+.16*y,Math.min(.84,y)*(1+.08*Math.sin(6*x-3*z)),z*r-.11*y);
+   }
+   p.needsUpdate=true;stone.computeVertexNormals();stone.computeBoundingBox();stone.computeBoundingSphere();
+  }
   for(let i=0;i<24;i++){const a=i/24*Math.PI*2,rr=26.8+.45*Math.sin(i*2.3),size=1.2+.32*(i%3);
    const o=mesh(stone,rock,Math.sin(a)*rr,.62,Math.cos(a)*rr,size,1.1+(i%3)*.4,size);o.rotation.set(i*.12,i*.8,i*.07);o.userData.wreckScenicRock=true;
+   if(basaltPass){
+    const radius=26.5+.23*Math.sin(i*1.9);
+    // Alternating shelves and taller fractured stacks. Fit every transformed
+    // vertex inside a non-playable annulus and seat the foot on the seabed.
+    o.position.set(Math.sin(a)*radius,0,Math.cos(a)*radius);
+    o.scale.set(1.35+.48*(.5+.5*Math.sin(i*2.1)),1.25+1.65*(.5+.5*Math.sin(i*1.37+.8)),.88+.48*(.5+.5*Math.cos(i*2.7)));
+    o.rotation.set(.09*Math.sin(i*2.3),a+.55*Math.sin(i*1.6),.11*Math.cos(i*1.7));
+    const p=stone.attributes.position,point=new T.Vector3();
+    let horizontal=0,lowest=Infinity;
+    for(let k=0;k<p.count;k++){
+     point.fromBufferAttribute(p,k).multiply(o.scale).applyQuaternion(o.quaternion);
+     horizontal=Math.max(horizontal,Math.hypot(point.x,point.z));lowest=Math.min(lowest,point.y);
+    }
+    const fit=Math.min(1,Math.min(radius-RADIUS-.10,28.95-radius)/Math.max(.001,horizontal));
+    o.scale.multiplyScalar(fit);o.position.y=-lowest*fit-.025;
+    o.userData.v194Basalt=true;
+   }
   }
   const roomLights=[];
   for(const z of [-4.9,0,4.9]){
@@ -628,7 +658,7 @@
     a.needsUpdate=true;
    }
   }
-  return {group,config,visualPass,cinematicPass,depthPass,architecturePass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
+  return {group,config,visualPass,cinematicPass,depthPass,architecturePass,basaltPass,update,dispose(){scene.remove(group);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 
  }
  return Object.freeze({RADIUS,DECK,FOOT,HEIGHT,solids,supports,rooms,pools,roomAt,poolAt,occupied,supportAt,move,segment,location,init,tick,build,combatArena,HIGH,highSolids,highSupports,highGroundArena,shoreRadius,shoreFoam,FOAM_PERIOD,FOAM_SEGMENTS,cinematicLight,LIGHT_PERIOD,applyCinematicAtmosphere});
